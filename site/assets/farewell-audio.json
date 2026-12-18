@@ -1,0 +1,1 @@
+{"resources": ["assets/farewell-audio.ogg"], "spritemap": {"21": {"start": 0.0, "end": 7.616, "loop": true, "data": {"dirName": "12e001v0", "dirFile": "12.DXR", "dirNum": 21}}, "22": {"start": 8.616, "end": 10.064, "loop": false, "data": {"dirName": "12e002v0", "dirFile": "12.DXR", "dirNum": 22}}}}

@@ -1,0 +1,1 @@
+{"farewell": [{"type": "atlasJSONHash", "key": "farewell-sprites-0", "textureURL": "assets/farewell-sprites-0.png", "atlasURL": "assets/farewell-sprites-0.json", "atlasData": null}, {"type": "audiosprite", "key": "farewell-audio", "urls": "assets/farewell-audio.ogg", "jsonURL": "assets/farewell-audio.json", "jsonData": null}]}

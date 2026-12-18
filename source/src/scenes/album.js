@@ -1,0 +1,404 @@
+/* global Phaser, Blob, URL */
+import MulleState from './base'
+
+import TextInput from '../objects/TextInput'
+import MulleSprite from '../objects/sprite'
+import MulleBuildCar from '../objects/buildcar'
+import MulleButton from '../objects/button'
+import MulleFileBrowser from '../objects/MulleFileBrowser'
+import LoadSaveCar from '../util/LoadSaveCar'
+import DirectorHelper from '../objects/DirectorHelper'
+import { medalImage } from '../util/medals'
+import { addJunkPart, removeJunkPart } from '../struct/junkpiles'
+
+// Medal icons are listed down the right edge, one fixed slot per medal
+const MEDAL_X = 570
+const MEDAL_Y = 65
+const MEDAL_STEP = 62
+
+/**
+ * Album UI
+ */
+class AlbumState extends MulleState {
+  /**
+   * Create a sprite with director position
+   * @param {string} dir Director movie
+   * @param {string|int} num Director number or name
+   * @returns {Phaser.Sprite}
+   */
+  positionSprite (dir, num) {
+    const image = this.game.mulle.getDirectorImage(dir, num)
+    const x = 320 - image.frame.regpoint.x
+    const y = 240 - image.frame.regpoint.y
+    return new Phaser.Sprite(this.game, x, y, image.key, image.name)
+  }
+
+  init (mode) {
+    this.mode = mode
+  }
+
+  preload () {
+    this.DirResource = '06.DXR'
+    super.preload()
+    this.game.load.pack('album', 'assets/album.json', null, this)
+    this.game.load.pack('fileBrowser', 'assets/fileBrowser.json', null, this)
+  }
+
+  buildPages () {
+    if (this.pageGroup) this.pageGroup.destroy(true)
+
+    this.pageGroup = this.game.add.group()
+    this.album_ui.add(this.pageGroup)
+
+    for (let page = 1; page <= 12; page++) {
+      let state = 48 // Empty page
+      if (this.loadSave.isSaved(page)) state = 60 // A car is saved on this page
+      if (page === this.selectedPage) state = 72 // The chosen page
+
+      this.pageGroup.add(this.positionSprite(this.DirResource, page + state))
+
+      if (page !== this.selectedPage) {
+        const sprite = this.pageGroup.children[this.pageGroup.children.length - 1]
+        const button = MulleButton.fromRectangle(this.game, sprite.x, sprite.y, 40, 40, {
+          click: () => {
+            this.setPage(page)
+          }
+        })
+
+        this.pageGroup.add(button)
+      }
+    }
+  }
+
+  /**
+   * Select album page
+   * @param page
+   */
+  setPage (page) {
+    if (this.replaceDialog || this.browser) return
+    if (this.selectedPage && page !== this.selectedPage) this.game.mulle.playAudio('06e003v0')
+    this.selectedPage = page
+    this.showSavedCar(page)
+    this.buildPages()
+  }
+
+  /**
+   * Show a car in the album
+   */
+  albumCar (parts = null) {
+    if (this.albumCarImage) {
+      this.albumCarImage.destroy()
+    }
+
+    this.albumCarImage = new MulleBuildCar(this.game, 320, 240, parts, true, false)
+    this.background_layer.add(this.albumCarImage)
+  }
+
+  /**
+   * Picture in the left corner ready for pasting
+   */
+  showPasteFrame () {
+    this.imageFrame = new MulleButton(this.game, 67, 401, {
+      imageDefault: [this.DirResource, 159],
+      click: () => { this.pasteCar() }
+    })
+
+    this.game.add.existing(this.imageFrame)
+
+    this.pasting_car = new MulleBuildCar(this.game, 0, 400, null, true, false)
+    this.pasting_car.height = this.pasting_car.height / 2
+    this.pasting_car.width = this.pasting_car.width / 2
+    this.game.add.existing(this.pasting_car)
+  }
+
+  /**
+   * Click on the paste frame, ask first when the page already holds a car
+   */
+  pasteCar () {
+    if (this.loadSave.isSaved(this.selectedPage)) {
+      this.askReplace()
+    } else {
+      this.prepareEnterName()
+    }
+  }
+
+  /**
+   * "Replace the car on this page?" dialog (ReplaceScript)
+   */
+  askReplace () {
+    if (this.replaceDialog) return
+    this.game.mulle.playAudio('06d004v0')
+    const dialog = this.game.add.group()
+    this.carName.input.disabled = true
+    const cover = this.game.add.graphics(0, 0, dialog)
+    cover.beginFill(0, 0.2)
+    cover.drawRect(0, 0, 640, 480)
+    cover.inputEnabled = true
+    cover.hitArea = new Phaser.Rectangle(0, 0, 640, 480)
+    const picture = new MulleSprite(this.game, 528, 437)
+    picture.setDirectorMember(this.DirResource, '06b015v0')
+    dialog.add(picture)
+
+    // Buttons keep the rectangles of the original: yes on the left, no on the right
+    dialog.add(MulleButton.fromRectangle(this.game, 469, 433, 55, 31, {
+      click: () => {
+        this.closeReplaceDialog()
+        this.prepareEnterName()
+      }
+    }))
+    dialog.add(MulleButton.fromRectangle(this.game, 530, 432, 55, 31, {
+      click: () => { this.closeReplaceDialog() }
+    }))
+
+    this.replaceDialog = dialog
+  }
+
+  closeReplaceDialog () {
+    if (this.replaceDialog) {
+      this.replaceDialog.destroy(true)
+      this.replaceDialog = null
+      this.carName.input.disabled = false
+    }
+  }
+
+  /**
+   * Put the current car on the selected page and let the player name it
+   */
+  prepareEnterName () {
+    this.currentCarSlot = this.selectedPage
+
+    this.imageFrame.destroy()
+    this.pasting_car.destroy()
+
+    // The new album entry starts without a name, like the car itself
+    this.game.mulle.user.Car.Name = ''
+    this.loadSave.saveCurrentCar(this.selectedPage)
+
+    this.game.sound.stopAll()
+    this.game.mulle.playAudio('06e001v0')
+    this.game.mulle.playAudio('06d002v0')
+
+    this.showSavedCar(this.selectedPage)
+    this.buildPages()
+    this.carName.input.focus()
+  }
+
+  /**
+   * Replace the car with a saved car record: the parts on the car go back to the junk piles, the
+   * parts of the saved car are taken from wherever they are (06.DXR loadCar)
+   * @param {{parts: number[], name: string, medals: number[], cacheList: array|object}} saved
+   */
+  buildSavedCar (saved) {
+    if (!saved || this.browser || this.replaceDialog) return
+    const user = this.game.mulle.user
+    const partsDB = this.game.mulle.PartsDB
+    const next = new Set(saved.parts.map(id => partsDB[id].master || id))
+
+    // Take the requested parts first, freeing space for any parts not reused.
+    for (const id of next) {
+      if (id === 1 || removeJunkPart(this.game, null, id)) continue
+      const gift = user.gifts.findIndex(item => item[0] === id)
+      if (gift !== -1) user.gifts.splice(gift, 1)
+    }
+    for (const partId of user.Car.Parts) {
+      const master = partsDB[partId].master || partId
+      if (master !== 1 && !next.has(master)) addJunkPart(this.game, 'RandomPile', master)
+    }
+
+    // loadCar returns a detached copy; imported records are already independent.
+    user.Car.Parts = saved.parts
+    user.Car.Name = saved.name
+    user.Car.Medals = saved.medals
+    user.Car.CacheList = saved.cacheList
+    user.save()
+    this.close()
+  }
+
+  /**
+   * Show the saved car in the album
+   * @param {int} page Album page
+   */
+  showSavedCar (page) {
+    if (this.loadSave.isSaved(page)) {
+      const saved = this.loadSave.loadCar(page)
+      this.albumCar(saved.parts)
+      this.carName.text(saved.name)
+      this.carName.input.readOnly = this.mode !== 'save'
+      this.showMedals(saved.medals)
+      if (this.mode === 'load') this.fetchButton.show()
+    } else {
+      if (this.albumCarImage) { this.albumCarImage.destroy() }
+      this.albumCarImage = null
+      this.carName.text('')
+      this.carName.input.readOnly = true
+      if (this.mode === 'load') { this.fetchButton.hide() }
+      this.showMedals([])
+    }
+  }
+
+  /**
+   * Editing the name of the saved car on the chosen page; the pasted car follows it
+   */
+  nameChanged () {
+    if (this.mode !== 'save' || !this.loadSave.isSaved(this.selectedPage)) return
+    const name = this.carName.value()
+    if (this.selectedPage === this.currentCarSlot) this.game.mulle.user.Car.Name = name
+    this.loadSave.changeCarName(this.selectedPage, name)
+  }
+
+  /**
+   * Choose a saved car file for loading, the car on the file replaces the current car
+   */
+  importCar () {
+    if (this.browser) return
+    const keyboard = this.game.input.keyboard
+    const cheatLoad = keyboard.isDown(Phaser.Keyboard.CONTROL) &&
+      keyboard.isDown(Phaser.Keyboard.SHIFT) && keyboard.isDown(Phaser.Keyboard.F)
+    this.carName.input.disabled = true
+    this.browser = new MulleFileBrowser(this.game, (data) => {
+      let car
+
+      try {
+        car = this.loadSave.importCar(data, cheatLoad)
+      } catch (e) {
+        console.warn('Not a car file', e)
+      }
+
+      if (!car) {
+        // The player does not own all the parts
+        this.game.sound.stopAll()
+        this.game.mulle.playAudio('07d002v0')
+        return false
+      }
+
+      this.browser.destroy(true)
+      this.buildSavedCar(car)
+    })
+    this.browser.events.onDestroy.addOnce(() => {
+      this.browser = null
+      this.carName.input.disabled = false
+    })
+    this.game.add.existing(this.browser)
+  }
+
+  /**
+   * Download the car on the chosen page, or the current car, as a file of the original game
+   */
+  exportCar () {
+    if (this.replaceDialog) return
+    const car = this.loadSave.loadCar(this.selectedPage) || this.loadSave.currentCar()
+
+    // Characters not allowed in file names
+    const name = car.name.replace(/[\\/:*?"<>|]/g, '').trim() || 'MijnAuto'
+
+    const url = URL.createObjectURL(new Blob([LoadSaveCar.toOriginalGame(car)], { type: 'text/plain' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `${name}.car`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  }
+
+  showMedals (medals) {
+    if (this.medals) { this.medals.destroy(true) }
+    this.medals = this.game.add.group()
+
+    for (const medal of medals) {
+      const { key, frame } = medalImage(this.game, this.DirResource, medal)
+      const sprite = new Phaser.Sprite(
+        this.game,
+        MEDAL_X - frame.regpoint.x,
+        MEDAL_Y + MEDAL_STEP * (medal - 1) - frame.regpoint.y,
+        key, frame.name)
+      this.medals.add(sprite)
+    }
+  }
+
+  create () {
+    this.game.mulle.addAudio('album')
+    super.create()
+    this.loadSave = new LoadSaveCar(this.game)
+    this.albumCarImage = null
+    this.pageGroup = null
+    this.medals = null
+    this.browser = null
+    this.replaceDialog = null
+    this.currentCarSlot = null
+    this.selectedPage = null
+
+    this.background_layer = this.game.add.group()
+    this.album_ui = this.game.add.group()
+    this.background = new MulleSprite(this.game, 320, 240)
+    this.background.setDirectorMember(this.DirResource, 93)
+    this.background_layer.add(this.background)
+
+    // Car name
+    this.name_input = DirectorHelper.sprite(this.game, 210, 427, this.DirResource, 101, false, false)
+    this.album_ui.add(this.name_input)
+    this.carName = new TextInput(this.game, this.name_input.x + 10, this.name_input.y + 5, 180, 20)
+    this.carName.id('car_name')
+    this.carName.input.addEventListener('input', () => { this.nameChanged() })
+
+    if (this.mode === 'save') {
+      this.game.mulle.playAudio('06e002v0', () => {
+        this.game.mulle.playAudio('06d001v0')
+      })
+
+      this.showPasteFrame()
+
+      this.export_button = new MulleButton(this.game, 487, 413, {
+        imageDefault: ['06.DXR', 164],
+        click: () => {
+          this.exportCar()
+        }
+      })
+
+      this.game.add.existing(this.export_button)
+    } else { // Show picture
+      this.game.mulle.playAudio(this.game.mulle.user.savedCars.some(Boolean) ? '07d001v0' : '07d003v0')
+
+      this.fetchButton = new MulleButton(this.game, 76, 400, {
+        imageDefault: [this.DirResource, 162],
+        click: () => {
+          this.buildSavedCar(this.loadSave.loadCar(this.selectedPage))
+        }
+      })
+
+      this.album_ui.add(this.fetchButton)
+
+      this.importButton = new MulleButton(this.game, 487, 413, {
+        imageDefault: ['06.DXR', 161],
+        click: () => {
+          this.importCar()
+        }
+      })
+      this.album_ui.add(this.importButton)
+    }
+
+    this.close_button = new MulleButton(this.game, 554, 414, {
+      imageDefault: ['06.DXR', 153],
+      click: () => {
+        if (!this.replaceDialog && !this.browser) this.close()
+      }
+    })
+
+    this.album_ui.add(this.close_button)
+    this.setPage(this.loadSave.firstFree(this.mode))
+  }
+
+  close () {
+    // Back to the garage; the save album has a picture for the way back
+    this.game.mulle.activeCutscene = this.mode === 'save' ? '00b020v0' : null
+    this.game.state.start('garage')
+  }
+
+  shutdown () {
+    this.game.sound.stopAll()
+    if (this.browser) this.browser.destroy(true)
+    this.carName.remove()
+  }
+}
+
+export default AlbumState

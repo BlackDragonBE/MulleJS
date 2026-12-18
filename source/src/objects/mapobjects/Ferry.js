@@ -1,0 +1,90 @@
+'use strict'
+
+export default {
+  onCreate () {
+    this.animationHelper.play('normal')
+    this.ticket = this.game.mulle.user.hasStuff(this.def.CheckFor.UserStuff[0])
+    this.startDock = this.position.clone()
+    this.endDock = Phaser.Point.parse(this.opt.EndLoc)
+    this.duration = Math.round(this.startDock.distance(this.endDock) / 5)
+    this.progress = this.game.rnd.integerInRange(2, this.duration - 1)
+    this.travel = this.game.rnd.pick([-1, 1])
+    this.wait = 0
+    this.carPoint = new Phaser.Point()
+    this.moveFerry()
+  },
+
+  moveFerry () {
+    const t = this.progress / this.duration
+    this.x = this.startDock.x + (this.endDock.x - this.startDock.x) * t
+    this.y = this.startDock.y + (this.endDock.y - this.startDock.y) * t
+    this.inner.x = this.outer.x = this.x
+    this.inner.y = this.outer.y = this.y
+  },
+
+  onStep (car) {
+    if (!this.wait) {
+      this.progress += this.travel
+      this.moveFerry()
+      if (this.onBoard) car.setCoordinate(this.position)
+      if (this.progress !== 0 && this.progress !== this.duration) return
+      this.travel = -this.travel
+      this.wait = 15
+      this.departed = false
+      if (this.onBoard) this.beginTransfer(car, true)
+      return
+    }
+    this.wait--
+    if (!this.onBoard && !this.departed && car.position.distance(this.position) < this.InnerRadius) {
+      if (!this.ticket) {
+        this.playEffect(0)
+        return
+      }
+      this.wait = 15
+      this.beginTransfer(car, false)
+    }
+    if (this.transfer == null) return
+    const t = ++this.transfer / 10
+    this.carPoint.set(this.origin.x + this.dx * t, this.origin.y + this.dy * t)
+    car.setCoordinate(this.carPoint)
+    if (this.transfer < 10) return
+    this.transfer = null
+    if (this.leaving) {
+      this.stopFerrySound()
+      car.programControl(false)
+      this.onBoard = false
+      this.departed = true
+    } else {
+      this.game.mulle.playAudio(this.def.Sounds[1])
+      this.ferrySound = this.game.mulle.playAudio(this.def.Sounds[2])
+      car.setDirection(this.directionTo(this.position, this.travel > 0 ? this.endDock : this.startDock))
+    }
+  },
+
+  beginTransfer (car, leaving) {
+    this.leaving = leaving
+    this.onBoard = true
+    this.origin = car.position.clone()
+    this.transfer = 0
+    if (leaving) {
+      // Ten half-speed steps continue onto land, away from the destination dock.
+      this.dx = (this.startDock.x - this.endDock.x) * this.travel * 5 / this.duration
+      this.dy = (this.startDock.y - this.endDock.y) * this.travel * 5 / this.duration
+    } else {
+      car.setSpeed(0)
+      car.programControl(true, true)
+      car.setDirection(this.directionTo(car.position, this.position))
+      this.dx = this.x - car.x
+      this.dy = this.y - car.y
+    }
+  },
+
+  stopFerrySound () {
+    if (this.ferrySound) this.ferrySound.stop()
+    this.ferrySound = null
+  },
+
+  onDestroy () {
+    this.stopFerrySound()
+  }
+}

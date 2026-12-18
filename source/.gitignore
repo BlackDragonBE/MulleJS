@@ -1,0 +1,11 @@
+node_modules/
+dist/
+docs/
+mulle.sublime-workspace
+mulle.sublime-project
+cst_out_new/
+/build_data
+*.swp
+*.pyc
+/bin
+iso

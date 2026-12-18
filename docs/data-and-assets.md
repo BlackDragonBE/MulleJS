@@ -1,0 +1,25 @@
+# Data and assets
+
+## Runtime data (`site/data/`)
+
+JSON generated from the original game: `maps`, `missions`, `objects`, `parts`, `worlds` (each as `.array.json` and `.hash.json`), plus `part_names.json`, `82.DXR-animations.json`, `score/`, `subtitles/`. The source copies are in `source/data/`. The game reads the `.hash.json` files.
+
+## Assets (`site/assets/`)
+
+Per scene groups: `<name>.json`, `<name>-sprites-N.json/.png` (texture atlases), `<name>-audio.json/.ogg` (audio sprites), and `<name>-strings.json`. `assets/topography/topography.png` encodes terrain for driving: R channel `0` flat, `1..11` altitude, `16` holes, `32` mud, `240` wall.
+
+## Extraction pipeline (needs the original game, not in this repo)
+
+Tools in `source/`: `extract.py`, `mulle.py`, `build_scripts/` (`build.py`, `lingo_extractor.py`, `convert_image.py`, `upscale_sprites.py`, `topography.py`, `palette.py`, `MulleResource.py`), `audiosprite/`. Dependencies: Python 3, ImageMagick, ffmpeg (see `deployment/` and `source/README.md`).
+
+## Lingo sources
+
+`audit/lingo/<MOVIE>/` has extracted scripts for the original movies (`00.CXT`, `02.DXR` ... `13.DXR`). Use them as ground truth for original behavior.
+
+## Game ISO
+
+The original game ISO is at `E:\Emulation\Emulators + Roms\Standalone Emulators\Windows Emulators\DOSBox_Win95\games\miel1.iso`. It is outside the repo. Mount it, then run `python extract.py <mounted dir>` from `source/` to extract assets.
+
+## Upscaled vs original
+
+`site/` has upscaled sprites. `site_original/` has the original ones. Upscaled atlases set `meta.scale` (for example 2) in their JSON. `index.js` divides frame sizes by this scale, so the game still works in original pixels. `build_scripts/upscale_sprites.py` makes the upscaled sprites.

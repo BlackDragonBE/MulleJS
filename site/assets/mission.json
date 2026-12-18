@@ -1,0 +1,1 @@
+{"mission": [{"type": "atlasJSONHash", "key": "mission-sprites-0", "textureURL": "assets/mission-sprites-0.png", "atlasURL": "assets/mission-sprites-0.json", "atlasData": null}, {"type": "audiosprite", "key": "mission-audio", "urls": "assets/mission-audio.ogg", "jsonURL": "assets/mission-audio.json", "jsonData": null}]}

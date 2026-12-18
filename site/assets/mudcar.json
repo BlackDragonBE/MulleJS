@@ -1,0 +1,1 @@
+{"mudcar": [{"type": "atlasJSONHash", "key": "mudcar-sprites-0", "textureURL": "assets/mudcar-sprites-0.png", "atlasURL": "assets/mudcar-sprites-0.json", "atlasData": null}, {"type": "audiosprite", "key": "mudcar-audio", "urls": "assets/mudcar-audio.ogg", "jsonURL": "assets/mudcar-audio.json", "jsonData": null}]}
