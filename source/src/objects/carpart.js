@@ -432,7 +432,7 @@ class MulleCarPart extends MulleSprite {
 
     // DragPartBH: the part hangs on the mouse by its registration point
     const pointer = this.game.input.activePointer
-    this.grabPoint.set(pointer.x, pointer.y)
+    this.grabPoint.set(Math.floor(pointer.x), Math.floor(pointer.y))
     this.position.set(pointer.x, pointer.y)
     this.input._dragPoint.setTo(0, 0)
 
@@ -488,9 +488,11 @@ class MulleCarPart extends MulleSprite {
     this.clearPreview()
 
     if (!this.justDetached) {
-      var dist = Phaser.Point.distance(pointer.position, this.grabPoint)
+      // PileBH.grabPart / PartsCommon: trackRect = rect(mx - 2, my - 2, mx + 2, my + 2); Lingo inside() excludes right and bottom
+      const dx = Math.floor(pointer.x) - Math.floor(this.grabPoint.x)
+      const dy = Math.floor(pointer.y) - Math.floor(this.grabPoint.y)
 
-      if (dist < 5) {
+      if (dx >= -2 && dx < 2 && dy >= -2 && dy < 2) {
         this.playDescription()
         if (this.noPhysics) return
       }
