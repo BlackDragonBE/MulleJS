@@ -8,5 +8,5 @@ page.on('console', m => { if (m.type() !== 'debug' && m.type() !== 'log') consol
 try { await ready(page, key || scene) } catch (e) { console.log('READY FAIL', e.message.slice(0, 300)) }
 if (js) console.log(JSON.stringify(await page.evaluate(js), null, 1))
 console.log('errors', page.__errors)
-if (process.env.SHOT) { await page.screenshot({ path: process.env.SHOT }) }
+if (process.env.SHOT) { const el = await page.$('#debug-car'); await (el && process.env.EL ? el.screenshot({ path: process.env.SHOT }) : page.screenshot({ path: process.env.SHOT })) }
 await b.close()

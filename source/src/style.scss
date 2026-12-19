@@ -66,14 +66,97 @@ body {
 }
 
 #debug-car {
-	color: #fff;
+	color: #ddd;
 	font: 12px monospace;
-	margin: 4px 0 0;
+	margin: 6px auto 0;
+	padding: 8px 12px;
 	text-align: left;
 	display: inline-block;
+	max-width: 100%;
+	box-sizing: border-box;
+	overflow-x: auto;
+	background: #1d1e33;
+	border: 1px solid #40426C;
+	border-radius: 4px;
 
 	&[hidden] { display: none; }
 
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 18px;
+		padding-bottom: 6px;
+		border-bottom: 1px solid #40426C;
+		small { color: #99a; }
+	}
+
+	h4 {
+		margin: 10px 0 3px;
+		color: #9ab;
+		font: bold 11px monospace;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+	}
+
+	b.ok { color: #6d6; }
+	b.bad { color: #f66; }
+
+	table.stats {
+		border-collapse: collapse;
+		width: 100%;
+
+		th, td { padding: 1px 6px; font-weight: normal; vertical-align: middle; }
+		thead th { color: #889; font-size: 10px; text-align: left; border-bottom: 1px solid #333657; }
+		tbody th, tfoot th { text-align: left; color: #fff; white-space: nowrap; }
+		tbody tr:hover { background: #2a2c4a; }
+		tr.zero th, tr.zero td, td.zero { color: #667; }
+		td.n { text-align: right; font-variant-numeric: tabular-nums; }
+		td.rule { color: #778; font-size: 10px; white-space: nowrap; }
+		td.desc { white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+		tfoot td, tfoot th { border-top: 1px solid #40426C; color: #fff; }
+		th.rot { height: 90px; padding: 0; vertical-align: bottom; }
+		th.rot span { display: block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; color: #889; font-size: 10px; margin: 0 auto; }
+		.game { color: #fc6; }
+		.thumb { height: 36px; max-width: 64px; object-fit: contain; vertical-align: middle; }
+		td.desc small { color: #889; }
+
+		&.parts { width: auto; th:nth-child(1) { width: 70px; } td.desc { padding-right: 24px; } }
+
+		&:not(.parts) {
+			table-layout: fixed;
+			th:nth-child(1) { width: 110px; }
+			th:nth-child(2), th:nth-child(3) { width: 60px; }
+			th:nth-child(4) { width: 150px; }
+			th:nth-child(5) { width: 100px; }
+		}
+	}
+
+	.bar {
+		position: relative;
+		display: inline-block;
+		width: 140px;
+		height: 8px;
+		background: #2c2e4e;
+		vertical-align: middle;
+
+		u { position: absolute; left: 0; top: 0; bottom: 0; background: #7a8cd8; }
+		&.pass u { background: #5c5; }
+		&.part u { background: #ec4; }
+		&.fail u { background: #d55; }
+		.tick { position: absolute; top: -2px; bottom: -2px; width: 1px; background: #fff; }
+	}
+
+	.chip {
+		display: inline-block;
+		margin: 0 2px;
+		padding: 0 4px;
+		background: #2c2e4e;
+		border-radius: 3px;
+		color: #bcd;
+		sup { color: #fc6; margin-left: 2px; }
+		.mini { height: 18px; max-width: 30px; object-fit: contain; vertical-align: middle; margin-right: 3px; }
+		&.bad { color: #f66; }
+	}
 }
 
 #debug-state {

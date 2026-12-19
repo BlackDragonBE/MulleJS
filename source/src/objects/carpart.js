@@ -494,8 +494,27 @@ class MulleCarPart extends MulleSprite {
     super.destroy(...args)
   }
 
+  /**
+   * Debug aid: remember why a drop attached or not (shown by the debug panel, car stats)
+   */
+  recordDrop (pointer) {
+    if (!this.car) return
+    this.game.mulle.lastDrop = {
+      part: this.part_id,
+      attach: !this.noAttach && this.canAttach,
+      canAttach: this.canAttach,
+      noAttach: this.noAttach,
+      previewHit: this.previewHit,
+      activeMorph: this.activeMorph,
+      noSnapUntilLeave: this.noSnapUntilLeave,
+      justDetached: !!this.justDetached,
+      snapNow: this.findSnap(pointer),
+      pointer: [Math.round(pointer.worldX), Math.round(pointer.worldY)]
+    }
+  }
+
   onDrop (obj, pointer) {
-    // console.log('drop part', a, b, c);
+    this.recordDrop(pointer)
 
     this.cancelProtest()
 

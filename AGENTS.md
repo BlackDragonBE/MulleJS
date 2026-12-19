@@ -2,7 +2,9 @@
 
 Index for agents working in this repo. Read the linked doc for the task. Details live in `docs/`.
 
-Project: Mulle.js, a browser port (Phaser CE) of the game "Mulle Meck Bygger Bilar". This copy is the Dutch version, "Miel Monteur Bouwt Auto's", served from `site/`.
+Project: Mulle.js, a browser port of the game "Mulle Meck Bygger Bilar". This copy is the Dutch version, "Miel Monteur Bouwt Auto's", served from `site/`.
+
+**Engine: Phaser 4.3.0** (npm `phaser`, bundled by Vite into `site/bundle.js`). The code was ported from Phaser CE 2.20 and no CE code remains. Do not use CE APIs (`Phaser.State`, `game.add.sprite`, `Phaser.Group`, `game.state`, `Phaser.Signal`, `anchor`). Phaser 4 uses scenes, `scene.add.existing`, containers and `.on/.emit` events. The architecture is in [docs/architecture.md](docs/architecture.md). The CE version is in git history before merge `f3a72d3`.
 
 ## Docs index
 

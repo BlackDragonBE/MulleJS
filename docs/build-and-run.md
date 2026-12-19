@@ -34,7 +34,7 @@ Handled in `source/src/load.js` (near line 82).
 
 ## Debug panel
 
-The `#debug` block under the game is always visible (`source/src/util/debugPanel.js`). It has: world overlay toggle, cheats toggle (applies when a scene starts), scene picker with `go`, `world weak/strong/fast`, short talk, speed (1x, 2x, 4x), freeze and step, `car stats` (properties, criteria and road legality of the current car, live), `state` (shows the game state as JSON below the panel, click again to hide; also console table and clipboard), `screenshot` (PNG download), `wipe save`, and a status line with scene, pointer and fps. It only uses `window.dbg` and `game.mulle`.
+The `#debug` block under the game is always visible (`source/src/util/debugPanel.js`). It has: world overlay toggle, cheats toggle (applies when a scene starts), scene picker with `go`, `world weak/strong/fast`, short talk, speed (1x, 2x, 4x), freeze and step, `car stats` (live view of the current car: totals per property with bars and pass marks for the mud, pothole and hill criteria, the in-game value used while driving, the rule that combines the parts, which parts give each value, road legality, start problems, and a per-part table with column totals), `state` (shows the game state as JSON below the panel, click again to hide; also console table and clipboard), `screenshot` (PNG download), `wipe save`, and a status line with scene, pointer and fps. It only uses `window.dbg` and `game.mulle`.
 
 ## Checks
 
@@ -53,4 +53,4 @@ set MULLE_OVERLAY=.slices\a & set MULLE_PORT=37470 & set MULLE_TAG=a & npx playw
 
 ## Scene probe
 
-`source/tests/e2e/probe.mjs` opens one scene in a headless browser, waits until it is ready, and prints console warnings, page errors and the result of one JS expression. Start the test server first (`node tests/e2e/serve.mjs`), then run `node tests/e2e/probe.mjs <scene> <readyKey> "<expression>"` from `source/`. Set `SHOT=file.png` to save a screenshot and `MULLE_PORT` for another port.
+`source/tests/e2e/probe.mjs` opens one scene in a headless browser, waits until it is ready, and prints console warnings, page errors and the result of one JS expression. Start the test server first (`node tests/e2e/serve.mjs`), then run `node tests/e2e/probe.mjs <scene> <readyKey> "<expression>"` from `source/`. Set `SHOT=file.png` to save a screenshot (add `EL=1` to capture only `#debug-car`) and `MULLE_PORT` for another port.

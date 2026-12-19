@@ -26,6 +26,6 @@ docs/            This documentation
 
 ## Facts
 
-- Engine: Phaser 4.3.0 (npm package `phaser`, bundled into `site/bundle.js` by Vite).
+- Engine: **Phaser 4.3.0** (npm package `phaser`, pinned in `source/package.json`, bundled into `site/bundle.js` by Vite). WebGL renderer. See [architecture.md](architecture.md) for how the game is built on it.
 - Bundler: Vite 8 (lib mode, IIFE output). Tests: Vitest. Entry is `source/src/index.js`.
-- `source/` is not a git repo root. The parent folder has no git repo either.
+- The git repo root is the repo folder (parent of `source/`). Branch `main` holds the Phaser 4 port. The old Phaser CE 2.20 version is in the history before merge `f3a72d3`.
