@@ -34,13 +34,13 @@ class MullePartData {
           id: e[0],
           fg: e[1][0],
           bg: e[1][1],
-          offset: new Phaser.Point(e[2][0], e[2][1])
+          offset: { x: e[2][0], y: e[2][1] }
         })
       }
     }
 
     // car offset
-    this.offset = new Phaser.Point(this.data.offset[0], this.data.offset[1])
+    this.offset = { x: this.data.offset[0], y: this.data.offset[1] }
 
     // lowercase properties, thanks lingo
     this.properties = {}

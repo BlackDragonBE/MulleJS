@@ -1,51 +1,56 @@
 /**
- * MulleState base state
- * @module MulleState
+ * MulleScene base scene
+ * @module MulleScene
  */
 'use strict'
 
+import Phaser from 'phaser'
 import MulleSprite from '../objects/sprite'
+import { R } from '../engine/display'
 
 /**
- * MulleState, extension of phaser state
- * @extends Phaser.State
+ * MulleScene, extension of phaser scene
+ * @extends Phaser.Scene
  */
-class MulleState extends Phaser.State {
+class MulleScene extends Phaser.Scene {
+  get game () {
+    return this.sys.game
+  }
+
+  /**
+   * @param {{arg: *}} data Argument passed through game.mulle.goto(key, arg)
+   */
+  init (data = {}) {
+    this.game.mulle.activeScene = this
+    this.shutDown = false
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.runShutdown, this)
+    this.cameras.main.setZoom(R).centerOn(320, 240)
+  }
+
   preload () {
     if (this.game.mulle.activeCutscene) {
-      console.log('cutscene', this.key, this.game.mulle.activeCutscene)
+      console.log('cutscene', this.scene.key, this.game.mulle.activeCutscene)
 
-      this.cutscene = new MulleSprite(this.game, 320, 240)
+      this.cutscene = new MulleSprite(this, 320, 240)
       this.cutscene.setDirectorMember('00.CXT', this.game.mulle.activeCutscene)
-      this.game.add.existing(this.cutscene)
+      this.add.existing(this.cutscene)
 
-      this.progress = this.game.add.graphics(0, 0)
+      this.progress = this.add.graphics()
+      this.load.on('progress', this.drawProgress, this)
     }
   }
 
-  loadRender () {
-    if (this.progress) {
-      var p = this.game.load.progressFloat / 100
+  drawProgress (p) {
+    if (!this.progress) return
 
-      this.progress.clear()
+    this.progress.clear()
 
-      this.progress.beginFill('0x333333', 1)
-      this.progress.drawRect(640 / 2 - 150, 400, 300, 32)
-      this.progress.endFill()
+    this.progress.fillStyle(0x333333, 1)
+    this.progress.fillRect(640 / 2 - 150, 400, 300, 32)
 
-      this.progress.beginFill('0x65C265', 1)
-      this.progress.drawRect(640 / 2 - 150, 400, p * 300, 32)
-      this.progress.endFill()
-
-      this.progress.beginFill('0x65C265', 1)
-    }
+    this.progress.fillStyle(0x65C265, 1)
+    this.progress.fillRect(640 / 2 - 150, 400, p * 300, 32)
   }
-
-  /*
-  loadUpdate() {
-    console.log('loadUpdate', this.key)
-  }
-  */
 
   create () {
     if (this.cutscene) {
@@ -60,6 +65,18 @@ class MulleState extends Phaser.State {
 
     this.game.mulle.cursor.reset()
   }
+
+  /**
+   * Run shutdown() once. game.mulle.goto() calls it before the scene stops, because the engine
+   * destroys the scene's display objects before its SHUTDOWN event listeners run.
+   */
+  runShutdown () {
+    if (this.shutDown) return
+    this.shutDown = true
+    this.shutdown()
+  }
+
+  shutdown () {}
 }
 
-export default MulleState
+export default MulleScene

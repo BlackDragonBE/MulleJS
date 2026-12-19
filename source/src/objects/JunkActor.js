@@ -3,13 +3,13 @@ import MulleActor from './actor'
 class MulleJunkActor extends MulleActor {
   /**
    * MulleActor used in the junk yard
-   * @param  {Phaser.Game} game  Main game
+   * @param  {Phaser.Scene} scene Scene that owns the actor
    * @param  {number}      x     x coordinate
    * @param  {number}      y     y coordinate
    * @param {boolean} faceLeft Face left
    */
-  constructor (game, x, y, faceLeft = true) {
-    super(game, x, y, 'mulleJunkYard', true)
+  constructor (scene, x, y, faceLeft = true) {
+    super(scene, x, y, 'mulleJunkYard', true)
     this.movie = '02.DXR'
 
     const Talk = [1, 2, 3, 4, 5, 6, 7, 8]

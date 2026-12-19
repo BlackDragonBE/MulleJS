@@ -4,6 +4,7 @@
  */
 'use strict'
 
+import Phaser from 'phaser'
 import MulleSprite from 'objects/sprite'
 
 /**
@@ -11,8 +12,8 @@ import MulleSprite from 'objects/sprite'
  * @extends MulleSprite
  */
 class MulleToolbox extends MulleSprite {
-  constructor (game, x, y) {
-    super(game, x, y)
+  constructor (scene, x, y) {
+    super(scene, x, y)
 
     this.startX = x
     this.startY = y
@@ -21,7 +22,7 @@ class MulleToolbox extends MulleSprite {
 
     this.setDirectorMember('00.CXT', 97)
 
-    this.inputEnabled = true
+    this.setInteractive()
 
     // this.input.useHandCursor = true;
 
@@ -31,9 +32,9 @@ class MulleToolbox extends MulleSprite {
     this.counter = 0
     this.mode = 'in'
     this.checkForLeave = false
-    this.trackRect = new Phaser.Rectangle(560, 400, 240, 250)
+    this.trackRect = new Phaser.Geom.Rectangle(560, 400, 240, 250)
 
-    this.events.onInputOver.add(() => {
+    this.on('pointerover', () => {
       if (this.isShowing) {
         if (this.mode === 'out') {
           this.mode = 'in'
@@ -51,7 +52,7 @@ class MulleToolbox extends MulleSprite {
       }
     })
 
-    this.events.onInputUp.add(() => {
+    this.on('pointerup', () => {
       if (this.isShowing) return
 
       this.counter = 0
@@ -60,14 +61,14 @@ class MulleToolbox extends MulleSprite {
       this.toggleToolbox()
     })
 
-    this.slideTimer = game.time.events.loop(1000 / 12, () => this.tick())
+    this.slideTimer = scene.time.addEvent({ delay: 1000 / 12, loop: true, callback: () => this.tick() })
   }
 
   tick () {
     if (this.checkForLeave) {
-      const pointer = this.game.input.activePointer
+      const pointer = this.scene.input.activePointer
 
-      if (!this.trackRect.contains(pointer.x, pointer.y)) {
+      if (!this.trackRect.contains(pointer.worldX, pointer.worldY)) {
         this.checkForLeave = false
         if (this.mode === 'out') {
           this.mode = 'in'
@@ -85,7 +86,7 @@ class MulleToolbox extends MulleSprite {
   }
 
   destroy (...args) {
-    if (this.slideTimer) this.game.time.events.remove(this.slideTimer)
+    if (this.slideTimer) this.slideTimer.remove(false)
     this.slideTimer = null
 
     super.destroy(...args)

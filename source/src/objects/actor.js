@@ -4,7 +4,9 @@
  */
 'use strict'
 
+import Phaser from 'phaser'
 import MulleSprite from 'objects/sprite'
+import { onSoundEnd, soundTime } from 'objects/audio'
 
 /**
  * Mulle actor, extension of mulle sprite + phaser sprite
@@ -13,15 +15,15 @@ import MulleSprite from 'objects/sprite'
 class MulleActor extends MulleSprite {
   /**
    * Create
-   * @param  {Phaser.Game} game  Main game
+   * @param  {Phaser.Scene} scene Scene that owns the actor
    * @param  {number}      x     x coordinate
    * @param  {number}      y     y coordinate
    * @param  {string}      name  Hardcoded actor name
    * @param  {boolean}     ignore Ignore invalid actor name
    * @return {void}
    */
-  constructor (game, x, y, name, ignore=false) {
-    super(game, x, y)
+  constructor (scene, x, y, name, ignore=false) {
+    super(scene, x, y)
 
     this.actorName = name
 
@@ -126,12 +128,12 @@ class MulleActor extends MulleSprite {
 
       this.addAnimation('talk', [ [b, 43], [b, 44], [b, 45], [b, 46], [b, 47] ], 10, true)
 
-      var raise = this.addAnimation('raiseScore', [ [b, 32], [b, 33], [b, 34], [b, 35] ], 5, false)
-      raise.onComplete.add(() => {
+      this.addAnimation('raiseScore', [ [b, 32], [b, 33], [b, 34], [b, 35] ], 5, false)
+      this.on(Phaser.Animations.Events.ANIMATION_COMPLETE_KEY + 'raiseScore', () => {
         console.log('raise hook')
         this.silenceAnimation = 'idleScore'
         this.talkAnimation = 'talkScore'
-        this.animations.play('idleScore')
+        this.play('idleScore')
         this.displayScore()
       })
 
@@ -139,21 +141,21 @@ class MulleActor extends MulleSprite {
 
       this.addAnimation('talkScore', [ [b, 37], [b, 38], [b, 39], /* [b, 40], */ [b, 41], [b, 42] ], 10, true)
 
-      var lower = this.addAnimation('lowerScore', [ [b, 35], [b, 34], [b, 33], [b, 32] ], 5, false)
-      lower.onComplete.add(() => {
+      this.addAnimation('lowerScore', [ [b, 35], [b, 34], [b, 33], [b, 32] ], 5, false)
+      this.on(Phaser.Animations.Events.ANIMATION_COMPLETE_KEY + 'lowerScore', () => {
         console.log('lower hook')
         this.silenceAnimation = 'idle'
         this.talkAnimation = 'talk'
-        this.animations.play('idle')
+        this.play('idle')
       })
     } else if (this.actorName === 'figgeDoor') {
       b = '03.DXR'
 
       this.setDirectorMember(b, 81)
 
-      var enter = this.addAnimation('enter', [ [b, 81], [b, 82], [b, 83], [b, 84], [b, 85] ], 10, false)
-      enter.onComplete.add(() => {
-        this.animations.play('entered')
+      this.addAnimation('enter', [ [b, 81], [b, 82], [b, 83], [b, 84], [b, 85] ], 10, false)
+      this.on(Phaser.Animations.Events.ANIMATION_COMPLETE_KEY + 'enter', () => {
+        this.play('entered')
       })
 
       this.addAnimation('entered', [ [b, 86] ], 10, true)
@@ -226,8 +228,6 @@ class MulleActor extends MulleSprite {
       console.error('invalid actor', this.actorName)
     }
 
-    this.onCue = new Phaser.Signal()
-
     this.isTalking = false
 
     this.sentenceNum = 0
@@ -253,11 +253,11 @@ class MulleActor extends MulleSprite {
     console.debug('[talk]', this.actorName, id)
 
     if (onCue) {
-      this.onCue.add(onCue)
+      this.on('cue', onCue)
     } else {
-      this.onCue.add((v) => {
-        if (v[1].toLowerCase() === 'silence') this.animations.play(this.silenceAnimation ? this.silenceAnimation : 'lookPlayer', 0)
-        if (v[1].toLowerCase() === 'talk') this.animations.play(this.talkAnimation ? this.talkAnimation : 'talkPlayer')
+      this.on('cue', (v) => {
+        if (v[1].toLowerCase() === 'silence') this.play(this.silenceAnimation ? this.silenceAnimation : 'lookPlayer')
+        if (v[1].toLowerCase() === 'talk') this.play(this.talkAnimation ? this.talkAnimation : 'talkPlayer')
       })
     }
 
@@ -311,7 +311,7 @@ class MulleActor extends MulleSprite {
             } else {
               var del = 900 * Math.log(lines[i].length)
 
-              this.game.time.events.add(del, () => {
+              this.scene.time.delayedCall(del, () => {
                 this.game.mulle.subtitle.showLine(lines[ i ], subData.actor)
               })
             }
@@ -324,7 +324,7 @@ class MulleActor extends MulleSprite {
       } else {
         console.debug('[talk-sub]', this.actorName, this.talkAudio.extraData.cue)
 
-        this.onCue.add((v) => {
+        this.on('cue', (v) => {
           if (v[1].toLowerCase() === 'talk') {
             this.game.mulle.subtitle.showLine(lines[ this.sentenceNum ], subData.actor)
             this.sentenceNum++
@@ -341,18 +341,11 @@ class MulleActor extends MulleSprite {
 
     this.cuesCompleted = {}
 
-    if (!this.talkAudio.isDecoded) {
-      this.talkAudio.onPlay.add(this.onAudioPlay, this)
-    } else {
-      this.onAudioPlay()
-    }
+    this.onAudioPlay()
 
-    this.onEnd = onEnd
-    if (this.onEnd) this.talkAudio.onStop.add(this.onEnd)
-
-    this.talkAudio.onStop.add(this.onAudioStop, this)
-
-    this.talkAudio.onResume.add(function () { console.log('resume') }, this)
+    this.offEnd = []
+    if (onEnd) this.offEnd.push(onSoundEnd(this.talkAudio, onEnd))
+    this.offEnd.push(onSoundEnd(this.talkAudio, () => this.onAudioStop()))
 
     // console.log( 'talk audio', this.talkAudio );
   }
@@ -364,9 +357,9 @@ class MulleActor extends MulleSprite {
   onAudioPlay () {
     // console.log('audio play');
 
-    this.animations.play(this.talkAnimation ? this.talkAnimation : 'talkPlayer')
+    this.play(this.talkAnimation ? this.talkAnimation : 'talkPlayer')
 
-    this.talkLoop = this.game.time.events.loop(Phaser.Timer.SECOND / 30, () => {
+    this.talkLoop = this.scene.time.addEvent({ delay: 1000 / 30, loop: true, callback: () => {
       // console.log('talk loop', this.talkAudio.currentTime);
 
       this.updateTimedSub()
@@ -377,13 +370,13 @@ class MulleActor extends MulleSprite {
       }
 
       this.talkAudio.extraData.cue.forEach((v, k) => {
-        if (!this.cuesCompleted[k] && this.talkAudio.currentTime >= v[0]) {
-          this.onCue.dispatch(v)
+        if (!this.cuesCompleted[k] && soundTime(this.talkAudio) >= v[0]) {
+          this.emit('cue', v)
 
           this.cuesCompleted[k] = true
         }
       })
-    }, this)
+    } })
   }
 
   /**
@@ -392,14 +385,13 @@ class MulleActor extends MulleSprite {
    */
   onAudioStop () {
     // console.log('audio stop');
-    const idle = this.animations.getAnimation('idle')
-    if (idle)
-      idle.play()
+    if (this.anims.get('idle'))
+      this.play('idle')
     else if(!this.silenceAnimation)
       console.warn('No silence animation for actor', this.actorName)
     else {
       console.debug('Audio stop, start silenceAnimation', this.silenceAnimation)
-      this.animations.play(this.silenceAnimation)
+      this.play(this.silenceAnimation)
     }
 
     this.resetTalk()
@@ -414,7 +406,7 @@ class MulleActor extends MulleSprite {
   updateTimedSub () {
     if (!this.timedSub || !this.talkAudio) return
 
-    const t = this.talkAudio.currentTime
+    const t = soundTime(this.talkAudio)
     const times = this.timedSub.times
     let index = -1
 
@@ -451,11 +443,8 @@ class MulleActor extends MulleSprite {
     }
 
     if (this.talkAudio) {
-      this.talkAudio.onPlay.remove(this.onAudioPlay, this)
-
-      this.talkAudio.onStop.remove(this.onAudioStop, this)
-
-      if (this.onEnd) this.talkAudio.onStop.remove(this.onEnd)
+      this.offEnd.forEach(off => off())
+      this.offEnd = []
 
       this.talkAudio.stop()
       this.talkAudio = null
@@ -464,17 +453,17 @@ class MulleActor extends MulleSprite {
     }
 
     if (this.talkLoop) {
-      this.game.time.events.remove(this.talkLoop)
+      this.talkLoop.remove(false)
       this.talkLoop = null
     }
 
-    this.onCue.removeAll()
+    this.removeAllListeners('cue')
   }
 
-  destroy () {
+  destroy (fromScene) {
     this.resetTalk()
 
-    super.destroy()
+    super.destroy(fromScene)
   }
 }
 

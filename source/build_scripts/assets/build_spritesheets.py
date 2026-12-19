@@ -170,11 +170,10 @@ class SpriteSheetBuilder:
                     json.dump(fSprites, fp)
 
                 self.packFiles.append({
-                    "type": "atlasJSONHash",
+                    "type": "atlas",
                     "key": atlasName,
                     "textureURL": self.asset_web_path + '/' + atlasName + '.png',
-                    "atlasURL": self.asset_web_path + '/' + atlasName + '.json',
-                    "atlasData": None
+                    "atlasURL": self.asset_web_path + '/' + atlasName + '.json'
                 })
 
     def save_audio(self):
@@ -183,11 +182,10 @@ class SpriteSheetBuilder:
         self.audio_sprite.save(self.output_path, self.name + '-audio', formats=['ogg'], bitrate='32k',
                                parameters=['-ar', '22050'])
         self.packFiles.append({
-            "type": "audiosprite",
+            "type": "audioSprite",
             "key": self.name + "-audio",
-            "urls": self.asset_web_path + '/' + self.name + '-audio.ogg',
             "jsonURL": self.asset_web_path + '/' + self.name + '-audio.json',
-            "jsonData": None
+            "audioURL": [self.asset_web_path + '/' + self.name + '-audio.ogg']
         })
 
     def save_text(self):
@@ -221,8 +219,8 @@ class SpriteSheetBuilder:
         return self.packFiles
 
     def save_pack(self):
-        with self.output_path.joinpath(f'{self.name}.json').open('w') as fp:
-            json.dump({self.name: self.packFiles}, fp)
+        with self.output_path.joinpath(f'{self.name}-pack.json').open('w') as fp:
+            json.dump({self.name: {"files": self.packFiles}}, fp)
 
     def save(self):
         self.save_images()

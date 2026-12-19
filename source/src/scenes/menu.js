@@ -1,4 +1,4 @@
-import MulleState from './base'
+import MulleScene from './base'
 import MulleSprite from '../objects/sprite'
 import MulleActor from '../objects/actor'
 import TextInput from '../objects/TextInput'
@@ -52,7 +52,7 @@ const STORY_SUBS = [
   [17380, 20100, 'En dat wilde hij even gaan controleren.']
 ]
 
-class MenuState extends MulleState {
+class MenuState extends MulleScene {
   preload () {
     super.preload()
     this.game.load.pack('menu', 'assets/menu.json', null, this)

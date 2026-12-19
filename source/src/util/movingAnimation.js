@@ -1,3 +1,4 @@
+import Phaser from 'phaser'
 import DirectorHelper from '../objects/DirectorHelper'
 import directorAnimation from './directorAnimation'
 

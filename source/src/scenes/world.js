@@ -1,9 +1,10 @@
+import Phaser from 'phaser'
 /**
  * World scene
  * @module WorldState
  */
 
-import MulleState from './base'
+import MulleScene from './base'
 
 import MulleSprite from '../objects/sprite'
 import MulleDriveCar from '../objects/drivecar'
@@ -17,9 +18,9 @@ import MulleWorld from '../struct/world'
 
 /**
  * World scene, extension of phaser state
- * @extends Phaser.State
+ * @extends MulleScene
  */
-class WorldState extends MulleState {
+class WorldState extends MulleScene {
   preload () {
     super.preload()
 

@@ -1,3 +1,4 @@
+import Phaser from 'phaser'
 import MulleSprite from '../objects/sprite'
 import MulleButton from '../objects/button'
 

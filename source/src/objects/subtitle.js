@@ -1,5 +1,7 @@
 'use strict'
 
+import { R } from '../engine/display'
+
 class MulleSubtitle {
   constructor (game) {
     this.game = game
@@ -105,35 +107,26 @@ class MulleSubtitle {
   makeObject () {
     if (this.alive()) this.textObject.destroy()
 
-    this.textObject = new Phaser.Text(this.game, 0, 0, '', {
-      font: '20px arial',
-
-      wordWrap: true,
-      wordWrapWidth: 600,
-
-      fill: '#ffffff',
-
+    // Centred horizontally, bottom edge at y = 460 (the lower edge of the 420..460 subtitle box)
+    this.textObject = this.game.mulle.activeScene.add.text(320, 460, '', {
+      fontFamily: 'arial',
+      fontSize: '20px',
+      color: '#ffffff',
       stroke: '#000000',
       strokeThickness: 3,
-
       backgroundColor: 'rgba(0, 0, 0, .6)',
-
       align: 'center',
-      boundsAlignH: 'center',
-      boundsAlignV: 'bottom'
-    })
-
-    this.textObject.setTextBounds(0, 420, 640, 40)
-    this.textObject.lineSpacing = -8
-
-    this.game.add.existing(this.textObject)
+      lineSpacing: -8,
+      wordWrap: { width: 600 },
+      resolution: R
+    }).setOrigin(0.5, 1)
 
     console.log('add text', this.textObject)
   }
 
   // A state change destroys the text object together with the world
   alive () {
-    return !!(this.textObject && this.textObject.game)
+    return !!(this.textObject && this.textObject.scene)
   }
 
   showLine (text, actor) {
@@ -161,7 +154,7 @@ class MulleSubtitle {
 
     // console.log('delay', text, text.length, del);
 
-    this.game.time.events.add(del, () => {
+    this.game.mulle.activeScene.time.delayedCall(del, () => {
       console.log('remove line', k)
       this.textLines.splice(0, 1)
       this.refresh()
@@ -216,8 +209,6 @@ class MulleSubtitle {
   }
 
   refresh () {
-    this.textObject.clearColors()
-
     let text = ''
 
     for (let i in this.textLines) {
@@ -246,12 +237,8 @@ class MulleSubtitle {
       }
       */
 
-      line = line.replace(/\{([A-Za-z0-9\s]+)\}/g, (match, group, index) => {
-        // console.log('group', match, group, index)
-        this.textObject.addColor('#88B14E', (text.length - i) + index)
-        this.textObject.addColor('#FFFFFF', (text.length - i) + index + group.length)
-        return group
-      })
+      // {word} marks a highlighted word; the text object has one colour, so only the braces go
+      line = line.replace(/\{([A-Za-z0-9\s]+)\}/g, (match, group) => group)
 
       text += line
 
@@ -262,7 +249,7 @@ class MulleSubtitle {
 
     this.textObject.text = text
 
-    this.textObject.visible = text !== ''
+    this.textObject.setVisible(text !== '')
   }
 }
 

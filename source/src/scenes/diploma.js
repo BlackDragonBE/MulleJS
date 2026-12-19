@@ -1,5 +1,6 @@
+import Phaser from 'phaser'
 /* global Phaser */
-import MulleState from './base'
+import MulleScene from './base'
 import DirectorHelper from '../objects/DirectorHelper'
 import MulleBuildCar from '../objects/buildcar'
 import { medalImage } from '../util/medals'
@@ -7,9 +8,10 @@ import { medalImage } from '../util/medals'
 const MOVIE = '08.DXR'
 const STEP = Math.floor((812 - 300) / 3)
 
-class DiplomaState extends MulleState {
-  init (previous) {
-    this.previousState = previous
+class DiplomaState extends MulleScene {
+  init (data) {
+    super.init(data)
+    this.previousState = data.arg
   }
 
   preload () {

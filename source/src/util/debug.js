@@ -1,6 +1,8 @@
 'use strict'
 
+import Phaser from 'phaser'
 import { addJunkPart } from '../struct/junkpiles'
+import { onSoundEnd } from '../objects/audio'
 
 // Debug and test tools. Always installed: the debug panel and the Playwright tests use them.
 // Everything lives on window.dbg. Use it from the browser console or from a test driver:
@@ -23,9 +25,12 @@ export function installDebug (game) {
     const mulle = () => game.mulle
   const user = () => game.mulle.user
   // Engine-specific access lives in these few helpers.
-  const scene = () => game.state.getCurrentState()
-  const sceneKey = () => game.state.current
-  const isReady = key => game.state.current === key && game.state._created && !game.load.isLoading
+  const scene = () => game.mulle.activeScene
+  const sceneKey = () => game.mulle.sceneKey()
+  const isReady = key => {
+    const s = game.mulle.activeScene
+    return !!s && s.scene.key === key && s.sys.settings.status === Phaser.Scenes.RUNNING && !s.load.isLoading()
+  }
   const frame = () => new Promise(resolve => requestAnimationFrame(() => resolve()))
   const car = () => scene().driveCar
 
@@ -36,10 +41,10 @@ export function installDebug (game) {
   }
 
   // ---- recording: scene changes, audio, console errors ----
-  const origStart = game.state.start.bind(game.state)
-  game.state.start = (key, ...rest) => {
+  const origGoto = game.mulle.goto
+  game.mulle.goto = (key, ...rest) => {
     log('scene', key)
-    return origStart(key, ...rest)
+    return origGoto(key, ...rest)
   }
   const origError = console.error
   console.error = (...args) => {
@@ -123,7 +128,7 @@ export function installDebug (game) {
 
   // ---- scene / save control ----
   const go = async (name, wait = 4000) => {
-    game.state.start(name)
+    game.mulle.goto(name)
     await until(() => isReady(name), wait)
     return state()
   }
@@ -144,7 +149,7 @@ export function installDebug (game) {
     u.Car.Parts = Array.isArray(opts.car) ? opts.car : CAR_PRESETS[opts.car || 'weak']
     u.NrOfBuiltCars = opts.built === undefined ? 4 : opts.built
     mulle().lastSession = null
-    game.state.start('world')
+    game.mulle.goto('world')
     await until(() => isReady('world') && car() && typeof scene().changeMap === 'function' && scene().mapObjects, 8000)
     const s = scene()
     if (s.tutorial) s.endTutorial()
@@ -354,18 +359,22 @@ export function installDebug (game) {
       await frame(); await frame()
       return true
     },
-    freeze: () => { game.enableStep(); return true },
-    unfreeze: () => { game.disableStep(); return true },
-    step: () => { game.step(); return true },
+    freeze: () => { game.loop.sleep(); return true },
+    unfreeze: () => { game.loop.wake(); return true },
+    step: () => { game.step(performance.now(), 1000 / 60); return true },
     /** PNG data URL of the backbuffer. */
     snapshot: () => game.canvas.toDataURL('image/png'),
     /** Pointer position in 640x480 game pixels. */
-    pointer: () => { const p = game.input.activePointer; return [Math.round(p.x), Math.round(p.y)] },
-    fps: () => { game.time.advancedTiming = true; return game.time.fps },
+    pointer: () => { const p = scene().input.activePointer; return [Math.round(p.worldX), Math.round(p.worldY)] },
+    fps: () => game.loop.actualFps,
     /** Junk parts as [{id, x, y}]. */
-    junkParts: () => scene().junkParts.children.map(p => ({ id: p.part_id, x: p.x, y: p.y })),
+    junkParts: () => scene().junkParts.list.map(p => ({ id: p.part_id, x: p.x, y: p.y })),
     /** Time scale: 1 normal. Values below 1 run game logic faster. */
-    speed: factor => { game.time.slowMotion = factor; return factor },
+    speed: factor => {
+      const s = scene()
+      s.time.timeScale = s.tweens.timeScale = s.anims.globalTimeScale = 1 / factor
+      return factor
+    },
     /** Skip long voice lines: audio callbacks fire after `ms` instead of the real duration. */
     shortTalk: (ms = 150) => {
       const orig = game.mulle.playAudio
@@ -375,7 +384,7 @@ export function installDebug (game) {
         if (r && cb) {
           // Real playback still runs; stop it early so onStop fires the callbacks.
           setTimeout(() => { if (r.isPlaying) r.stop() }, ms)
-          r.onStop.addOnce(cb)
+          onSoundEnd(r, cb)
         }
         return r
       }

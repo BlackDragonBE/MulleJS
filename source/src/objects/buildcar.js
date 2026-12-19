@@ -6,6 +6,7 @@
 
 // import MulleSave from 'struct/savedata'
 
+import Phaser from 'phaser'
 import MulleSprite from 'objects/sprite'
 import MulleActor from 'objects/actor'
 import MulleCarPart from 'objects/carpart'
@@ -13,12 +14,13 @@ import { addJunkPart, removeJunkPart } from 'struct/junkpiles'
 
 /**
  * Buildable car
- * @extends Phaser.Group
+ * Emits 'attach' (partId), 'detach' (partId, newId, newPos) and 'refresh'.
+ * @extends Phaser.GameObjects.Container
  */
-class MulleBuildCar extends Phaser.Group {
+class MulleBuildCar extends Phaser.GameObjects.Container {
   /**
    * Create car
-   * @param  {Phaser.Game} game
+   * @param  {Phaser.Scene} scene
    * @param  {number}      x
    * @param  {number}      y
    * @param  {Array}       parts
@@ -26,11 +28,11 @@ class MulleBuildCar extends Phaser.Group {
    * @param  {Boolean}     hasDriver
    * @return {void}
    */
-  constructor (game, x, y, parts, isLocked = false, hasDriver = false) {
-    super(game)
+  constructor (scene, x, y, parts, isLocked = false, hasDriver = false) {
+    super(scene, x, y)
 
-    this.x = x
-    this.y = y
+    this.game = scene.game
+    scene.add.existing(this)
 
     if (parts) {
       this.parts = parts
@@ -50,11 +52,17 @@ class MulleBuildCar extends Phaser.Group {
     this.mulleSit = null
     this.hasDriver = hasDriver
 
-    this.onAttach = new Phaser.Signal()
-    this.onDetach = new Phaser.Signal()
-    this.onRefresh = new Phaser.Signal()
-
     this.refresh()
+  }
+
+  /**
+   * Add a child that takes part in the scene's update loop
+   * @param {Phaser.GameObjects.GameObject} child
+   */
+  addChild (child) {
+    this.scene.add.existing(child)
+    this.add(child)
+    return child
   }
 
   /**
@@ -129,23 +137,23 @@ class MulleBuildCar extends Phaser.Group {
 
       const grabbable = !this.locked && partData.Requires && !bound[partId] && !covered[partId]
       const makeGrabbable = (sprite) => {
-        sprite.inputEnabled = true
+        sprite.setInteractive()
 
-        sprite.events.onInputOver.add(() => {
+        sprite.on('pointerover', () => {
           this.game.mulle.cursor.current = 'Grab'
         })
 
-        sprite.events.onInputOut.add(() => {
+        sprite.on('pointerout', () => {
           this.game.mulle.cursor.current = null
         })
 
-        sprite.events.onInputDown.add(() => {
+        sprite.on('pointerdown', () => {
           this.game.mulle.cursor.current = null
 
           console.debug('detach part by drag', partId)
 
           this.detach(partId)
-        }, this.game)
+        })
       }
 
       // DrawCar.drawCar: layers and snap offset of the first required point, the chassis has none
@@ -155,7 +163,7 @@ class MulleBuildCar extends Phaser.Group {
       if (partData.UseView) {
         // let atlasId_fg = this.game.mulle.findFrame([cp1, cp2], partData.UseView);
 
-        let sprite_fg = new MulleSprite(this.game, 0, 0)
+        let sprite_fg = new MulleSprite(this.scene, 0, 0)
 
         // sprite_fg.setFrameId( partData.UseView );
         sprite_fg.setDirectorMember('CDDATA.CXT', partData.UseView)
@@ -167,11 +175,11 @@ class MulleBuildCar extends Phaser.Group {
         // the chassis is drawn in channel 7 (chassisSPOffset)
         sprite_fg.sortIndex = snap ? snap.fg : 7
 
-        sprite_fg.position.add(partData.offset.x + snapOffset.x, partData.offset.y + snapOffset.y)
+        sprite_fg.setPosition(partData.offset.x + snapOffset.x, partData.offset.y + snapOffset.y)
 
         if (grabbable) makeGrabbable(sprite_fg)
 
-        this.add(sprite_fg)
+        this.addChild(sprite_fg)
 
         this.partSprites[ partId ]['fg'] = sprite_fg
       }
@@ -180,7 +188,7 @@ class MulleBuildCar extends Phaser.Group {
       if (partData.UseView2 && (!snap || snap.bg > -1)) {
         // let atlasId_bg = this.game.mulle.findFrame([cp1, cp2], partData.UseView2);
 
-        let sprite_bg = new MulleSprite(this.game, 0, 0)
+        let sprite_bg = new MulleSprite(this.scene, 0, 0)
         sprite_bg.setDirectorMember('CDDATA.CXT', partData.UseView2)
         sprite_bg.partId = partId
 
@@ -189,11 +197,11 @@ class MulleBuildCar extends Phaser.Group {
 
         sprite_bg.is_bg = true
 
-        sprite_bg.position.add(partData.offset.x + snapOffset.x, partData.offset.y + snapOffset.y)
+        sprite_bg.setPosition(partData.offset.x + snapOffset.x, partData.offset.y + snapOffset.y)
 
         if (grabbable) makeGrabbable(sprite_bg)
 
-        this.add(sprite_bg)
+        this.addChild(sprite_bg)
 
         this.partSprites[ partId ]['bg'] = sprite_bg
       }
@@ -202,7 +210,7 @@ class MulleBuildCar extends Phaser.Group {
     }
 
     if (this.hasDriver) {
-      this.mulleSit = new MulleActor(this.game, 0, 0, 'mulleSit')
+      this.mulleSit = new MulleActor(this.scene, 0, 0, 'mulleSit')
       this.mulleSit.isMulle = true
       this.mulleSit.sortIndex = 18
       this.addChild(this.mulleSit)
@@ -217,7 +225,7 @@ class MulleBuildCar extends Phaser.Group {
 
     this.sortLayers()
 
-    this.onRefresh.dispatch()
+    this.emit('refresh')
 
     console.debug('[build-car]', 'attachment points', this.points)
     // console.log('sprites', this.sprites);
@@ -225,9 +233,7 @@ class MulleBuildCar extends Phaser.Group {
   }
 
   sortLayers () {
-    this.customSort((a, b) => {
-      return a.sortIndex < b.sortIndex ? -1 : 1
-    })
+    this.sort('sortIndex')
   }
 
   /**
@@ -254,7 +260,7 @@ class MulleBuildCar extends Phaser.Group {
 
     this.parts.push(parseInt(partId))
 
-    this.onAttach.dispatch(partId)
+    this.emit('attach', partId)
 
     this.refresh()
 
@@ -282,28 +288,29 @@ class MulleBuildCar extends Phaser.Group {
     // changing the car forgets its name, medals and cache (PartsCommon.grabbedPart)
     this.game.mulle.user.Car.clearCar()
 
-    var newPos = this.partSprites[ partId ].fg.worldPosition.clone()
+    const fg = this.partSprites[ partId ].fg
+    var newPos = { x: this.x + fg.x, y: this.y + fg.y }
     var newId = partData.master ? partData.master : partId
 
     this.parts.splice(partIndex, 1)
 
-    this.onDetach.dispatch(partId, newId, newPos)
+    this.emit('detach', partId, newId, newPos)
 
     this.refresh()
 
     if (makePart) {
-      var holdPart = new MulleCarPart(this.game, newId)
+      var holdPart = new MulleCarPart(this.scene, newId)
       holdPart.car = this
       holdPart.justDetached = true
       holdPart.noSnapUntilLeave = true
 
-      // holdPart.setJunkPile( this.game.mulle.user.Junk.shopFloor, true );
+      this.scene.add.existing(holdPart)
+      this.junkParts.add(holdPart)
 
-      this.junkParts.addChild(holdPart)
+      const pointer = this.scene.input.activePointer
+      holdPart.setPosition(pointer.worldX, pointer.worldY)
 
-      holdPart.position.set(this.game.input.activePointer.x, this.game.input.activePointer.y)
-
-      holdPart.input.startDrag(this.game.input.activePointer)
+      holdPart.startDrag(pointer)
 
       this.game.mulle.playAudio(holdPart.sound_attach)
     }
@@ -313,10 +320,10 @@ class MulleBuildCar extends Phaser.Group {
     return true
   }
 
-  destroy () {
+  destroy (fromScene) {
     if (this.mulleSit && this.game.mulle.actors.mulle === this.mulleSit) this.game.mulle.actors.mulle = null
 
-    super.destroy()
+    super.destroy(fromScene)
   }
 
   /**

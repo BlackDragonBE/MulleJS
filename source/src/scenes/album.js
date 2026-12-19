@@ -1,5 +1,6 @@
+import Phaser from 'phaser'
 /* global Phaser, Blob, URL */
-import MulleState from './base'
+import MulleScene from './base'
 
 import TextInput from '../objects/TextInput'
 import MulleSprite from '../objects/sprite'
@@ -19,7 +20,7 @@ const MEDAL_STEP = 62
 /**
  * Album UI
  */
-class AlbumState extends MulleState {
+class AlbumState extends MulleScene {
   /**
    * Create a sprite with director position
    * @param {string} dir Director movie
@@ -33,8 +34,9 @@ class AlbumState extends MulleState {
     return new Phaser.Sprite(this.game, x, y, image.key, image.name)
   }
 
-  init (mode) {
-    this.mode = mode
+  init (data) {
+    super.init(data)
+    this.mode = data.arg
   }
 
   preload () {

@@ -1,3 +1,4 @@
+import Phaser from 'phaser'
 /* global FileReader, Phaser */
 import TextInput from './TextInput'
 import MulleButton from './button'

@@ -1,0 +1,1 @@
+{"mission":{"files":[{"type":"atlas","key":"mission-sprites-0","textureURL":"assets/mission-sprites-0.png","atlasURL":"assets/mission-sprites-0.json"},{"type":"audioSprite","key":"mission-audio","jsonURL":"assets/mission-audio.json","audioURL":["assets/mission-audio.ogg"]}]}}

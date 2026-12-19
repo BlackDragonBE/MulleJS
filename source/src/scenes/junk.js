@@ -1,6 +1,6 @@
 'use strict'
 
-import MulleState from './base'
+import MulleScene from './base'
 
 import MulleSprite from '../objects/sprite'
 import MulleButton from '../objects/button'
@@ -9,8 +9,9 @@ import MulleJunkActor from '../objects/JunkActor'
 import { installToolbox, installBuffa } from './garage'
 import { addJunkPart, checkPoint, RECTS, inRect, setPartPosition, sortedIds, count } from '../struct/junkpiles'
 import SubtitleLoader from '../objects/SubtitleLoader'
+import { toTop } from '../engine/display'
 
-class JunkState extends MulleState {
+class JunkState extends MulleScene {
   constructor () {
     super()
 
@@ -32,7 +33,7 @@ class JunkState extends MulleState {
   preload () {
     super.preload()
 
-    this.game.load.pack('junk', 'assets/junk.json', null, this)
+    this.load.pack('junk', 'assets/junk-pack.json')
     this.subtitles = new SubtitleLoader(this.game, 'junk', ['english'])
     //this.subtitles.preload()
     this.subtitles.preload('carparts')
@@ -45,7 +46,7 @@ class JunkState extends MulleState {
 
     this.game.mulle.user.Junk['Pile' + this.currentPile] = {}
 
-    this.junkParts.forEach((obj) => {
+    this.junkParts.each((obj) => {
       this.game.mulle.user.Junk['Pile' + this.currentPile][obj.part_id] = {
         x: obj.x,
         y: obj.y,
@@ -72,9 +73,9 @@ class JunkState extends MulleState {
 
     if (this.background) this.background.destroy()
 
-    this.background = new MulleSprite(this.game, 320, 240)
+    this.background = new MulleSprite(this, 320, 240)
     this.background.setDirectorMember('02.DXR', pile.bg)
-    this.game.add.existing(this.background)
+    this.add.existing(this.background)
 
     var leftPile = this.currentPile - 1
     if (leftPile < 1) leftPile = 6
@@ -84,23 +85,23 @@ class JunkState extends MulleState {
 
     if (this.doorShop) this.doorShop.destroy()
 
-    this.doorShop = new MulleButton(this.game, 320, 240, {
+    this.doorShop = new MulleButton(this, 320, 240, {
       imageDefault: ['02.DXR', pile.door],
       imageHover: ['02.DXR', pile.door + 1],
       soundDefault: '02e015v0',
       soundHover: '02e016v0',
       click: () => {
         this.game.mulle.activeCutscene = 71
-        this.game.state.start('garage')
+        this.game.mulle.goto('garage')
       }
     })
     this.doorShop.cursorHover = 'Click'
     this.doorShop.cursorDrag = 'MoveIn'
-    this.game.add.existing(this.doorShop)
+    this.add.existing(this.doorShop)
 
     if (this.arrowRight) this.arrowRight.destroy()
 
-    this.arrowRight = new MulleButton(this.game, 320, 240, {
+    this.arrowRight = new MulleButton(this, 320, 240, {
       imageDefault: ['02.DXR', pile.right],
       imageHover: ['02.DXR', pile.right + 1],
       soundHover: '02e011v0',
@@ -108,11 +109,11 @@ class JunkState extends MulleState {
         this.setPile(rightPile)
       }
     })
-    this.game.add.existing(this.arrowRight)
+    this.add.existing(this.arrowRight)
 
     if (this.arrowLeft) this.arrowLeft.destroy()
 
-    this.arrowLeft = new MulleButton(this.game, 320, 240, {
+    this.arrowLeft = new MulleButton(this, 320, 240, {
       imageDefault: ['02.DXR', pile.left],
       imageHover: ['02.DXR', pile.left + 1],
       soundHover: '02e011v0',
@@ -121,34 +122,40 @@ class JunkState extends MulleState {
       }
     })
 
-    this.game.add.existing(this.arrowLeft)
+    this.add.existing(this.arrowLeft)
 
     const actor = this.pile_actors[this.currentPile]
 
-    this.game.mulle.actors.mulle = new MulleJunkActor(this.game, actor['mulle']['pos'][0], actor['mulle']['pos'][1], this.currentPile > 3 )
-    this.game.add.existing(this.game.mulle.actors.mulle)
+    this.game.mulle.actors.mulle = new MulleJunkActor(this, actor['mulle']['pos'][0], actor['mulle']['pos'][1], this.currentPile > 3 )
+    this.add.existing(this.game.mulle.actors.mulle)
 
     const mulle = this.game.mulle.actors.mulle
-    this.mulleBody = new MulleSprite(this.game, mulle.x, mulle.y)
+    this.mulleBody = new MulleSprite(this, mulle.x, mulle.y)
     this.mulleBody.setDirectorMember('02.DXR', num > 3 ? 210 : 209)
-    this.game.add.existing(this.mulleBody)
+    this.add.existing(this.mulleBody)
 
     // Buffa stays between the background and the parts
-    if (this.buffa) this.buffa.bringToTop()
+    if (this.buffa) toTop(this.buffa)
 
-    this.junkParts = this.game.add.group()
+    this.junkParts = this.add.container(0, 0)
     const source = 'Pile' + num
     const parts = this.game.mulle.user.Junk[source]
     // PileBH.exitFrame: 10 frames back to the pile, then the part lands
     const slide = (part, to) => {
-      part.input.draggable = false
-      this.game.add.tween(part).to({ x: to.x, y: to.y }, 10 * 1000 / 12, Phaser.Easing.Linear.None, true)
-        .onComplete.addOnce(() => {
-          part.input.draggable = true
+      this.input.setDraggable(part, false)
+      this.tweens.add({
+        targets: part,
+        x: to.x,
+        y: to.y,
+        duration: 10 * 1000 / 12,
+        ease: 'Linear',
+        onComplete: () => {
+          this.input.setDraggable(part, true)
           if (!mulle.talkAudio) this.game.mulle.playAudio(part.sound_floor)
-        })
+        }
+      })
     }
-    const topSeq = () => Math.max(0, ...this.junkParts.children.map(p => p.seq || 0)) + 1
+    const topSeq = () => Math.max(0, ...this.junkParts.list.map(p => p.seq || 0)) + 1
     const transfer = pileName => part => {
       // PartBH.moveToDifferentPile: a neighbour pile with 49 parts is full
       const full = pileName !== 'shopFloor' && count(this.game, pileName) >= 49
@@ -168,8 +175,8 @@ class JunkState extends MulleState {
       [this.arrowRight, transfer('Pile' + rightPile)]
     ]
     const drop = (part, pointer) => {
-      const valid = RECTS[source].some(r => inRect(pointer.x, pointer.y, r)) &&
-        checkPoint(this.game, pointer, part.part_id, num)
+      const valid = RECTS[source].some(r => inRect(pointer.worldX, pointer.worldY, r)) &&
+        checkPoint(this.game, { x: pointer.worldX, y: pointer.worldY }, part.part_id, num)
       if (!valid) slide(part, setPartPosition(this.game, source, part.part_id))
       else if (valid !== true) slide(part, valid)
       else if (!mulle.talkAudio) this.game.mulle.playAudio(part.sound_floor)
@@ -177,13 +184,14 @@ class JunkState extends MulleState {
     }
     sortedIds(parts).forEach((id, i) => {
       const pos = parts[id]
-      const part = new MulleCarPart(this.game, id, pos.x, pos.y, true)
+      const part = new MulleCarPart(this, id, pos.x, pos.y, true)
       part.seq = i + 1
       part.dropTargets = targets
       part.dropHandler = drop
-      this.junkParts.addChild(part)
+      this.add.existing(part)
+      this.junkParts.add(part)
     })
-    if (this.toolbox) this.toolbox.bringToTop()
+    if (this.toolbox) toTop(this.toolbox)
   }
 
   chat () {
@@ -206,17 +214,17 @@ class JunkState extends MulleState {
     installToolbox(this)
 
     this.game.mulle.addAudio('junk')
-    this.idleTalk = this.game.time.events.loop(1000, () => {
-      if (!this.toolbox.isShowing && !this.game.input.activePointer.isDown &&
+    this.idleTalk = this.time.addEvent({ delay: 1000, loop: true, callback: () => {
+      if (!this.toolbox.isShowing && !this.input.activePointer.isDown &&
           !this.game.mulle.actors.mulle.talkAudio && this.game.rnd.integerInRange(1, 21) === 1) this.chat()
-    })
+    } })
     //this.subtitles.load()
     this.subtitles.load('carparts')
 
     this.game.mulle.playAudio('02e010v0')
 
     /*
-    var go_road = new MulleButton(this.game, 320, 240, {
+    var go_road = new MulleButton(this, 320, 240, {
       imageDefault: ['yard-sprites-0', '16'],
       click: () => {
         game.state.start('world')
@@ -230,16 +238,13 @@ class JunkState extends MulleState {
     console.log('junk shutdown')
 
     this.game.mulle.stopAudio('02e010v0')
-    this.game.time.events.remove(this.idleTalk)
+    this.idleTalk.remove(false)
 
     this.savePile()
     this.game.mulle.actors.mulle = null
     super.shutdown()
   }
 
-  render () {
-    // if(this.rect) game.debug.geom(this.rect,'#0fffff');
-  }
 }
 
 export default JunkState

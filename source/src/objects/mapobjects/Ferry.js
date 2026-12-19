@@ -1,3 +1,4 @@
+import Phaser from 'phaser'
 'use strict'
 
 export default {

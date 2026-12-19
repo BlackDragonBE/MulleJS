@@ -1,3 +1,4 @@
+import Phaser from 'phaser'
 import DestinationState from './destination'
 
 import MulleSprite from '../objects/sprite'

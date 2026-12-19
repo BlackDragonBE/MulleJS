@@ -26,37 +26,37 @@ class MulleSave {
     // default junk locations
     this.Junk = {
       Pile1: {
-        66: new Phaser.Point(296, 234),
-        29: new Phaser.Point(412, 311),
-        143: new Phaser.Point(416, 186),
-        178: new Phaser.Point(570, 255) },
+        66: { x: 296, y: 234 },
+        29: { x: 412, y: 311 },
+        143: { x: 416, y: 186 },
+        178: { x: 570, y: 255 } },
       Pile2: {
-        215: new Phaser.Point(545, 222),
-        47: new Phaser.Point(386, 304),
-        12: new Phaser.Point(239, 269),
-        140: new Phaser.Point(352, 187) },
+        215: { x: 545, y: 222 },
+        47: { x: 386, y: 304 },
+        12: { x: 239, y: 269 },
+        140: { x: 352, y: 187 } },
       Pile3: {
-        153: new Phaser.Point(512, 153),
-        131: new Phaser.Point(464, 298),
-        307: new Phaser.Point(246, 285),
-        112: new Phaser.Point(561, 293),
-        30: new Phaser.Point(339, 189) },
+        153: { x: 512, y: 153 },
+        131: { x: 464, y: 298 },
+        307: { x: 246, y: 285 },
+        112: { x: 561, y: 293 },
+        30: { x: 339, y: 189 } },
       Pile4: {
-        190: new Phaser.Point(182, 143),
-        23: new Phaser.Point(346, 203),
-        126: new Phaser.Point(178, 301),
-        211: new Phaser.Point(75, 193) },
+        190: { x: 182, y: 143 },
+        23: { x: 346, y: 203 },
+        126: { x: 178, y: 301 },
+        211: { x: 75, y: 193 } },
       Pile5: {
-        6: new Phaser.Point(192, 377),
-        90: new Phaser.Point(102, 290),
-        203: new Phaser.Point(33, 122),
-        158: new Phaser.Point(186, 164),
-        119: new Phaser.Point(375, 268) },
+        6: { x: 192, y: 377 },
+        90: { x: 102, y: 290 },
+        203: { x: 33, y: 122 },
+        158: { x: 186, y: 164 },
+        119: { x: 375, y: 268 } },
       Pile6: {
-        2: new Phaser.Point(160, 351),
-        214: new Phaser.Point(130, 172),
-        210: new Phaser.Point(281, 300),
-        121: new Phaser.Point(85, 275)},
+        2: { x: 160, y: 351 },
+        214: { x: 130, y: 172 },
+        210: { x: 281, y: 300 },
+        121: { x: 85, y: 275 }},
       shopFloor: {},
       yard: {}
     }
@@ -198,7 +198,7 @@ class MulleSave {
   /**
    * @param {string}       pile   Pile name
    * @param {number}       partId Part ID
-   * @param {Phaser.Point} pos    Position in pile
+   * @param {{x: number, y: number}} pos    Position in pile
    * @param {Boolean}      noSave Don't save user data
    */
   addPart (pile, partId, pos, noSave = false) {

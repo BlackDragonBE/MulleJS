@@ -1,7 +1,7 @@
 class SubtitleLoader {
   /**
    * Class to help load subtitles from JSON
-   * @param {Phaser.Game|MulleGame} game Game instance
+   * @param {MulleGame} game Game instance
    * @param {string} topic Subtitle topic
    * @param {string[]} languages Languages to load
    */
@@ -16,7 +16,7 @@ class SubtitleLoader {
       topic = this.topic
 
     for (const language of this.languages) {
-      this.game.load.json(topic + 'Subs', 'data/subtitles/' + language + '/' + topic + '.json')
+      this.game.mulle.activeScene.load.json(topic + 'Subs', 'data/subtitles/' + language + '/' + topic + '.json')
     }
   }
 
@@ -29,7 +29,7 @@ class SubtitleLoader {
         continue
       }
 
-      let data = this.game.cache.getJSON(topic + 'Subs')
+      let data = this.game.cache.json.get(topic + 'Subs')
       for (const file in data) {
         this.game.mulle.subtitle.database[language][file] = data[file]
         console.debug('Loaded subtitles for', file)

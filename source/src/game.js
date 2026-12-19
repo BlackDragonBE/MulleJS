@@ -1,4 +1,6 @@
-/* global Phaser */
+import Phaser from 'phaser'
+import { installAtlases } from 'engine/atlas'
+import { R } from 'engine/display'
 /**
  * MulleGame module
  * @module game
@@ -35,7 +37,7 @@ import ViolaState from 'scenes/viola'
 
 import MulleSubtitle from 'objects/subtitle'
 
-import MulleAudio from 'objects/audio'
+import MulleAudio, { onSoundEnd } from 'objects/audio'
 
 import MulleSave from 'struct/savedata'
 import { awardMedal } from 'util/medals'
@@ -48,9 +50,6 @@ import DirectorHelper from './objects/DirectorHelper'
 
 // import * as MulleScenes from 'scenes/*';
 
-var memberLookup = {}
-var directorImageLookup = {}
-
 /**
  * Main game object
  * @extends Phaser.Game
@@ -59,26 +58,19 @@ var directorImageLookup = {}
 class MulleGame extends Phaser.Game {
   constructor () {
     super({
-
-      width: 640,
-      height: 480,
-
-      // width: '80%',
-      // height: '80%',
-
-      type: Phaser.AUTO,
+      type: Phaser.WEBGL,
+      width: 640 * R,
+      height: 480 * R,
       parent: 'player',
       antialias: false,
-
+      roundPixels: true,
       // Lets dbg.snapshot() read the canvas at any time
       preserveDrawingBuffer: true,
-
-      // 2 when the 2x sprites are installed (set in index.html), so the canvas is rendered at 1280x960
-      resolution: window.MULLE_RESOLUTION || 1
-
+      banner: false,
+      scale: { mode: Phaser.Scale.FIT, fullscreenTarget: 'stage' }
     })
 
-    /**
+        /**
      * Utility library
      * @property {MulleGame} game      Main game
      * @property {Object}    scenes    Scene lookups
@@ -89,6 +81,22 @@ class MulleGame extends Phaser.Game {
     this.mulle = {}
 
     this.mulle.game = this
+
+    // Director member lookups, filled by engine/atlas.js while atlases load
+    this.mulle.director = { byFileNum: new Map(), byFileName: new Map(), byName: new Map(), byId: new Map() }
+    installAtlases(this)
+    this.rnd = Phaser.Math.RND
+
+    // Scene that is running now. Scenes set it in init().
+    this.mulle.activeScene = null
+    this.mulle.sceneKey = () => this.mulle.activeScene ? this.mulle.activeScene.scene.key : null
+    this.mulle.goto = (key, arg) => {
+      const s = this.mulle.activeScene
+      if (s) {
+        s.runShutdown()
+        s.scene.start(key, { arg })
+      } else this.scene.start(key, { arg })
+    }
 
     this.mulle.debug = false
     this.mulle.cheats = window.MULLE_CHEATS === true
@@ -179,71 +187,44 @@ class MulleGame extends Phaser.Game {
      * @param {function} onStop
      * @return {Phaser.Sound} sound object
      */
+    this.mulle.audioIndex = new Map()
+
     this.mulle.playAudio = function (id, onStop = null) {
-      for (const a in this.game.mulle.audio) {
-        var p = this.game.mulle.audio[a]
-
-        for (var s in p.sounds) {
-          if (p.sounds[s].extraData && id.toLowerCase() === p.sounds[s].extraData.dirName.toLowerCase()) {
-            var snd = p.play(s)
-
-            if (snd && onStop) { snd.onStop.addOnce(onStop) }
-
-            return snd
-          }
-        }
+      const entry = this.audioIndex.get(String(id).toLowerCase())
+      if (entry) {
+        const snd = entry.audio.play(entry.id)
+        if (snd && onStop) onSoundEnd(snd, onStop)
+        return snd
       }
 
-      console.error('sound not found', id, this.game.mulle.audio)
+      console.error('sound not found', id, this.audio)
 
       return false
     }
 
     this.mulle.addAudio = function (key) {
-      if (this.game.mulle.audio[key]) return
+      if (this.audio[key]) return
 
-      this.game.mulle.audio[key] = new MulleAudio(this.game, key + '-audio')
+      const audio = this.audio[key] = new MulleAudio(this.game, key + '-audio')
 
-      for (var id in this.game.mulle.audio[key].config.spritemap) {
-        this.game.mulle.audio[key].sounds[id].extraData = this.game.mulle.audio[key].config.spritemap[id].data
-
-        /*
-        var cues = this.game.mulle.audio[key].config.spritemap[id].cue
-
-        if (cues) {
-
-          this.game.mulle.audio[key].sounds[id].cuePoints = []
-
-          for (var i = 0; i < cues.length; i++) {
-
-            this.game.mulle.audio[key].sounds[id].cuePoints.push( cues[i] ) // addMarker( i + '_' + cues[i][1], cues[i][0] / 1000, 0.1 )
-
-          }
-
-        }
-        */
+      for (const id in audio.spritemap) {
+        const data = audio.spritemap[id].data
+        if (data && data.dirName) this.audioIndex.set(data.dirName.toLowerCase(), { audio, id })
       }
 
-      console.debug('[audio]', 'add', this.game.mulle.audio[key])
+      console.debug('[audio]', 'add', audio)
     }
 
     this.mulle.stopAudio = function (id) {
-      for (const a in this.game.mulle.audio) {
-        var p = this.game.mulle.audio[a]
-
-        for (var s in p.sounds) {
-          if (p.sounds[s].extraData && id === p.sounds[s].extraData.dirName) {
-            return p.stop(s)
-          }
-        }
-      }
+      const entry = this.audioIndex.get(String(id).toLowerCase())
+      if (entry) return entry.audio.stop(entry.id)
 
       console.error('sound not found', id)
 
       return false
     }
 
-    this.mulle.cursor = new MulleCursor(this)
+        this.mulle.cursor = new MulleCursor(this)
 
     this.mulle.PartsDB = {}
     this.mulle.getPart = function (id) {
@@ -345,101 +326,31 @@ class MulleGame extends Phaser.Game {
       }
     }
 
-    this.mulle.findFrame = function (collection, name) {
-      for (var i in collection) {
-        var a = collection[i]
-        if (a.frameData.checkFrameName(name)) return a.key
-      }
-
-      return false
-    }
-
-    this.mulle.frameLookup = {}
-
     this.mulle.findFrameById = function (id, returnFrame = false) {
-      var keys = this.game.cache.getKeys(Phaser.Cache.IMAGE)
-
-      for (var k in keys) {
-        var img = this.game.cache.getImage(keys[k], true)
-
-        var frames = img.frameData.getFrames()
-
-        for (var f in frames) {
-          if (frames[f].id && id === frames[f].id) {
-            // this.game.mulle.frameLookup[ id ] = [img.key, frames[f].name];
-
-            return returnFrame ? { frame: frames[f], key: img.key, name: frames[f].name } : [img.key, frames[f].name]
-          }
-        }
-      }
-
-      return false
+      const e = this.director.byId.get(id)
+      if (!e) return false
+      return returnFrame ? { frame: e.frame, key: e.key, name: e.name } : [e.key, e.name]
     }
 
     /**
-     *
-     * @param name
-     * @returns {*|Phaser.Frame}
      * @deprecated Use getImageByCastNumber or getNamedImage
+     * @returns {Phaser.Textures.Frame|undefined}
      */
     this.mulle.findDirectorMember = function (name) {
-      if (memberLookup[name]) {
-        return memberLookup[name]
-      }
-
-      var keys = this.game.cache.getKeys(Phaser.Cache.IMAGE)
-
-      for (var k in keys) {
-        var img = this.game.cache.getImage(keys[k], true)
-
-        var frames = img.frameData.getFrames()
-
-        for (var f in frames) {
-          if (frames[f].dirName === name) {
-            memberLookup[name] = frames[f]
-
-            return frames[f]
-          }
-        }
-      }
-
+      const e = this.director.byName.get(name)
+      if (e) return e.frame
       console.error('get member fail', name)
     }
 
     /**
-     *
-     * @param dir
-     * @param num
-     * @returns {{name: *, key: *, frame: *}|boolean|*}
      * @deprecated Use getImageByCastNumber or getNamedImage
+     * @returns {{name: *, key: *, frame: *}|boolean}
      */
     this.mulle.getDirectorImage = function (dir, num) {
-      if (!dir || !num) {
-        // console.error('invalid parameters', dir, num);
-        return false
-      }
+      if (!dir || !num) return false
 
-      var l = dir + '_' + num
-
-      if (directorImageLookup[l]) return directorImageLookup[l]
-
-      var keys = this.game.cache.getKeys(Phaser.Cache.IMAGE)
-
-      for (var k in keys) {
-        var img = this.game.cache.getImage(keys[k], true)
-
-        var frames = img.frameData.getFrames()
-
-        for (var f in frames) {
-          if (frames[f].dirFile === dir && (frames[f].dirNum === num || frames[f].dirName === num)) {
-            var data = { frame: frames[f], key: img.key, name: frames[f].name }
-
-            directorImageLookup[l] = data
-
-            return data
-          }
-        }
-      }
+      const e = this.director.byFileNum.get(dir + '_' + num) || this.director.byFileName.get(dir + '_' + num)
+      if (e) return e
 
       console.error('get image fail', dir, num)
 
@@ -450,7 +361,7 @@ class MulleGame extends Phaser.Game {
       var f = this.game.mulle.findFrameById(id, true)
 
       if (f) {
-        return f.regpoint
+        return f.frame.regpoint
       } else {
         return false
       }
@@ -462,19 +373,9 @@ class MulleGame extends Phaser.Game {
    * @return {void}
    */
   setup () {
-    for (var i in this.mulle.states) {
-      this.state.add(i, this.mulle.states[i])
-    }
-    const unlockAudio = () => {
-      const sound = this.sound
-      if (!sound) return
-      if (typeof sound.unlock === 'function') sound.unlock()
-      if (typeof sound.resumeWebAudioIfSuspended === 'function') sound.resumeWebAudioIfSuspended()
-    }
-    window.addEventListener('pointerdown', unlockAudio, { once: true, capture: true })
-    window.addEventListener('keydown', unlockAudio, { once: true, capture: true })
+    for (const k in this.mulle.states) this.scene.add(k, this.mulle.states[k], false)
 
-    this.state.start('boot')
+    this.scene.start('boot')
   }
 }
 

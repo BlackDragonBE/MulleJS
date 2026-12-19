@@ -88,17 +88,8 @@ class MulleCursor {
   }
 
   addHook (obj, callback) {
-    // var over =
-    obj.events.onInputOver.add(this.cursorOver, this, null, callback)
-
-    // var out =
-    obj.events.onInputOut.add(this.cursorOut, this, null, callback)
-
-    // this.bindings.over.push(over);
-
-    // this.bindings.out.push(out);
-
-    // console.log( this.bindings );
+    obj.on('pointerover', pointer => this.cursorOver(obj, pointer, callback))
+    obj.on('pointerout', pointer => this.cursorOut(obj, pointer, callback))
   }
 
   cursorOver (obj, pointer, callback) {

@@ -1,10 +1,10 @@
-import MulleState from './base'
+import MulleScene from './base'
 import MulleSprite from '../objects/sprite'
 import { addJunkPart } from '../struct/junkpiles'
 
 export const ENGINE_START = [null, '05e074v0', '05e067v0', '05e025v0', '05e004v0', '05e011v0', '05e053v0', '05e018v0', '05e060v0', '05e032v0']
 
-class DestinationState extends MulleState {
+class DestinationState extends MulleScene {
   create () {
     super.create()
     this.sounds = []

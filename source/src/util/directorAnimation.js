@@ -1,4 +1,18 @@
-import DirectorHelper from '../objects/DirectorHelper'
+/**
+ * Frame of a sprite sheet by cast number
+ * @param {MulleGame} game
+ * @param {string} key Texture key
+ * @param {int} castNumber
+ * @return {Phaser.Textures.Frame|null}
+ */
+function spriteSheetFrame (game, key, castNumber) {
+  const texture = game.textures.get(key)
+  for (const name of texture.getFrameNames()) {
+    const frame = texture.get(name)
+    if (frame.dirNum === castNumber) return frame
+  }
+  return null
+}
 
 class directorAnimation {
   /**
@@ -35,7 +49,7 @@ class directorAnimation {
     for (const frameName of frames) {
       if (frameName === 'Dummy')
         continue
-      [key, frame] = DirectorHelper.getDirectorImage(game, movie, frameName)
+      ({ key, frame } = game.mulle.getDirectorImage(movie, frameName))
       DirectorFrames.push(frame.name)
       DirectorFramesObjects.push(frame)
     }
@@ -58,7 +72,7 @@ class directorAnimation {
 
   /**
    * Add animation to existing sprite
-   * @param {Phaser.Sprite} sprite
+   * @param {MulleSprite} sprite
    * @param {string} name The unique (within this Sprite) name for the animation, i.e. "run", "fire", "walk".
    * @param {int[]} frames List of frames, relative to first frame
    * @param {number} firstFrame Cast number of the first frame in the animation
@@ -70,13 +84,15 @@ class directorAnimation {
     let resolved_frames = []
 
     for (const castNum of offset_frames) {
-      const frame = DirectorHelper.getSpriteSheetImage(sprite.key, castNum)
-      if (frame === null)
-        console.error('Unable to find image', movie, member)
+      const frame = spriteSheetFrame(sprite.scene.game, sprite.texture.key, castNum)
+      if (frame === null) {
+        console.error('Unable to find image', castNum)
+        continue
+      }
       resolved_frames.push(frame.name)
     }
 
-    return sprite.animations.add(name, resolved_frames, frameRate, loop)
+    return sprite.createAnimation(name, resolved_frames.map(frame => ({ key: sprite.texture.key, frame })), frameRate, loop)
   }
 }
 

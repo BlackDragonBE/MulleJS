@@ -1,0 +1,1 @@
+{"driving":{"files":[{"type":"atlas","key":"driving-sprites-0","textureURL":"assets/driving-sprites-0.png","atlasURL":"assets/driving-sprites-0.json"},{"type":"audioSprite","key":"driving-audio","jsonURL":"assets/driving-audio.json","audioURL":["assets/driving-audio.ogg"]}]}}

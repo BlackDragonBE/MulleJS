@@ -5,33 +5,32 @@
  * @module cutscene
  */
 
+import Phaser from 'phaser'
 import MulleSprite from '../objects/sprite'
 
 const MIN_MS = 1500
 
 export function installCutsceneHold (game) {
-  const start = game.state.start.bind(game.state)
+  const start = game.mulle.goto
   let holding = false
 
-  game.state.start = (...args) => {
+  game.mulle.goto = (...args) => {
     const id = game.mulle.activeCutscene
-    const current = game.state.current
+    const current = game.mulle.sceneKey()
     if (!id || holding || !current || current === 'boot' || current === 'load') {
       return start(...args)
     }
 
     holding = true
     // The world scene keeps running during the hold, so stop the car first
-    const scene = game.state.getCurrentState()
+    const scene = game.mulle.activeScene
     if (scene && scene.freeze) scene.freeze()
-    const still = new MulleSprite(game, 320, 240)
+    const still = new MulleSprite(scene, 320, 240)
     still.setDirectorMember('00.CXT', id)
-    game.add.existing(still)
+    scene.add.existing(still)
 
     // swallow input while the still is up
-    const blocker = game.add.sprite(0, 0)
-    blocker.hitArea = new Phaser.Rectangle(0, 0, 640, 480)
-    blocker.inputEnabled = true
+    scene.add.zone(0, 0, 640, 480).setOrigin(0).setInteractive()
 
     setTimeout(() => {
       holding = false

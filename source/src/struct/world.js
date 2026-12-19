@@ -28,7 +28,7 @@ class MulleWorld {
           var objectDef = this.game.mulle.ObjectsDB[ objectId ]
 
           if (objectDef.type === '#rdest') {
-            var pos = new Phaser.Point(x + 1, y + 1)
+            var pos = { x: x + 1, y: y + 1 }
 
             if (this.allRDests[ objectId ]) {
               this.allRDests[ objectId ].push(pos)
@@ -60,9 +60,9 @@ class MulleWorld {
   }
 
   fromJSON (data) {
-    this.StartCoordinate = Phaser.Point.parse(data.StartCoordinate)
+    this.StartCoordinate = { x: data.StartCoordinate.x, y: data.StartCoordinate.y }
     this.StartDirection = data.StartDirection
-    this.StartMap = Phaser.Point.parse(data.StartMap)
+    this.StartMap = { x: data.StartMap.x, y: data.StartMap.y }
 
     this.map = []
 

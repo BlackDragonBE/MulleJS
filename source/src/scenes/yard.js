@@ -1,6 +1,7 @@
+import Phaser from 'phaser'
 'use strict'
 
-import MulleState from './base'
+import MulleScene from './base'
 
 import MulleSprite from '../objects/sprite'
 import MulleBuildCar from '../objects/buildcar'
@@ -18,7 +19,7 @@ import { ENGINE_START } from './destination'
 const EXTRA_PACK_PARTS = [5, 300, 302, 301, 281, 69, 291, 282, 279, 280, 289, 184]
 const EXTRA_PACK_CHANCE = 0.25
 
-class YardState extends MulleState {
+class YardState extends MulleScene {
   preload () {
     super.preload()
 

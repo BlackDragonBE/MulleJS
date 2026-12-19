@@ -1,3 +1,4 @@
+import Phaser from 'phaser'
 /**
  * MulleDriveCar object
  * @module objects/drivecar
