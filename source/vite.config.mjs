@@ -38,7 +38,8 @@ export default defineConfig(({ command, mode }) => ({
     watch: { ignored: ['**/assets/**', '**/data/**', '**/ui/**', '**/score/**'] }
   },
   build: {
-    outDir: command === 'build' ? site : path.join(here, 'dist'),
+    // MULLE_OUT redirects the bundle (parallel work with e2e.cmd-style runs, see docs/build-and-run.md)
+    outDir: command === 'build' ? (process.env.MULLE_OUT ? path.resolve(process.env.MULLE_OUT) : site) : path.join(here, 'dist'),
     emptyOutDir: false,
     copyPublicDir: false,
     sourcemap: false,

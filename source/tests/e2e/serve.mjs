@@ -5,6 +5,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'site')
+// MULLE_OVERLAY: a folder searched first, for a bundle built with MULLE_OUT. MULLE_PORT: another port.
+const overlay = process.env.MULLE_OVERLAY ? path.resolve(process.env.MULLE_OVERLAY) : null
+const port = Number(process.env.MULLE_PORT) || 37466
 const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -21,9 +24,11 @@ http.createServer((req, res) => {
   if (rel === '/') rel = '/index.html'
   const file = path.resolve(root, '.' + rel)
   if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403).end(); return }
-  fs.readFile(file, (err, data) => {
+  const over = overlay && path.resolve(overlay, '.' + rel)
+  const pick = over && fs.existsSync(over) && fs.statSync(over).isFile() ? over : file
+  fs.readFile(pick, (err, data) => {
     if (err) { res.writeHead(404).end('not found'); return }
-    res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' })
+    res.writeHead(200, { 'Content-Type': types[path.extname(pick)] || 'application/octet-stream', 'Cache-Control': 'no-store' })
     res.end(data)
   })
-}).listen(37466, '127.0.0.1', () => console.log('e2e server on http://127.0.0.1:37466'))
+}).listen(port, '127.0.0.1', () => console.log('e2e server on http://127.0.0.1:' + port))

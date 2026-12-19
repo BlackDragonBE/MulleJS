@@ -44,3 +44,14 @@ The `#debug` block under the game is always visible (`source/src/util/debugPanel
 ## Checks
 
 Unit tests cover pure logic: `struct/cardata.js` and `struct/junkpiles.js` (run `test.cmd`). `tests/unit/setup.js` stubs `Phaser.Point`. Playwright tests (`e2e.cmd`) cover scenes, flows and the world map objects; they talk only to `window.dbg`, the DOM and canvas pixels. There is no lint script. For other changes, build (`rebuild.cmd`) and load the game.
+
+## Parallel test runs
+
+Several people or agents can build and test side by side without touching `site/bundle.js`:
+
+```
+set MULLE_OUT=.slices\a & npx vite build
+set MULLE_OVERLAY=.slices\a & set MULLE_PORT=37470 & set MULLE_TAG=a & npx playwright test
+```
+
+`MULLE_OUT` writes the bundle to another folder. `MULLE_OVERLAY` makes the test server read files from that folder first. `MULLE_PORT` and `MULLE_TAG` give the run its own port and result folders. Run these from `source/`. The folder `.slices/` is git-ignored.
