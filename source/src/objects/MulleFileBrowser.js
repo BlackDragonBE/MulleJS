@@ -1,49 +1,66 @@
-/* global FileReader, Phaser */
+/* global FileReader */
+import Phaser from 'phaser'
 import TextInput from './TextInput'
 import MulleButton from './button'
 import MulleSprite from './sprite'
 import LoadSaveCar from '../util/LoadSaveCar'
+import { R } from '../engine/display'
 
 const ROWS = 7
 
-class MulleFileBrowser extends MulleSprite {
-  constructor (game, callback) {
-    super(game, 300, 220)
-    this.loadSave = new LoadSaveCar(game)
+class MulleFileBrowser extends Phaser.GameObjects.Container {
+  constructor (scene, callback) {
+    super(scene, 0, 0)
+    this.loadSave = new LoadSaveCar(scene.game)
     this.callback = callback
-    this.setDirectorMember('13.DXR', 32)
-    const left = this.x - this.regPoint.x
-    const top = this.y - this.regPoint.y
-    this.path = new TextInput(game, left + 14, top + 5, 302, 14)
+    const background = new MulleSprite(scene, 300, 220)
+    background.setDirectorMember('13.DXR', 32)
+    this.addChild(background)
+    // The parts of the browser are placed from the top left corner of its picture
+    const left = background.x - background.displayOriginX
+    const top = background.y - background.displayOriginY
+    this.path = new TextInput(scene.game, left + 14, top + 5, 302, 14)
     this.path.input.readOnly = true
-    this.picker = new TextInput(game, left + 19, top + 229, 228, 16)
+    this.picker = new TextInput(scene.game, left + 19, top + 229, 228, 16)
     this.picker.type('file')
     this.picker.id('file')
     this.picker.input.accept = '.car'
     this.picker.input.multiple = true
     this.picker.onChange(() => {
       this.files = Array.from(this.picker.input.files).sort((a, b) => a.name.localeCompare(b.name))
-      this.first = 0
+      this.firstRow = 0
       this.failed = new Set()
       this.files.forEach(file => this.precheck(file))
       this.select(0)
     })
     this.files = []
-    this.first = 0
+    this.firstRow = 0
     this.selected = 0
     this.rows = []
     for (let i = 0; i < ROWS; i++) {
-      const row = new Phaser.Text(game, 21, 39 + 23 * i, '', { font: '18px serif' })
-      row.inputEnabled = true
-      row.events.onInputUp.add(() => this.select(this.first + i))
-      this.addChild(row)
+      const row = scene.add.text(left + 21, top + 39 + 23 * i, '', {
+        fontFamily: 'serif',
+        fontSize: '18px',
+        color: '#000000',
+        resolution: R
+      })
+      row.setInteractive()
+      row.on('pointerup', () => this.select(this.firstRow + i))
+      this.add(row)
       this.rows.push(row)
     }
-    const button = (x, y, w, h, click) => this.addChild(MulleButton.fromRectangle(game, x, y, w, h, { click }))
+    const button = (x, y, w, h, click) => this.addChild(MulleButton.fromRectangle(scene, left + x, top + y, w, h, { click }))
     button(270, 30, 32, 23, () => this.select(this.selected - 1))
     button(270, 185, 32, 24, () => this.select(this.selected + 1))
     button(266, 209, 66, 32, () => this.open())
-    button(278, 241, 37, 36, () => this.destroy(true))
+    button(278, 241, 37, 36, () => this.destroy())
+  }
+
+  // Parts that animate or take input must be in the scene's lists as well as in the container
+  addChild (child) {
+    this.scene.add.existing(child)
+    this.add(child)
+    return child
   }
 
   // Cars the player cannot import are marked with a leading ?
@@ -69,13 +86,12 @@ class MulleFileBrowser extends MulleSprite {
     if (!this.files[index]) return
     this.selected = index
     this.path.text(this.label(this.files[index]))
-    this.first = Math.min(index, Math.max(this.first, index - ROWS + 1))
+    this.firstRow = Math.min(index, Math.max(this.firstRow, index - ROWS + 1))
     this.rows.forEach((row, i) => {
-      const file = this.files[this.first + i]
-      row.text = file ? this.label(file) : ''
-      row.scale.x = 1
-      if (row.width > 229) row.width = 229
-      row.fill = this.first + i === index ? '#00529a' : '#000000'
+      const file = this.files[this.firstRow + i]
+      row.setText(file ? this.label(file) : '')
+      row.setScale(row.width > 229 ? 229 / row.width : 1, 1)
+      row.setColor(this.firstRow + i === index ? '#00529a' : '#000000')
     })
   }
 
@@ -95,12 +111,12 @@ class MulleFileBrowser extends MulleSprite {
     reader.readAsText(file)
   }
 
-  destroy (destroyChildren) {
+  destroy (fromScene) {
     this.files = []
     if (this.reader) this.reader.abort()
     this.path.remove()
     this.picker.remove()
-    super.destroy(destroyChildren)
+    super.destroy(fromScene)
   }
 }
 

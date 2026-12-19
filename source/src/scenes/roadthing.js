@@ -5,7 +5,7 @@ import blinkThing from '../util/blinkThing'
 class RoadThingState extends DestinationState {
   preload () {
     super.preload()
-    this.game.load.pack('roadthing', 'assets/roadthing.json', null, this)
+    this.load.pack('roadthing', 'assets/roadthing-pack.json')
   }
 
   create () {
@@ -21,10 +21,9 @@ class RoadThingState extends DestinationState {
     this.allowSkip()
     this.game.mulle.addAudio('roadthing')
     this.member('84.DXR', 25, 320, 240)
-    const car = new MulleBuildCar(this.game, 340, 259, null, true, true)
-    this.game.add.existing(car)
+    const car = new MulleBuildCar(this, 340, 259, null, true, true)
     const part = this.showPart(id, 99, 457)
-    car.mulleSit.talk('84d001v0', () => new blinkThing(this.game, part, this.exit, this))
+    car.mulleSit.talk('84d001v0', () => new blinkThing(this, part, this.exit, this))
   }
 }
 

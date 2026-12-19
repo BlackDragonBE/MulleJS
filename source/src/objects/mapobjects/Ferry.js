@@ -1,11 +1,12 @@
+import Phaser from 'phaser'
 'use strict'
 
 export default {
   onCreate () {
     this.animationHelper.play('normal')
     this.ticket = this.game.mulle.user.hasStuff(this.def.CheckFor.UserStuff[0])
-    this.startDock = this.position.clone()
-    this.endDock = Phaser.Point.parse(this.opt.EndLoc)
+    this.startDock = new Phaser.Math.Vector2(this.x, this.y)
+    this.endDock = new Phaser.Math.Vector2(this.opt.EndLoc.x, this.opt.EndLoc.y)
     // 5 px per step; the step counter overshoots one step past EndLoc before docking
     const length = this.startDock.distance(this.endDock)
     this.stepX = (this.endDock.x - this.startDock.x) * 5 / length
@@ -14,7 +15,7 @@ export default {
     this.progress = this.game.rnd.integerInRange(2, this.duration - 1)
     this.travel = this.game.rnd.pick([-1, 1])
     this.wait = 0
-    this.carPoint = new Phaser.Point()
+    this.carPoint = new Phaser.Math.Vector2()
     this.moveFerry()
   },
 
@@ -29,7 +30,7 @@ export default {
     if (!this.wait) {
       this.progress += this.travel
       this.moveFerry()
-      if (this.onBoard) car.setCoordinate(this.position)
+      if (this.onBoard) car.setCoordinate(this)
       if (this.progress !== 0 && this.progress !== this.duration) return
       this.travel = -this.travel
       this.wait = 15
@@ -38,7 +39,7 @@ export default {
       return
     }
     this.wait--
-    if (!this.onBoard && !this.departed && car.showPosition().distance(this.position) < this.InnerRadius) {
+    if (!this.onBoard && !this.departed && car.showPosition().distance(this) < this.InnerRadius) {
       if (!this.ticket) {
         this.playEffect(0)
         return
@@ -61,14 +62,14 @@ export default {
     } else {
       this.game.mulle.playAudio(this.def.Sounds[1])
       this.ferrySound = this.game.mulle.playAudio(this.def.Sounds[2])
-      car.setDirection(this.directionTo(this.position, this.travel > 0 ? this.endDock : this.startDock))
+      car.setDirection(this.directionTo(this, this.travel > 0 ? this.endDock : this.startDock))
     }
   },
 
   beginTransfer (car, leaving) {
     this.leaving = leaving
     this.onBoard = true
-    this.origin = car.position.clone()
+    this.origin = new Phaser.Math.Vector2(car.x, car.y)
     this.transfer = 0
     if (leaving) {
       // Ten half-speed steps continue onto land, away from the destination dock.
@@ -77,7 +78,7 @@ export default {
     } else {
       car.setSpeed(0)
       car.programControl(true, true)
-      car.setDirection(this.directionTo(car.position, this.position))
+      car.setDirection(this.directionTo(car, this))
       this.dx = this.x - car.x
       this.dy = this.y - car.y
     }

@@ -10,7 +10,7 @@ class FiggeFerrumState extends DestinationState {
   preload () {
     super.preload()
 
-    this.game.load.pack('figgeferrum', 'assets/figgeferrum.json', null, this)
+    this.load.pack('figgeferrum', 'assets/figgeferrum-pack.json')
     this.subtitles = new SubtitleLoader(this.game, 'figgeferrum', ['english', 'swedish'])
     this.subtitles.preload()
   }
@@ -23,9 +23,9 @@ class FiggeFerrumState extends DestinationState {
 
     this.car = null
 
-    var background = new MulleSprite(this.game, 320, 240)
+    var background = new MulleSprite(this, 320, 240)
     background.setDirectorMember('92.DXR', 1)
-    this.game.add.existing(background)
+    this.add.existing(background)
 
     const { user, lastSession } = this.game.mulle
     user.setVisited(92)
@@ -44,33 +44,31 @@ class FiggeFerrumState extends DestinationState {
 
     if (isDone) {
       // 92d007v0 - mulle intro talk, said by the driver sitting in the car
-      this.car = new MulleBuildCar(this.game, 448, 333, null, true, true)
-      this.game.add.existing(this.car)
+      this.car = new MulleBuildCar(this, 448, 333, null, true, true)
       this.car.mulleSit.talk('92d007v0', () => this.exit())
       return
     }
 
-    var mulle = new MulleActor(this.game, 95, 300, 'mulleDefault')
-    mulle.animations.play('idle')
+    var mulle = new MulleActor(this, 95, 300, 'mulleDefault')
+    mulle.play('idle')
     mulle.talkAnimation = 'talkRegular'
     mulle.silenceAnimation = 'idle'
-    this.game.add.existing(mulle)
+    this.add.existing(mulle)
     this.game.mulle.actors.mulle = mulle
 
-    var buffa = new MulleActor(this.game, 271, 347, 'buffa')
-    buffa.animations.play('idle')
-    this.game.add.existing(buffa)
+    var buffa = new MulleActor(this, 271, 347, 'buffa')
+    buffa.play('idle')
+    this.add.existing(buffa)
     this.game.mulle.actors.buffa = buffa
 
-    this.car = new MulleBuildCar(this.game, 448, 333, null, true, false)
-    this.game.add.existing(this.car)
+    this.car = new MulleBuildCar(this, 448, 333, null, true, false)
 
-    var figgeBody = new MulleSprite(this.game, 102, 292)
+    var figgeBody = new MulleSprite(this, 102, 292)
     figgeBody.setDirectorMember('92.DXR', 16)
-    this.game.add.existing(figgeBody)
+    this.add.existing(figgeBody)
 
-    var figgeHead = new MulleActor(this.game, 102, 292, 'figge')
-    this.game.add.existing(figgeHead)
+    var figgeHead = new MulleActor(this, 102, 292, 'figge')
+    this.add.existing(figgeHead)
     this.game.mulle.actors.figge = figgeHead
 
     // 92d002v0 - nu har en salka sprungit
@@ -78,19 +76,19 @@ class FiggeFerrumState extends DestinationState {
       if (hasDog) {
         // 92d004v0 - jo visst
         mulle.talk('92d004v0', () => {
-          var salka = new MulleActor(this.game, 200, 363, 'salkaLeft')
-          salka.animations.play('idle')
-          this.game.add.existing(salka)
+          var salka = new MulleActor(this, 200, 363, 'salkaLeft')
+          salka.play('idle')
+          this.add.existing(salka)
 
           this.wait(8, () => {
             // 92d005v0 - tack du mulle
             figgeHead.talk('92d005v0', () => {
               this.wait(10, () => {
-                var gas = new MulleSprite(this.game, 168, 413)
+                var gas = new MulleSprite(this, 168, 413)
                 gas.setDirectorMember('92.DXR', 11)
-                this.game.add.existing(gas)
+                this.add.existing(gas)
                 this.play('92e001v0')
-                new blinkThing(this.game, gas, () => {
+                new blinkThing(this, gas, () => {
                   this.wait(4, () => {
                     // 92d006v0 - tack ska du ha
                     mulle.talk('92d006v0', () => this.wait(8, this.exit))

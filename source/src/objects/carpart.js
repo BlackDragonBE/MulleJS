@@ -5,6 +5,13 @@
 'use strict'
 
 import MulleSprite from 'objects/sprite'
+import { toTop } from '../engine/display'
+
+// Drop targets keep their hit area in frame space (top left of the image)
+function overTarget (t, pointer) {
+  return !!(t.input && t.input.hitArea) &&
+    t.input.hitArea.contains(pointer.worldX - (t.x - t.displayOriginX), pointer.worldY - (t.y - t.displayOriginY))
+}
 
 /**
  * Mulle sprite, extension of phaser sprite
@@ -13,15 +20,15 @@ import MulleSprite from 'objects/sprite'
 class MulleCarPart extends MulleSprite {
   /**
    * Create car part
-   * @param  {Phaser.Game} game      Main game
+   * @param  {Phaser.Scene} scene    Scene that owns the part
    * @param  {number}      part_id   Junk part ID
    * @param  {number}      x         x position
    * @param  {number}      y         y position
    * @param  {boolean}     noPhysics Disable physics
    * @return {void}
    */
-  constructor (game, part_id, x, y, noPhysics = false) {
-    super(game, x, y)
+  constructor (scene, part_id, x, y, noPhysics = false) {
+    super(scene, x, y)
 
     this.part_id = part_id
 
@@ -51,7 +58,7 @@ class MulleCarPart extends MulleSprite {
     this.previewHit = null
     this.previews = []
 
-    this.grabPoint = new Phaser.Point()
+    this.grabPoint = { x: 0, y: 0 }
 
     this.dropTargets = []
 
@@ -98,10 +105,10 @@ class MulleCarPart extends MulleSprite {
     }
 
     this.default = {
-      junkView: game.mulle.getDirectorImage('CDDATA.CXT', this.partData.junkView),
-      UseView: game.mulle.getDirectorImage('CDDATA.CXT', this.partData.UseView),
-      UseView2: game.mulle.getDirectorImage('CDDATA.CXT', this.partData.UseView2),
-      offset: this.partData.offset.clone()
+      junkView: this.game.mulle.getDirectorImage('CDDATA.CXT', this.partData.junkView),
+      UseView: this.game.mulle.getDirectorImage('CDDATA.CXT', this.partData.UseView),
+      UseView2: this.game.mulle.getDirectorImage('CDDATA.CXT', this.partData.UseView2),
+      offset: { ...this.partData.offset }
     }
 
     this.morphs = null
@@ -130,43 +137,44 @@ class MulleCarPart extends MulleSprite {
           partId: partId,
           partData: partData,
 
-          junkView: game.mulle.getDirectorImage('CDDATA.CXT', partData.junkView),
-          UseView: game.mulle.getDirectorImage('CDDATA.CXT', partData.UseView),
-          UseView2: game.mulle.getDirectorImage('CDDATA.CXT', partData.UseView2),
+          junkView: this.game.mulle.getDirectorImage('CDDATA.CXT', partData.junkView),
+          UseView: this.game.mulle.getDirectorImage('CDDATA.CXT', partData.UseView),
+          UseView2: this.game.mulle.getDirectorImage('CDDATA.CXT', partData.UseView2),
 
-          offset: partData.offset.clone()
+          offset: { ...partData.offset }
 
         })
       }
     }
 
-    // this.loadTexture( this.UseView.key, this.UseView.frame );
 
     this.setImage('junkView')
 
-    this.inputEnabled = true
+    this.setInteractive()
 
-    this.input.enableDrag(false)
+    scene.input.setDraggable(this, true)
 
-    // this.input.useHandCursor = true;
 
     this.cursor = 'Grab'
 
     // this.cursorDefault = 'grab';
     // this.cursorGrab = 'grab';
 
-    this.events.onInputOver.add(() => {
+    this.on('pointerover', () => {
       this.game.mulle.cursor.current = 'Grab'
     })
 
-    this.events.onInputOut.add(() => {
+    this.on('pointerout', () => {
       this.game.mulle.cursor.current = null
     })
 
-    // dragging
-    this.events.onDragStart.add(this.onGrab.bind(this))
-    this.events.onDragStop.add(this.onDrop.bind(this))
-    this.events.onDragUpdate.add(this.onMove.bind(this))
+    // dragging: the part hangs on the pointer by its registration point
+    this.on('dragstart', pointer => this.onGrab(pointer))
+    this.on('drag', pointer => {
+      this.setPosition(pointer.worldX, pointer.worldY)
+      this.onMove(pointer)
+    })
+    this.on('dragend', pointer => this.onDrop(this, pointer))
 
     // console.log('part', this.part_id, this.partData);
   }
@@ -180,7 +188,7 @@ class MulleCarPart extends MulleSprite {
     this.stopFall()
     this.velV = 0
 
-    this.fallTimer = this.game.time.events.loop(1000 / 12, () => {
+    this.fallTimer = this.scene.time.addEvent({ delay: 1000 / 12, loop: true, callback: () => {
       const drift = opts.driftLeftOf && this.x < opts.driftLeftOf
 
       if (this.y < targetY) {
@@ -201,19 +209,19 @@ class MulleCarPart extends MulleSprite {
       this.stopFall()
       this.game.mulle.playAudio(this.sound_floor)
       if (opts.onLand) opts.onLand(this)
-    })
+    } })
   }
 
   stopFall () {
     if (this.fallTimer) {
-      this.game.time.events.remove(this.fallTimer)
+      this.fallTimer.remove(false)
       this.fallTimer = null
     }
   }
 
   /**
    * Snap candidate under the pointer, if any
-   * @param  {Phaser.Pointer} pointer
+   * @param  {Phaser.Input.Pointer} pointer
    * @return {number|null} Candidate index
    */
   findSnap (pointer) {
@@ -223,7 +231,7 @@ class MulleCarPart extends MulleSprite {
       if (!this.checkCanAttach(this.morphs ? i : null)) continue
 
       const hover = this.snapCenters(candidates[i]).some((m) => {
-        return pointer.x >= m.x - 40 && pointer.x < m.x + 40 && pointer.y >= m.y - 40 && pointer.y < m.y + 40
+        return pointer.worldX >= m.x - 40 && pointer.worldX < m.x + 40 && pointer.worldY >= m.y - 40 && pointer.worldY < m.y + 40
       })
 
       if (hover) return i
@@ -247,9 +255,10 @@ class MulleCarPart extends MulleSprite {
     const y = c.offset.y + snap.offset.y
 
     const add = (member, sortIndex) => {
-      const sprite = new MulleSprite(this.game, x, y)
+      const sprite = new MulleSprite(this.scene, x, y)
       sprite.setDirectorMember('CDDATA.CXT', member)
       sprite.sortIndex = sortIndex
+      this.scene.add.existing(sprite)
       this.car.add(sprite)
       this.previews.push(sprite)
     }
@@ -274,30 +283,15 @@ class MulleCarPart extends MulleSprite {
    * @param {string} name junkView/UseView/UseView2
    */
   setImage (name) {
-    /*
-    if (this.frameName == name) return
-
-    if (this.activeMorph != null) {
-
-    } else {
-
-      console.log('set frame', this.default[name])
-
-      this.setFrame(this.default[name])
-
-    }
-    */
-
     var src = this.activeMorph != null ? this.morphs[ this.activeMorph ] : this.default
 
-    if (this.key === src[name].key && this.animations.frameName === src[name].name) return
+    if (this.texture.key === src[name].key && this.frame.name === src[name].name) return
 
-    if (this.key === src[name].key) {
-      // console.log('same key', src[name].name, this.frameName);
+    if (this.texture.key === src[name].key) {
 
-      this.frameName = src[name].name
+      this.setFrame(src[name].name)
     } else {
-      this.loadTexture(src[name].key, src[name].name)
+      this.setTexture(src[name].key, src[name].name)
     }
 
     this.activeView = name
@@ -305,23 +299,18 @@ class MulleCarPart extends MulleSprite {
     console.debug('set image', this.activeMorph, name, src[name].key, src[name].name)
   }
 
-  onMove (game, pointer, x, y, point, fromStart) {
+  onMove (pointer) {
     if (this.dropTargets) {
       for (var t of this.dropTargets) {
         // console.log(i, this.dropTargets[i]);
 
-        if (!t[0].hitArea) continue
+        if (!t[0].input || !t[0].input.hitArea) continue
 
-        // var test = t[0].hitArea.clone();
-        // test.offset( t[0].x, t[0].y );
-
-        // game.debug.geom(test,'rgba(255,0,0,.6)');
-
-        if (t[0].hitArea.contains(pointer.x - t[0].position.x, pointer.y - t[0].position.y)) {
+        if (overTarget(t[0], pointer)) {
           if (!t[0].isHovering) {
             t[0].cursor = t[0].cursorDrag
 
-            t[0].events.onInputOver.dispatch()
+            t[0].emit('pointerover')
 
             t[0].isHovering = true
 
@@ -333,7 +322,7 @@ class MulleCarPart extends MulleSprite {
           if (t[0].isHovering) {
             t[0].cursor = t[0].cursorHover
 
-            t[0].events.onInputOut.dispatch()
+            t[0].emit('pointerout')
 
             t[0].isHovering = null
 
@@ -386,7 +375,7 @@ class MulleCarPart extends MulleSprite {
   /**
    * Middle of the attached views of a candidate in game coordinates
    * @param  {Object} candidate Morph or the part itself
-   * @return {Phaser.Point[]}
+   * @return {{x: number, y: number}[]}
    */
   snapCenters (candidate) {
     const snapOffset = this.car.points[candidate.partData.Requires[0]].offset
@@ -397,10 +386,10 @@ class MulleCarPart extends MulleSprite {
 
       const f = view.frame
 
-      centers.push(new Phaser.Point(
-        Math.floor(f.width / 2) - f.regpoint.x + this.car.x + candidate.offset.x + snapOffset.x,
-        Math.floor(f.height / 2) - f.regpoint.y + this.car.y + candidate.offset.y + snapOffset.y
-      ))
+      centers.push({
+        x: Math.floor(f.width / 2) - f.regpoint.x + this.car.x + candidate.offset.x + snapOffset.x,
+        y: Math.floor(f.height / 2) - f.regpoint.y + this.car.y + candidate.offset.y + snapOffset.y
+      })
     }
 
     return centers
@@ -417,12 +406,12 @@ class MulleCarPart extends MulleSprite {
     return this.car.areTheseFree(partData.Requires)
   }
 
-  onGrab () {
+  onGrab (pointer) {
     // console.debug('grab part', this);
 
     this.dragTicks = 0
 
-    this.bringToTop()
+    toTop(this)
 
     // this.game.mulle.playAudio( this.sound_grab );
 
@@ -431,10 +420,9 @@ class MulleCarPart extends MulleSprite {
     this.stopFall()
 
     // DragPartBH: the part hangs on the mouse by its registration point
-    const pointer = this.game.input.activePointer
-    this.grabPoint.set(Math.floor(pointer.x), Math.floor(pointer.y))
-    this.position.set(pointer.x, pointer.y)
-    this.input._dragPoint.setTo(0, 0)
+    this.grabPoint.x = Math.floor(pointer.worldX)
+    this.grabPoint.y = Math.floor(pointer.worldY)
+    this.setPosition(pointer.worldX, pointer.worldY)
 
     if (!this.car) return
 
@@ -456,7 +444,7 @@ class MulleCarPart extends MulleSprite {
 
     // GaragePortBH/MulleShopBH.waitForProtest: Mulle protests after about 14 frames at 12 fps
     if (this.noAttach && !this.justDetached) {
-      this.protestTimer = this.game.time.events.add(14 * 1000 / 12, () => {
+      this.protestTimer = this.scene.time.delayedCall(14 * 1000 / 12, () => {
         this.protestTimer = null
         if (this.game.mulle.actors.mulle) {
           this.game.mulle.actors.mulle.talk('03d04' + this.game.rnd.integerInRange(0, 2) + 'v0')
@@ -465,14 +453,40 @@ class MulleCarPart extends MulleSprite {
     }
   }
 
+  /**
+   * Start dragging a part that was created while the pointer is already down (detached from the car)
+   * @param {Phaser.Input.Pointer} pointer
+   */
+  startDrag (pointer) {
+    const input = this.scene.input
+    this.onGrab(pointer)
+
+    const move = p => {
+      this.setPosition(p.worldX, p.worldY)
+      this.onMove(p)
+    }
+    const up = p => {
+      input.off('pointermove', move)
+      this.stopManualDrag = null
+      this.onDrop(this, p)
+    }
+    this.stopManualDrag = () => {
+      input.off('pointermove', move)
+      input.off('pointerup', up)
+    }
+    input.on('pointermove', move)
+    input.once('pointerup', up)
+  }
+
   cancelProtest () {
     if (this.protestTimer) {
-      this.game.time.events.remove(this.protestTimer)
+      this.protestTimer.remove(false)
       this.protestTimer = null
     }
   }
 
   destroy (...args) {
+    if (this.stopManualDrag) this.stopManualDrag()
     this.cancelProtest()
     this.stopFall()
     this.clearPreview()
@@ -489,8 +503,8 @@ class MulleCarPart extends MulleSprite {
 
     if (!this.justDetached) {
       // PileBH.grabPart / PartsCommon: trackRect = rect(mx - 2, my - 2, mx + 2, my + 2); Lingo inside() excludes right and bottom
-      const dx = Math.floor(pointer.x) - Math.floor(this.grabPoint.x)
-      const dy = Math.floor(pointer.y) - Math.floor(this.grabPoint.y)
+      const dx = Math.floor(pointer.worldX) - this.grabPoint.x
+      const dy = Math.floor(pointer.worldY) - this.grabPoint.y
 
       if (dx >= -2 && dx < 2 && dy >= -2 && dy < 2) {
         this.playDescription()
@@ -510,7 +524,7 @@ class MulleCarPart extends MulleSprite {
 
       console.log('attach part by drag', partId)
 
-      this.events.onInputOut.dispatch()
+      this.emit('pointerout')
 
       this.destroy()
 
@@ -527,14 +541,9 @@ class MulleCarPart extends MulleSprite {
       for (var dt of this.dropTargets) {
         // console.log(i, this.dropTargets[i]);
 
-        if (!dt[0].hitArea) continue
+        if (!dt[0].input || !dt[0].input.hitArea) continue
 
-        // var test = dt[0].hitArea.clone();
-        // test.offset( dt[0].x, dt[0].y );
-
-        // game.debug.geom(test,'rgba(255,0,0,.6)');
-
-        if (dt[0].hitArea.contains(pointer.x - dt[0].position.x, pointer.y - dt[0].position.y)) {
+        if (overTarget(dt[0], pointer)) {
           var g = this.game // save this just for a second
 
           var ret = dt[1](this)
@@ -561,7 +570,7 @@ class MulleCarPart extends MulleSprite {
   playDescription () {
     const mulle = this.game.mulle.actors.mulle
 
-    if (!mulle || !this.partData.description || this.game.state.current === 'yard') return
+    if (!mulle || !this.partData.description || this.game.mulle.sceneKey() === 'yard') return
 
     // not again while the same description is still being told
     const last = this.game.mulle.describedPart

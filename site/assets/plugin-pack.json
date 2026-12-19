@@ -1,0 +1,1 @@
+{"plugin":{"files":[{"type":"atlas","key":"plugin-sprites-0","textureURL":"assets/plugin-sprites-0.png","atlasURL":"assets/plugin-sprites-0.json"},{"type":"audioSprite","key":"plugin-audio","jsonURL":"assets/plugin-audio.json","audioURL":["assets/plugin-audio.ogg"]}]}}

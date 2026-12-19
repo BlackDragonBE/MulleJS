@@ -9,9 +9,9 @@ class CarShowState extends DestinationState {
   preload () {
     super.preload()
 
-    this.game.load.pack('awards', 'assets/awards.json', null, this)
+    this.load.pack('awards', 'assets/awards-pack.json')
 
-    this.game.load.pack('carshow', 'assets/carshow.json', null, this)
+    this.load.pack('carshow', 'assets/carshow-pack.json')
   }
 
   create () {
@@ -20,21 +20,21 @@ class CarShowState extends DestinationState {
     this.game.mulle.addAudio('carshow')
     this.member('94.DXR', 200, 320, 240)
 
-    var judge = new MulleActor(this.game, 155, 210, 'judge')
+    var judge = new MulleActor(this, 155, 210, 'judge')
     judge.talkAnimation = 'talk'
     judge.silenceAnimation = 'idle'
-    this.game.add.existing(judge)
+    this.add.existing(judge)
     this.game.mulle.actors.judge = judge
 
     const score = this.member('94.DXR', 17, 177, 93)
     score.visible = false
 
     // Frame 2 shows only the judge; the car appears at frame 6, Mulle at frame 9.
-    var mulle = new MulleActor(this.game, 89, 337, 'mulleDefault')
+    var mulle = new MulleActor(this, 89, 337, 'mulleDefault')
     mulle.talkAnimation = 'talkRegular'
     mulle.silenceAnimation = 'idle'
     mulle.visible = false
-    this.game.add.existing(mulle)
+    this.add.existing(mulle)
     this.game.mulle.actors.mulle = mulle
 
     this.play('94e001v0')
@@ -74,15 +74,17 @@ class CarShowState extends DestinationState {
       score.setDirectorMember('94.DXR', 16 + rating)
       score.visible = true
       judge.talk(scoreTalk[rating], () => {
-        this.game.time.events.add(1, () => {
+        this.time.delayedCall(1, () => {
           score.visible = false
-          mulle.animations.play('idle')
-          judge.animations.play('lowerScore').onComplete.addOnce(() => {
-            if (!medal) return this.exit()
-            mulle.talk('94d009v0', () => {
-              const award = this.member('94.DXR', 61, 600, 444)
-              new blinkThing(this.game, award, this.exit, this)
-            })
+          mulle.play('idle')
+          judge.playAnimation('lowerScore', {
+            onComplete: () => {
+              if (!medal) return this.exit()
+              mulle.talk('94d009v0', () => {
+                const award = this.member('94.DXR', 61, 600, 444)
+                new blinkThing(this, award, this.exit, this)
+              })
+            }
           })
         })
       })
@@ -90,20 +92,19 @@ class CarShowState extends DestinationState {
 
     const welcome = () => {
       judge.talk('94d003v0', () => {
-        this.game.time.events.add(500, () => {
+        this.time.delayedCall(500, () => {
           // Mulle looks at the judge only while the score is lifted and judged.
-          mulle.animations.play('lookLeft')
-          judge.animations.play('raiseScore')
+          mulle.play('lookLeft')
+          judge.play('raiseScore')
         })
       })
     }
 
     this.wait(4, () => {
-      this.car = new MulleBuildCar(this.game, 321, 288, null, true, false)
-      this.game.add.existing(this.car)
+      this.car = new MulleBuildCar(this, 321, 288, null, true, false)
       this.wait(3, () => {
         mulle.visible = true
-        mulle.animations.play('idle')
+        mulle.play('idle')
         mulle.talk('94d002v0', welcome)
       })
     })

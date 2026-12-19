@@ -1,13 +1,14 @@
 class blinkThing {
   /**
    *
-   * @param {MulleGame|Phaser.Game} game
-   * @param {Phaser.Sprite} sprite Sprite to blink
+   * @param {Phaser.Scene} scene
+   * @param {Phaser.GameObjects.Sprite} sprite Sprite to blink
    * @param {function} callback - The callback that will be called when the blink ends.
    * @param {object} callbackContext - The context in which the callback will be called.
    */
-  constructor (game, sprite, callback=undefined, callbackContext = this) {
-    this.game = game
+  constructor (scene, sprite, callback = undefined, callbackContext = this) {
+    this.scene = scene
+    this.game = scene.game
     this.callback = callback
     this.callbackContext = callbackContext
     this.sound = this.game.mulle.playAudio('00e028v0')
@@ -24,8 +25,7 @@ class blinkThing {
 
   toggleSprite (delay) {
     this.sprite.visible = !this.sprite.visible
-    console.debug('Visible', this.sprite.visible, 'Playing', this.sound.isPlaying, 'delay', delay)
-    if (this.sound.isPlaying) { this.game.time.events.add(delay, this.toggleSprite, this, delay) } else {
+    if (this.sound.isPlaying) { this.scene.time.delayedCall(delay, this.toggleSprite, [delay], this) } else {
       this.sprite.destroy()
       if (this.callback !== undefined) { this.callback.apply(this.callbackContext) }
     }

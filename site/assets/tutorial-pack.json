@@ -1,0 +1,1 @@
+{"tutorial":{"files":[{"type":"atlas","key":"tutorial-sprites-0","textureURL":"assets/tutorial-sprites-0.png","atlasURL":"assets/tutorial-sprites-0.json"},{"type":"audioSprite","key":"tutorial-audio","jsonURL":"assets/tutorial-audio.json","audioURL":["assets/tutorial-audio.ogg"]}]}}

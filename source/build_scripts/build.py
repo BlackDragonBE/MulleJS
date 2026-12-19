@@ -103,42 +103,6 @@ class Build:
             print('Output from score:', e.stderr.decode('utf-8'))
             raise e
 
-    def phaser(self):
-        folder = os.path.join(self.build_folder, 'phaser-ce')
-        if not os.path.exists(folder):
-            Repo.clone_from('https://github.com/photonstorm/phaser-ce.git', folder, branch='v2.16.0',
-                            single_branch=None)
-
-        subprocess.run([self.npm, 'uninstall', 'fsevents'], cwd=folder).check_returncode()
-        subprocess.run([self.npm, 'install'], cwd=folder).check_returncode()
-
-        exclude = ['gamepad',
-                   'bitmaptext',
-                   'retrofont',
-                   'rope',
-                   'tilesprite',
-                   'flexgrid',
-                   'ninja',
-                   'p2',
-                   'tilemaps',
-                   'particles',
-                   'weapon',
-                   'creature',
-                   'video'
-                   ]
-
-        subprocess.run([
-            self.npx,
-            'grunt',
-            'custom',
-            '--exclude=' + ','.join(exclude),
-            '--uglify',
-            '--sourcemap'
-        ], cwd=folder).check_returncode()
-
-        shutil.copy(os.path.join(folder, 'dist', 'phaser.min.js'), self.dist_folder)
-        shutil.copy(os.path.join(folder, 'dist', 'phaser.map'), self.dist_folder)
-
     def bundle(self, prod=False):
         mode = 'production' if prod else 'development'
         process = subprocess.run([self.npx, 'vite', 'build', '--mode', mode, '--outDir', self.dist_folder], cwd=self.project_folder)
@@ -290,10 +254,10 @@ if __name__ == '__main__':
         build = Build()
 
     if 'build-prod' in sys.argv:
-        sys.argv = ['bundle-prod', 'phaser', 'download', 'scores', 'html_css', 'data', 'topography', 'assets-prod']
+        sys.argv = ['bundle-prod', 'download', 'scores', 'html_css', 'data', 'topography', 'assets-prod']
 
     if 'build' in sys.argv:
-        sys.argv = ['bundle-dev', 'phaser', 'download', 'scores', 'html_css', 'data', 'topography', 'assets']
+        sys.argv = ['bundle-dev', 'download', 'scores', 'html_css', 'data', 'topography', 'assets']
 
     if 'bundle-dev' in sys.argv:
         build.bundle()
@@ -307,9 +271,6 @@ if __name__ == '__main__':
     if 'download' in sys.argv:
         build.extract_iso()
         build.download_plugin()
-
-    if 'phaser' in sys.argv:
-        build.phaser()
 
     if 'assets' in sys.argv:
         build.assets()

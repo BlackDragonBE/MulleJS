@@ -1,4 +1,5 @@
-/* global Phaser */
+import MulleSprite from './sprite'
+import MulleButton from './button'
 
 class DirectorHelper {
   /**
@@ -7,38 +8,19 @@ class DirectorHelper {
    */
   constructor (game) {
     this.game = game
-    this.name_cache = {}
-    this.movie_cache = {}
   }
 
   /**
    * Get key and frame for a director image
-   * @param {Phaser.Game} game
+   * @param {MulleGame} game
    * @param {string} movie
    * @param {int|string} member
-   * @returns string[] Array with sprite sheet key and frame number
+   * @returns {[string, Phaser.Textures.Frame]} Sprite sheet key and frame
    * @deprecated Use getImageByCastNumber or getNamedImage
    */
   static getDirectorImage (game, movie, member) {
-    // noinspection JSUnresolvedVariable
     const { key, frame } = game.mulle.getDirectorImage(movie, member)
     return [key, frame]
-  }
-
-  /**
-   * Get frame from sprite sheet
-   * @param {string} spriteSheetKey
-   * @param {string|int} castNumber Cast number
-   * @returns {Phaser.Frame}
-   */
-  static getSpriteSheetImage(spriteSheetKey, castNumber) {
-    const spriteSheet = game.cache.getImage(spriteSheetKey, true)
-    for (const frame of spriteSheet.frameData.getFrames()) {
-      if (frame.dirNum === castNumber) {
-        return frame
-      }
-    }
-    console.error('No image with cast number', castNumber)
   }
 
   /**
@@ -48,27 +30,9 @@ class DirectorHelper {
    * @returns string[] Array with sprite sheet key and frame number
    */
   getImageByCastNumber (movie, member) {
-    if(this.movie_cache[movie] && this.movie_cache[movie][member]) {
-      return this.movie_cache[movie][member]
-    }
-
-    var keys = this.game.cache.getKeys(Phaser.Cache.IMAGE)
-
-    for (const k in keys) {
-      var spriteSheet = game.cache.getImage(keys[k], true)
-      var frames = spriteSheet.frameData.getFrames()
-
-      for (const f in frames) {
-        const frame = frames[f]
-
-        if (frame.dirFile === movie && (frame.dirNum === member)) {
-          console.log('match', frame)
-          this.movie_cache[frame.dirFile][frame.dirNum] = [spriteSheet.key, frames[f].name]
-          return [spriteSheet.key, frames[f].name]
-        }
-      }
-    }
-    console.error('Unable to find image', name)
+    const e = this.game.mulle.director.byFileNum.get(movie + '_' + member)
+    if (e) return [e.key, e.name]
+    console.error('Unable to find image', movie, member)
     return [false, false]
   }
 
@@ -78,31 +42,15 @@ class DirectorHelper {
    * @returns string[] Array with sprite sheet key and frame number
    */
   getNamedImage (name) {
-    if(this.name_cache[name])
-      return this.name_cache[name]
-
-    var keys = this.game.cache.getKeys(Phaser.Cache.IMAGE)
-
-    for (var k in keys) {
-      var img = game.cache.getImage(keys[k], true)
-
-      var frames = img.frameData.getFrames()
-
-      for (var f in frames) {
-        if (frames[f].dirName === name) {
-          console.log('match', frames[f])
-          this.name_cache[name] = [img.key, frames[f].name]
-          return [img.key, frames[f].name]
-        }
-      }
-    }
+    const e = this.game.mulle.director.byName.get(name)
+    if (e) return [e.key, e.name]
     console.error('Unable to find image', name)
     return [false, false]
   }
 
   /**
-   * Create a Phaser.Button with director texture and position
-   * @param {Phaser.Game} game
+   * Create a MulleButton with director textures and position
+   * @param {MulleGame} game
    * @param {int|null} x X, set to null to use director position
    * @param {int|null} y Y, set to null to use director position
    * @param {Function} callback
@@ -111,23 +59,12 @@ class DirectorHelper {
    * @param {int|string} overFrameDir Director cast number or name for hover texture
    * @param {int|string} outFrameDir Director cast number or name for standard texture
    * @param {boolean} center Treat given coordinates as center and convert to top left
-   * @return {Phaser.Button}
+   * @return {MulleButton}
    */
   static button (game, x, y, callback, callbackContext, movie, overFrameDir, outFrameDir, center = false) {
-    let overKey, outKey, key, overFrame, outFrame
-    if (overFrameDir) {
-      [overKey, overFrame] = this.getDirectorImage(game, movie, overFrameDir)
-      key = overKey
-    } else {
-      overKey = null
-    }
-    if (outFrameDir) {
-      [outKey, outFrame] = this.getDirectorImage(game, movie, outFrameDir)
-      key = outKey
-    } else {
-      outKey = null
-      outFrame = { name: undefined }
-    }
+    let overKey, outKey, outFrame
+    if (overFrameDir) [overKey] = this.getDirectorImage(game, movie, overFrameDir)
+    if (outFrameDir) [outKey, outFrame] = this.getDirectorImage(game, movie, outFrameDir)
 
     if ((overKey && outKey) && (overKey !== outKey)) {
       throw Error('Frames are from different sprite sheets')
@@ -138,31 +75,31 @@ class DirectorHelper {
       y = 240 - outFrame.regpoint.y
     }
 
-    if (center) {
+    if (center && outFrame) {
       [x, y] = this.CenterToOuter(x, y, outFrame.height, outFrame.width)
     }
 
-    return new Phaser.Button(game, x, y, key, callback, callbackContext, overFrame.name, outFrame.name, null, null)
+    return new MulleButton(game.mulle.activeScene, x, y, {
+      imageDefault: outFrameDir ? [movie, outFrameDir] : null,
+      imageHover: overFrameDir ? [movie, overFrameDir] : null,
+      click: () => callback.call(callbackContext)
+    })
   }
 
-  static rectangleButton (game, x, y, h, w, callback, movie, overFrame, outFrame) {
-    const button = this.button(game, x, y, callback, movie, overFrame, outFrame)
-    button.height = h
-    button.width = w
-
-    return button
+  static rectangleButton (game, x, y, h, w, callback) {
+    return MulleButton.fromRectangle(game.mulle.activeScene, x, y, w, h, { click: callback })
   }
 
   /**
-   * Create a Phaser.Sprite with director texture and position
-   * @param {Phaser.Game} game
+   * Create a MulleSprite with director texture and position
+   * @param {MulleGame} game
    * @param {int|null} x X, set to null to use director position
    * @param {int|null} y Y, set to null to use director position
    * @param {string} movie Director movie
    * @param {int|string} member Director cast number or name
    * @param {boolean} center Treat given coordinates as center and convert to top left
-   * @param {boolean} use_regpoint Use Director regpoint as Phaser pivot point
-   * @return {Phaser.Sprite}
+   * @param {boolean} use_regpoint Use the Director regpoint as origin, else the top left corner
+   * @return {MulleSprite} Not added to the scene
    */
   static sprite (game, x, y, movie, member, center = false, use_regpoint = true) {
     const [key, frame] = this.getDirectorImage(game, movie, member)
@@ -175,9 +112,8 @@ class DirectorHelper {
       [x, y] = this.CenterToOuter(x, y, frame.height, frame.width)
     }
 
-    const sprite = new Phaser.Sprite(game, x, y, key, frame.name)
-    if (use_regpoint)
-      sprite.pivot = frame.regpoint
+    const sprite = new MulleSprite(game.mulle.activeScene, x, y, key, frame.name)
+    if (!use_regpoint) sprite.setOrigin(0, 0)
     return sprite
   }
 

@@ -11,3 +11,6 @@ cst_out_new/
 iso
 tests/e2e/.results/
 tests/e2e/.report/
+tests/e2e/.results-*/
+tests/e2e/.report-*/
+.slices/

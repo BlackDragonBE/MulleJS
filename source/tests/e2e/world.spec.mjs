@@ -24,7 +24,7 @@ async function visit (page, id) {
 if (record) {
   test('record visits @slow', async ({ browser }) => {
     test.setTimeout(0)
-    const seed = await browser.newPage({ baseURL: 'http://127.0.0.1:37466' })
+    const seed = await browser.newPage({ baseURL: process.env.MULLE_BASE_URL || 'http://127.0.0.1:' + (process.env.MULLE_PORT || 37466) })
     await open(seed, { scene: 'garage' })
     await ready(seed, 'garage')
     const ids = await seed.evaluate(() => Object.keys(game.mulle.ObjectsDB)
@@ -34,7 +34,7 @@ if (record) {
     for (const id of ids) {
       const runs = []
       for (let i = 0; i < 2; i++) {
-        const page = await browser.newPage({ baseURL: 'http://127.0.0.1:37466' })
+        const page = await browser.newPage({ baseURL: process.env.MULLE_BASE_URL || 'http://127.0.0.1:' + (process.env.MULLE_PORT || 37466) })
         runs.push((await visit(page, id)).result)
         await page.close()
       }

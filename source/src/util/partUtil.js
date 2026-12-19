@@ -15,7 +15,6 @@ class partUtil {
    * @returns int
    */
   getPart () {
-    console.log(this.game.mulle)
     if (this.game.mulle.SetWhenDone === undefined) {
       console.error('SetWhenDone is not defined, state not started from MapObject?')
       return 0
@@ -37,9 +36,11 @@ class partUtil {
    * @returns {MulleCarPart}
    */
   showPart (partId, x, y) {
-    const part = new MulleCarPart(this.game, partId, x, y)
-    part.input.inputEnabled = false
-    part.input.disableDrag()
+    const scene = this.game.mulle.activeScene
+    const part = new MulleCarPart(scene, partId, x, y)
+    scene.add.existing(part)
+    scene.input.setDraggable(part, false)
+    part.disableInteractive()
     return part
   }
 }

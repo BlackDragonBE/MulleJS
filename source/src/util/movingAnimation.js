@@ -1,3 +1,4 @@
+import MulleSprite from '../objects/sprite'
 import DirectorHelper from '../objects/DirectorHelper'
 import directorAnimation from './directorAnimation'
 
@@ -14,7 +15,7 @@ function extractColumn (arr, column) {
 class movingAnimation {
   /**
    * Create moving animation
-   * @param {Phaser.Game} game
+   * @param {Phaser.Scene} scene
    * @param {string} movie Director movie
    * @param {array} frames
    * @param {int} fps
@@ -23,8 +24,9 @@ class movingAnimation {
    * @param {boolean} destroy Destroy sprite after animation
    * @param {boolean} director_pos Use position without conversion
    */
-  constructor (game, movie, frames, fps = 12, offsetX = 0, offsetY = 0, destroy = true, director_pos = true) {
-    this.game = game
+  constructor (scene, movie, frames, fps = 12, offsetX = 0, offsetY = 0, destroy = true, director_pos = true) {
+    this.scene = scene
+    this.game = scene.game
     this.movie = movie
     this.frames = frames
     this.offsetX = offsetX
@@ -48,7 +50,7 @@ class movingAnimation {
    */
   resolveCastToSprites () {
     const casts = extractColumn(this.frames, 'cast')
-    return directorAnimation.resolveDirectorFrames(game, this.movie, casts)
+    return directorAnimation.resolveDirectorFrames(this.game, this.movie, casts)
   }
 
   /**
@@ -73,10 +75,9 @@ class movingAnimation {
   createSprite () {
     if (!this.director_pos) {
       const [x, y] = this.getPosition(0)
-      this.sprite = new Phaser.Sprite(this.game, x, y, this.spriteSheet, this.spriteFrameObjects[0].name)
+      this.sprite = new MulleSprite(this.scene, x, y, this.spriteSheet, this.spriteFrameObjects[0].name)
     } else {
-      this.sprite = new Phaser.Sprite(this.game, null, null, this.spriteSheet)
-      this.setFrame(0)
+      this.sprite = new MulleSprite(this.scene, this.frames[0].x, this.frames[0].y, this.spriteSheet, this.spriteFrameObjects[0].name)
     }
     this.currentSprite = this.spriteFrames[0]
     this.currentFrame = 0
@@ -104,15 +105,12 @@ class movingAnimation {
       this.sprite.x = x
       this.sprite.y = y
     } else {
-      const frame = this.spriteFrameObjects[frameNum]
       this.sprite.x = this.frames[frameNum].x
       this.sprite.y = this.frames[frameNum].y
-      this.sprite.pivot = frame.regpoint
     }
 
     if (this.spriteFrames[frameNum] !== this.currentSprite) {
-      console.log(`Set texture to ${this.spriteFrames[frameNum]} at frame ${frameNum}`)
-      this.sprite.loadTexture(this.spriteSheet, this.spriteFrames[frameNum])
+      this.sprite.setTexture(this.spriteSheet, this.spriteFrames[frameNum])
       this.currentSprite = this.spriteFrames[frameNum]
     }
   }
@@ -120,7 +118,7 @@ class movingAnimation {
   setNextFrame () {
     this.setFrame(this.currentFrame + 1)
     if (this.currentFrame + 1 < this.frameCount) {
-      game.time.events.add(this.delay, this.setNextFrame, this)
+      this.scene.time.delayedCall(this.delay, this.setNextFrame, [], this)
     } else {
       if (this.destroy)
         this.sprite.destroy()
