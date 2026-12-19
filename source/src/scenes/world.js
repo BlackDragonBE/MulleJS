@@ -16,7 +16,7 @@ import MulleBuildCar from '../objects/buildcar'
 
 import MulleWorld from '../struct/world'
 import TopographyMap from '../util/topography'
-import { R } from '../engine/display'
+import { R, pointerWorld } from '../engine/display'
 
 /**
  * World scene, extension of phaser state
@@ -519,8 +519,9 @@ class WorldState extends MulleScene {
     const k = this.keys
     const p = this.input.activePointer
     const rightButton = p.rightButtonDown()
+    const pw = pointerWorld(this)
     if (!p.isDown && !rightButton) this.waitRelease = false
-    const mouse = !this.waitRelease && p.worldY < 400 && (p.isDown || rightButton)
+    const mouse = !this.waitRelease && pw.y < 400 && (p.isDown || rightButton)
     const forward = k.up.isDown || k.shift.isDown || k.w.isDown
     const reverse = k.down.isDown || k.ctrl.isDown || (k.s.isDown && k.s.getDuration() >= 150)
     const left = k.left.isDown || k.a.isDown
@@ -534,7 +535,7 @@ class WorldState extends MulleScene {
     if (car.keySteer) {
       car.Steering = Number(right) - Number(left)
     } else {
-      const angle = Math.atan2(p.worldX - car.x, car.y - car.altitude * 3 - p.worldY)
+      const angle = Math.atan2(pw.x - car.x, car.y - car.altitude * 3 - pw.y)
       car.cursorDirection = (Math.round(angle * 8 / Math.PI) + 16) % 16 || 16
       const diff = car.cursorDirection - car.direction
       const previous = car.history[car.history.length - 2]
@@ -568,14 +569,14 @@ class WorldState extends MulleScene {
       this.lastFuelAmount = frame
     }
     this.spriteSpeedometer.x = 100 + 300 * Math.abs(car.speed) / 14
-    const p = this.input.activePointer
-    const visible = !this.tutorial && car.enabled && car.userSteer && !car.keySteer && p.worldY < 400
+    const pw = pointerWorld(this)
+    const visible = !this.tutorial && car.enabled && car.userSteer && !car.keySteer && pw.y < 400
     if (this.directionCursor.visible !== visible) {
       this.directionCursor.visible = visible
       this.game.canvas.style.cursor = visible ? 'none' : ''
     }
     if (visible) {
-      this.directionCursor.setPosition(p.worldX, p.worldY)
+      this.directionCursor.setPosition(pw.x, pw.y)
       const member = 159 + 2 * (car.cursorDirection || car.direction)
       if (this.directionCursor.member !== member) {
         this.directionCursor.setDirectorMember('05.DXR', member)

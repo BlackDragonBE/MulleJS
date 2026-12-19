@@ -2,6 +2,7 @@
 
 import Phaser from 'phaser'
 import { addJunkPart } from '../struct/junkpiles'
+import { pointerWorld } from '../engine/display'
 import { onSoundEnd } from '../objects/audio'
 
 // Debug and test tools. Always installed: the debug panel and the Playwright tests use them.
@@ -365,7 +366,7 @@ export function installDebug (game) {
     /** PNG data URL of the backbuffer. */
     snapshot: () => game.canvas.toDataURL('image/png'),
     /** Pointer position in 640x480 game pixels. */
-    pointer: () => { const p = scene().input.activePointer; return [Math.round(p.worldX), Math.round(p.worldY)] },
+    pointer: () => { const p = pointerWorld(scene()); return [Math.round(p.x), Math.round(p.y)] },
     fps: () => game.loop.actualFps,
     /** Junk parts as [{id, x, y}]. */
     junkParts: () => scene().junkParts.list.map(p => ({ id: p.part_id, x: p.x, y: p.y })),

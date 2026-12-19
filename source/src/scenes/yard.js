@@ -252,8 +252,10 @@ class YardState extends MulleScene {
         }
       })
 
-      // setInteractive() keeps an existing hit area, so replace it directly (frame space, as before)
-      this.door_garage.input.hitArea = new Phaser.Geom.Rectangle(220, -190, 100, 240)
+      // The original rectangle is relative to the sprite position. Phaser hit areas start at the
+      // top left of the frame, so shift it by the origin (the registration point).
+      const door = this.door_garage
+      door.input.hitArea = new Phaser.Geom.Rectangle(220 + door.displayOriginX, -190 + door.displayOriginY, 100, 240)
 
       this.add.existing(this.door_garage)
 

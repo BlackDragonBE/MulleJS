@@ -2,7 +2,7 @@ import MulleScene from './base'
 import MulleSprite from '../objects/sprite'
 import MulleActor from '../objects/actor'
 import TextInput from '../objects/TextInput'
-import { R, toTop } from '../engine/display'
+import { R, toTop, pointerWorld } from '../engine/display'
 import { soundTime } from '../objects/audio'
 
 const MENU = '10.DXR'
@@ -182,7 +182,8 @@ class MenuState extends MulleScene {
       label.setInteractive()
       label.on('pointerdown', pointer => {
         if (this.phase !== 'choose') return
-        this.drag = { name, label, pointer, x: pointer.worldX, y: pointer.worldY, moved: false }
+        const pw = pointerWorld(this, pointer)
+        this.drag = { name, label, pointer, x: pw.x, y: pw.y, moved: false }
       })
     }
     // Older versions allowed more profiles than fit on the board.
@@ -203,8 +204,8 @@ class MenuState extends MulleScene {
   }
 
   // The lid opens over the closed lid and stays open inside the larger open rectangle
-  overTrash (pointer) {
-    const { worldX: x, worldY: y } = pointer
+  overTrash () {
+    const { x, y } = pointerWorld(this)
     if (this.trashOpen) return x >= 489 && x <= 611 && y >= 301 && y <= 452
     return x >= 489 && x <= 588 && y >= 352 && y <= 452
   }
@@ -213,11 +214,12 @@ class MenuState extends MulleScene {
     if (this.phase === 'intro') this.introUpdate()
     if (!this.drag) return
     const { pointer, x, y, label } = this.drag
-    if (!this.drag.moved && Math.abs(pointer.worldX - x) + Math.abs(pointer.worldY - y) < 6) return
+    const pw = pointerWorld(this, pointer)
+    if (!this.drag.moved && Math.abs(pw.x - x) + Math.abs(pw.y - y) < 6) return
     this.drag.moved = true
-    label.x = pointer.worldX - label.displayWidth / 2
-    label.y = pointer.worldY - label.displayHeight / 2
-    const open = this.overTrash(pointer)
+    label.x = pw.x - label.displayWidth / 2
+    label.y = pw.y - label.displayHeight / 2
+    const open = this.overTrash()
     if (this.trashOpen !== open) {
       this.trashOpen = open
       this.toilet.setDirectorMember(MENU, open ? 170 : 169)

@@ -6,6 +6,7 @@
 
 import Phaser from 'phaser'
 import MulleSprite from 'objects/sprite'
+import { pointerWorld } from '../engine/display'
 
 /**
  * Mulle actor, extension of mulle sprite + phaser sprite
@@ -65,9 +66,9 @@ class MulleToolbox extends MulleSprite {
 
   tick () {
     if (this.checkForLeave) {
-      const pointer = this.scene.input.activePointer
+      const pointer = pointerWorld(this.scene)
 
-      if (!this.trackRect.contains(pointer.worldX, pointer.worldY)) {
+      if (!this.trackRect.contains(pointer.x, pointer.y)) {
         this.checkForLeave = false
         if (this.mode === 'out') {
           this.mode = 'in'

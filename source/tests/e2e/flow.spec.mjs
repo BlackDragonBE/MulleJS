@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { open, ready, clickGame, dragGame, expectNoErrors } from './helpers.mjs'
+import { open, ready, clickGame, dragGame, gameToPage, expectNoErrors } from './helpers.mjs'
 
 const scene = page => page.evaluate(() => dbg.scene())
 const waitScene = (page, key, timeout) =>
@@ -62,5 +62,63 @@ test('debug panel', async ({ page }) => {
   await select.selectOption('yard')
   await page.locator('#debug button', { hasText: /^go$/ }).click()
   await waitScene(page, 'yard', 10000)
+  expectNoErrors(page)
+})
+
+test('junk door hover is stable', async ({ page }) => {
+  // The open door image is narrower than the closed one. The hit area must stay the closed door,
+  // otherwise the door flickers between open and closed while the pointer is on its edge.
+  await open(page, { scene: 'junk' })
+  await ready(page, 'junk')
+  await page.evaluate(() => {
+    window.__events = []
+    const door = game.mulle.activeScene.doorShop
+    door.on('pointerover', () => window.__events.push('over'))
+    door.on('pointerout', () => window.__events.push('out'))
+  })
+  // closed door spans x 8..56 in game pixels, the open door x 9..32
+  for (const [x, y] of [[45, 200], [50, 250], [45, 300], [40, 200], [20, 200], [45, 205]]) {
+    const p = await gameToPage(page, x, y)
+    await page.mouse.move(p.x, p.y, { steps: 3 })
+    await page.waitForTimeout(150)
+  }
+  expect(await page.evaluate(() => window.__events)).toEqual(['over'])
+  const away = await gameToPage(page, 300, 200)
+  await page.mouse.move(away.x, away.y)
+  await page.waitForTimeout(150)
+  expect(await page.evaluate(() => window.__events)).toEqual(['over', 'out'])
+  expectNoErrors(page)
+})
+
+test('world mouse steering works before the pointer moves', async ({ page }) => {
+  // Phaser fills pointer.worldX/worldY only while it hit-tests an event, so a scene must not poll them.
+  await open(page, { scene: 'garage' })
+  await ready(page, 'garage')
+  const parked = await gameToPage(page, 300, 450)
+  await page.mouse.move(parked.x, parked.y)
+  await page.evaluate(() => dbg.world({ car: 'strong' }))
+  await ready(page, 'world')
+  await page.mouse.click(parked.x, parked.y) // ends the tutorial
+  expect(await page.evaluate(() => dbg.pointer())).toEqual([300, 450])
+  const target = await gameToPage(page, 450, 200)
+  await page.mouse.move(target.x, target.y)
+  expect(await page.evaluate(() => dbg.pointer())).toEqual([450, 200])
+  await page.mouse.down()
+  await page.waitForTimeout(1500)
+  expect(await page.evaluate(() => game.mulle.activeScene.driveCar.speed)).toBeGreaterThan(0)
+  await page.mouse.up()
+  expectNoErrors(page)
+})
+
+test('yard garage door works when arriving by car', async ({ page }) => {
+  // The door hit area is a rectangle relative to the sprite position, not to the frame corner.
+  await open(page, { scene: 'garage' })
+  await ready(page, 'garage')
+  await page.evaluate(() => { game.mulle.user.toYardThroughDoor = false; dbg.go('yard') })
+  await ready(page, 'yard')
+  const p = await gameToPage(page, 600, 150)
+  await page.mouse.move(p.x, p.y)
+  await page.mouse.click(p.x, p.y)
+  await waitScene(page, 'garage', 10000)
   expectNoErrors(page)
 })

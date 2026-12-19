@@ -25,7 +25,11 @@ class MulleButton extends MulleSprite {
 
     if (this.opt.imageDefault) {
       this.setDirectorMember(this.opt.imageDefault[0], this.opt.imageDefault[1])
-      this.setInteractive()
+      // The hit area stays the size of the default image. The hover image can be smaller
+      // (an open door), and a hit area that followed it would make the button flicker.
+      this.hit = { w: this.width, h: this.height, ox: this.displayOriginX, oy: this.displayOriginY }
+      this.setInteractive(new Phaser.Geom.Rectangle(0, 0, this.hit.w, this.hit.h), Phaser.Geom.Rectangle.Contains)
+      this.hit.rect = this.input.hitArea
     }
 
     this.on('pointerover', this.onInputOverHandler, this)
@@ -51,10 +55,29 @@ class MulleButton extends MulleSprite {
     return button
   }
 
+  setFrame (frame, updateSize, updateOrigin) {
+    super.setFrame(frame, updateSize, updateOrigin)
+    this.fixHitArea()
+    return this
+  }
+
+  /**
+   * Keep the hit area on the default image after the frame (and its origin) changed
+   */
+  fixHitArea () {
+    // a scene that set its own hit area keeps it
+    if (!this.hit || !this.input || this.input.hitArea !== this.hit.rect) return
+    const r = this.hit.rect
+    r.x = this.displayOriginX - this.hit.ox
+    r.y = this.displayOriginY - this.hit.oy
+  }
+
   onInputOverHandler () {
     if (this.cursor) this.game.mulle.cursor.current = this.cursor
 
-    if (this.opt.imageHover) this.setDirectorMember(this.opt.imageHover[0], this.opt.imageHover[1])
+    if (this.opt.imageHover) {
+      this.setDirectorMember(this.opt.imageHover[0], this.opt.imageHover[1])
+    }
 
     if (this.opt.soundHover) this.game.mulle.playAudio(this.opt.soundHover)
   }
@@ -62,7 +85,9 @@ class MulleButton extends MulleSprite {
   onInputOutHandler () {
     this.game.mulle.cursor.current = null
 
-    if (this.opt.imageDefault) this.setDirectorMember(this.opt.imageDefault[0], this.opt.imageDefault[1])
+    if (this.opt.imageDefault) {
+      this.setDirectorMember(this.opt.imageDefault[0], this.opt.imageDefault[1])
+    }
 
     if (this.opt.soundDefault) this.game.mulle.playAudio(this.opt.soundDefault)
   }
