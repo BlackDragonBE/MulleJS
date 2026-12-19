@@ -20,7 +20,7 @@ export default defineConfig({
     launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] },
     trace: 'retain-on-failure'
   },
-  expect: { toMatchSnapshot: { maxDiffPixelRatio: 0.02, threshold: 0.2 } },
+  expect: { toMatchSnapshot: { maxDiffPixelRatio: 0.005, threshold: 0.2 } },
   webServer: {
     command: 'node tests/e2e/serve.mjs',
     url: base + '/index.html',

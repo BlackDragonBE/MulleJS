@@ -24,6 +24,7 @@
   "2": "scene:solhem",
   "4": "arrived, no scene",
   "5": "scene:sturestortand",
+  "8": "scene:treecar",
   "9": "scene:roaddog",
   "10": "timeout",
   "11": "error: page.evaluate: Error: no clear approach to object 11 at distance 90",
@@ -40,7 +41,5 @@
   "23": "error: page.evaluate: Error: no clear approach to object 23 at distance 90",
   "24": "scene:roadthing"
  },
- "unstable": [
-  8
- ]
+ "unstable": []
 }
