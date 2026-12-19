@@ -8,7 +8,7 @@ class SolhemState extends DestinationState {
   preload () {
     super.preload()
 
-    this.game.load.pack('solhem', 'assets/solhem.json', null, this)
+    this.load.pack('solhem', 'assets/solhem-pack.json')
   }
 
   create () {
@@ -20,9 +20,9 @@ class SolhemState extends DestinationState {
 
     this.car = null
 
-    var background = new MulleSprite(this.game, 320, 240)
+    var background = new MulleSprite(this, 320, 240)
     background.setDirectorMember(this.DirResource, 1)
-    this.game.add.existing(background)
+    this.add.existing(background)
 
     var hasLadder = this.game.mulle.user.Car.hasPart(173)
 
@@ -34,33 +34,32 @@ class SolhemState extends DestinationState {
     }
 
     if (!done) {
-      var car = new MulleBuildCar(this.game, 257, 344, null, true, false)
-      this.game.add.existing(car)
+      var car = new MulleBuildCar(this, 257, 344, null, true, false)
 
-      var mulle = new MulleActor(this.game, 350, 398, 'mulleDefault')
-      mulle.animations.play('idle')
+      var mulle = new MulleActor(this, 350, 398, 'mulleDefault')
+      mulle.play('idle')
       mulle.talkAnimation = 'talkRegular'
       mulle.silenceAnimation = 'idle'
-      this.game.add.existing(mulle)
+      this.add.existing(mulle)
       this.game.mulle.actors.mulle = mulle
 
-      var miaBody = new MulleActor(this.game, 277, 246, 'miaBody')
-      miaBody.animations.play('idle')
+      var miaBody = new MulleActor(this, 277, 246, 'miaBody')
+      miaBody.play('idle')
       miaBody.talkAnimation = 'talk'
       miaBody.silenceAnimation = 'idle'
-      this.game.add.existing(miaBody)
+      this.add.existing(miaBody)
       this.game.mulle.actors.miaBody = miaBody
 
-      var miaHead = new MulleActor(this.game, 535, 336, 'miaHead')
-      miaHead.animations.play('idle')
+      var miaHead = new MulleActor(this, 535, 336, 'miaHead')
+      miaHead.play('idle')
       miaHead.talkAnimation = 'talk'
       miaHead.silenceAnimation = 'idle'
-      this.game.add.existing(miaHead)
+      this.add.existing(miaHead)
       this.game.mulle.actors.miaHead = miaHead
 
-      var cat = new MulleActor(this.game, 278, 240, 'cat')
-      cat.animations.play('idle')
-      this.game.add.existing(cat)
+      var cat = new MulleActor(this, 278, 240, 'cat')
+      cat.play('idle')
+      this.add.existing(cat)
       this.game.mulle.actors.cat = cat
 
       // åh vad bra att du kom mulle
@@ -68,29 +67,27 @@ class SolhemState extends DestinationState {
         if (hasLadder) {
           mulle.talk('86d004v0', () => {
             if (hasLadder) {
-              var ladder = new MulleSprite(this.game, 0, 0)
+              var ladder = new MulleSprite(this, 0, 0)
               ladder.setDirectorMember(this.DirResource, 3)
               ladder.sortIndex = 12
-              car.add(ladder)
-              car.forEach((c) => { if (c.partId === 173) c.destroy() })
+              car.addChild(ladder)
+              car.list.filter(c => c.partId === 173).forEach(c => c.destroy())
               car.sortLayers()
             }
 
-            cat.animations.play('jump1').onComplete.addOnce(() => {
-              miaBody.position.set(278, 240)
-              miaHead.position.set(528, 337)
+            cat.playAnimation('jump1', { onComplete: () => {
+              miaBody.setPosition(278, 240)
+              miaHead.setPosition(528, 337)
 
-              miaBody.animations.play('catchIntro')
+              miaBody.play('catchIntro')
 
               miaHead.visible = false
 
-              cat.animations.play('jump2').onComplete.addOnce(() => {
+              cat.playAnimation('jump2', { onComplete: () => {
                 cat.visible = false
 
-                // miaBody.animations.play('idleCat');
-
-                miaBody.animations.play('catchEnd').onComplete.addOnce(() => {
-                  miaHead.animations.play('idleCat')
+                miaBody.playAnimation('catchEnd', { onComplete: () => {
+                  miaHead.play('idleCat')
                   miaHead.visible = true
 
                   miaHead.talkAnimation = 'talkCat'
@@ -106,11 +103,9 @@ class SolhemState extends DestinationState {
                       this.exit()
                     })
                   })
-                })
-              })
-
-              //
-            })
+                } })
+              } })
+            } })
           })
         } else {
           mulle.talk('86d003v0', () => {
@@ -120,13 +115,12 @@ class SolhemState extends DestinationState {
         }
       })
     } else {
-      var car = new MulleBuildCar(this.game, 257, 344, null, true, true)
-      this.game.add.existing(car)
+      var car = new MulleBuildCar(this, 257, 344, null, true, true)
 
       for (const [name, x, y] of [['miaBody', 277, 246], ['miaHead', 535, 336]]) {
-        const mia = new MulleActor(this.game, x, y, name)
-        mia.animations.play('idle')
-        this.game.add.existing(mia)
+        const mia = new MulleActor(this, x, y, name)
+        mia.play('idle')
+        this.add.existing(mia)
       }
 
       this.game.mulle.actors.mulle.talk('86d007v0', () => {

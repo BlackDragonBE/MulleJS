@@ -1,11 +1,11 @@
-import Phaser from 'phaser'
 import MulleSprite from '../objects/sprite'
 import MulleButton from '../objects/button'
+import { toTop } from '../engine/display'
 
 function nextMission (game, type) {
   const user = game.mulle.user
   if (!user.missionIsComing || !user.NrOfBuiltCars || user.NrOfBuiltCars % 2) return
-  const mission = Object.values(game.cache.getJSON('MissionsDB'))
+  const mission = Object.values(game.cache.json.get('MissionsDB'))
     .find(m => !user.givenMissions.includes(m.MissionId))
   if (mission && mission.type === type) return mission
 }
@@ -16,11 +16,14 @@ function delivered (user, mission) {
   user.save()
 }
 
-function blockInput (game) {
-  const blocker = game.add.sprite(0, 0)
-  blocker.hitArea = new Phaser.Rectangle(0, 0, 640, 480)
-  blocker.inputEnabled = true
-  blocker.input.priorityID = 100
+/**
+ * Full-screen zone that swallows every click; it is added last, so it is the top input object.
+ * @param {MulleScene} scene
+ * @return {Phaser.GameObjects.Zone}
+ */
+export function blockInput (scene) {
+  const blocker = scene.add.zone(0, 0, 640, 480).setOrigin(0).setInteractive()
+  blocker.isBlocker = true
   return blocker
 }
 
@@ -33,21 +36,21 @@ export function startPhone (scene) {
   const mission = nextMission(game, '#Telephone')
   if (!mission) return false
   game.mulle.addAudio('mission')
-  const blocker = blockInput(game)
+  const blocker = blockInput(scene)
   const phone = scene.phone
   phone.x = 319
-  const shake = game.add.tween(phone).to({ x: 321 }, 1000 / 12, Phaser.Easing.Linear.None, true, 0, -1, true)
+  const shake = scene.tweens.add({ targets: phone, x: 321, duration: 1000 / 12, ease: 'Linear', repeat: -1, yoyo: true })
   play(game, '03e001v0', () => {
     shake.stop()
     phone.x = 319
     phone.setDirectorMember('03.DXR', 100)
     // The call picture covers the room: draw it above the floor parts and the car
-    const layer = phone.parent.getChildIndex(phone)
-    phone.bringToTop()
+    const layer = scene.children.getIndex(phone)
+    toTop(phone)
     play(game, mission.sound, () => {
       delivered(game.mulle.user, mission)
       phone.setDirectorMember('03.DXR', 102)
-      phone.parent.setChildIndex(phone, layer)
+      scene.children.moveTo(phone, layer)
       blocker.destroy()
     })
   })
@@ -68,21 +71,21 @@ export function addMailbox (yard) {
       else game.mulle.playAudio('04d001v0')
     }
   }
-  const mailbox = new MulleButton(game, 320, 240, mission ? {
+  const mailbox = new MulleButton(yard, 320, 240, mission ? {
     imageDefault: ['04.DXR', 44],
     click: () => {
-      const blocker = blockInput(game)
+      const blocker = blockInput(yard)
       const open = () => {
         delivered(game.mulle.user, mission)
-        const letter = new MulleSprite(game, 320, 240)
+        const letter = new MulleSprite(yard, 320, 240)
         letter.setDirectorMember('CDDATA.CXT', mission.image)
-        game.add.existing(letter)
+        yard.add.existing(letter)
         play(game, mission.sound, () => {
-          blocker.events.onInputDown.addOnce(() => {
+          blocker.once('pointerdown', () => {
             letter.destroy()
             blocker.destroy()
             mailbox.destroy()
-            game.add.existing(new MulleButton(game, 320, 240, empty))
+            yard.add.existing(new MulleButton(yard, 320, 240, empty))
           })
         })
       }
@@ -90,5 +93,5 @@ export function addMailbox (yard) {
       else if (yard.mulleActor.talk('04d020v0', open) === false) open()
     }
   } : empty)
-  game.add.existing(mailbox)
+  yard.add.existing(mailbox)
 }

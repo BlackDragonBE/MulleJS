@@ -24,7 +24,6 @@ class MulleToolbox extends MulleSprite {
 
     this.setInteractive()
 
-    // this.input.useHandCursor = true;
 
     // ToolBoxBH: slides 4 steps of 11 px at the movie rate
     this.max = 4

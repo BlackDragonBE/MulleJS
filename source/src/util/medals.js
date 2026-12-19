@@ -1,4 +1,3 @@
-/* global Phaser */
 'use strict'
 
 import MulleSprite from 'objects/sprite'
@@ -28,7 +27,7 @@ const BLINK_SPEED = 5
  * @param {Phaser.Game} game
  * @param {string} dir Director movie, e.g. '08.DXR'
  * @param {number} id Medal 1-6
- * @return {{key: string, name: string, frame: Phaser.Frame}|false}
+ * @return {{key: string, name: string, frame: Phaser.Textures.Frame}|false}
  */
 export function medalImage (game, dir, id) {
   return game.mulle.getDirectorImage(dir, MEDALS[id].image)
@@ -41,17 +40,18 @@ export function medalImage (game, dir, id) {
  */
 function blinkMedal (game, id) {
   const medal = MEDALS[id]
-  const sprite = new MulleSprite(game, 41, 442)
+  const scene = game.mulle.activeScene
+  const sprite = new MulleSprite(scene, 41, 442)
   sprite.setDirectorMember('05.DXR', medal.image)
   sprite.visible = false
-  game.add.existing(sprite)
+  scene.add.existing(sprite)
   game.mulle.stopMedalSound()
   game.mulle.medalSprite = sprite
   game.mulle.medalPlaying = true
-  sprite.events.onDestroy.addOnce(() => {
+  sprite.once('destroy', () => {
     game.mulle.medalPlaying = false
     game.mulle.medalSprite = null
-    game.time.events.remove(timer)
+    timer.remove(false)
     if (sound && !soundDone) sound.stop()
   })
 
@@ -69,7 +69,7 @@ function blinkMedal (game, id) {
 
   play(CHIME)
 
-  const timer = game.time.events.loop(FRAME_MS, () => {
+  const timer = scene.time.addEvent({ delay: FRAME_MS, loop: true, callback: () => {
     if (soundDone) {
       if (!voicePlayed && medal.voice) {
         voicePlayed = true
@@ -87,7 +87,7 @@ function blinkMedal (game, id) {
     } else if (counter % (BLINK_SPEED * 2) === 0) {
       sprite.visible = false
     }
-  })
+  } })
 }
 
 /**
@@ -100,7 +100,8 @@ function blinkMedal (game, id) {
 export function awardMedal (game, id) {
   if (!game.mulle.user.addMedal(id)) return false
 
-  if (game.state.current === 'world' || game.state.current === 'carshow') blinkMedal(game, id)
+  const key = game.mulle.sceneKey()
+  if (key === 'world' || key === 'carshow') blinkMedal(game, id)
 
   return true
 }

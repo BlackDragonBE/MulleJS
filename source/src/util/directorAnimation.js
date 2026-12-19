@@ -46,10 +46,10 @@ class directorAnimation {
     const DirectorFrames = []
     const DirectorFramesObjects = []
     let key, frame
-    for (const frameName of frames) {
-      if (frameName === 'Dummy')
+    for (const frameRef of frames) {
+      if (frameRef === 'Dummy')
         continue
-      ({ key, frame } = game.mulle.getDirectorImage(movie, frameName))
+      ({ key, frame } = game.mulle.getDirectorImage(movie, frameRef))
       DirectorFrames.push(frame.name)
       DirectorFramesObjects.push(frame)
     }

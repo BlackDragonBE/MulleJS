@@ -37,8 +37,6 @@ class JunkState extends MulleScene {
     this.subtitles = new SubtitleLoader(this.game, 'junk', ['english'])
     //this.subtitles.preload()
     this.subtitles.preload('carparts')
-
-    // this.game.load.pack('partdesc', 'assets_new/partdesc.json', null, this);
   }
 
   savePile () {
@@ -222,16 +220,6 @@ class JunkState extends MulleScene {
     this.subtitles.load('carparts')
 
     this.game.mulle.playAudio('02e010v0')
-
-    /*
-    var go_road = new MulleButton(this, 320, 240, {
-      imageDefault: ['yard-sprites-0', '16'],
-      click: () => {
-        game.state.start('world')
-      }
-    })
-    this.game.add.existing(go_road)
-    */
   }
 
   shutdown () {

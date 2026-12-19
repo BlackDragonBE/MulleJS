@@ -9,7 +9,7 @@ class RoadDogState extends DestinationState {
   preload () {
     super.preload()
 
-    this.game.load.pack('roaddog', 'assets/roaddog.json', null, this)
+    this.load.pack('roaddog', 'assets/roaddog-pack.json')
   }
 
   create () {
@@ -24,20 +24,15 @@ class RoadDogState extends DestinationState {
     user.save()
     this.game.mulle.activeCutscene = '00b008v0'
 
-    var background = new MulleSprite(this.game, 320, 240)
+    var background = new MulleSprite(this, 320, 240)
     background.setDirectorMember('85.DXR', 25)
-    this.game.add.existing(background)
+    this.add.existing(background)
 
-    this.car = new MulleBuildCar(this.game, 340, 259, null, true, true)
-    this.game.add.existing(this.car)
+    this.car = new MulleBuildCar(this, 340, 259, null, true, true)
 
-    // var dog = new MulleSprite(this.game, 480, 386);
-    // dog.setDirectorMember('85.DXR', 26);
-    // this.game.add.existing(dog);
-
-    var salka = new MulleActor(this.game, 480, 386, 'salkaRight')
-    salka.animations.play('idle')
-    this.game.add.existing(salka)
+    var salka = new MulleActor(this, 480, 386, 'salkaRight')
+    salka.play('idle')
+    this.add.existing(salka)
 
     this.game.mulle.playAudio('85e001v0') // salka idle audio
 
@@ -52,7 +47,7 @@ class RoadDogState extends DestinationState {
     ], 'mulle')
 
     this.game.mulle.actors.mulle.talk('85d002v0', () => {
-      new blinkThing(this.game, salka, this.exit, this)
+      new blinkThing(this, salka, this.exit, this)
     })
   }
 

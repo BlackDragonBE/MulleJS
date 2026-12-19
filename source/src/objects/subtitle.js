@@ -116,7 +116,7 @@ class MulleSubtitle {
       strokeThickness: 3,
       backgroundColor: 'rgba(0, 0, 0, .6)',
       align: 'center',
-      lineSpacing: -8,
+      lineSpacing: -4,
       wordWrap: { width: 600 },
       resolution: R
     }).setOrigin(0.5, 1)
@@ -138,7 +138,6 @@ class MulleSubtitle {
 
     if (!this.alive()) {
       // this.game.mulle.subtitle = new MulleSubtitle( this.game );
-      // this.game.add.existing( this.game.mulle.subtitle );
       this.makeObject()
     }
 

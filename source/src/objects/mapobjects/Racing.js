@@ -1,7 +1,8 @@
-import Phaser from 'phaser'
 'use strict'
 
+import Phaser from 'phaser'
 import MulleSprite from 'objects/sprite'
+import { R } from '../../engine/display'
 
 const SCORE_KEY = 'mulle_CustomRacingDB'
 const FPS = 12
@@ -15,31 +16,34 @@ export default {
     this.mustEnterFrom = this.opt.EnterDir || 1
     this.scores = JSON.parse(window.localStorage.getItem(SCORE_KEY)) || [[186, 'SIEN'], [232, 'STAF']]
     const pos = this.opt.Board
-    const board = new MulleSprite(this.game, pos.x - this.x, pos.y - this.y)
+    const board = new MulleSprite(this.scene, pos.x, pos.y)
     board.setDirectorMember('CDDATA.CXT', this.def.FrameList.Board[0])
-    this.addChild(board)
-    const style = { font: '20px Arial', fill: '#00ff00' }
-    this.rows = [0, 1].map(i => board.addChild(new Phaser.Text(this.game, 8, 8 + 30 * i, '', style)))
+    // The rows sit 8 px inside the board's top left corner
+    const left = board.x - board.displayOriginX + 8
+    const top = board.y - board.displayOriginY + 8
+    const style = { font: '20px Arial', color: '#00ff00', resolution: R }
+    this.rows = [0, 1].map(i => new Phaser.GameObjects.Text(this.scene, left, top + 30 * i, '', style))
+    this.extras.push(board, ...this.rows)
     this.showScores()
   },
 
   showScores () {
-    this.rows.forEach((row, i) => { row.text = format(this.scores[i][0], this.scores[i][1]) })
+    this.rows.forEach((row, i) => { row.setText(format(this.scores[i][0], this.scores[i][1])) })
   },
 
   onStep () {
     if (this.racing) {
       this.ticks++
-      this.rows[0].text = format(Math.floor(10 * this.ticks / FPS))
+      this.rows[0].setText(format(Math.floor(10 * this.ticks / FPS)))
     } else if (this.delay) {
       this.delay--
       if (!this.delay) this.showScores()
-      else this.rows[0].text = this.delay % 6 ? this.result : ''
+      else this.rows[0].setText(this.delay % 6 ? this.result : '')
     }
   },
 
   onStartSide (car) {
-    const diff = Math.abs(this.mustEnterFrom - this.directionTo(car.showPosition(), this.position))
+    const diff = Math.abs(this.mustEnterFrom - this.directionTo(car.showPosition(), this))
     return Math.min(diff, 16 - diff) <= 3
   },
 
@@ -52,7 +56,7 @@ export default {
       this.ticks = 0
       this.passes = 0
       this.racing = true
-      this.rows[1].text = ''
+      this.rows[1].setText('')
     } else if (this.passes === 1) {
       this.racing = false
       this.delay = 24

@@ -206,7 +206,6 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
         this.partSprites[ partId ]['bg'] = sprite_bg
       }
 
-      // console.log( partId, sprite.regPoint );
     }
 
     if (this.hasDriver) {
@@ -216,7 +215,6 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
       this.addChild(this.mulleSit)
       this.game.mulle.actors.mulle = this.mulleSit
 
-      // this.mulleSit.animations.play('wave');
     }
 
     for (var k in this.points) {

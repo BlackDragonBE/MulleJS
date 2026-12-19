@@ -12,9 +12,9 @@ const CAR_PATH = [[188, 302], [192, 300], [197, 297], [204, 293], [214, 288], [2
 class TreeCarState extends DestinationState {
   preload () {
     super.preload()
-    this.game.load.pack('roadtree', 'assets/roadtree.json', null, this)
-    this.game.load.pack('awards', 'assets/awards.json', null, this)
-    this.game.load.json('treeAnimations', 'assets/roadtree-animations.json')
+    this.load.pack('roadtree', 'assets/roadtree-pack.json')
+    this.load.pack('awards', 'assets/awards-pack.json')
+    this.load.json('treeAnimations', 'assets/roadtree-animations.json')
   }
 
   create () {
@@ -22,7 +22,7 @@ class TreeCarState extends DestinationState {
     this.allowSkip()
     this.game.mulle.addAudio('roadtree')
     this.game.mulle.addAudio('awards')
-    this.charts = this.game.cache.getJSON('treeAnimations')
+    this.charts = this.cache.json.get('treeAnimations')
     const user = this.game.mulle.user
     const strong = user.Car.getProperty('strength') > 3
     this.member(MOVIE, 1, 320, 240)
@@ -36,7 +36,8 @@ class TreeCarState extends DestinationState {
     this.tree = this.member(MOVIE, 27, 320, 240)
     this.rope = this.member(MOVIE, 22, 320, 240)
     const driver = this.member(MOVIE, 93, strong ? 194 : 169, strong ? 221 : 228)
-    directorAnimation.addAnimation(driver, 'help', this.charts.HelpAnimChart.talk, 93, true).play()
+    directorAnimation.addAnimation(driver, 'help', this.charts.HelpAnimChart.talk, 93, true)
+    driver.play('help')
     this.play('83d009v0', () => {
       driver.destroy()
       if (strong) this.pullTree()
@@ -45,79 +46,80 @@ class TreeCarState extends DestinationState {
   }
 
   weakCar () {
-    directorAnimation.addAnimation(this.rope, 'pull', this.charts.WeakCarAnimChart.Svag, 22, true).play()
+    directorAnimation.addAnimation(this.rope, 'pull', this.charts.WeakCarAnimChart.Svag, 22, true)
+    this.rope.play('pull')
     this.play('83e001v0', () => {
-      this.rope.animations.stop('pull', true)
+      this.resetAnimation(this.rope)
       this.speak(false)
     })
   }
 
   pullTree () {
-    this.game.time.events.add(11 * FRAME, () => this.play('83e002v0'))
-    this.game.time.events.add(41 * FRAME, () => {
-      const pull = directorAnimation.addAnimation(this.rope, 'pull', [1, 2, 3, 4, 5, 5, 4, 4, 4, 5], 22)
-      pull.onComplete.addOnce(() => {
+    this.time.delayedCall(11 * FRAME, () => this.play('83e002v0'))
+    this.time.delayedCall(41 * FRAME, () => {
+      directorAnimation.addAnimation(this.rope, 'pull', [1, 2, 3, 4, 5, 5, 4, 4, 4, 5], 22)
+      this.rope.playAnimation('pull', { onComplete: () => {
         this.rope.destroy()
         this.tree.setDirectorMember(MOVIE, 28)
         this.replay(this.tree, TREE_PATH)
-        this.game.time.events.add(TREE_PATH.length * FRAME, () => { this.tree.visible = false })
+        this.time.delayedCall(TREE_PATH.length * FRAME, () => { this.tree.visible = false })
         // Driver: frames 109-119 of the score; hidden on 113-115 and 118.
-        this.game.time.events.add(17 * FRAME, () => { this.driver = this.member(MOVIE, 13, 194, 221) })
-        this.game.time.events.add(21 * FRAME, () => { this.driver.visible = false })
-        this.game.time.events.add(24 * FRAME, () => { this.driver.visible = true })
-        this.game.time.events.add(26 * FRAME, () => { this.driver.visible = false })
-        this.game.time.events.add(27 * FRAME, () => {
+        this.time.delayedCall(17 * FRAME, () => { this.driver = this.member(MOVIE, 13, 194, 221) })
+        this.time.delayedCall(21 * FRAME, () => { this.driver.visible = false })
+        this.time.delayedCall(24 * FRAME, () => { this.driver.visible = true })
+        this.time.delayedCall(26 * FRAME, () => { this.driver.visible = false })
+        this.time.delayedCall(27 * FRAME, () => {
           this.driver.visible = true
           this.driver.setDirectorMember(MOVIE, 14)
         })
-        this.game.time.events.add(63 * FRAME, () => this.speak(true))
-      })
-      pull.play()
+        this.time.delayedCall(63 * FRAME, () => this.speak(true))
+      } })
     })
   }
 
   speak (strong) {
     const buffa = this.member(MOVIE, 34, strong ? 637 : 642, 180)
-    const sit = directorAnimation.addAnimation(buffa, 'sit', [1, 2, 3, 4, 5], 34)
-    sit.onComplete.addOnce(() => {
+    directorAnimation.addAnimation(buffa, 'sit', [1, 2, 3, 4, 5], 34)
+    buffa.playAnimation('sit', { onComplete: () => {
       const mulle = this.member(MOVIE, 46, 573, strong ? 159 : 157)
       const chart = this.charts.SpegelAnimChart
-      directorAnimation.addAnimation(mulle, 'talk', chart.Talk, 46, true).play()
+      directorAnimation.addAnimation(mulle, 'talk', chart.Talk, 46, true)
+      mulle.play('talk')
       if (!strong) {
         this.play('83d003v0', () => this.exit())
         return
       }
       this.play('83d006v0', () => {
-        directorAnimation.addAnimation(mulle, 'point', chart.Pek, 46, true).play()
+        directorAnimation.addAnimation(mulle, 'point', chart.Pek, 46, true)
+        mulle.play('point')
         this.play('83d007v0', () => {
-          mulle.animations.play('talk')
+          mulle.play('talk')
           this.play('83d008v0', () => {
-            mulle.animations.stop()
+            mulle.stop()
             mulle.setDirectorMember(MOVIE, 46)
-            if (this.part) new blinkThing(this.game, this.part, this.driveAway, this)
+            if (this.part) new blinkThing(this, this.part, this.driveAway, this)
             else this.driveAway()
           })
         })
       })
-    })
-    sit.play()
+    } })
   }
 
   /** Set the sprite to each score position, one per movie frame */
   replay (sprite, path) {
     path.forEach(([x, y], i) => {
-      this.game.time.events.add(i * FRAME, () => sprite.position.set(x, y))
+      this.time.delayedCall(i * FRAME, () => sprite.setPosition(x, y))
     })
   }
 
   driveAway () {
     // 15 free frames between the Pling blink and Bilstart
-    this.game.time.events.add(15 * FRAME, () => {
+    this.time.delayedCall(15 * FRAME, () => {
       this.driver.destroy()
       this.car.setDirectorMember(MOVIE, 3)
       this.play('83e004v0')
       this.replay(this.car, CAR_PATH)
-      this.game.time.events.add(41 * FRAME, this.exit, this)
+      this.time.delayedCall(41 * FRAME, this.exit, [], this)
     })
   }
 }

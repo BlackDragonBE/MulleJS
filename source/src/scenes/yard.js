@@ -10,7 +10,8 @@ import MulleButton from '../objects/button'
 import MulleCarPart from '../objects/carpart'
 import MulleActor from '../objects/actor'
 import SubtitleLoader from '../objects/SubtitleLoader'
-import { addMailbox } from '../util/missions'
+import { addMailbox, blockInput } from '../util/missions'
+import { toTop } from '../engine/display'
 import { installToolbox, installBuffa } from './garage'
 import { addJunkPart, setPartPosition } from '../struct/junkpiles'
 import { ENGINE_START } from './destination'
@@ -23,10 +24,8 @@ class YardState extends MulleScene {
   preload () {
     super.preload()
 
-    // game.load.pack('04.DXR', 'assets/04.DXR/pack.json', null, this);
-
-    this.game.load.pack('yard', 'assets/yard.json', null, this)
-    this.game.load.pack('yardextras', 'assets/yardextras.json', null, this)
+    this.load.pack('yard', 'assets/yard-pack.json')
+    this.load.pack('yardextras', 'assets/yardextras-pack.json')
     this.subtitles = new SubtitleLoader(this.game, 'yard', ['english'])
     this.subtitles.preload()
   }
@@ -46,18 +45,17 @@ class YardState extends MulleScene {
     const noBrakes = !car.getProperty('break')
     if (noSteering || noBrakes) {
       const offroad = noSteering && (!noBrakes || game.rnd.integerInRange(1, 2) === 1)
-      const block = game.add.sprite(0, 0)
-      block.inputEnabled = true
-      block.hitArea = new Phaser.Rectangle(0, 0, 640, 480)
+      const block = blockInput(this)
       const crash = () => {
-        const background = new MulleSprite(game, 320, 240)
+        const background = new MulleSprite(this, 320, 240)
         background.setDirectorMember('04.DXR', offroad ? 30 : 27)
-        game.add.existing(background)
-        game.world.bringToTop(this.car)
-        this.car.position.set(offroad ? 412 : 268, 248)
+        this.add.existing(background)
+        toTop(this.car)
+        toTop(block)
+        this.car.setPosition(offroad ? 412 : 268, 248)
         this.car.angle = offroad ? 15 : -12
         game.mulle.playAudio('04e002v0', () => {
-          this.mulleActor.talk(offroad ? '04d005v0' : '04d006v0', () => game.state.start('garage'))
+          this.mulleActor.talk(offroad ? '04d005v0' : '04d006v0', () => game.mulle.goto('garage'))
         })
       }
       if (!engine || !game.mulle.playAudio(engine, crash)) crash()
@@ -74,7 +72,7 @@ class YardState extends MulleScene {
     if (engine) game.mulle.playAudio(engine)
     game.mulle.activeCutscene = '00b008v0'
     game.mulle.lastSession = null
-    game.state.start('world')
+    game.mulle.goto('world')
   }
 
   drawParts () {
@@ -91,7 +89,7 @@ class YardState extends MulleScene {
     const dropHandler = part => {
       if (part.y > 445) {
         const p = setPartPosition(this.game, 'yard', part.part_id)
-        part.position.set(p.x, p.y)
+        part.setPosition(p.x, p.y)
         store(part)
       } else if (part.y < 400 || part.x < 290) {
         part.fall(400, { maxVel: 30, driftLeftOf: 290, maxX: 580, onLand: store })
@@ -114,17 +112,18 @@ class YardState extends MulleScene {
     }
     for (const id in user.Junk.yard) {
       const pos = user.Junk.yard[id]
-      const part = new MulleCarPart(this.game, id, pos.x, pos.y)
+      const part = new MulleCarPart(this, id, pos.x, pos.y)
       part.junkParts = this.junkParts
       part.dropHandler = dropHandler
       part.dropTargets.push([this.door_side, transfer], [this.door_garage, transfer])
-      this.junkParts.addChild(part)
+      this.add.existing(part)
+      this.junkParts.add(part)
     }
   }
 
   savePositions () {
     const yard = this.game.mulle.user.Junk.yard
-    this.junkParts.forEach(part => {
+    this.junkParts.each(part => {
       yard[part.part_id].x = part.x
       yard[part.part_id].y = part.y
     })
@@ -149,19 +148,17 @@ class YardState extends MulleScene {
     }
 
     this.mulleActor.talk(game.rnd.pick(['04d013v0', '04d014v0', '04d015v0']))
-    const parcel = new MulleButton(game, 180, 410, {
+    const parcel = new MulleButton(this, 180, 410, {
       imageDefault: ['04.DXR', '04b004v0'],
       click: () => {
         if (this.mulleActor.talkAudio) return
         game.sound.stopAll()
-        const block = game.add.sprite(0, 0)
-        block.inputEnabled = true
-        block.hitArea = new Phaser.Rectangle(0, 0, 640, 480)
-        const note = new MulleSprite(game, 320, 240)
+        const block = blockInput(this)
+        const note = new MulleSprite(this, 320, 240)
         note.setDirectorMember('04.DXR', '04b006v0')
-        game.add.existing(note)
+        this.add.existing(note)
         const voice = game.mulle.playAudio('04d023v0')
-        block.events.onInputDown.add(() => {
+        block.on('pointerdown', () => {
           if (voice && voice.isPlaying) return
           this.savePositions()
           user.gifts = user.gifts.filter(gift => !addJunkPart(game, 'yard', gift[0]))
@@ -173,7 +170,7 @@ class YardState extends MulleScene {
         })
       }
     })
-    game.add.existing(parcel)
+    this.add.existing(parcel)
   }
 
   create () {
@@ -188,79 +185,79 @@ class YardState extends MulleScene {
     this.door_side = null
     this.door_garage = null
 
-    var background = new MulleSprite(this.game, 320, 240)
+    const background = new MulleSprite(this, 320, 240)
     background.setDirectorMember('04.DXR', 37)
-    this.game.add.existing(background)
+    this.add.existing(background)
 
     addMailbox(this)
 
     if (this.game.mulle.user.toYardThroughDoor) {
       // without car
 
-      this.door_side = new MulleButton(this.game, 320, 240, {
+      this.door_side = new MulleButton(this, 320, 240, {
         imageDefault: ['04.DXR', 13],
         imageHover: ['04.DXR', 14],
         soundDefault: '02e015v0',
         soundHover: '02e016v0',
         click: (a) => {
           this.game.mulle.activeCutscene = '00b011v0'
-          this.game.state.start('garage')
+          this.game.mulle.goto('garage')
         }
       })
-      this.game.add.existing(this.door_side)
+      this.add.existing(this.door_side)
 
-      this.door_garage = new MulleButton(this.game, 320, 240, {
+      this.door_garage = new MulleButton(this, 320, 240, {
         imageDefault: ['04.DXR', 40],
         imageHover: ['04.DXR', 41],
         soundDefault: '02e015v0',
         soundHover: '02e016v0',
         click: (a) => {
           this.game.mulle.activeCutscene = '00b016v0'
-          this.game.state.start('garage')
+          this.game.mulle.goto('garage')
         }
       })
-      this.game.add.existing(this.door_garage)
+      this.add.existing(this.door_garage)
 
       this.door_side.cursor = 'Right'
       this.door_side.cursorHover = 'Right'
       this.door_side.cursorDrag = 'MoveRight'
 
-      this.mulleActor = new MulleActor(this.game, 67, 173, 'mulleDefault')
-      this.game.add.existing(this.mulleActor)
+      this.mulleActor = new MulleActor(this, 67, 173, 'mulleDefault')
+      this.add.existing(this.mulleActor)
       installBuffa(this, 330, 222)
 
     } else {
       // with car
 
-      var go_road = new MulleButton(this.game, 320, 240, {
+      const go_road = new MulleButton(this, 320, 240, {
         imageDefault: ['04.DXR', 16],
         click: () => this.drive()
       })
-      this.game.add.existing(go_road)
+      this.add.existing(go_road)
 
       go_road.cursor = 'Click'
 
       // dummy door
-      this.door_side = new MulleSprite(this.game, 320, 240)
+      this.door_side = new MulleSprite(this, 320, 240)
       this.door_side.setDirectorMember('04.DXR', 13)
-      this.game.add.existing(this.door_side)
+      this.add.existing(this.door_side)
 
       // garage door, drop zone
-      this.door_garage = new MulleButton(this.game, 320, 240, {
+      this.door_garage = new MulleButton(this, 320, 240, {
         imageDefault: ['04.DXR', 41],
         imageHover: ['04.DXR', 41],
         click: (a) => {
           this.game.mulle.activeCutscene = '00b015v0'
-          this.game.state.start('garage')
+          this.game.mulle.goto('garage')
         }
       })
 
-      this.door_garage.hitArea = new Phaser.Rectangle(220, -190, 100, 240)
+      // setInteractive() keeps an existing hit area, so replace it directly (frame space, as before)
+      this.door_garage.input.hitArea = new Phaser.Geom.Rectangle(220, -190, 100, 240)
 
-      this.game.add.existing(this.door_garage)
+      this.add.existing(this.door_garage)
 
-      this.car = new MulleBuildCar(this.game, 368, 268, null, true, true)
-      this.game.add.existing(this.car)
+      this.car = new MulleBuildCar(this, 368, 268, null, true, true)
       this.mulleActor = this.car.mulleSit
     }
 
@@ -269,7 +266,7 @@ class YardState extends MulleScene {
     this.door_garage.cursorDrag = 'MoveRight'
 
     this.game.mulle.actors.mulle = this.mulleActor
-    this.junkParts = this.game.add.group()
+    this.junkParts = this.add.container(0, 0)
     this.junkParts.pileName = 'yard'
     this.drawParts()
     this.deliveries()
@@ -284,7 +281,7 @@ class YardState extends MulleScene {
         b.className = 'button'
 
         b.addEventListener('click', (e) => {
-          this.game.state.start(scene, true, false, this.key)
+          this.game.mulle.goto(scene, this.scene.key)
         })
 
         document.getElementById('cheats').appendChild(b)

@@ -147,7 +147,6 @@ class MulleCarPart extends MulleSprite {
       }
     }
 
-    // this.loadTexture( this.UseView.key, this.UseView.frame );
 
     this.setImage('junkView')
 
@@ -155,7 +154,6 @@ class MulleCarPart extends MulleSprite {
 
     scene.input.setDraggable(this, true)
 
-    // this.input.useHandCursor = true;
 
     this.cursor = 'Grab'
 
@@ -285,26 +283,11 @@ class MulleCarPart extends MulleSprite {
    * @param {string} name junkView/UseView/UseView2
    */
   setImage (name) {
-    /*
-    if (this.frameName == name) return
-
-    if (this.activeMorph != null) {
-
-    } else {
-
-      console.log('set frame', this.default[name])
-
-      this.setFrame(this.default[name])
-
-    }
-    */
-
     var src = this.activeMorph != null ? this.morphs[ this.activeMorph ] : this.default
 
     if (this.texture.key === src[name].key && this.frame.name === src[name].name) return
 
     if (this.texture.key === src[name].key) {
-      // console.log('same key', src[name].name, this.frameName);
 
       this.setFrame(src[name].name)
     } else {

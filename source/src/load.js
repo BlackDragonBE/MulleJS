@@ -14,9 +14,6 @@ class LoadState extends MulleScene {
       this.load.pack(pack, 'assets/' + pack + '-pack.json')
     }
 
-    // this.game.load.onPackComplete.add(handleMulleArchive, this);
-    // this.game.load.onFileComplete.add(this.game.mulle.hijackFile, this);
-    // this.game.load.onLoadComplete.add(this.game.mulle.hijackLoad, this);
 
 
     this.progress = this.add.graphics()
@@ -45,7 +42,6 @@ class LoadState extends MulleScene {
 
     this.game.mulle.ObjectsDB = this.cache.json.get('ObjectsDB')
 
-    // this.loadText = this.game.add.text(32, 32, 'Loading...', { fill: '#ffffff' });
 
     this.game.mulle.addAudio('shared')
 

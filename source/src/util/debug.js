@@ -80,12 +80,12 @@ export function installDebug (game) {
     if (!s.mapObjects) return []
     const c = s.driveCar
     const here = c && c.showPosition()
-    return s.mapObjects.children.filter(o => o.id !== undefined && o.def).map(o => ({
+    return s.mapObjects.list.filter(o => o.id !== undefined && o.def).map(o => ({
       id: o.id,
       type: o.def.type,
       x: o.x,
       y: o.y,
-      dist: here ? Math.round(here.distance(o.position)) : null,
+      dist: here ? Math.round(here.distance(o)) : null,
       inner: o.InnerRadius,
       outer: o.OuterRadius,
       enteredOuter: o.enteredOuter,
@@ -165,7 +165,7 @@ export function installDebug (game) {
     if (map) s.changeMap({ x: map[0], y: map[1] }, true)
     if (pos) c.setCoordinate({ x: pos[0], y: pos[1] })
     if (dir) c.setDirection(dir)
-    c.previousPosition.copyFrom(c.position)
+    c.previousPosition.set(c.x, c.y)
     c.enabled = true
     if (fuel !== undefined) c.fuelCurrent = fuel
     return state()
@@ -305,7 +305,7 @@ export function installDebug (game) {
       const changed = await until(() => sceneKey() !== startScene && sceneKey(), opts.settle || 10000, 100)
       finalResult = changed ? 'scene:' + changed : result + ', no scene'
     }
-    const obj = scene().mapObjects && scene().mapObjects.children.find(o => o.id === Number(id))
+    const obj = scene().mapObjects && scene().mapObjects.list.find(o => o.id === Number(id))
     const internals = obj && {
       voicePending: obj.voicePending,
       effectPlaying: !!(obj.effect && obj.effect.isPlaying),

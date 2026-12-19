@@ -32,10 +32,10 @@ function hundredths (n) {
  * @extends MulleSprite
  */
 class MulleDriveCar extends MulleSprite {
-  constructor (game) {
-    super(game)
+  constructor (scene) {
+    super(scene, 0, 0)
 
-    this.car = game.mulle.user.Car
+    this.car = this.game.mulle.user.Car
     this.altitude = 0
     this.inclination = 0
     this.stopTimer = 0
@@ -44,11 +44,11 @@ class MulleDriveCar extends MulleSprite {
     this.soundOn = true
     this.programControl(false)
     this.setSpeed(0)
-    this.previousPosition = new Phaser.Point()
-    this.trial = new Phaser.Point()
+    this.previousPosition = new Phaser.Math.Vector2()
+    this.trial = new Phaser.Math.Vector2()
     this.history = []
     this.setDirection(1)
-    this.logicLoop = game.time.events.loop(Phaser.Timer.SECOND / 12, this.drive, this)
+    this.logicLoop = scene.time.addEvent({ delay: 1000 / 12, loop: true, callback: this.drive, callbackScope: this })
     this.engineSounds = [
       ['05e073v0', '05e079v0', '05e074v0', '05e075v0', '05e076v0', '05e077v0', '05e078v0'],
       ['05e067v0', '05e073v0', '05e068v0', '05e069v0', '05e070v0', '05e071v0', '05e072v0'],
@@ -83,7 +83,7 @@ class MulleDriveCar extends MulleSprite {
     this.maxAcc = Math.max(this.props.break, this.props.acceleration)
     if (this.props.enginetype > 0) this.lastEngineSounds = this.engineSounds[this.props.enginetype - 1]
     this.criteria = this.computeCriteria()
-    if (this.state) this.state.startRefill()
+    this.scene.startRefill()
   }
 
   computeCriteria () {
@@ -97,7 +97,7 @@ class MulleDriveCar extends MulleSprite {
 
   // Object tests use the show coordinate: the sprite position with altitude applied
   showPosition () {
-    return new Phaser.Point(this.x, this.y - 3 * this.altitude)
+    return new Phaser.Math.Vector2(this.x, this.y - 3 * this.altitude)
   }
 
   // Stop every running voice before a driving voice (medal, fuel messages)
@@ -142,15 +142,15 @@ class MulleDriveCar extends MulleSprite {
     if (this.fuelCurrent || this.electricCurrent || this.props.pedals) return
 
     this.enabled = false
-    this.state.toolbox.inputEnabled = false
+    this.scene.toolbox.disableInteractive()
     this.setSpeed(0)
     this.stopAudio()
     const message = electric || !this.fuelMax ? '05d014v0' : this.game.rnd.pick(['05d001v0', '05d011v0', '05d012v0'])
     const home = () => {
-      if (!this.game || this.game.state.current !== 'world') return
-      this.state.removeSession()
+      if (!this.scene || this.game.mulle.sceneKey() !== 'world') return
+      this.scene.removeSession()
       this.game.mulle.activeCutscene = '00b008v0'
-      this.game.state.start('garage')
+      this.game.mulle.goto('garage')
     }
     if (!this.speak(message, home)) home()
   }
@@ -175,11 +175,11 @@ class MulleDriveCar extends MulleSprite {
     this.engineAudio = this.game.mulle.playAudio(id)
   }
 
-  destroy () {
-    if (!this.game) return
+  destroy (fromScene) {
+    if (!this.scene) return
     this.stopAudio()
-    this.game.time.events.remove(this.logicLoop)
-    super.destroy()
+    this.logicLoop.remove(false)
+    super.destroy(fromScene)
   }
 
   setDirection (dir) {
@@ -194,17 +194,18 @@ class MulleDriveCar extends MulleSprite {
       this.setDirectorMember('05.DXR', frame)
       this.lastFrame = frame
     }
-    this.pivot.y = this.regPoint.y + this.altitude * 3
+    // The sprite is drawn 3 px per altitude step above its ground position
+    this.displayOriginY = (this.frame.regpoint ? this.frame.regpoint.y : 0) + this.altitude * 3
   }
 
   setCoordinate (point) {
-    this.position.copyFrom(point)
-    this.previousPosition.copyFrom(point)
+    this.setPosition(point.x, point.y)
+    this.previousPosition.set(point.x, point.y)
   }
 
   record () {
-    const entry = this.history.length === 10 ? this.history.shift() : { point: new Phaser.Point() }
-    entry.point.copyFrom(this.position)
+    const entry = this.history.length === 10 ? this.history.shift() : { point: new Phaser.Math.Vector2() }
+    entry.point.set(this.x, this.y)
     entry.direction = this.direction
     entry.hit = this.hit
     this.history.push(entry)
@@ -219,7 +220,7 @@ class MulleDriveCar extends MulleSprite {
     const entry = Number.isInteger(before) && this.history[Math.max(0, this.history.length - before - 1)]
     this.remembered = entry
       ? { point: entry.point.clone(), direction: entry.direction, hit: entry.hit }
-      : { point: this.position.clone(), direction: this.direction, hit: this.hit }
+      : { point: new Phaser.Math.Vector2(this.x, this.y), direction: this.direction, hit: this.hit }
   }
 
   restoreData () {
@@ -235,7 +236,7 @@ class MulleDriveCar extends MulleSprite {
     const entry = steps === 'remembered' && this.remembered
       ? this.remembered : this.history[Math.max(0, this.history.length - (Number(steps) || 2))]
     if (!entry) return
-    this.position.copyFrom(entry.point)
+    this.setPosition(entry.point.x, entry.point.y)
     this.setDirection(entry.direction)
   }
 
@@ -295,7 +296,7 @@ class MulleDriveCar extends MulleSprite {
     const wheel = directions[this.direction]
     const vector = directions[wrap(this.direction + side * 4)]
     const scale = (side ? 2 : Math.sign(this.speed)) / Math.max(Math.abs(vector.x), Math.abs(vector.y))
-    const origin = side ? this.trial : this.position
+    const origin = side ? this.trial : this
     const x = topo(origin.x)
     const y = topo(origin.y)
     const wx = this.speed > 0 ? wheel.wx : 0
@@ -330,7 +331,7 @@ class MulleDriveCar extends MulleSprite {
       this.setSpeed(0)
       this.hit = 'stop'
       this.setDirection(this.direction + turn)
-      this.trial.copyFrom(this.position)
+      this.trial.set(this.x, this.y)
     } else {
       this.speed = hundredths(this.speed * 0.75)
       if (Math.abs(this.speed) < this.maxAcc) this.setSpeed(0)
@@ -381,10 +382,10 @@ class MulleDriveCar extends MulleSprite {
     const dx = x < 3 ? -1 : x > 314 ? 1 : 0
     const dy = dx ? 0 : y < 3 ? -1 : y > 196 ? 1 : 0
     if (!dx && !dy) return
-    const map = this.state.mapCoordinate
-    const row = this.state.activeWorld.map[map.y + dy - 1]
+    const map = this.scene.mapCoordinate
+    const row = this.scene.activeWorld.map[map.y + dy - 1]
     if (!row || !row[map.x + dx - 1]) {
-      this.position.copyFrom(this.previousPosition)
+      this.setPosition(this.previousPosition.x, this.previousPosition.y)
       const last = this.history[this.history.length - 1]
       if (last) this.setDirection(last.direction)
       this.setSpeed(0)
@@ -392,19 +393,19 @@ class MulleDriveCar extends MulleSprite {
     }
     if (dx) this.x = dx < 0 ? 631 : 12
     if (dy) this.y = dy < 0 ? 395 : 12
-    this.state.changeMap(new Phaser.Point(dx, dy))
+    this.scene.changeMap({ x: dx, y: dy })
     this.history.length = 0
-    this.previousPosition.copyFrom(this.position)
+    this.previousPosition.set(this.x, this.y)
   }
 
   drive () {
     if (!this.enabled) return
-    if (this.state.tutorial) {
-      this.state.stepTutorial()
+    if (this.scene.tutorial) {
+      this.scene.stepTutorial()
       return
     }
-    this.previousPosition.copyFrom(this.position)
-    if (this.userSteer) this.state.readControls()
+    this.previousPosition.set(this.x, this.y)
+    if (this.userSteer) this.scene.readControls()
     this.calculateSpeed()
     if (this.Steering) {
       this.internalDirection = (this.internalDirection + this.Steering * this.props.steering + 1600) % 1600
@@ -418,13 +419,15 @@ class MulleDriveCar extends MulleSprite {
         this.resolveHit()
         sampled = this.quickCheck(this.trial)
       }
-      if (!this.shouldCheckGround || !sampled || this.checkTerrain()) this.position.copyFrom(this.trial)
+      if (!this.shouldCheckGround || !sampled || this.checkTerrain()) this.setPosition(this.trial.x, this.trial.y)
       this.checkBorders()
-    } else if (this.shouldCheckGround && this.Steering && this.quickCheck(this.position)) this.checkTerrain()
+    } else if (this.shouldCheckGround && this.Steering && this.quickCheck(this)) this.checkTerrain()
     this.consumeFuel()
     if (!this.enabled) return
     if (this.userSteer) this.record()
-    this.state.checkObjects()
+    this.scene.checkObjects()
+    // A visited map object has started a scene, which destroys the car
+    if (!this.scene) return
     this.updateImage()
     this.setEngineSound()
   }
