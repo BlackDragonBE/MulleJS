@@ -8,6 +8,7 @@ import Phaser from 'expose-loader?Phaser!phaser-ce/build/custom/phaser-split.js'
 // import Phaser from 'phaser-ce';
 
 import MulleGame from 'game'
+import { installDebug } from 'util/debug'
 console.debug('Import Game')
 
 console.debug('Create game')
@@ -110,5 +111,6 @@ window.addEventListener('pagehide', event => {
 })
 
 window.game = game
+installDebug(game)
 
 // module.exports = game;
