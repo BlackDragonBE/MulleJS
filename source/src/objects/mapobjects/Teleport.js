@@ -4,7 +4,7 @@ export default {
   onStep (car) {
     if (!this.enteredInner) return
     const border = this.opt.WhichBorder
-    const { x, y } = car.position
+    const { x, y } = car.showPosition()
     if ((border === 1 && x > 611) || (border === 2 && y > 375) ||
         (border === 3 && x < 29) || (border === 4 && y < 29)) {
       const target = Phaser.Point.parse(this.opt.ToLoc)

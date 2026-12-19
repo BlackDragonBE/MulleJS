@@ -27,6 +27,8 @@ body {
 #settings .button:hover {
   background: #4F517C;
 }
+#settings .volume { color: #fff; margin: 0 8px; font: 13px sans-serif; }
+#settings input[type=range] { vertical-align: middle; }
 
 #debug {
   margin-top: 4px;

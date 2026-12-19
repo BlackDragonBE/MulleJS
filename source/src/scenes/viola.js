@@ -20,7 +20,7 @@ class ViolaState extends DestinationState {
     this.game.mulle.user.addCompletedMission(7)
     this.play('89e001v0')
     this.member('89.DXR', 1, 320, 240)
-    const car = new MulleBuildCar(this.game, 445, 368, null, true, true)
+    const car = new MulleBuildCar(this.game, 446, 368, null, true, !gift)
     this.game.add.existing(car)
     if (!gift) {
       this.allowSkip()
@@ -36,7 +36,7 @@ class ViolaState extends DestinationState {
     const window = this.member('89.DXR', 18, 245, 154)
     window.addAnimation('blink', [18, 19, 20].map(id => ['89.DXR', id]), 4, true).play()
     this.play('89d001v0', () => {
-      this.play('89d003v0', () => new blinkThing(this.game, tank, this.exit, this))
+      this.play('89d003v0', () => new blinkThing(this.game, tank, () => this.wait(9, this.exit), this))
     })
   }
 }

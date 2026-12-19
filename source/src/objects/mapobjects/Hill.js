@@ -7,7 +7,7 @@ export default {
 
   onEnterInner (car) {
     const big = this.opt.HillType === '#BigHill'
-    if (!this.game.mulle.user.Car.criteria[big ? 'BigHill' : 'SmallHill']) {
+    if (!car.criteria[big ? 'BigHill' : 'SmallHill']) {
       this.playEffect(big ? 0 : 1)
       car.restoreData()
       car.setSpeed(0)

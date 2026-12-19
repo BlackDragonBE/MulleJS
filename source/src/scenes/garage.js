@@ -15,8 +15,7 @@ import MulleCarPart from '../objects/carpart'
 import MulleToolbox from '../objects/toolbox'
 import SubtitleLoader from '../objects/SubtitleLoader'
 import { startPhone } from '../util/missions'
-import { addJunkPart, correctPosition } from '../struct/junkpiles'
-
+import { addJunkPart, correctPosition, sortedIds } from '../struct/junkpiles'
 
 /**
  * GarageState
@@ -37,6 +36,8 @@ class GarageState extends MulleState {
 
   init (action) {
     this.breakUp = action === 'trash'
+    // trash from the yard or the junk yard: no AfterTrash line, a normal entry
+    this.trashQuiet = action === 'trashQuiet'
   }
 
   speak (ids) {
@@ -44,6 +45,7 @@ class GarageState extends MulleState {
   }
 
   hint () {
+    if (this.mulleActor.talkAudio) return
     const car = this.game.mulle.user.Car
     const hints = this.car.areTheseFree(['#a1']) || this.car.areTheseFree(['#a13']) ? [11, 12] : [5, 6, 7]
     const equipment = ['FuelConsumption', 'ElectricVolume', 'FuelVolume', 'acceleration', 'Steering', 'break', 'Horn', 'ExhaustPipe', 'Lamps']
@@ -53,13 +55,13 @@ class GarageState extends MulleState {
     this.speak(hints)
   }
 
-  trash () {
+  trash (quiet = false) {
     const starter = this.car.trash()
     for (const id of starter) {
       const part = this.junkParts.children.find(p => Number(p.part_id) === id)
       if (part) part.destroy()
     }
-    this.speak([31 - starter.length])
+    if (!quiet) this.speak([31 - starter.length])
   }
 
   figge () {
@@ -72,16 +74,15 @@ class GarageState extends MulleState {
     user.save()
 
     const game = this.game
-    const blocker = game.add.sprite(0, 0)
-    blocker.hitArea = new Phaser.Rectangle(0, 0, 640, 480)
-    blocker.inputEnabled = true
-    blocker.input.priorityID = 100
+    let blocker = null
     const figge = new MulleActor(game, 320, 240, 'figgeDoor')
     game.mulle.actors.figge = figge
     game.add.existing(figge)
     figge.visible = false
     const mulle = this.mulleActor
     let sound
+    let leaving = false
+    let skipped = false
     const finish = () => {
       game.mulle.actors.figge = null
       if (sound && sound.isPlaying) sound.stop()
@@ -89,23 +90,45 @@ class GarageState extends MulleState {
       mulle.talkAnimation = 'talkPlayer'
       mulle.silenceAnimation = 'lookPlayer'
       figge.destroy()
-      blocker.destroy()
+      if (blocker) blocker.destroy()
       this.door_junk.displaySprite.setDirectorMember('03.DXR', 34)
     }
-    blocker.events.onInputDown.addOnce(finish)
     const play = (id, next) => {
       sound = game.mulle.playAudio(id, () => {
-        if (game.mulle.actors.figge === figge) next()
+        if (game.mulle.actors.figge === figge && !skipped) next()
       })
     }
+    let entered = false
     const leave = () => {
-      figge.animations.play('exit').onComplete.addOnce(() => {
+      if (leaving) return
+      leaving = true
+      const closeDoor = () => {
         figge.visible = false
         this.door_junk.displaySprite.setDirectorMember('03.DXR', 34)
-        play('02e015v0', () => play('03e010v0', finish))
+        // the door sounds play together
+        game.mulle.playAudio('02e015v0')
+        skipped = false
+        play('03e010v0', finish)
+      }
+      if (!entered) return closeDoor()
+      figge.animations.play('exit').onComplete.addOnce(closeDoor)
+    }
+    // the interrupt sprite becomes clickable once the door is open (leaveStuff)
+    const armSkip = () => {
+      blocker = game.add.sprite(0, 0)
+      blocker.hitArea = new Phaser.Rectangle(0, 0, 640, 480)
+      blocker.inputEnabled = true
+      blocker.input.priorityID = 100
+      blocker.events.onInputDown.addOnce(() => {
+        skipped = true
+        if (sound && sound.isPlaying) sound.stop()
+        mulle.resetTalk()
+        figge.resetTalk()
+        leave()
       })
     }
     const enter = () => {
+      entered = true
       figge.visible = true
       figge.animations.play('enter').onComplete.addOnce(() => {
         figge.talk('03d044v0', () => {
@@ -117,24 +140,9 @@ class GarageState extends MulleState {
     }
     play('03e009v0', () => play('03d043v0', () => {
       this.door_junk.displaySprite.setDirectorMember('03.DXR', 35)
+      armSkip()
       play('02e016v0', enter)
     }))
-  }
-
-  buffaLieDown () {
-    this.buffaMode = 'busy'
-    this.buffa.animations.play('sleep_intro').onComplete.addOnce(() => {
-      this.buffaMode = 'sleep'
-      this.buffa.animations.play('sleep_loop', null, true)
-    })
-  }
-
-  buffaGetUp () {
-    this.buffaMode = 'busy'
-    this.buffa.animations.play('sleep_outro').onComplete.addOnce(() => {
-      this.buffaMode = 'wait'
-      this.buffa.animations.play('idle')
-    })
   }
 
   makePart (partId, x, y) {
@@ -154,8 +162,12 @@ class GarageState extends MulleState {
     }])
     cPart.dropHandler = d => {
       const floor = correctPosition(this.game, partId, d)
-      d.x = floor.pos.x
-      if (!floor.falling) d.y = floor.pos.y
+      if (floor.falling) {
+        d.x = floor.pos.x
+        d.fall(floor.pos.y, { maxVel: 60, clamp: true })
+      } else {
+        d.position.set(floor.pos.x, floor.pos.y)
+      }
     }
 
     this.junkParts.addChild(cPart)
@@ -181,9 +193,6 @@ class GarageState extends MulleState {
     this.door_garage = null
     this.door_side = null
 
-    this.game.physics.startSystem(Phaser.Physics.ARCADE)
-    this.game.physics.arcade.gravity.y = 800
-
     this.game.mulle.addAudio('garage')
     this.subtitles.load()
     this.subtitles.load('carparts')
@@ -191,9 +200,14 @@ class GarageState extends MulleState {
 
     const background = new MulleSprite(this.game, 320, 240)
     // background.setFrameId('03b001v0');
-    background.setDirectorMember('03.DXR', 33)
+    background.setDirectorMember('03.DXR', 101)
 
     this.game.add.existing(background)
+
+    // the telephone is a sprite of its own, it shakes during a call
+    this.phone = new MulleSprite(this.game, 319, 240)
+    this.phone.setDirectorMember('03.DXR', 102)
+    this.game.add.existing(this.phone)
 
     this.door_junk = new MulleButton(this.game, 320, 240, {
       imageDefault: ['03.DXR', 34],
@@ -237,8 +251,14 @@ class GarageState extends MulleState {
 
         this.game.mulle.activeCutscene = 67
         this.game.mulle.user.toYardThroughDoor = false
-        this.game.state.start('yard')
 
+        const blocker = this.game.add.sprite(0, 0)
+        blocker.hitArea = new Phaser.Rectangle(0, 0, 640, 480)
+        blocker.inputEnabled = true
+        blocker.input.priorityID = 100
+
+        const go = () => this.game.state.start('yard')
+        if (this.mulleActor.talk(this.game.rnd.pick(['03d009v0', '03d010v0']), go) === false) go()
       }
     })
 
@@ -270,18 +290,27 @@ class GarageState extends MulleState {
 
     this.game.add.existing(this.door_side)
 
+    // SaveCarBH / FetchCarBH: the highlight is a full-screen sprite
+    const hotspot = (button, member) => {
+      const highlight = new MulleSprite(this.game, 320, 240)
+      highlight.setDirectorMember('03.DXR', member)
+      highlight.visible = false
+      this.game.add.existing(highlight)
+      button.events.onInputOver.add(() => { highlight.visible = true })
+      button.events.onInputOut.add(() => { highlight.visible = false })
+    }
+
     this.car_camera = MulleButton.fromRectangle(this.game, 589, 62, 41, 117, {
-      imageHover: ['03.DXR', 104],
       soundHover: '02e011v0',
       click: () => {
         this.game.mulle.activeCutscene = 86
         this.game.state.start('album', true, false, 'save')
       }
     })
-     this.game.add.existing(this.car_camera)
+    this.game.add.existing(this.car_camera)
+    hotspot(this.car_camera, 104)
 
     this.album = MulleButton.fromRectangle(this.game, 383, 41, 50, 28, {
-      imageHover: ['03.DXR', 103],
       soundHover: '02e011v0',
       click: () => {
         this.game.mulle.activeCutscene = 83
@@ -289,6 +318,14 @@ class GarageState extends MulleState {
       }
     })
     this.game.add.existing(this.album)
+    hotspot(this.album, 103)
+
+    // Mulle and Buffa are drawn under the car
+    this.mulleActor = new MulleActor(this.game, 118, 188, 'mulleDefault')
+    this.game.add.existing(this.mulleActor)
+    this.game.mulle.actors.mulle = this.mulleActor
+
+    installBuffa(this, 763, 170)
 
     this.car = new MulleBuildCar(this.game, 368, 240, null, false)
     this.game.add.existing(this.car)
@@ -299,32 +336,12 @@ class GarageState extends MulleState {
       part.justDetached = true
       part.noSnapUntilLeave = true
 
-      part.position.add(part.regPoint.x, part.regPoint.y)
+      const pointer = this.game.input.activePointer
+      part.position.set(pointer.x, pointer.y)
 
-      part.input.startDrag(this.game.input.activePointer)
+      part.input.startDrag(pointer)
 
       this.game.mulle.playAudio(part.sound_attach)
-    })
-
-    this.mulleActor = new MulleActor(this.game, 118, 188, 'mulleDefault')
-    this.game.add.existing(this.mulleActor)
-    this.game.mulle.actors.mulle = this.mulleActor
-
-    this.buffa = new MulleActor(this.game, 763, 170, 'buffa')
-    this.buffa.animations.play('idle')
-    this.game.add.existing(this.buffa)
-    this.buffaMode = 'wait'
-    this.buffa.inputEnabled = true
-    this.buffa.events.onInputUp.add(() => {
-      if (this.buffaMode === 'wait') this.buffaLieDown()
-      else if (this.buffaMode === 'sleep') this.buffaGetUp()
-    })
-    // BuffaShopBH: while waiting, 1 in 100 frames (12 per second) he lies down; asleep, 1 in 30 steps he gets up
-    this.game.time.events.loop(1000 / 12, () => {
-      if (this.buffaMode === 'wait' && this.game.rnd.integerInRange(1, 100) === 1) this.buffaLieDown()
-    })
-    this.game.time.events.loop(1000, () => {
-      if (this.buffaMode === 'sleep' && this.game.rnd.integerInRange(1, 30) === 1) this.buffaGetUp()
     })
 
     // this.mulleActor.talk('20d001v0');
@@ -335,7 +352,7 @@ class GarageState extends MulleState {
     this.junkParts.pileName = 'shopFloor'
     this.car.junkParts = this.junkParts
 
-    for (const partId in this.game.mulle.user.Junk.shopFloor) {
+    for (const partId of sortedIds(this.game.mulle.user.Junk.shopFloor)) {
       const pos = this.game.mulle.user.Junk.shopFloor[partId]
 
       this.makePart(partId, pos.x, pos.y)
@@ -346,16 +363,19 @@ class GarageState extends MulleState {
     this.mulleActor.inputEnabled = true
     this.mulleActor.events.onInputUp.add(this.hint, this)
     user.calculateParts()
+    if (this.trashQuiet) this.trash(true)
     if (this.breakUp) {
       this.trash()
     } else if (user.hasVisited(92) && user.availableParts.JunkMan.length &&
                user.NrOfBuiltCars % 3 === 0 && user.figgeIsComing) {
       this.figge()
-    } else if (!startPhone(this.game)) {
-      if (!user.visitedGarage && user.Car.Parts.join(',') === '1,82,133,152') this.speak([28])
-      else if (this.game.rnd.integerInRange(1, 6) === 1) this.speak([52, 53, 54, 55, 56])
+    } else if (!(user.NrOfBuiltCars % 3 === 0 && user.figgeIsComing) && startPhone(this)) {
+      // phone call
+    } else {
+      if (this.game.mulle.justStarted && user.Car.Parts.join(',') === '1,82,133,152') {
+        if (this.mulleActor.talk('03d028v0') !== false) this.game.mulle.justStarted = false
+      } else if (this.game.rnd.integerInRange(1, 6) === 1) this.speak([52, 53, 54, 55, 56])
     }
-    user.visitedGarage = true
     this.idleTalk = this.game.time.events.loop(1000, () => {
       if (this.game.world.children.some(child => child.input && child.input.priorityID === 100) ||
           this.game.input.activePointer.isDown || this.toolbox.isShowing || this.mulleActor.talkAudio ||
@@ -415,8 +435,9 @@ class GarageState extends MulleState {
     if (this.idleTalk) this.game.time.events.remove(this.idleTalk)
     this.game.mulle.user.Junk.shopFloor = {}
 
-    this.junkParts.forEach((p) => {
-      this.game.mulle.user.Junk.shopFloor[p.part_id] = { x: p.x, y: p.y }
+    // the drawing order is the order of the parts in the group
+    this.junkParts.children.forEach((p, i) => {
+      this.game.mulle.user.Junk.shopFloor[p.part_id] = { x: p.x, y: p.y, t: i + 1 }
     })
 
     this.game.mulle.user.save()
@@ -431,6 +452,53 @@ class GarageState extends MulleState {
   }
 }
 
+/**
+ * Buffa of the garage, the junk yard and the yard (BuffaShopBH): he lies down at random
+ * and gets up again; a click wakes him or sends him to sleep. Walking is not ported.
+ * @param {MulleState} scene
+ * @param {number} x
+ * @param {number} y
+ * @return {MulleActor}
+ */
+export function installBuffa (scene, x, y) {
+  const game = scene.game
+  const buffa = new MulleActor(game, x, y, 'buffa')
+  buffa.animations.play('idle')
+  game.add.existing(buffa)
+  scene.buffa = buffa
+  scene.buffaMode = 'wait'
+
+  const lieDown = () => {
+    scene.buffaMode = 'busy'
+    buffa.animations.play('sleep_intro').onComplete.addOnce(() => {
+      scene.buffaMode = 'sleep'
+      buffa.animations.play('sleep_loop', null, true)
+    })
+  }
+  const getUp = () => {
+    scene.buffaMode = 'busy'
+    buffa.animations.play('sleep_outro').onComplete.addOnce(() => {
+      scene.buffaMode = 'wait'
+      buffa.animations.play('idle')
+    })
+  }
+
+  buffa.inputEnabled = true
+  buffa.events.onInputUp.add(() => {
+    if (scene.buffaMode === 'wait') lieDown()
+    else if (scene.buffaMode === 'sleep') getUp()
+  })
+  // while waiting, 1 in 100 frames (12 per second) he lies down; asleep, 1 in 30 steps he gets up
+  game.time.events.loop(1000 / 12, () => {
+    if (scene.buffaMode === 'wait' && game.rnd.integerInRange(1, 100) === 1) lieDown()
+  })
+  game.time.events.loop(1000, () => {
+    if (scene.buffaMode === 'sleep' && game.rnd.integerInRange(1, 30) === 1) getUp()
+  })
+
+  return buffa
+}
+
 export function installToolbox (scene) {
   const game = scene.game
   const toolbox = new MulleToolbox(game, 657, 432)
@@ -442,12 +510,20 @@ export function installToolbox (scene) {
     const block = menu.create(0, 0)
     block.inputEnabled = true
     block.hitArea = new Phaser.Rectangle(0, 0, 640, 480)
-    const popup = new MulleSprite(game, 320, 200)
+    const popup = new MulleSprite(game, 320, 240)
     popup.setDirectorMember('00.CXT', 84)
     menu.add(popup)
     let audio
-    toolbox.hideToolbox = () => {
+    let timer
+    const stopVoice = () => {
+      if (timer) game.time.events.remove(timer)
+      timer = null
       if (audio) audio.stop()
+      audio = null
+    }
+    toolbox.hideToolbox = () => {
+      stopVoice()
+      game.mulle.cursor.current = null
       menu.destroy()
       return true
     }
@@ -455,25 +531,34 @@ export function installToolbox (scene) {
       const item = menu.create(x, y)
       item.inputEnabled = true
       item.hitArea = new Phaser.Rectangle(0, 0, w, h)
+      // FDialogBH: the voice starts after 10 frames of hovering
       item.events.onInputOver.add(() => {
-        if (audio) audio.stop()
-        audio = game.mulle.playAudio('09d00' + n + 'v0')
+        game.mulle.cursor.current = 'Click'
+        stopVoice()
+        timer = game.time.events.add(10 * 1000 / 12, () => {
+          timer = null
+          audio = game.mulle.playAudio('09d00' + n + 'v0')
+        })
+      })
+      item.events.onInputOut.add(() => {
+        game.mulle.cursor.current = null
+        stopVoice()
       })
       item.events.onInputUp.add(() => {
         toolbox.toggleToolbox(toolbox)
         if (action) action()
       })
     }
-    button(1, 165, 85, 80, 135, () => {
+    button(1, 161, 129, 86, 134, () => {
       if (scene.key === 'garage') scene.trash()
-      else game.state.start('garage', true, false, 'trash')
+      else game.state.start('garage', true, false, 'trashQuiet')
     })
-    button(2, 265, 87, 80, 137, () => {
+    button(2, 279, 136, 61, 127, () => {
       game.mulle.activeCutscene = 81
       game.state.start('diploma', true, false, scene.key)
     })
-    button(3, 365, 85, 80, 141, () => game.state.start('farewell'))
-    button(4, 460, 170, 68, 155)
+    button(3, 371, 135, 72, 128, () => game.state.start('farewell'))
+    button(4, 465, 204, 56, 106)
     return true
   }
 }

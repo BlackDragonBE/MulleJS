@@ -6,7 +6,11 @@ export default {
     this.ticket = this.game.mulle.user.hasStuff(this.def.CheckFor.UserStuff[0])
     this.startDock = this.position.clone()
     this.endDock = Phaser.Point.parse(this.opt.EndLoc)
-    this.duration = Math.round(this.startDock.distance(this.endDock) / 5)
+    // 5 px per step; the step counter overshoots one step past EndLoc before docking
+    const length = this.startDock.distance(this.endDock)
+    this.stepX = (this.endDock.x - this.startDock.x) * 5 / length
+    this.stepY = (this.endDock.y - this.startDock.y) * 5 / length
+    this.duration = Math.round(length / 5) + 1
     this.progress = this.game.rnd.integerInRange(2, this.duration - 1)
     this.travel = this.game.rnd.pick([-1, 1])
     this.wait = 0
@@ -15,9 +19,8 @@ export default {
   },
 
   moveFerry () {
-    const t = this.progress / this.duration
-    this.x = this.startDock.x + (this.endDock.x - this.startDock.x) * t
-    this.y = this.startDock.y + (this.endDock.y - this.startDock.y) * t
+    this.x = this.startDock.x + this.stepX * this.progress
+    this.y = this.startDock.y + this.stepY * this.progress
     this.inner.x = this.outer.x = this.x
     this.inner.y = this.outer.y = this.y
   },
@@ -35,7 +38,7 @@ export default {
       return
     }
     this.wait--
-    if (!this.onBoard && !this.departed && car.position.distance(this.position) < this.InnerRadius) {
+    if (!this.onBoard && !this.departed && car.showPosition().distance(this.position) < this.InnerRadius) {
       if (!this.ticket) {
         this.playEffect(0)
         return
@@ -47,7 +50,8 @@ export default {
     const t = ++this.transfer / 10
     this.carPoint.set(this.origin.x + this.dx * t, this.origin.y + this.dy * t)
     car.setCoordinate(this.carPoint)
-    if (this.transfer < 10) return
+    // Boarding runs 11 ticks (11/10 of the distance to the ferry); leaving runs 10
+    if (this.transfer < (this.leaving ? 10 : 11)) return
     this.transfer = null
     if (this.leaving) {
       this.stopFerrySound()
@@ -68,8 +72,8 @@ export default {
     this.transfer = 0
     if (leaving) {
       // Ten half-speed steps continue onto land, away from the destination dock.
-      this.dx = (this.startDock.x - this.endDock.x) * this.travel * 5 / this.duration
-      this.dy = (this.startDock.y - this.endDock.y) * this.travel * 5 / this.duration
+      this.dx = -this.stepX * this.travel * 10 / 2
+      this.dy = -this.stepY * this.travel * 10 / 2
     } else {
       car.setSpeed(0)
       car.programControl(true, true)

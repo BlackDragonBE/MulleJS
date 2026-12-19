@@ -40,7 +40,6 @@ class WorldState extends MulleState {
       worldName: this.activeWorld.WorldId,
       rDests: this.activeWorld.rDests,
       keySteer: this.driveCar.keySteer,
-      soundOn: this.driveCar.soundOn,
       carElectric: this.driveCar.electricCurrent,
       carPosition: this.driveCar.position.clone(),
       carDirection: this.driveCar.direction,
@@ -57,7 +56,6 @@ class WorldState extends MulleState {
     car.setCoordinate(session.carPosition)
     car.setDirection(session.carDirection)
     car.keySteer = session.keySteer
-    car.soundOn = session.soundOn
     if (session.carMaxFuel === car.fuelMax) {
       car.fuelCurrent = session.carFuel
       car.electricCurrent = session.carElectric
@@ -116,7 +114,7 @@ class WorldState extends MulleState {
       const def = this.game.mulle.ObjectsDB[id]
       if (def.type === '#Correct') {
         const radius = options && typeof options.InnerRadius === 'number' ? options.InnerRadius : 80
-        if (car.position.distance(point) < radius) correction = point
+        if (car.showPosition().distance(point) < radius) correction = point
         continue
       }
       if (def.type === '#rdest' && !this.mapCoordinate.equals(this.activeWorld.rDests[id])) continue
@@ -129,7 +127,12 @@ class WorldState extends MulleState {
       if (def.SpriteInfo.Over || car.parent !== group) group.add(object)
       else group.addAt(object, group.getChildIndex(car))
     }
-    if (correction) car.setCoordinate(correction)
+    if (correction) {
+      car.setCoordinate(correction)
+      if (car.quickCheck(car.position)) car.checkTerrain()
+      car.y += 3 * car.altitude
+      car.previousPosition.copyFrom(car.position)
+    }
     this.game.mulle.net.send({ map: this.mapId })
   }
 
@@ -193,7 +196,8 @@ class WorldState extends MulleState {
       // this.game.add.existing( this.driveCar );
       this.mapObjects.add(this.driveCar)
 
-      this.changeMap(this.mapCoordinate, true)
+      // The show-off plays over an empty stage; the first map is built when it ends
+      if (this.game.mulle.user.NrOfBuiltCars >= 4) this.changeMap(this.mapCoordinate, true)
     }
 
     this.spriteDashboard = new MulleSprite(this.game, 320, 440)
@@ -229,6 +233,8 @@ class WorldState extends MulleState {
     })
     this.keys.s.onUp.add(this.toggleSound, this)
     this.waitRelease = false
+    this.lastAccelInput = 0
+    this.quitting = false
     this.tutorial = null
     if (!resuming && this.game.mulle.user.NrOfBuiltCars < 4) this.startTutorial()
 
@@ -242,7 +248,6 @@ class WorldState extends MulleState {
       this.popupMenu = new MulleSprite(this.game, 320, 200)
       this.popupMenu.loadDirectorTexture('19b001v0')
       this.game.add.existing(this.popupMenu)
-
       var rectList = {
         Steering: [116, 114, 197, 244],
         Home: [216, 116, 281, 249],
@@ -260,6 +265,7 @@ class WorldState extends MulleState {
       }
 
       var currentAudio
+      var hoverTimer = null
 
       const steeringIndicator = this.game.add.graphics(156, 142)
       steeringIndicator.lineStyle(3, 0x392c1b)
@@ -279,16 +285,19 @@ class WorldState extends MulleState {
         },
         Home: () => {
           this.removeSession()
+          this.game.mulle.activeCutscene = '00b008v0'
           this.game.state.start('garage')
         },
         Cancel: () => {
           this.toolbox.toggleToolbox()
         },
         quit: () => {
+          this.quitting = true
           this.game.state.start('farewell')
         },
         Diploma: () => {
           this.saveSession()
+          this.game.mulle.activeCutscene = '00b022v0'
           this.game.state.start('diploma', true, false, this.key)
         }
       }
@@ -302,15 +311,31 @@ class WorldState extends MulleState {
         b.width = r[2] - r[0]
         b.height = r[3] - r[1]
 
-        b.onInputOver.add(() => {
+        const leave = () => {
+          if (hoverTimer) this.game.time.events.remove(hoverTimer)
+          hoverTimer = null
           if (currentAudio) currentAudio.stop()
-          currentAudio = this.game.mulle.playAudio(soundList[n])
+          currentAudio = null
+          this.game.mulle.cursor.current = null
+        }
+
+        // The voice starts 10 frames after entering the rect
+        b.onInputOver.add(() => {
+          leave()
+          this.game.mulle.cursor.current = 'Click'
+          hoverTimer = this.game.time.events.add(10 * 1000 / 12, () => {
+            hoverTimer = null
+            currentAudio = this.game.mulle.playAudio(soundList[n])
+          })
         })
 
+        b.onInputOut.add(leave)
+
         b.onInputDown.add(() => {
-          if (currentAudio) currentAudio.stop()
+          leave()
           funcList[n]()
         })
+        b.events.onDestroy.add(leave)
 
         this.popupMenuButtons.addChild(b)
       }
@@ -324,6 +349,7 @@ class WorldState extends MulleState {
     this.toolbox.hideToolbox = () => {
       this.steeringIndicator.destroy()
       this.waitRelease = true
+      this.game.mulle.cursor.current = null
 
       this.popupMenu.destroy()
 
@@ -560,7 +586,18 @@ class WorldState extends MulleState {
     const demo = new MulleSprite(this.game, 290, 280)
     group.add(demo)
     demo.setDirectorMember('05.DXR', 113)
-    this.tutorial = { group, keys, demo, frame: 0, speed: 0, heading: 400 }
+    this.tutorial = {
+      group,
+      keys,
+      demo,
+      frame: 0,
+      speed: 0,
+      heading: 400,
+      queue: Array.from({ length: 9 }, () => ({ forward: false, reverse: false, left: false, right: false }))
+    }
+    this.mapSprite.visible = false
+    this.mapObjects.visible = false
+    this.driveCar.visible = false
     this.game.input.onDown.addOnce(this.endTutorial, this)
     this.dismissTutorial = () => this.endTutorial()
     window.addEventListener('keydown', this.dismissTutorial)
@@ -573,13 +610,20 @@ class WorldState extends MulleState {
     const reverse = (f >= 14 && f < 20) || (f >= 31 && f < 47)
     const right = f >= 75 && f < 81
     const left = f >= 94 && f < 100
-    const active = left ? 0 : right ? 1 : forward ? 2 : reverse ? 3 : -1
+    const action = left ? 0 : right ? 1 : forward ? 2 : reverse ? 3 : -1
+    if (action !== t.action) {
+      if (action >= 0) this.game.mulle.playAudio('P38ef005')
+      t.action = action
+    }
+    // Key highlight and demo physics trail the sound by nine frames
+    t.queue.push({ forward, reverse, left, right })
+    const head = t.queue.shift()
+    const active = head.left ? 0 : head.right ? 1 : head.forward ? 2 : head.reverse ? 3 : -1
     if (active !== t.active) {
       t.keys.forEach((key, index) => key.setDirectorMember('05.DXR', key.baseMember + Number(active === index)))
-      if (active >= 0) this.game.mulle.playAudio('P38ef005')
       t.active = active
     }
-    const acc = Number(forward) - Number(reverse)
+    const acc = Number(head.forward) - Number(head.reverse)
     if (t.stop) t.stop--
     if (acc && !t.stop) {
       const braking = t.speed * acc < 0
@@ -590,13 +634,22 @@ class WorldState extends MulleState {
     }
     if (f === 64) t.speed = 0
     t.demo.x += t.speed
-    if (left || right) {
-      t.heading += right ? 70 : -70
+    if (head.left || head.right) {
+      t.heading += head.right ? 70 : -70
       t.demo.setDirectorMember('05.DXR', 109 + Math.floor(t.heading / 100))
     }
-    if (f === 111) {
-      t.frame = 0
-      t.demo.x = 290
+    if (f === 111) t.frame = 0
+
+    const car = this.driveCar
+    if (car.soundOn) {
+      const sounds = car.engineSounds[(car.props.enginetype || 3) - 1]
+      const percent = 100 * Math.trunc(Math.abs(t.speed)) / 6
+      const id = sounds[percent >= 70 ? 6 : percent >= 40 ? 5 : percent >= 20 ? 4 : percent >= 10 ? 3 : 2]
+      if (car.lastSound !== id) {
+        car.stopAudio()
+        car.lastSound = id
+        car.engineAudio = this.game.mulle.playAudio(id)
+      }
     }
   }
 
@@ -606,6 +659,13 @@ class WorldState extends MulleState {
     this.tutorial.group.destroy(true)
     this.tutorial = null
     this.waitRelease = true
+    const car = this.driveCar
+    car.stopAudio()
+    car.lastSound = null
+    this.mapSprite.visible = true
+    this.mapObjects.visible = true
+    car.visible = true
+    if (!this.topSprite) this.changeMap(this.mapCoordinate, true)
   }
 
   startRefill () {
@@ -633,11 +693,13 @@ class WorldState extends MulleState {
     const right = k.right.isDown || k.d.isDown
     if (forward || reverse || left || right) car.keySteer = true
     else if (mouse) car.keySteer = false
+    const input = car.keySteer ? Number(forward) - Number(reverse) : mouse ? (rightButton ? -1 : 1) : 0
+    // Throttle is edge-triggered: a held input does not re-accelerate after a stop
+    if (input !== this.lastAccelInput) car.changeSpeed(input)
+    this.lastAccelInput = input
     if (car.keySteer) {
       car.Steering = Number(right) - Number(left)
-      car.changeSpeed(Number(forward) - Number(reverse))
     } else {
-      car.changeSpeed(mouse ? (rightButton ? -1 : 1) : 0)
       const angle = Math.atan2(p.x - car.x, car.y - car.altitude * 3 - p.y)
       car.cursorDirection = (Math.round(angle * 8 / Math.PI) + 16) % 16 || 16
       const diff = car.cursorDirection - car.direction
@@ -647,16 +709,25 @@ class WorldState extends MulleState {
     }
   }
 
+  freeze () {
+    const car = this.driveCar
+    car.enabled = false
+    car.setSpeed(0)
+    car.stopAudio()
+    this.toolbox.inputEnabled = false
+  }
+
   update () {
     const car = this.driveCar
     const volume = car.props.fuelvolume + car.electricMax
-    const percent = volume ? Math.floor(100 * (car.fuelCurrent + car.electricCurrent) / volume) : 0
-    let frame = Math.min(12, Math.floor(percent * 13 / 100))
+    let percent = volume ? Math.floor(100 * (car.fuelCurrent + car.electricCurrent) / volume) : 0
+    if (percent === 100) percent = 99
+    let frame = Math.min(15, Math.floor(percent * 13 / 100))
     if (this.refillTime !== null) {
       const elapsed = (this.game.time.now - this.refillTime) * 12 / 1000
       const filling = this.refillFrom + Math.floor(Math.max(0, elapsed - 20) / 2)
-      if (filling > (car.fuelMax > car.props.fuelvolume ? 15 : 12)) this.refillTime = null
-      else frame = filling
+      if (filling > (car.fuelMax > car.props.fuelvolume ? 16 : 13)) this.refillTime = null
+      else frame = Math.min(15, filling)
     }
     if (frame !== this.lastFuelAmount) {
       this.spriteFuelNeedle.setDirectorMember('05.DXR', 27 + frame)
@@ -698,9 +769,10 @@ class WorldState extends MulleState {
     this.game.canvas.oncontextmenu = this.previousContextMenu
     this.game.canvas.style.cursor = ''
     const car = this.driveCar
-    if (car) car.destroy()
-    const sounds = car.engineSounds[car.props.enginetype - 1]
-    if (sounds && car.soundOn) this.game.mulle.playAudio(sounds[1])
+    if (car) {
+      if (!this.quitting && car.lastEngineSounds) this.game.mulle.playAudio(car.lastEngineSounds[1])
+      car.destroy()
+    }
     if (this.topBitmap) this.topBitmap.destroy()
 
     if (this.cutscene) {

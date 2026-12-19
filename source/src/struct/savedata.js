@@ -70,7 +70,6 @@ class MulleSave {
     this.givenMissions = []
     this.figgeIsComing = false
     this.figgeBeenHere = false
-    this.visitedGarage = false
     this.missionIsComing = false
     this.savedCars = MulleSave.emptyAlbum()
 
@@ -268,7 +267,6 @@ class MulleSave {
     this.givenMissions = Array.isArray(data.givenMissions) ? data.givenMissions : []
     this.figgeIsComing = !!data.figgeIsComing
     this.figgeBeenHere = !!data.figgeBeenHere
-    this.visitedGarage = !!data.visitedGarage
     this.missionIsComing = !!data.missionIsComing
     for (const id of this.CompletedMissions) {
       if (!this.givenMissions.includes(id)) this.givenMissions.push(id)
@@ -292,7 +290,6 @@ class MulleSave {
       toYardThroughDoor: this.toYardThroughDoor,
       figgeIsComing: this.figgeIsComing,
       figgeBeenHere: this.figgeBeenHere,
-      visitedGarage: this.visitedGarage,
       missionIsComing: this.missionIsComing,
       savedCars: this.savedCars
     }

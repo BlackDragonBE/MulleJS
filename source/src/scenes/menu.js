@@ -94,7 +94,6 @@ class MenuState extends MulleState {
     this.game.add.existing(this.mouth)
     for (const sprite of [body, this.head]) {
       sprite.inputEnabled = true
-      sprite.input.useHandCursor = true
       sprite.events.onInputUp.add(this.login, this)
     }
 
@@ -174,7 +173,6 @@ class MenuState extends MulleState {
       const label = this.game.add.text(350, 60 + i * 31, name, { font: '24px serif' }, this.list)
       if (label.width > 182) label.width = 182
       label.inputEnabled = true
-      label.input.useHandCursor = true
       label.events.onInputDown.add((sprite, pointer) => {
         if (this.phase !== 'choose') return
         this.drag = { name, label, pointer, x: pointer.x, y: pointer.y, moved: false }
@@ -185,7 +183,6 @@ class MenuState extends MulleState {
       for (const step of [-1, 1]) {
         const arrow = this.game.add.text(533, step < 0 ? 59 : 224, step < 0 ? '▲' : '▼', { font: '16px serif' }, this.list)
         arrow.inputEnabled = true
-        arrow.input.useHandCursor = true
         arrow.events.onInputUp.add(() => this.scroll(step))
       }
     }
@@ -197,8 +194,10 @@ class MenuState extends MulleState {
     this.showNames()
   }
 
+  // The lid opens over the closed lid and stays open inside the larger open rectangle
   overTrash (pointer) {
-    return pointer.x >= 489 && pointer.x <= 611 && pointer.y >= 301 && pointer.y <= 452
+    if (this.trashOpen) return pointer.x >= 489 && pointer.x <= 611 && pointer.y >= 301 && pointer.y <= 452
+    return pointer.x >= 489 && pointer.x <= 588 && pointer.y >= 352 && pointer.y <= 452
   }
 
   update () {
@@ -225,9 +224,10 @@ class MenuState extends MulleState {
     const { name, moved } = this.drag
     this.drag = null
     if (moved) {
+      const overTrash = this.overTrash(pointer)
       this.trashOpen = false
       this.toilet.setDirectorMember(MENU, 169)
-      if (this.overTrash(pointer)) {
+      if (overTrash) {
         this.game.mulle.playAudio('11e002v0')
         if (this.game.mulle.findUserName(this.nameInput.value().trim()) === name) this.nameInput.text('')
         this.game.mulle.deleteUser(name)
@@ -236,7 +236,11 @@ class MenuState extends MulleState {
       return
     }
     this.nameInput.text(name)
-    this.login()
+    // A single release only fills the field; a second one on the same name logs in
+    const now = this.game.time.now
+    const last = this.lastNameClick
+    this.lastNameClick = { name, time: now }
+    if (last && last.name === name && now - last.time <= 500) this.login()
   }
 
   login () {
@@ -254,6 +258,7 @@ class MenuState extends MulleState {
       return
     }
     mulle.user = user
+    this.game.mulle.justStarted = true
     mulle.net.send({ name: user.UserId })
     this.phase = 'intro'
     if (this.mouth.isTalking) this.mouth.resetTalk()

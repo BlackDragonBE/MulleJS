@@ -33,7 +33,7 @@ class MulleMapObject extends MulleSprite {
     this.inner = new Phaser.Circle(this.x, this.y, this.InnerRadius * 2)
     this.animationHelper = new ObjectAnimation(this)
     this.destination = def.type === '#dest' || def.type === '#rdest'
-    const distance = car.position.distance(this.position)
+    const distance = car.showPosition().distance(this.position)
     this.enteredOuter = this.destination && distance <= this.OuterRadius
     this.enteredInner = this.destination && distance <= this.InnerRadius
     // A car returning from a movie must leave the outer radius before another visit.
@@ -54,7 +54,7 @@ class MulleMapObject extends MulleSprite {
 
   step (car) {
     this.animationHelper.step()
-    const distance = car.position.distance(this.position)
+    const distance = car.showPosition().distance(this.position)
     const outer = distance <= this.OuterRadius
     const inner = distance <= this.InnerRadius
     if (outer && !this.enteredOuter) {

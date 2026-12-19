@@ -97,6 +97,7 @@ class MulleActor extends MulleSprite {
 
       this.setDirectorMember(b, 17)
       this.addAnimation('idle', [ [b, 17] ])
+      this.silenceAnimation = 'idle'
       this.addAnimation('talkPlayer', [ [b, 17], [b, 18], [b, 19], [b, 20], [b, 21], [b, 22], [b, 23], [b, 24], [b, 25] ], 10, true, false)
     } else if (this.actorName === 'salkaRight') {
       b = '85.DXR'

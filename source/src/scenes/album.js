@@ -59,7 +59,8 @@ class AlbumState extends MulleState {
 
       if (page !== this.selectedPage) {
         const sprite = this.pageGroup.children[this.pageGroup.children.length - 1]
-        const button = MulleButton.fromRectangle(this.game, sprite.x, sprite.y, 40, 40, {
+        // The hit area is the tab frame extended by 12 pixels on every side
+        const button = MulleButton.fromRectangle(this.game, sprite.x - 12, sprite.y - 12, sprite.width + 24, sprite.height + 24, {
           click: () => {
             this.setPage(page)
           }
@@ -76,7 +77,7 @@ class AlbumState extends MulleState {
    */
   setPage (page) {
     if (this.replaceDialog || this.browser) return
-    if (this.selectedPage && page !== this.selectedPage) this.game.mulle.playAudio('06e003v0')
+    if (page !== this.selectedPage) this.game.mulle.playAudio('06e003v0')
     this.selectedPage = page
     this.showSavedCar(page)
     this.buildPages()
@@ -105,10 +106,32 @@ class AlbumState extends MulleState {
 
     this.game.add.existing(this.imageFrame)
 
-    this.pasting_car = new MulleBuildCar(this.game, 0, 400, null, true, false)
-    this.pasting_car.height = this.pasting_car.height / 2
-    this.pasting_car.width = this.pasting_car.width / 2
+    this.pasting_car = new MulleBuildCar(this.game, 42, 416, null, true, false)
+    this.pasting_car.scale.set(0.5)
     this.game.add.existing(this.pasting_car)
+    this.hoverVoice(this.imageFrame, '06d007v0')
+  }
+
+  /**
+   * The disk buttons speak 1250 ms after the pointer enters them
+   */
+  hoverVoice (button, id) {
+    let timer = null
+    let voice = null
+    button.events.onInputOver.add(() => {
+      if (timer) this.game.time.events.remove(timer)
+      timer = this.game.time.events.add(1250, () => {
+        timer = null
+        this.game.sound.stopAll()
+        voice = this.game.mulle.playAudio(id)
+      })
+    })
+    button.events.onInputOut.add(() => {
+      if (timer) this.game.time.events.remove(timer)
+      timer = null
+      if (voice) voice.stop()
+      voice = null
+    })
   }
 
   /**
@@ -131,7 +154,7 @@ class AlbumState extends MulleState {
     const dialog = this.game.add.group()
     this.carName.input.disabled = true
     const cover = this.game.add.graphics(0, 0, dialog)
-    cover.beginFill(0, 0.2)
+    cover.beginFill(0, 0)
     cover.drawRect(0, 0, 640, 480)
     cover.inputEnabled = true
     cover.hitArea = new Phaser.Rectangle(0, 0, 640, 480)
@@ -327,6 +350,7 @@ class AlbumState extends MulleState {
     this.replaceDialog = null
     this.currentCarSlot = null
     this.selectedPage = null
+    this.leaving = false
 
     this.background_layer = this.game.add.group()
     this.album_ui = this.game.add.group()
@@ -367,6 +391,7 @@ class AlbumState extends MulleState {
       })
 
       this.album_ui.add(this.fetchButton)
+      this.hoverVoice(this.fetchButton, '07d005v0')
 
       this.importButton = new MulleButton(this.game, 514, 441, {
         imageDefault: ['06.DXR', 161],
@@ -389,13 +414,16 @@ class AlbumState extends MulleState {
   }
 
   close () {
-    // Back to the garage; the save album has a picture for the way back
-    this.game.mulle.activeCutscene = this.mode === 'save' ? '00b020v0' : null
+    // Back to the garage with the picture for the way back
+    this.game.mulle.activeCutscene = '00b020v0'
+    this.game.sound.stopAll()
+    this.game.mulle.playAudio('06e003v0')
+    this.leaving = true
     this.game.state.start('garage')
   }
 
   shutdown () {
-    this.game.sound.stopAll()
+    if (!this.leaving) this.game.sound.stopAll()
     if (this.browser) this.browser.destroy(true)
     this.carName.remove()
   }

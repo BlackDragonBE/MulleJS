@@ -1,6 +1,8 @@
 /* global Phaser */
 'use strict'
 
+import MulleSprite from 'objects/sprite'
+
 /**
  * Medal pictures (cast member names, same in every movie that carries them) and the voice that
  * follows the chime when it is earned (05.DXR MedalBH)
@@ -16,10 +18,6 @@ export const MEDALS = {
 }
 
 const CHIME = '00e021v0'
-
-// Corner of the driving screen where the medal icon blinks
-const BLINK_X = 16
-const BLINK_Y = 420
 
 // MedalBH runs on the 12 fps score
 const FRAME_MS = 1000 / 12
@@ -43,11 +41,8 @@ export function medalImage (game, dir, id) {
  */
 function blinkMedal (game, id) {
   const medal = MEDALS[id]
-  const image = medalImage(game, '05.DXR', id)
-
-  if (!image) return
-
-  const sprite = new Phaser.Sprite(game, BLINK_X, BLINK_Y, image.key, image.name)
+  const sprite = new MulleSprite(game, 41, 442)
+  sprite.setDirectorMember('05.DXR', medal.image)
   sprite.visible = false
   game.add.existing(sprite)
   game.mulle.stopMedalSound()

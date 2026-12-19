@@ -9,4 +9,5 @@ if not exist node_modules\webpack (
 
 echo Building ..\site\bundle.js
 call npx webpack-cli -c webpack.prod.js --output-path ..\site || exit /b 1
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\stamp_bundle.ps1" || exit /b 1
 echo Done. Hard refresh the page (Ctrl+F5).

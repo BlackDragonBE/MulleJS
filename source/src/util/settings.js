@@ -1,0 +1,145 @@
+const KEY = 'mulle_Settings'
+const DEFAULTS = { volume: 1, muted: false, subtitles: true }
+
+export function loadSettings () {
+  try {
+    const raw = window.localStorage.getItem(KEY)
+    if (raw) return { ...DEFAULTS, ...JSON.parse(raw) }
+  } catch (e) {}
+  return { ...DEFAULTS }
+}
+
+export function saveSettings (s) {
+  window.localStorage.setItem(KEY, JSON.stringify(s))
+}
+
+function isObject (v) {
+  return v && typeof v === 'object' && !Array.isArray(v)
+}
+
+function validBackup (b) {
+  if (!isObject(b) || b.format !== 'mulle-backup' || !isObject(b.saveData)) return false
+  return Object.values(b.saveData).every(u => isObject(u) && isObject(u.Car) && isObject(u.Junk))
+}
+
+export function installSettings (game) {
+  const s = loadSettings()
+  game.mulle.settings = s
+
+  const apply = () => {
+    game.sound.mute = s.muted
+    if (!s.muted) game.sound.volume = s.volume
+  }
+  apply()
+
+  const host = document.getElementById('settings')
+  if (!host) return
+
+  const persist = () => saveSettings(s)
+  const button = (label, onclick) => {
+    const b = document.createElement('button')
+    b.className = 'button'
+    b.textContent = label
+    b.addEventListener('click', onclick)
+    host.appendChild(b)
+    return b
+  }
+
+  const muteBtn = button('', () => toggleMute())
+  const updateMute = () => { muteBtn.textContent = s.muted ? 'unmute' : 'mute' }
+  const toggleMute = () => {
+    s.muted = !s.muted
+    if (s.muted) {
+      game.sound.mute = true
+    } else {
+      game.sound.mute = false
+      game.sound.volume = s.volume
+    }
+    updateMute()
+    persist()
+  }
+  updateMute()
+
+  const label = document.createElement('label')
+  label.className = 'volume'
+  label.appendChild(document.createTextNode('volume '))
+  const range = document.createElement('input')
+  range.type = 'range'
+  range.min = 0
+  range.max = 100
+  range.step = 5
+  range.value = Math.round(s.volume * 100)
+  range.addEventListener('input', () => {
+    s.volume = Number(range.value) / 100
+    if (!s.muted) game.sound.volume = s.volume
+    persist()
+  })
+  label.appendChild(range)
+  host.appendChild(label)
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'm' && e.key !== 'M') return
+    if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return
+    const tag = e.target && e.target.tagName
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+    toggleMute()
+  })
+
+  const subBtn = button('', () => {
+    s.subtitles = !s.subtitles
+    if (!s.subtitles && game.mulle.subtitle) game.mulle.subtitle.clearTimed()
+    updateSub()
+    persist()
+  })
+  const updateSub = () => { subBtn.textContent = s.subtitles ? 'subtitles on' : 'subtitles off' }
+  updateSub()
+
+  button('back up saves', () => {
+    if (game.mulle.user) game.mulle.saveData()
+    const parse = (k) => {
+      try { return JSON.parse(window.localStorage.getItem(k)) } catch (e) { return null }
+    }
+    const data = {
+      format: 'mulle-backup',
+      version: 1,
+      created: new Date().toISOString(),
+      saveData: parse('mulle_SaveData') || {},
+      racing: parse('mulle_CustomRacingDB') || null
+    }
+    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'miel-saves-' + new Date().toISOString().slice(0, 10) + '.json'
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  })
+
+  const file = document.createElement('input')
+  file.type = 'file'
+  file.accept = '.json,application/json'
+  file.style.display = 'none'
+  file.addEventListener('change', () => {
+    const f = file.files && file.files[0]
+    if (!f) return
+    f.text().then((text) => {
+      let b = null
+      try { b = JSON.parse(text) } catch (e) {}
+      if (!validBackup(b)) {
+        alert('This is not a Miel save backup.')
+        return
+      }
+      if (!confirm('Replace all profiles in this browser with the backup? Current progress is lost.')) return
+      game.mulle.savingDisabled = true
+      window.localStorage.setItem('mulle_SaveData', JSON.stringify(b.saveData))
+      if (b.racing !== null && b.racing !== undefined) {
+        window.localStorage.setItem('mulle_CustomRacingDB', JSON.stringify(b.racing))
+      }
+      location.reload()
+    }).finally(() => { file.value = '' })
+  })
+  host.appendChild(file)
+  button('restore saves', () => file.click())
+}

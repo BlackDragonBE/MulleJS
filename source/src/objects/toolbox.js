@@ -25,29 +25,70 @@ class MulleToolbox extends MulleSprite {
 
     // this.input.useHandCursor = true;
 
+    // ToolBoxBH: slides 4 steps of 11 px at the movie rate
+    this.max = 4
+    this.step = 11
+    this.counter = 0
+    this.mode = 'in'
+    this.checkForLeave = false
+    this.trackRect = new Phaser.Rectangle(560, 400, 240, 250)
+
     this.events.onInputOver.add(() => {
-      // console.log('hover');
+      if (this.isShowing) {
+        if (this.mode === 'out') {
+          this.mode = 'in'
+          this.counter = this.max - this.counter
+        }
+        return
+      }
 
-      game.add.tween(this).to({
-        x: this.startX - 40,
-        y: this.position.y
-        // direction: msg.d,
-      }, Phaser.Timer.SECOND / 5, Phaser.Easing.Linear.None, true)
+      this.checkForLeave = true
 
-      this.game.mulle.playAudio('00e040v0')
+      if (this.mode === 'in') {
+        if (this.counter < 4) this.game.mulle.playAudio('00e040v0')
+        this.mode = 'out'
+        this.counter = this.max - this.counter
+      }
     })
 
-    this.events.onInputOut.add(() => {
-      // console.log('hover');
+    this.events.onInputUp.add(() => {
+      if (this.isShowing) return
 
-      game.add.tween(this).to({
-        x: this.startX,
-        y: this.position.y
-        // direction: msg.d,
-      }, Phaser.Timer.SECOND / 5, Phaser.Easing.Linear.None, true)
+      this.counter = 0
+      this.mode = 'out'
+      this.x = this.startX - this.max * this.step
+      this.toggleToolbox()
     })
 
-    this.events.onInputDown.add(this.toggleToolbox, this)
+    this.slideTimer = game.time.events.loop(1000 / 12, () => this.tick())
+  }
+
+  tick () {
+    if (this.checkForLeave) {
+      const pointer = this.game.input.activePointer
+
+      if (!this.trackRect.contains(pointer.x, pointer.y)) {
+        this.checkForLeave = false
+        if (this.mode === 'out') {
+          this.mode = 'in'
+          this.counter = this.max - this.counter
+        }
+      }
+    }
+
+    if (this.counter) {
+      this.counter--
+
+      if (this.mode === 'in') this.x = this.startX - this.counter * this.step
+      else this.x = this.startX - (this.max - this.counter) * this.step
+    }
+  }
+
+  destroy (...args) {
+    if (this.slideTimer) this.game.time.events.remove(this.slideTimer)
+    this.slideTimer = null
+
+    super.destroy(...args)
   }
 
   toggleToolbox () {

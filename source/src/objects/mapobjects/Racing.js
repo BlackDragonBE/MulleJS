@@ -53,7 +53,7 @@ export default {
   },
 
   onStartSide (car) {
-    const diff = Math.abs(this.mustEnterFrom - this.directionTo(car.position, this.position))
+    const diff = Math.abs(this.mustEnterFrom - this.directionTo(car.showPosition(), this.position))
     return Math.min(diff, 16 - diff) <= 3
   },
 

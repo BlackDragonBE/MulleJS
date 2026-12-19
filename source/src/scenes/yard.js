@@ -10,10 +10,9 @@ import MulleCarPart from '../objects/carpart'
 import MulleActor from '../objects/actor'
 import SubtitleLoader from '../objects/SubtitleLoader'
 import { addMailbox } from '../util/missions'
-import { installToolbox } from './garage'
-import { addJunkPart } from '../struct/junkpiles'
-
-const engines = [null, '05e074v0', '05e067v0', '05e025v0', '05e004v0', '05e011v0', '05e053v0', '05e018v0', '05e060v0', '05e032v0']
+import { installToolbox, installBuffa } from './garage'
+import { addJunkPart, setPartPosition } from '../struct/junkpiles'
+import { ENGINE_START } from './destination'
 
 class YardState extends MulleState {
   preload () {
@@ -37,7 +36,7 @@ class YardState extends MulleState {
       return
     }
 
-    const engine = engines[car.getProperty('EngineType')]
+    const engine = ENGINE_START[car.getProperty('EngineType')]
     const noSteering = !car.getProperty('Steering')
     const noBrakes = !car.getProperty('break')
     if (noSteering || noBrakes) {
@@ -50,7 +49,7 @@ class YardState extends MulleState {
         background.setDirectorMember('04.DXR', offroad ? 30 : 27)
         game.add.existing(background)
         game.world.bringToTop(this.car)
-        this.car.position.set(offroad ? 412 : 268, 220)
+        this.car.position.set(offroad ? 412 : 268, 248)
         this.car.angle = offroad ? 15 : -12
         game.mulle.playAudio('04e002v0', () => {
           this.mulleActor.talk(offroad ? '04d005v0' : '04d006v0', () => game.state.start('garage'))
@@ -76,10 +75,31 @@ class YardState extends MulleState {
   drawParts () {
     const user = this.game.mulle.user
     this.junkParts.removeAll(true)
+    const store = part => {
+      const entry = user.Junk.yard[part.part_id]
+      if (entry) {
+        entry.x = part.x
+        entry.y = part.y
+      }
+    }
+    // 04 PartsCommon.letGoOfPart / FloorPartBH: parts rest in the yard strip
+    const dropHandler = part => {
+      if (part.y > 445) {
+        const p = setPartPosition(this.game, 'yard', part.part_id)
+        part.position.set(p.x, p.y)
+        store(part)
+      } else if (part.y < 400 || part.x < 290) {
+        part.fall(400, { maxVel: 30, driftLeftOf: 290, maxX: 580, onLand: store })
+      } else {
+        part.x = Math.min(part.x, 580)
+        store(part)
+      }
+    }
     const transfer = part => {
       if (!addJunkPart(this.game, 'shopFloor', part.part_id)) {
+        // the shop floor is full: the part stays where it was dropped and falls into the yard
         this.mulleActor.talk(this.game.rnd.pick(['04d016v0', '04d017v0', '04d018v0']))
-        part.position.copyFrom(part.input.dragStartPoint)
+        return false
       } else {
         delete user.Junk.yard[part.part_id]
         this.game.mulle.playAudio(part.sound_external)
@@ -91,6 +111,7 @@ class YardState extends MulleState {
       const pos = user.Junk.yard[id]
       const part = new MulleCarPart(this.game, id, pos.x, pos.y)
       part.junkParts = this.junkParts
+      part.dropHandler = dropHandler
       part.dropTargets.push([this.door_side, transfer], [this.door_garage, transfer])
       this.junkParts.addChild(part)
     }
@@ -121,6 +142,8 @@ class YardState extends MulleState {
     const parcel = new MulleButton(game, 180, 410, {
       imageDefault: ['04.DXR', '04b004v0'],
       click: () => {
+        if (this.mulleActor.talkAudio) return
+        game.sound.stopAll()
         const block = game.add.sprite(0, 0)
         block.inputEnabled = true
         block.hitArea = new Phaser.Rectangle(0, 0, 640, 480)
@@ -154,9 +177,6 @@ class YardState extends MulleState {
 
     this.door_side = null
     this.door_garage = null
-
-    this.game.physics.startSystem(Phaser.Physics.ARCADE)
-    this.game.physics.arcade.gravity.y = 800
 
     var background = new MulleSprite(this.game, 320, 240)
     background.setDirectorMember('04.DXR', 37)
@@ -197,9 +217,7 @@ class YardState extends MulleState {
 
       this.mulleActor = new MulleActor(this.game, 67, 173, 'mulleDefault')
       this.game.add.existing(this.mulleActor)
-      this.buffaActor = new MulleActor(this.game, 320, 222, 'buffa')
-      this.game.add.existing(this.buffaActor)
-
+      installBuffa(this, 330, 222)
 
     } else {
       // with car
@@ -231,7 +249,7 @@ class YardState extends MulleState {
 
       this.game.add.existing(this.door_garage)
 
-      this.car = new MulleBuildCar(this.game, 368, 240, null, true, true)
+      this.car = new MulleBuildCar(this.game, 368, 268, null, true, true)
       this.game.add.existing(this.car)
       this.mulleActor = this.car.mulleSit
     }

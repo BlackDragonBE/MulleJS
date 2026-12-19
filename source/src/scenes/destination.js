@@ -2,6 +2,8 @@ import MulleState from './base'
 import MulleSprite from '../objects/sprite'
 import { addJunkPart } from '../struct/junkpiles'
 
+export const ENGINE_START = [null, '05e074v0', '05e067v0', '05e025v0', '05e004v0', '05e011v0', '05e053v0', '05e018v0', '05e060v0', '05e032v0']
+
 class DestinationState extends MulleState {
   create () {
     super.create()
@@ -16,7 +18,16 @@ class DestinationState extends MulleState {
   exit () {
     if (this.exited) return
     this.exited = true
+    // The engine start is not stored in this.sounds: shutdown() must not cut it off.
+    const user = this.game.mulle.user
+    const start = (user && user.Car && ENGINE_START[user.Car.getProperty('EngineType')]) || '05e004v0'
+    this.game.mulle.playAudio(start)
     this.game.state.start('world')
+  }
+
+  /** Run fn after n movie frames (12 fps) */
+  wait (n, fn) {
+    this.game.time.events.add(n * 1000 / 12, fn, this)
   }
 
   play (name, next) {
@@ -33,7 +44,10 @@ class DestinationState extends MulleState {
   }
 
   showPart (id, x, y) {
-    return this.member('CDDATA.CXT', this.game.mulle.getPart(id).junkView, x, y)
+    const view = this.game.mulle.getPart(id).junkView
+    const img = this.game.mulle.getDirectorImage('CDDATA.CXT', view)
+    const half = img && img.frame ? Math.floor(img.frame.height / 2) : 0
+    return this.member('CDDATA.CXT', view, x, y - half)
   }
 
   givePart (id) {

@@ -22,15 +22,22 @@ class MudCarState extends DestinationState {
 
   driverAnimation () {
     const driverHead = DirectorHelper.sprite(this.game, 412, 216, this.dirResource, 26)
+    this.driverHead = driverHead
     this.car_layer.add(driverHead)
 
     const frames = this.animations.HelpAnimChart.Actions.help
     directorAnimation.addAnimation(driverHead, 'help', frames, 26, true)
     driverHead.animations.play('help')
     this.play('82d009v0', () => {
-      driverHead.destroy()
-      if (this.strong) this.strongCar()
-      else this.weakCar()
+      if (this.strong) {
+        driverHead.destroy()
+        this.strongCar()
+      } else {
+        // The driver stays on his still frame during the weak pull.
+        driverHead.animations.stop()
+        driverHead.setDirectorMember(this.dirResource, 26)
+        this.weakCar()
+      }
     })
   }
 
@@ -51,8 +58,7 @@ class MudCarState extends DestinationState {
   }
 
   strongCar () {
-    this.moose()
-    this.play('82e002v0', () => this.buffaEnterAnimation())
+    this.play('82e002v0', () => this.buffaEnterAnimation(-16, 239, this.findPart))
 
     let strongFrames = this.animations['StrongCarAnimChart']['Actions']['strong']
     const strongAnimation = directorAnimation.addAnimation(this.rope, 'strong', strongFrames, 34)
@@ -76,37 +82,45 @@ class MudCarState extends DestinationState {
   }
 
   weakCar () {
-    this.moose()
     let weakFrames = this.animations['WeakCarAnimChart']['Actions']['Svag']
     directorAnimation.addAnimation(this.rope, 'weak', weakFrames, 34)
 
     this.rope.animations.play('weak', 12, true)
     this.play('82e001v0', () => {
       this.rope.animations.stop('weak', true)
-      this.play('82d003v0', () => this.exit())
+      this.buffaEnterAnimation(-37, 218, this.cantDoIt)
     })
-
   }
 
-  buffaEnterAnimation () {
+  cantDoIt () {
+    this.game.add.existing(DirectorHelper.sprite(this.game, 223, 225, this.dirResource, 57))
+    const mulle = new MulleActor(this.game, 29, 256, 'mulleDefault')
+    mulle.talkAnimation = 'talkRegular'
+    mulle.silenceAnimation = 'idle'
+    this.game.add.existing(mulle)
+    this.game.mulle.actors.mulle = mulle
+    mulle.talk('82d003v0', () => this.exit())
+  }
+
+  buffaEnterAnimation (startX, y, next) {
     const sittFrames = this.animations['SittAnimChart']['Actions']['Sitt']
     const frames = sittFrames.map((cast, pos) => ({
-      x: -16 + 5 * pos,
-      y: 239,
+      x: startX + 5 * pos,
+      y,
       cast: 49 + cast
     }))
 
     this.buffaAnimation = new movingAnimation(this.game, this.dirResource, frames)
     this.game.add.existing(this.buffaAnimation.sprite)
-    this.buffaAnimation.play(this.findPart, this)
+    this.buffaAnimation.play(next, this)
   }
 
-  moose() {
+  moose () {
     const mooseFrames = this.animations['MooseAnimChart']['Actions']['Blink']
     const mooseSprite = DirectorHelper.sprite(this.game, 87, 155, this.dirResource, 18)
     this.game.add.existing(mooseSprite)
     directorAnimation.addAnimation(mooseSprite, 'blink', mooseFrames, 18)
-    mooseSprite.animations.play('blink', 12, false, true)
+    mooseSprite.animations.play('blink', 12, true, false)
   }
 
   create () {
@@ -140,6 +154,7 @@ class MudCarState extends DestinationState {
     this.rope = DirectorHelper.sprite(this.game, 321, 248, this.dirResource, 34)
     this.car_layer.add(this.rope)
     this.animations = this.game.cache.getJSON('MudcarAnimations')
+    this.moose()
 
     this.driverAnimation()
   }

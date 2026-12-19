@@ -2,12 +2,14 @@
 import TextInput from './TextInput'
 import MulleButton from './button'
 import MulleSprite from './sprite'
+import LoadSaveCar from '../util/LoadSaveCar'
 
 const ROWS = 7
 
 class MulleFileBrowser extends MulleSprite {
   constructor (game, callback) {
-    super(game, 320, 240)
+    super(game, 300, 220)
+    this.loadSave = new LoadSaveCar(game)
     this.callback = callback
     this.setDirectorMember('13.DXR', 32)
     const left = this.x - this.regPoint.x
@@ -22,6 +24,8 @@ class MulleFileBrowser extends MulleSprite {
     this.picker.onChange(() => {
       this.files = Array.from(this.picker.input.files).sort((a, b) => a.name.localeCompare(b.name))
       this.first = 0
+      this.failed = new Set()
+      this.files.forEach(file => this.precheck(file))
       this.select(0)
     })
     this.files = []
@@ -31,7 +35,6 @@ class MulleFileBrowser extends MulleSprite {
     for (let i = 0; i < ROWS; i++) {
       const row = new Phaser.Text(game, 21, 39 + 23 * i, '', { font: '18px serif' })
       row.inputEnabled = true
-      row.input.useHandCursor = true
       row.events.onInputUp.add(() => this.select(this.first + i))
       this.addChild(row)
       this.rows.push(row)
@@ -43,14 +46,33 @@ class MulleFileBrowser extends MulleSprite {
     button(278, 241, 37, 36, () => this.destroy(true))
   }
 
+  // Cars the player cannot import are marked with a leading ?
+  precheck (file) {
+    const reader = new FileReader()
+    reader.onload = () => {
+      let ok = false
+      try {
+        ok = !!this.loadSave.importCar(reader.result)
+      } catch (e) {}
+      if (ok || !this.failed || !this.files.includes(file)) return
+      this.failed.add(file)
+      this.select(this.selected)
+    }
+    reader.readAsText(file)
+  }
+
+  label (file) {
+    return (this.failed.has(file) ? '?' : '') + file.name.replace(/\.car$/i, '')
+  }
+
   select (index) {
     if (!this.files[index]) return
     this.selected = index
-    this.path.text(this.files[index].name)
+    this.path.text(this.label(this.files[index]))
     this.first = Math.min(index, Math.max(this.first, index - ROWS + 1))
     this.rows.forEach((row, i) => {
       const file = this.files[this.first + i]
-      row.text = file ? file.name : ''
+      row.text = file ? this.label(file) : ''
       row.scale.x = 1
       if (row.width > 229) row.width = 229
       row.fill = this.first + i === index ? '#00529a' : '#000000'
@@ -74,6 +96,7 @@ class MulleFileBrowser extends MulleSprite {
   }
 
   destroy (destroyChildren) {
+    this.files = []
     if (this.reader) this.reader.abort()
     this.path.remove()
     this.picker.remove()

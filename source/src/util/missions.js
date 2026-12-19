@@ -27,22 +27,22 @@ function play (game, id, done) {
   if (!game.mulle.playAudio(id, done)) done()
 }
 
-export function startPhone (game) {
+export function startPhone (scene) {
+  const game = scene.game
   const mission = nextMission(game, '#Telephone')
   if (!mission) return false
   game.mulle.addAudio('mission')
   const blocker = blockInput(game)
-  const phone = new MulleSprite(game, 320, 240)
-  phone.setDirectorMember('03.DXR', 102)
-  game.add.existing(phone)
-  const shake = game.add.tween(phone).to({ x: 322 }, 1000 / 12, Phaser.Easing.Linear.None, true, 0, -1, true)
+  const phone = scene.phone
+  phone.x = 319
+  const shake = game.add.tween(phone).to({ x: 321 }, 1000 / 12, Phaser.Easing.Linear.None, true, 0, -1, true)
   play(game, '03e001v0', () => {
     shake.stop()
-    phone.x = 320
+    phone.x = 319
     phone.setDirectorMember('03.DXR', 100)
     play(game, mission.sound, () => {
       delivered(game.mulle.user, mission)
-      phone.destroy()
+      phone.setDirectorMember('03.DXR', 102)
       blocker.destroy()
     })
   })
@@ -58,6 +58,7 @@ export function addMailbox (yard) {
     soundHover: '04e009v0',
     soundDefault: '04e010v0',
     click: () => {
+      if (yard.mulleActor && yard.mulleActor.talkAudio) return
       if (yard.mulleActor) yard.mulleActor.talk('04d001v0')
       else game.mulle.playAudio('04d001v0')
     }

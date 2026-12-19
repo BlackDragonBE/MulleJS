@@ -16,7 +16,7 @@ class LuddelabbState extends DestinationState {
     this.game.mulle.user.addCompletedMission(6)
     this.member('91.DXR', 1, 320, 240)
     this.play('91e001v0')
-    const car = new MulleBuildCar(this.game, 524, 414, null, true, true)
+    const car = new MulleBuildCar(this.game, 524, 414, null, true, !gift)
     this.game.add.existing(car)
     if (!gift) {
       this.allowSkip()
@@ -29,7 +29,7 @@ class LuddelabbState extends DestinationState {
     this.game.add.existing(buffa)
     buffa.animations.play('idle')
     this.play('91d001v0', () => {
-      this.play('91d003v0', () => new blinkThing(this.game, part, this.exit, this))
+      this.play('91d003v0', () => new blinkThing(this.game, part, () => this.wait(9, this.exit), this))
     })
   }
 }

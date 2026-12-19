@@ -44,6 +44,15 @@ class MulleCarPart extends MulleSprite {
 
     this.noPhysics = noPhysics
 
+    this.fallTimer = null
+    this.velV = 0
+
+    // snap preview sprites on the car layers (PartsCommon.showUseView)
+    this.previewHit = null
+    this.previews = []
+
+    this.grabPoint = new Phaser.Point()
+
     this.dropTargets = []
 
     this.dragTicks = 0
@@ -159,15 +168,105 @@ class MulleCarPart extends MulleSprite {
     this.events.onDragStop.add(this.onDrop.bind(this))
     this.events.onDragUpdate.add(this.onMove.bind(this))
 
-    if (!this.noPhysics) {
-      this.game.physics.enable(this, Phaser.Physics.ARCADE)
-      this.body.collideWorldBounds = true
+    // console.log('part', this.part_id, this.partData);
+  }
 
-      this.body.onWorldBounds = new Phaser.Signal()
-      this.body.onWorldBounds.add(this.onHitGround, this)
+  /**
+   * Fall to a floor line at 12 Hz (FloorPartBH.exitFrame): velV grows by 8 per frame
+   * @param {number} targetY Floor line
+   * @param {Object} opts maxVel, clamp, driftLeftOf, maxX, onLand
+   */
+  fall (targetY, opts = {}) {
+    this.stopFall()
+    this.velV = 0
+
+    this.fallTimer = this.game.time.events.loop(1000 / 12, () => {
+      const drift = opts.driftLeftOf && this.x < opts.driftLeftOf
+
+      if (this.y < targetY) {
+        this.velV = Math.min(this.velV + 8, opts.maxVel)
+        this.y += this.velV
+        if (opts.clamp) this.y = Math.min(this.y, targetY)
+        if (drift) this.x += 20
+        return
+      }
+
+      if (drift) {
+        this.x += 20
+        return
+      }
+
+      if (opts.maxX && this.x > opts.maxX) this.x = opts.maxX
+
+      this.stopFall()
+      this.game.mulle.playAudio(this.sound_floor)
+      if (opts.onLand) opts.onLand(this)
+    })
+  }
+
+  stopFall () {
+    if (this.fallTimer) {
+      this.game.time.events.remove(this.fallTimer)
+      this.fallTimer = null
+    }
+  }
+
+  /**
+   * Snap candidate under the pointer, if any
+   * @param  {Phaser.Pointer} pointer
+   * @return {number|null} Candidate index
+   */
+  findSnap (pointer) {
+    const candidates = this.morphs || [this.selfCandidate]
+
+    for (let i = 0; i < candidates.length; i++) {
+      if (!this.checkCanAttach(this.morphs ? i : null)) continue
+
+      const hover = this.snapCenters(candidates[i]).some((m) => {
+        return pointer.x >= m.x - 40 && pointer.x < m.x + 40 && pointer.y >= m.y - 40 && pointer.y < m.y + 40
+      })
+
+      if (hover) return i
     }
 
-    // console.log('part', this.part_id, this.partData);
+    return null
+  }
+
+  /**
+   * Show the attached views on the car layers while snapped
+   * @param {number} hit Candidate index
+   */
+  showPreview (hit) {
+    if (this.previewHit === hit) return
+
+    this.clearPreview()
+
+    const c = (this.morphs || [this.selfCandidate])[hit]
+    const snap = this.car.points[c.partData.Requires[0]]
+    const x = c.offset.x + snap.offset.x
+    const y = c.offset.y + snap.offset.y
+
+    const add = (member, sortIndex) => {
+      const sprite = new MulleSprite(this.game, x, y)
+      sprite.setDirectorMember('CDDATA.CXT', member)
+      sprite.sortIndex = sortIndex
+      this.car.add(sprite)
+      this.previews.push(sprite)
+    }
+
+    if (c.partData.UseView) add(c.partData.UseView, snap.fg)
+    if (c.partData.UseView2 && snap.bg > -1) add(c.partData.UseView2, snap.bg)
+
+    this.previewHit = hit
+    this.alpha = 0
+    this.car.sortLayers()
+  }
+
+  clearPreview () {
+    for (const sprite of this.previews) sprite.destroy()
+    this.previews = []
+    this.previewHit = null
+    this.alpha = 1
   }
 
   /**
@@ -207,36 +306,6 @@ class MulleCarPart extends MulleSprite {
   }
 
   onMove (game, pointer, x, y, point, fromStart) {
-    // console.debug('move part', pointer, x, y, point, fromStart);
-
-    /*
-    for (var obj of window.game.world.children) {
-
-      if (obj.hitArea) {
-
-        if (obj.hitArea.contains( pointer.position.x - obj.position.x, pointer.position.y - obj.position.y)) {
-
-          if (!obj.isOver) {
-            // obj.onInputOverHandler();
-            obj.events.onInputOver.dispatch(this, { dragging: this } );
-            obj.isOver = true;
-          }
-
-        } else {
-
-          if (obj.isOver) {
-            // obj.onInputOutHandler();
-            obj.events.onInputOut.dispatch(this, { dragging: this } );
-            obj.isOver = null;
-          }
-
-        }
-
-      }
-
-    }
-    */
-
     if (this.dropTargets) {
       for (var t of this.dropTargets) {
         // console.log(i, this.dropTargets[i]);
@@ -286,21 +355,7 @@ class MulleCarPart extends MulleSprite {
     }
 
     // PartsCommon.generateSnapRects: a snap area is a square around the middle of the part when attached
-    const candidates = this.morphs || [this.selfCandidate]
-    let hit = null
-
-    for (let i = 0; i < candidates.length; i++) {
-      if (!this.checkCanAttach(this.morphs ? i : null)) continue
-
-      const hover = this.snapCenters(candidates[i]).some((m) => {
-        return x >= m.x - 40 && x < m.x + 40 && y >= m.y - 40 && y < m.y + 40
-      })
-
-      if (hover) {
-        hit = i
-        break
-      }
-    }
+    let hit = this.findSnap(pointer)
 
     if (this.noSnapUntilLeave) {
       if (hit === null) this.noSnapUntilLeave = false
@@ -308,13 +363,9 @@ class MulleCarPart extends MulleSprite {
     }
 
     if (hit !== null) {
-      const c = candidates[hit]
-      const snapOffset = this.car.points[c.partData.Requires[0]].offset
-
-      this.position.set(this.car.x + c.offset.x + snapOffset.x, this.car.y + c.offset.y + snapOffset.y)
       this.canAttach = true
       this.activeMorph = this.morphs ? hit : null
-      this.setImage('UseView')
+      this.showPreview(hit)
 
       if (!this.snapSound) {
         this.game.mulle.playAudio(this.sound_attach)
@@ -328,7 +379,7 @@ class MulleCarPart extends MulleSprite {
 
       this.canAttach = false
       this.activeMorph = null
-      this.setImage('junkView')
+      this.clearPreview()
     }
   }
 
@@ -377,9 +428,13 @@ class MulleCarPart extends MulleSprite {
 
     this.groundSound = false
 
-    if (!this.noPhysics) {
-      this.body.moves = false
-    }
+    this.stopFall()
+
+    // DragPartBH: the part hangs on the mouse by its registration point
+    const pointer = this.game.input.activePointer
+    this.grabPoint.set(pointer.x, pointer.y)
+    this.position.set(pointer.x, pointer.y)
+    this.input._dragPoint.setTo(0, 0)
 
     if (!this.car) return
 
@@ -393,6 +448,9 @@ class MulleCarPart extends MulleSprite {
     } else {
       this.noAttach = !this.checkCanAttach()
     }
+
+    // DragPartBH.justStarted: no snapping until the cursor left every snap area it started in
+    if (!this.noAttach && this.findSnap(pointer) !== null) this.noSnapUntilLeave = true
 
     this.cancelProtest()
 
@@ -416,6 +474,8 @@ class MulleCarPart extends MulleSprite {
 
   destroy (...args) {
     this.cancelProtest()
+    this.stopFall()
+    this.clearPreview()
 
     super.destroy(...args)
   }
@@ -425,8 +485,10 @@ class MulleCarPart extends MulleSprite {
 
     this.cancelProtest()
 
+    this.clearPreview()
+
     if (!this.justDetached) {
-      var dist = Phaser.Point.distance(this.position, this.input.dragStartPoint)
+      var dist = Phaser.Point.distance(pointer.position, this.grabPoint)
 
       if (dist < 5) {
         this.playDescription()
@@ -435,11 +497,6 @@ class MulleCarPart extends MulleSprite {
     }
 
     this.snapSound = false
-
-    if (!this.noPhysics) {
-      this.body.moves = true
-      this.body.velocity.set(0)
-    }
 
     this.justDetached = false
     this.noSnapUntilLeave = false
@@ -495,18 +552,6 @@ class MulleCarPart extends MulleSprite {
     if (this.dropHandler) this.dropHandler(this, pointer)
   }
 
-  onHitGround () {
-    if (!this.groundSound) {
-      this.game.mulle.playAudio(this.sound_floor)
-
-      this.groundSound = true
-
-      // if (this.junkPile) {
-      //   this.updateJunkPile()
-      // }
-    }
-  }
-
   /**
    * Have Mulle talk about the part
    * @return {void}
@@ -514,7 +559,7 @@ class MulleCarPart extends MulleSprite {
   playDescription () {
     const mulle = this.game.mulle.actors.mulle
 
-    if (!mulle || !this.partData.description) return
+    if (!mulle || !this.partData.description || this.game.state.current === 'yard') return
 
     // not again while the same description is still being told
     const last = this.game.mulle.describedPart

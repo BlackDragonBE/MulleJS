@@ -36,23 +36,16 @@ class DiplomaState extends MulleState {
     this.centerText(strings[69] || 'voor de auto', 214, 24)
     this.centerText(user.Car.Name || ' ', 249, 38)
 
-    const car = new MulleBuildCar(this.game, 0, 0, null, true)
-    this.sheet.add(car)
-    const bounds = car.getLocalBounds()
-    const scale = Math.min(1, 508 / bounds.width, 336 / bounds.height)
-    car.scale.set(scale)
-    car.x = 293 - (bounds.x + bounds.width / 2) * scale
-    car.y = 444 - (bounds.y + bounds.height / 2) * scale
+    this.sheet.add(new MulleBuildCar(this.game, 285, 478, null, true))
 
     for (let id = 1; id <= 6; id++) {
       if (!user.Car.hasMedal(id)) continue
       const x = 70 + 90 * (id - 1)
       const image = medalImage(this.game, MOVIE, id)
-      const icon = new Phaser.Sprite(this.game, x, 654, image.key, image.name)
+      const icon = new Phaser.Sprite(this.game, x, 669, image.key, image.name)
       icon.anchor.set(0.5)
-      icon.width = icon.height = 60
       this.sheet.add(icon)
-      const caption = new Phaser.Text(this.game, x, 694, strings[80 + id], {
+      const caption = new Phaser.Text(this.game, x, 709, strings[80 + id], {
         font: '13px Times New Roman', align: 'center', wordWrap: true, wordWrapWidth: 86
       })
       caption.anchor.set(0.5, 0)
@@ -68,7 +61,10 @@ class DiplomaState extends MulleState {
     button(20, 17, () => { this.sheet.y = Math.min(0, this.sheet.y + STEP) })
     button(186, 18, () => { this.sheet.y = Math.max(-2 * STEP, this.sheet.y - STEP) })
     button(378, 67, this.print)
-    button(441, 68, () => this.game.state.start(this.previousState))
+    button(441, 68, () => {
+      this.game.mulle.activeCutscene = '00b022v0'
+      this.game.state.start(this.previousState)
+    })
   }
 
   centerText (text, y, size) {

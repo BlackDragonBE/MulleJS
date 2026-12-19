@@ -132,22 +132,35 @@ export class FarewellState extends TitleState {
   create () {
     const game = this.game
     game.mulle.addAudio('farewell')
-    this.show('12.DXR', 41, 320, 240)
-    const credits = this.show('12.DXR', 42, 320, 28)
-    credits.pivot.y = 0
-    let member = 42
-    this.frameTimer = game.time.events.repeat(3000, 6, () => {
-      credits.setDirectorMember('12.DXR', ++member)
-      credits.pivot.y = 0
-    })
+    this.show('12.DXR', 41, 321, 290)
+    // Score positions of credit members 42-48
+    const positions = [[321, 276], [319, 156], [321, 276], [321, 273], [330, 278], [320, 240], [320, 240]]
+    let index = 0
+    const credits = this.show('12.DXR', 42, ...positions[0])
+    const next = () => {
+      if (index >= positions.length - 1) return false
+      index++
+      credits.setDirectorMember('12.DXR', 42 + index)
+      credits.position.set(...positions[index])
+      return true
+    }
+    this.frameTimer = game.time.events.repeat(3000, 6, next)
     this.soundtrack = game.mulle.playAudio('12e001v0')
-    game.input.onDown.addOnce(this.finish, this)
+    // One click shows the next credit, two clicks within 500 ms jump to the match
+    let lastClick = -Infinity
+    this.onDown = () => {
+      const now = game.time.now
+      const double = now - lastClick <= 500
+      lastClick = now
+      if (double || !next()) this.finish()
+    }
+    game.input.onDown.add(this.onDown, this)
     this.exitTimer = game.time.events.add(21000, this.finish, this)
   }
 
   finish () {
     this.clearTimers()
-    this.game.input.onDown.remove(this.finish, this)
+    this.game.input.onDown.remove(this.onDown, this)
     if (this.soundtrack) this.soundtrack.stop()
     this.world.removeAll(true)
     this.soundtrack = this.game.mulle.playAudio('12e002v0')

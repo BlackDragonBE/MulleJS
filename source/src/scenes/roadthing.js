@@ -21,9 +21,9 @@ class RoadThingState extends DestinationState {
     this.allowSkip()
     this.game.mulle.addAudio('roadthing')
     this.member('84.DXR', 25, 320, 240)
-    const car = new MulleBuildCar(this.game, 368, 240, null, true, true)
+    const car = new MulleBuildCar(this.game, 340, 259, null, true, true)
     this.game.add.existing(car)
-    const part = this.showPart(id, 150, 400)
+    const part = this.showPart(id, 99, 457)
     car.mulleSit.talk('84d001v0', () => new blinkThing(this.game, part, this.exit, this))
   }
 }

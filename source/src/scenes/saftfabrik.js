@@ -78,7 +78,7 @@ class SaftfabrikState extends DestinationState {
               // uppfattat
               mulle.talk('87d006v0', () => {
                 game.time.events.add(Phaser.Timer.SECOND * 1, () => {
-                  this.game.state.start('world')
+                  this.exit()
                 })
               })
             })
@@ -88,7 +88,7 @@ class SaftfabrikState extends DestinationState {
         // nja
         mulle.talk('87d003v0', () => {
           game.time.events.add(Phaser.Timer.SECOND * 1, () => {
-            this.game.state.start('world')
+            this.exit()
           })
         })
       }

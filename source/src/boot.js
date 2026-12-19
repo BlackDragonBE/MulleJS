@@ -3,12 +3,17 @@
  * @module boot
  */
 
+import { installSettings } from './util/settings'
+import { installCutsceneHold } from './util/cutscene'
+
 class BootState extends Phaser.State {
   preload () {
     this.game.load.image('loading', 'loading.png')
   }
 
   create () {
+    installSettings(this.game)
+    installCutsceneHold(this.game)
     this.game.scale.fullScreenScaleMode = Phaser.ScaleManager.SHOW_ALL
 
     this.game.scale.scaleMode = Phaser.ScaleManager.SHOW_ALL

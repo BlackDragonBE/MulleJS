@@ -114,6 +114,27 @@ class MulleBuildCar extends Phaser.Group {
 
       this.partSprites[ partId ] = {}
 
+      const grabbable = !this.locked && partData.Requires && !bound[partId]
+      const makeGrabbable = (sprite) => {
+        sprite.inputEnabled = true
+
+        sprite.events.onInputOver.add(() => {
+          this.game.mulle.cursor.current = 'Grab'
+        })
+
+        sprite.events.onInputOut.add(() => {
+          this.game.mulle.cursor.current = null
+        })
+
+        sprite.events.onInputDown.add(() => {
+          this.game.mulle.cursor.current = null
+
+          console.debug('detach part by drag', partId)
+
+          this.detach(partId)
+        }, this.game)
+      }
+
       // DrawCar.drawCar: layers and snap offset of the first required point, the chassis has none
       const snap = partData.Requires ? this.points[ partData.Requires[0] ] : null
       const snapOffset = snap ? snap.offset : { x: 0, y: 0 }
@@ -135,27 +156,7 @@ class MulleBuildCar extends Phaser.Group {
 
         sprite_fg.position.add(partData.offset.x + snapOffset.x, partData.offset.y + snapOffset.y)
 
-        if (!this.locked && partData.Requires && !bound[partId]) {
-          sprite_fg.inputEnabled = true
-
-          // sprite_fg.input.useHandCursor = true;
-
-          sprite_fg.events.onInputOver.add(() => {
-            this.game.mulle.cursor.current = 'Grab'
-          })
-
-          sprite_fg.events.onInputOut.add(() => {
-            this.game.mulle.cursor.current = null
-          })
-
-          sprite_fg.events.onInputDown.add((ev) => {
-            this.game.mulle.cursor.current = null
-
-            console.debug('detach part by drag', partId)
-
-            this.detach(partId)
-          }, this.game)
-        }
+        if (grabbable) makeGrabbable(sprite_fg)
 
         this.add(sprite_fg)
 
@@ -176,6 +177,8 @@ class MulleBuildCar extends Phaser.Group {
         sprite_bg.is_bg = true
 
         sprite_bg.position.add(partData.offset.x + snapOffset.x, partData.offset.y + snapOffset.y)
+
+        if (grabbable) makeGrabbable(sprite_bg)
 
         this.add(sprite_bg)
 
@@ -285,8 +288,7 @@ class MulleBuildCar extends Phaser.Group {
 
       this.junkParts.addChild(holdPart)
 
-      holdPart.position.set(newPos.x, newPos.y)
-      holdPart.position.add(holdPart.regPoint.x, holdPart.regPoint.y)
+      holdPart.position.set(this.game.input.activePointer.x, this.game.input.activePointer.y)
 
       holdPart.input.startDrag(this.game.input.activePointer)
 

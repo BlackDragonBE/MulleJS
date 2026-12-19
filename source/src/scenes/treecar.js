@@ -5,6 +5,10 @@ import blinkThing from '../util/blinkThing'
 const MOVIE = '83.DXR'
 const FRAME = 1000 / 12
 
+// Score positions of 83.DXR: the tree on channel 5 (frames 92-135) and the car on channel 3 (frames 184-207).
+const TREE_PATH = [[320, 240], [322, 239], [324, 238], [326, 237], [328, 235], [332, 234], [335, 232], [339, 229], [344, 227], [349, 224], [356, 220], [363, 216], [372, 212], [383, 207], [395, 202], [409, 196], [425, 188], [442, 181], [445, 180], [448, 179], [450, 177], [453, 176], [455, 175], [458, 174], [460, 173], [463, 172], [465, 171], [474, 166], [483, 162], [490, 159], [497, 155], [502, 152], [507, 150], [512, 147], [516, 145], [520, 144], [523, 142], [526, 141], [528, 139], [530, 138], [532, 137], [534, 136], [536, 136], [537, 135]]
+const CAR_PATH = [[188, 302], [192, 300], [197, 297], [204, 293], [214, 288], [228, 280], [248, 269], [276, 255], [307, 239], [338, 223], [370, 207], [401, 192], [441, 173], [482, 154], [522, 135], [563, 116], [603, 97], [644, 78], [684, 59], [725, 40], [765, 21], [806, 3], [846, -16], [887, -35]]
+
 class TreeCarState extends DestinationState {
   preload () {
     super.preload()
@@ -55,10 +59,16 @@ class TreeCarState extends DestinationState {
       pull.onComplete.addOnce(() => {
         this.rope.destroy()
         this.tree.setDirectorMember(MOVIE, 28)
-        this.game.add.tween(this.tree).to({ x: 700, y: 30 }, 44 * FRAME, Phaser.Easing.Quadratic.In, true)
-        this.game.time.events.add(17 * FRAME, () => {
-          this.driver = this.member(MOVIE, 13, 194, 221)
-          this.game.time.events.add(10 * FRAME, () => this.driver.setDirectorMember(MOVIE, 14))
+        this.replay(this.tree, TREE_PATH)
+        this.game.time.events.add(TREE_PATH.length * FRAME, () => { this.tree.visible = false })
+        // Driver: frames 109-119 of the score; hidden on 113-115 and 118.
+        this.game.time.events.add(17 * FRAME, () => { this.driver = this.member(MOVIE, 13, 194, 221) })
+        this.game.time.events.add(21 * FRAME, () => { this.driver.visible = false })
+        this.game.time.events.add(24 * FRAME, () => { this.driver.visible = true })
+        this.game.time.events.add(26 * FRAME, () => { this.driver.visible = false })
+        this.game.time.events.add(27 * FRAME, () => {
+          this.driver.visible = true
+          this.driver.setDirectorMember(MOVIE, 14)
         })
         this.game.time.events.add(63 * FRAME, () => this.speak(true))
       })
@@ -93,12 +103,22 @@ class TreeCarState extends DestinationState {
     sit.play()
   }
 
+  /** Set the sprite to each score position, one per movie frame */
+  replay (sprite, path) {
+    path.forEach(([x, y], i) => {
+      this.game.time.events.add(i * FRAME, () => sprite.position.set(x, y))
+    })
+  }
+
   driveAway () {
-    this.driver.destroy()
-    this.car.setDirectorMember(MOVIE, 3)
-    this.play('83e004v0')
-    this.game.add.tween(this.car).to({ x: 845, y: -50 }, 24 * FRAME, Phaser.Easing.Quadratic.In, true)
-    this.game.time.events.add(41 * FRAME, this.exit, this)
+    // 15 free frames between the Pling blink and Bilstart
+    this.game.time.events.add(15 * FRAME, () => {
+      this.driver.destroy()
+      this.car.setDirectorMember(MOVIE, 3)
+      this.play('83e004v0')
+      this.replay(this.car, CAR_PATH)
+      this.game.time.events.add(41 * FRAME, this.exit, this)
+    })
   }
 }
 

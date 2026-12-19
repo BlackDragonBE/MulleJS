@@ -137,6 +137,7 @@ class MulleSubtitle {
   }
 
   showLine (text, actor) {
+    if (this.game.mulle.settings && !this.game.mulle.settings.subtitles) return false
     if (!text) {
       console.error('subtitle line with no text')
       return false
@@ -179,6 +180,7 @@ class MulleSubtitle {
    * Show one line, replacing whatever is on screen (used for audio-synced subtitles)
    */
   showTimed (text, actor) {
+    if (this.game.mulle.settings && !this.game.mulle.settings.subtitles) return false
     if (!text) return false
     if (!this.alive()) this.makeObject()
 

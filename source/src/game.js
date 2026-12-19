@@ -258,6 +258,7 @@ class MulleGame extends Phaser.Game {
     this.mulle.UsersDB = Object.create(null)
     this.mulle.maximumUsers = 6
     this.mulle.saveData = function () {
+      if (this.game.mulle.savingDisabled) return
       console.debug('SAVING DATA')
       window.localStorage.setItem('mulle_SaveData', JSON.stringify(this.game.mulle.UsersDB))
     }

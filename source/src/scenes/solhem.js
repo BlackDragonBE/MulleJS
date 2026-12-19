@@ -97,10 +97,13 @@ class SolhemState extends DestinationState {
                   miaHead.silenceAnimation = 'idleCat'
 
                   // färja
+                  const ticket = this.member(this.DirResource, 21, 424, 443)
                   miaHead.talk('86d005v0', () => {
+                    ticket.destroy()
+                    miaHead.visible = false
                     // man tackar
                     mulle.talk('86d006v0', () => {
-                      this.game.state.start('world')
+                      this.exit()
                     })
                   })
                 })
@@ -111,7 +114,8 @@ class SolhemState extends DestinationState {
           })
         } else {
           mulle.talk('86d003v0', () => {
-            this.game.state.start('world')
+            miaHead.visible = false
+            this.exit()
           })
         }
       })
@@ -119,8 +123,14 @@ class SolhemState extends DestinationState {
       var car = new MulleBuildCar(this.game, 257, 344, null, true, true)
       this.game.add.existing(car)
 
+      for (const [name, x, y] of [['miaBody', 277, 246], ['miaHead', 535, 336]]) {
+        const mia = new MulleActor(this.game, x, y, name)
+        mia.animations.play('idle')
+        this.game.add.existing(mia)
+      }
+
       this.game.mulle.actors.mulle.talk('86d007v0', () => {
-        this.game.state.start('world')
+        this.exit()
       })
     }
 

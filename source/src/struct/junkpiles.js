@@ -2,9 +2,9 @@
  * Junk pile rules (00.CXT junkPileHandlers + User.addJunkPart/removeJunkPart/addYardPart)
  * @module struct/junkpiles
  *
- * Junk is stored in user.Junk[pile][partId] = {x, y}. Yard entries carry an extra `t`
- * sequence number, because JS objects do not keep the insertion order of numeric keys
- * and the original drops the oldest yard part when the yard is full.
+ * Junk is stored in user.Junk[pile][partId] = {x, y, t}. `t` is a sequence number,
+ * because JS objects do not keep the insertion order of numeric keys: the last part
+ * dropped is drawn on top, and the original drops the oldest yard part when the yard is full.
  */
 'use strict'
 
@@ -168,13 +168,26 @@ function masterId (game, partId) {
   return partData && partData.master ? partData.master : parseInt(partId, 10)
 }
 
-function nextSeq (game) {
+export function nextSeq (game, pile) {
   let max = 0
-  const yard = game.mulle.user.Junk.yard
-  for (const id in yard) {
-    if (yard[id].t > max) max = yard[id].t
+  const entries = game.mulle.user.Junk[pile]
+  for (const id in entries) {
+    if (entries[id].t > max) max = entries[id].t
   }
   return max + 1
+}
+
+/**
+ * Part ids of a pile in drawing order: entries without a sequence number first, by id
+ * @param  {Object} entries user.Junk[pile]
+ * @return {string[]}
+ */
+export function sortedIds (entries) {
+  return Object.keys(entries).sort((a, b) => {
+    const ta = entries[a].t || 0
+    const tb = entries[b].t || 0
+    return ta - tb || Number(a) - Number(b)
+  })
 }
 
 /**
@@ -226,12 +239,12 @@ export function addJunkPart (game, toWhere, partId, pos) {
     }
 
     const p = pos || setPartPosition(game, 'yard', id)
-    user.Junk.yard[id] = { x: p.x, y: p.y, t: nextSeq(game) }
+    user.Junk.yard[id] = { x: p.x, y: p.y, t: nextSeq(game, 'yard') }
     return true
   }
 
   if (pos) {
-    user.Junk[toWhere][id] = { x: pos.x, y: pos.y }
+    user.Junk[toWhere][id] = { x: pos.x, y: pos.y, t: nextSeq(game, toWhere) }
     return true
   }
 
@@ -251,6 +264,6 @@ export function addJunkPart (game, toWhere, partId, pos) {
   if (checkFull(game, pile)) return false
 
   const p = setPartPosition(game, pile, id)
-  user.Junk[pile][id] = { x: p.x, y: p.y }
+  user.Junk[pile][id] = { x: p.x, y: p.y, t: nextSeq(game, pile) }
   return true
 }

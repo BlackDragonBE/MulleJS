@@ -1,7 +1,7 @@
 import DestinationState from './destination'
 
 import MulleSprite from '../objects/sprite'
-// import MulleBuildCar from '../objects/buildcar'
+import MulleBuildCar from '../objects/buildcar'
 import MulleActor from '../objects/actor'
 import blinkThing from '../util/blinkThing'
 import SubtitleLoader from '../objects/SubtitleLoader'
@@ -27,6 +27,29 @@ class FiggeFerrumState extends DestinationState {
     background.setDirectorMember('92.DXR', 1)
     this.game.add.existing(background)
 
+    const { user, lastSession } = this.game.mulle
+    user.setVisited(92)
+    const hasDog = user.Car.hasCache('#Dog')
+    const isDone = !hasDog && user.isMissionCompleted(1)
+    if (hasDog) {
+      user.Car.removeCache('#Dog')
+      user.Car.addCache('#ExtraTank', 20)
+      if (lastSession) {
+        lastSession.carFuel = lastSession.carMaxFuel * 1.2
+      }
+      user.addCompletedMission(1)
+    } else this.allowSkip()
+
+    this.game.mulle.playAudio('92e002v0')
+
+    if (isDone) {
+      // 92d007v0 - mulle intro talk, said by the driver sitting in the car
+      this.car = new MulleBuildCar(this.game, 448, 333, null, true, true)
+      this.game.add.existing(this.car)
+      this.car.mulleSit.talk('92d007v0', () => this.exit())
+      return
+    }
+
     var mulle = new MulleActor(this.game, 95, 300, 'mulleDefault')
     mulle.animations.play('idle')
     mulle.talkAnimation = 'talkRegular'
@@ -39,8 +62,8 @@ class FiggeFerrumState extends DestinationState {
     this.game.add.existing(buffa)
     this.game.mulle.actors.buffa = buffa
 
-    // this.car = new MulleBuildCar(this.game, 368, 240, null, true, true);
-    // this.game.add.existing(this.car);
+    this.car = new MulleBuildCar(this.game, 448, 333, null, true, false)
+    this.game.add.existing(this.car)
 
     var figgeBody = new MulleSprite(this.game, 102, 292)
     figgeBody.setDirectorMember('92.DXR', 16)
@@ -50,70 +73,36 @@ class FiggeFerrumState extends DestinationState {
     this.game.add.existing(figgeHead)
     this.game.mulle.actors.figge = figgeHead
 
-    // 92e001v0 - gas
-    // 92e002v0 - bg
-    // 92d001v0 - intro
-
     // 92d002v0 - nu har en salka sprungit
-    // 92d003v0 - nää int har jag sett din hund
-    // 92d004v0 - jo visst
-    // 92d005v0 - tack du mulle
-    // 92d006v0 - tack ska du ha
-
-    // 92d007v0 - mulle intro talk
-
-    this.game.mulle.playAudio('92e002v0')
-
-    const { user, lastSession } = this.game.mulle
-    user.setVisited(92)
-    const hasDog = user.Car.hasCache('#Dog')
-    if (hasDog) {
-      user.Car.removeCache('#Dog')
-      user.Car.addCache('#ExtraTank', 20)
-      if (lastSession) {
-        lastSession.carFuel = lastSession.carMaxFuel * 1.2
-      }
-      user.addCompletedMission(1)
-    } else this.allowSkip()
-
-    if (!hasDog && user.isMissionCompleted(1)) {
-      // 92d007v0 - mulle intro talk
-      this.game.mulle.actors.mulle.talk('92d007v0', () => {
-        this.game.state.start('world')
-      })
-
-      return
-    }
-
-    console.log('last session', this.game.mulle.lastSession)
-
-    // 92d002v0 - nu har en salka sprungit
-    this.game.mulle.actors.figge.talk('92d002v0', () => {
+    figgeHead.talk('92d002v0', () => {
       if (hasDog) {
         // 92d004v0 - jo visst
-        this.game.mulle.actors.mulle.talk('92d004v0', () => {
+        mulle.talk('92d004v0', () => {
           var salka = new MulleActor(this.game, 200, 363, 'salkaLeft')
           salka.animations.play('idle')
           this.game.add.existing(salka)
 
-          // 92d005v0 - tack du mulle
-          this.game.mulle.actors.figge.talk('92d005v0', () => {
-            var gas = new MulleSprite(this.game, 168, 413)
-            gas.setDirectorMember('92.DXR', 11)
-            this.game.add.existing(gas)
-
-            // 92d006v0 - tack ska du ha
-            this.game.mulle.actors.mulle.talk('92d006v0', () => {
-              this.play('92e001v0')
-              new blinkThing(this.game, gas, () => {this.game.state.start('world')}, this)
+          this.wait(8, () => {
+            // 92d005v0 - tack du mulle
+            figgeHead.talk('92d005v0', () => {
+              this.wait(10, () => {
+                var gas = new MulleSprite(this.game, 168, 413)
+                gas.setDirectorMember('92.DXR', 11)
+                this.game.add.existing(gas)
+                this.play('92e001v0')
+                new blinkThing(this.game, gas, () => {
+                  this.wait(4, () => {
+                    // 92d006v0 - tack ska du ha
+                    mulle.talk('92d006v0', () => this.wait(8, this.exit))
+                  })
+                }, this)
+              })
             })
           })
         })
       } else {
         // 92d003v0 - nää int har jag sett din hund
-        this.game.mulle.actors.mulle.talk('92d003v0', () => {
-          this.game.state.start('world')
-        })
+        mulle.talk('92d003v0', () => this.wait(13, this.exit))
       }
     })
   }

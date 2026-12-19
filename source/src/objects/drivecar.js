@@ -80,10 +80,34 @@ class MulleDriveCar extends MulleSprite {
     this.electricMax = this.props.electricvolume
     this.electricCurrent = this.electricMax
     this.maxAcc = Math.max(this.props.break, this.props.acceleration)
+    if (this.props.enginetype > 0) this.lastEngineSounds = this.engineSounds[this.props.enginetype - 1]
+    this.criteria = this.computeCriteria()
     if (this.state) this.state.startRefill()
   }
 
+  computeCriteria () {
+    return {
+      BigHill: this.props.strength > 3,
+      SmallHill: this.props.strength > 2,
+      MudGrip: this.car.getProperty('grip', 0) > 8,
+      HolesDurability: this.car.getProperty('durability', 0) > 3
+    }
+  }
+
+  // Object tests use the show coordinate: the sprite position with altitude applied
+  showPosition () {
+    return new Phaser.Point(this.x, this.y - 3 * this.altitude)
+  }
+
+  // Stop every running voice before a driving voice (medal, fuel messages)
+  speak (id, onStop) {
+    this.game.sound.stopAll()
+    this.game.mulle.stopMedalSound()
+    return this.game.mulle.playAudio(id, onStop)
+  }
+
   updateEngine () {
+    if (this.props.enginetype > 0) this.lastEngineSounds = this.engineSounds[this.props.enginetype - 1]
     let speed = 0
     let strength = 0
     let engine = 0
@@ -96,9 +120,9 @@ class MulleDriveCar extends MulleSprite {
       engine = Math.max(engine, part.getProperty('enginetype', 0))
     }
     this.props.speed = speed === 5 ? 13.5 : speed * 2
-    if (!this.fuelCurrent && !this.electricCurrent && this.props.pedals) this.props.speed = 1
     this.props.strength = strength
     this.props.enginetype = engine
+    this.criteria = this.computeCriteria()
     this.stopAudio()
   }
 
@@ -108,11 +132,11 @@ class MulleDriveCar extends MulleSprite {
     const distance = Math.abs(this.speed)
     this.fuelCurrent = Math.max(0, gas - Math.floor(distance * this.props.fuelconsumption + 1e-8) / 100)
     this.electricCurrent = Math.max(0, electric - Math.floor(distance * this.props.electricconsumption + 1e-8) / 100)
-    if (gas && !this.fuelCurrent && electric) this.game.mulle.playAudio('05d015v0')
-    if (electric && !this.electricCurrent && this.fuelCurrent) this.game.mulle.playAudio('05d016v0')
+    if (gas && !this.fuelCurrent && electric) this.speak('05d015v0')
+    if (electric && !this.electricCurrent && this.fuelCurrent) this.speak('05d016v0')
     if ((gas && !this.fuelCurrent) || (electric && !this.electricCurrent)) {
       this.updateEngine()
-      if (!this.electricCurrent && !this.fuelCurrent && this.props.pedals) this.game.mulle.playAudio('05d017v0')
+      if (!this.electricCurrent && !this.fuelCurrent && this.props.pedals) this.speak('05d017v0')
     }
     if (this.fuelCurrent || this.electricCurrent || this.props.pedals) return
 
@@ -124,9 +148,10 @@ class MulleDriveCar extends MulleSprite {
     const home = () => {
       if (!this.game || this.game.state.current !== 'world') return
       this.state.removeSession()
+      this.game.mulle.activeCutscene = '00b008v0'
       this.game.state.start('garage')
     }
-    if (!this.game.mulle.playAudio(message, home)) home()
+    if (!this.speak(message, home)) home()
   }
 
   stopAudio () {
@@ -140,7 +165,8 @@ class MulleDriveCar extends MulleSprite {
       this.stopAudio()
       return
     }
-    const percent = 100 * Math.abs(this.speed) / this.props.speed
+    const maxSpeed = Math.trunc(this.props.speed)
+    const percent = maxSpeed ? Math.trunc(100 * Math.trunc(Math.abs(this.speed)) / maxSpeed) : 0
     const id = sounds[percent >= 70 ? 6 : percent >= 40 ? 5 : percent >= 20 ? 4 : percent >= 10 ? 3 : 2]
     if (this.lastSound === id && this.engineAudio && this.engineAudio.isPlaying) return
     this.stopAudio()
@@ -317,7 +343,7 @@ class MulleDriveCar extends MulleSprite {
     const middle = this.middle % 16
     const slope = front - middle
     this.inclination = Math.max(-2, Math.min(2, slope))
-    const criteria = this.car.criteria
+    const criteria = this.criteria
     if (slope) this.speed = hundredths(this.speed - Math.sign(slope) * Math.abs(this.speed) / 10)
     if (slope > 1 && this.props.strength <= Number(slope > 2 ? criteria.BigHill : criteria.SmallHill)) {
       this.setSpeed(0)
@@ -358,6 +384,8 @@ class MulleDriveCar extends MulleSprite {
     const row = this.state.activeWorld.map[map.y + dy - 1]
     if (!row || !row[map.x + dx - 1]) {
       this.position.copyFrom(this.previousPosition)
+      const last = this.history[this.history.length - 1]
+      if (last) this.setDirection(last.direction)
       this.setSpeed(0)
       return
     }
@@ -389,9 +417,9 @@ class MulleDriveCar extends MulleSprite {
         this.resolveHit()
         sampled = this.quickCheck(this.trial)
       }
-      if (!this.shouldCheckGround || (sampled && this.checkTerrain())) this.position.copyFrom(this.trial)
+      if (!this.shouldCheckGround || !sampled || this.checkTerrain()) this.position.copyFrom(this.trial)
       this.checkBorders()
-    } else if (this.shouldCheckGround && this.quickCheck(this.position)) this.checkTerrain()
+    } else if (this.shouldCheckGround && this.Steering && this.quickCheck(this.position)) this.checkTerrain()
     this.consumeFuel()
     if (!this.enabled) return
     if (this.userSteer) this.record()

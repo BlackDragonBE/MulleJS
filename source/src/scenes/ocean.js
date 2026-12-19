@@ -14,7 +14,7 @@ class OceanState extends DestinationState {
     this.member('93.DXR', 1, 320, 240)
     const fish = this.member('93.DXR', 18, 221, 212)
     fish.addAnimation('blink', [18, 19, 20].map(id => ['93.DXR', id]), 4, true).play()
-    this.game.add.existing(new MulleBuildCar(this.game, 376, 360, null, true, true))
+    this.game.add.existing(new MulleBuildCar(this.game, 376, 360, null, true, false))
     this.play('93e001v0')
     if (!this.givePart(54)) {
       this.allowSkip()
@@ -25,15 +25,13 @@ class OceanState extends DestinationState {
     this.game.mulle.user.save()
     const part = this.showPart(54, 14, 469)
     this.play('93d001v0', () => {
-      this.game.time.events.add(1000, () => {
-        this.play('93d003v0', () => this.leave())
-        new blinkThing(this.game, part)
-      })
+      this.play('93d003v0', () => this.leave())
+      new blinkThing(this.game, part)
     })
   }
 
   leave () {
-    this.game.time.events.add(1000, this.exit, this)
+    this.wait(2, this.exit)
   }
 }
 
