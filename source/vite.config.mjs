@@ -52,7 +52,6 @@ export default defineConfig(({ command, mode }) => ({
     }
   },
   test: {
-    dir: path.join(here, 'tests', 'unit'),
-    setupFiles: [path.join(here, 'tests', 'unit', 'setup.js')]
+    dir: path.join(here, 'tests', 'unit')
   }
 }))

@@ -1,1 +1,0 @@
-{"tutorial": [{"type": "atlasJSONHash", "key": "tutorial-sprites-0", "textureURL": "assets/tutorial-sprites-0.png", "atlasURL": "assets/tutorial-sprites-0.json", "atlasData": null}, {"type": "audiosprite", "key": "tutorial-audio", "urls": "assets/tutorial-audio.ogg", "jsonURL": "assets/tutorial-audio.json", "jsonData": null}]}

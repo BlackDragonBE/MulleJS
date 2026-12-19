@@ -36,14 +36,9 @@ Handled in `source/src/load.js` (near line 82).
 
 The `#debug` block under the game is always visible (`source/src/util/debugPanel.js`). It has: world overlay toggle, cheats toggle (applies when a scene starts), scene picker with `go`, `world weak/strong/fast`, short talk, speed (1x, 2x, 4x), freeze and step, `state` (console table and clipboard), `screenshot` (PNG download), `wipe save`, and a status line with scene, pointer and fps. It only uses `window.dbg` and `game.mulle`.
 
-## Migration tools (temporary)
-
-- `site/compare.html`: runs the Phaser CE reference build (`ce.html` with `bundle-ce.js`) and the current build side by side. Run `play.cmd`, open `http://127.0.0.1:37465/compare.html`.
-- `source/tools/ce-leftovers.mjs`: counts Phaser CE API leftovers in the sources. Exit code 1 while any remain.
-
 ## Checks
 
-Unit tests cover pure logic: `struct/cardata.js` and `struct/junkpiles.js` (run `test.cmd`). `tests/unit/setup.js` stubs `Phaser.Point`. Playwright tests (`e2e.cmd`) cover scenes, flows and the world map objects; they talk only to `window.dbg`, the DOM and canvas pixels. There is no lint script. For other changes, build (`rebuild.cmd`) and load the game.
+Unit tests cover pure logic: `struct/cardata.js` and `struct/junkpiles.js` (run `test.cmd`). Playwright tests (`e2e.cmd`) cover scenes, flows and the world map objects; they talk only to `window.dbg`, the DOM and canvas pixels. There is no lint script. For other changes, build (`rebuild.cmd`) and load the game.
 
 ## Parallel test runs
 
@@ -55,3 +50,7 @@ set MULLE_OVERLAY=.slices\a & set MULLE_PORT=37470 & set MULLE_TAG=a & npx playw
 ```
 
 `MULLE_OUT` writes the bundle to another folder. `MULLE_OVERLAY` makes the test server read files from that folder first. `MULLE_PORT` and `MULLE_TAG` give the run its own port and result folders. Run these from `source/`. The folder `.slices/` is git-ignored.
+
+## Scene probe
+
+`source/tests/e2e/probe.mjs` opens one scene in a headless browser, waits until it is ready, and prints console warnings, page errors and the result of one JS expression. Start the test server first (`node tests/e2e/serve.mjs`), then run `node tests/e2e/probe.mjs <scene> <readyKey> "<expression>"` from `source/`. Set `SHOT=file.png` to save a screenshot and `MULLE_PORT` for another port.
