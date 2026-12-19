@@ -117,3 +117,15 @@ body {
 }
 
 /*# sourceMappingURL=style.css.map */
+
+#stage:fullscreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+#stage:fullscreen #player {
+  width: min(100vw, 100vh * 4 / 3);
+  height: min(100vh, 100vw * 3 / 4);
+  margin: 0;
+}

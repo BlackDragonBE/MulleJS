@@ -14,6 +14,8 @@ class BootState extends Phaser.State {
   create () {
     installSettings(this.game)
     installCutsceneHold(this.game)
+    // Fullscreen the container, not the canvas, so the DOM text fields stay visible
+    this.game.scale.fullScreenTarget = document.getElementById('stage')
     this.game.scale.fullScreenScaleMode = Phaser.ScaleManager.SHOW_ALL
 
     this.game.scale.scaleMode = Phaser.ScaleManager.SHOW_ALL
