@@ -8,6 +8,7 @@ Reports in `audit/` compare the original Lingo code with the JS port. Each lists
 | `audit/mapdest.md` | World map objects, missions, destination scenes. |
 | `audit/carbuild.md` | Car building, parts, junk piles, yard, garage. |
 | `audit/menusave.md` | Start menu, user and save data, album, diploma, medals, file browser. |
+| `audit/scores/` | Score dumps of every original movie (sprite members, positions, frame labels) as JSON. See its README. |
 
 Notes:
 - Findings are static reads, not runtime tests. Entries marked `[INFERENCE]` or `[UNVERIFIED]` need a check.

@@ -6,31 +6,37 @@ import TextInput from '../objects/TextInput'
 const MENU = '10.DXR'
 const frames = ids => ids.map(id => [MENU, id])
 
-// The intro after the name entry, rebuilt from the score of 10.DXR (12 frames per second).
-// Pictures are [cast member, x, y]. Member 173 is the title card (Dutch cast member 313).
+// The intro after the name entry, rebuilt from the score of 10.DXR.
+// Pictures are [cast member, x, y, name]. Member 173 is the title card (Dutch cast member 313).
+// Named pictures are moved or swapped while the intro plays. Sprites are listed from the lowest score channel up.
 const FULL = [320, 240]
-const GARAGE = [[5, ...FULL], [107, ...FULL], [106, ...FULL], [108, ...FULL], [4, 372, 300]]
-const OPEN_DOOR = [[5, ...FULL], [107, ...FULL], [105, ...FULL], [108, ...FULL], [4, 372, 300]]
 const VIEWS = {
   card: [[173, ...FULL]],
   land: [[93, ...FULL]],
-  farm: [[94, ...FULL]],
-  yard: [[1, ...FULL], [14, 534, 151]],
-  junk0: [[188, ...FULL], [189, 439, 315], [228, 135, 443], [196, 321, 217]],
-  junk1: [[188, ...FULL], [189, 439, 315], [228, 135, 443], [214, 321, 217]],
-  junk2: [[188, ...FULL], [189, 439, 315], [228, 135, 443], [202, 321, 217]],
-  garage0: GARAGE,
-  garage1: [...OPEN_DOOR, [25, ...FULL]],
-  garage2: [...GARAGE, [33, ...FULL]],
-  garage3: [...GARAGE, [50, 367, 252], [49, 318, 242]],
+  farm: [[94, ...FULL], [97, 0, 0, 'bike']],
+  yard: [[1, ...FULL], [15, 0, 0, 'bike'], [14, 534, 151]],
+  junk: [[188, ...FULL], [196, 321, 217, 'mulle'], [189, 439, 315], [208, ...FULL, 'part'], [228, 135, 443, 'dog']],
+  garage: [[5, ...FULL], [107, ...FULL], [106, ...FULL, 'door'], [108, ...FULL], [25, ...FULL, 'visitor'], [4, 372, 300],
+    [50, 367, 252, 'battery'], [25, ...FULL, 'walker']],
   sunset: [[96, ...FULL]]
 }
-// Mulle rides up to the workshop (score frames 44-55). The farm picture before it (frames 7-43)
-// has a tiny bicycle in the score, which looks wrong at this size, so it is left out.
-const FARM_FRAMES = 37
-const WALK = [[15, 196, 155], [15, 201, 162], [15, 206, 170], [15, 211, 177], [16, 244, 198], [16, 252, 204], [16, 260, 211], [16, 268, 217], [17, 310, 236], [17, 321, 239], [18, 310, 236], [18, 310, 236]]
-const RIDE_START = 13693 // sound cue "Cykla"
+// The score runs at 12 frames per second until Mulle has ridden into the yard. The junk and the garage
+// run slower: the sound cues of 10e005v0 put them at 9 frames per second.
 const FPS = 12
+const SLOW_FPS = 9
+// Score frames 7-43: the far away bicycle is a film loop of members 97-99, centred on these points.
+const FARM_BIKE = [97, 98, 99]
+const FARM_PATH = [[-10, 228], [0, 228], [11, 228], [21, 228], [31, 227], [42, 227], [52, 226], [62, 226], [72, 225], [83, 225], [93, 225], [103, 224], [114, 224], [124, 223], [134, 223], [145, 222], [155, 222], [165, 221], [176, 221], [186, 221], [196, 220], [206, 220], [217, 219], [227, 219], [237, 218], [248, 218], [258, 217], [268, 217], [279, 217], [289, 216], [299, 216], [309, 215], [320, 215], [330, 214], [340, 214], [351, 213], [361, 212]]
+// Score frames 44-55: Mulle rides towards the viewer.
+const WALK = [[15, 196, 155], [15, 201, 162], [15, 206, 170], [15, 211, 177], [16, 244, 198], [16, 252, 204], [16, 260, 211], [16, 268, 217], [17, 310, 236], [17, 321, 239], [18, 310, 236], [18, 310, 236]]
+// Score frames 56-70: the cycling film loop (members 19-22) rides on, behind the shed door.
+const RIDE_BIKE = [19, 20, 21, 22]
+const RIDE_PATH = [[237, 131], [258, 131], [279, 129], [301, 128], [322, 127], [343, 126], [364, 124], [386, 123], [407, 122], [428, 120], [449, 119], [470, 118], [492, 117], [513, 115], [534, 113]]
+const FARM_FRAMES = FARM_PATH.length
+const WALK_END = FARM_FRAMES + WALK.length
+const RIDE_FRAMES = WALK_END + RIDE_PATH.length
+const RIDE_START = 13693 // sound cue "Cykla"
+const JUNK_START = RIDE_START + RIDE_FRAMES * 1000 / FPS
 // Sound cues of 10e005v0: Mulle 5535, Cykla 13693, Apparater 21278, Dörr 28830
 // Narration over the music (Whisper word times, in ms from the start of 10e005v0, like the cues)
 const SONG_SUBS = [
@@ -51,6 +57,9 @@ class MenuState extends MulleState {
     super.preload()
     this.game.load.pack('menu', 'assets/menu.json', null, this)
     this.game.load.pack('menuTransition', 'assets/menuTransition.json', null, this)
+    this.game.load.pack('menuIntro', 'assets/menuIntro.json', null, this)
+    this.game.load.json('menuAnimations', 'assets/menu-animations.json')
+    this.game.load.json('menuIntroAnimations', 'assets/menuIntro-animations.json')
   }
 
   sprite (x, y, member) {
@@ -89,10 +98,9 @@ class MenuState extends MulleState {
       sprite.events.onInputUp.add(this.login, this)
     }
 
-    this.dog = this.sprite(354, 337, 156)
-    this.dog.addAnimation('rest', frames([156, 157, 158, 159, 160, 161, 162, 163]), 6, false)
+    this.sprite(491, 380, 163)
     this.toilet = this.sprite(550, 375, 169)
-    this.nameInput = new TextInput(this.game, 90, 60, 180, 28)
+    this.nameInput = new TextInput(this.game, 93, 61, 180, 26)
     this.nameInput.input.addEventListener('keydown', event => {
       if (event.key === 'Enter' && !event.isComposing) this.login()
     })
@@ -120,7 +128,6 @@ class MenuState extends MulleState {
       if (this.phase !== 'choose') return
       mulle.playAudio('10e002v0')
       this.greeting = false
-      this.dog.animations.play('rest')
       if (!this.mouth.isTalking) this.say('11d001v0')
     })
     this.game.time.events.loop(1000 / 12, this.idle, this)
@@ -257,7 +264,8 @@ class MenuState extends MulleState {
     mulle.subtitle.clearTimed()
     this.introView = null
     this.introSprites = []
-    this.mover = null
+    this.parts = {}
+    this.charts = { ...this.game.cache.getJSON('menuAnimations'), ...this.game.cache.getJSON('menuIntroAnimations') }
     this.subs = SONG_SUBS
     this.subIndex = -1
     this.setView('card')
@@ -284,12 +292,12 @@ class MenuState extends MulleState {
     if (this.introView === key) return
     this.introView = key
     this.introSprites.forEach(sprite => sprite.destroy())
-    this.introSprites = VIEWS[key].map(([member, x, y]) => this.sprite(x, y, member))
-    this.mover = null
-    if (key === 'yard') {
-      this.mover = this.sprite(-100, -100, 15)
-      this.introSprites.push(this.mover)
-    }
+    this.parts = {}
+    this.introSprites = VIEWS[key].map(([member, x, y, name]) => {
+      const sprite = this.sprite(x, y, member)
+      if (name) this.parts[name] = sprite
+      return sprite
+    })
     // keep the subtitle line above the new pictures
     const text = this.game.mulle.subtitle.textObject
     if (this.game.mulle.subtitle.alive() && text.parent) this.game.world.bringToTop(text)
@@ -318,19 +326,69 @@ class MenuState extends MulleState {
   songView (t) {
     if (t < 5535) this.setView('card')
     else if (t < RIDE_START) this.setView('land')
-    else if (t < 21278) {
+    else if (t < JUNK_START) {
       const frame = Math.floor((t - RIDE_START) * FPS / 1000)
       if (frame < FARM_FRAMES) {
         this.setView('farm')
+        this.loopSprite(this.parts.bike, FARM_BIKE[frame % FARM_BIKE.length], ...FARM_PATH[frame])
+      } else if (frame < WALK_END) {
+        this.setView('yard')
+        const [member, x, y] = WALK[frame - FARM_FRAMES]
+        this.parts.bike.setDirectorMember(MENU, member)
+        this.parts.bike.x = x
+        this.parts.bike.y = y
       } else {
         this.setView('yard')
-        const [member, x, y] = WALK[Math.min(frame - FARM_FRAMES, WALK.length - 1)]
-        this.mover.setDirectorMember(MENU, member)
-        this.mover.x = x
-        this.mover.y = y
+        const step = frame - WALK_END
+        this.loopSprite(this.parts.bike, RIDE_BIKE[step % RIDE_BIKE.length], ...RIDE_PATH[step])
       }
-    } else if (t < 28830) this.setView(t < 22400 ? 'junk0' : t < 24200 ? 'junk1' : 'junk2')
-    else this.setView(t < 29900 ? 'garage0' : t < 31900 ? 'garage1' : t < 34000 ? 'garage2' : 'garage3')
+    } else this.junkView(Math.floor((t - JUNK_START) * SLOW_FPS / 1000))
+  }
+
+  // A film loop sprite is placed by the centre of its picture, not by the registration point.
+  loopSprite (sprite, member, x, y) {
+    sprite.setDirectorMember(MENU, member)
+    sprite.x = x + sprite.regPoint.x - sprite.width / 2
+    sprite.y = y + sprite.regPoint.y - sprite.height / 2
+  }
+
+  // Score frames 71-73: Mulle digs, pulls and finds a part while the dog watches. Each frame waits
+  // for its animation chart to end. The steps are the animation steps since the junk appeared.
+  junkView (step) {
+    const { DIgAnimChart: mulle, DogAnimChart: dog } = this.charts
+    const digEnd = mulle.Dig.length
+    const pullEnd = digEnd + mulle.Pull.length
+    const findEnd = pullEnd + mulle.Find.length
+    if (step >= findEnd) return this.garageView(step - findEnd)
+    this.setView('junk')
+    const { parts } = this
+    const list = step < digEnd ? mulle.Dig : step < pullEnd ? mulle.Pull : mulle.Find
+    const first = step < digEnd ? 0 : step < pullEnd ? digEnd : pullEnd
+    parts.mulle.setDirectorMember(MENU, 195 + list[step - first])
+    parts.part.visible = step >= digEnd && step < pullEnd
+    const look = step < pullEnd ? dog.Look[(step - first) % dog.Look.length] : dog.SeeBattery[Math.min(step - pullEnd, dog.SeeBattery.length - 1)]
+    parts.dog.setDirectorMember(MENU, 227 + look)
+  }
+
+  // Score frames 79-87: the door opens, Mulle walks in with the battery, puts it on the car frame and walks back.
+  garageView (step) {
+    this.setView('garage')
+    const { Battery, GoBack } = this.charts.BatteryAnimChart
+    const { parts } = this
+    const waiting = step >= 1 && step <= 5
+    const walkStart = 6
+    const backStart = walkStart + Battery.length
+    parts.door.setDirectorMember(MENU, waiting ? 105 : 106)
+    parts.visitor.visible = waiting
+    parts.walker.visible = step >= walkStart
+    parts.battery.visible = step >= backStart
+    if (step < walkStart) return
+    const back = step >= backStart
+    const list = back ? GoBack : Battery
+    const index = Math.min(step - (back ? backStart : walkStart), list.length - 1)
+    parts.walker.setDirectorMember(MENU, 24 + list[index])
+    parts.walker.x = back ? 318 : 320
+    parts.walker.y = back ? 242 : 240
   }
 
   enterGarage () {

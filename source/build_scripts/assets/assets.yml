@@ -315,6 +315,24 @@ map:
       opaque:
         - [ 629, 658 ]
 
+farewellEnd:
+  12.DXR:
+    Internal:
+      members:
+        - [ 49, 59 ] # The match that lights the Eld logo at the end
+
+menuIntro:
+  10.DXR:
+    Internal:
+      members:
+        - [ 26, 32 ] # Intro: Mulle walks in with the battery
+        - [ 34, 48 ]
+        - 51 # Intro: battery animation chart
+        - [ 197, 201 ] # Intro: Mulle digs in the junk pile
+        - [ 203, 213 ]
+        - [ 215, 216 ]
+        - [ 229, 235 ] # Intro: dog watches
+
 menuTransition:
   00.CXT:
     Standalone:

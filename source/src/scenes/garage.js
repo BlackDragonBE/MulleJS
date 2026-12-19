@@ -121,6 +121,22 @@ class GarageState extends MulleState {
     }))
   }
 
+  buffaLieDown () {
+    this.buffaMode = 'busy'
+    this.buffa.animations.play('sleep_intro').onComplete.addOnce(() => {
+      this.buffaMode = 'sleep'
+      this.buffa.animations.play('sleep_loop', null, true)
+    })
+  }
+
+  buffaGetUp () {
+    this.buffaMode = 'busy'
+    this.buffa.animations.play('sleep_outro').onComplete.addOnce(() => {
+      this.buffaMode = 'wait'
+      this.buffa.animations.play('idle')
+    })
+  }
+
   makePart (partId, x, y) {
     const cPart = new MulleCarPart(this.game, partId, x, y)
 
@@ -293,6 +309,23 @@ class GarageState extends MulleState {
     this.mulleActor = new MulleActor(this.game, 118, 188, 'mulleDefault')
     this.game.add.existing(this.mulleActor)
     this.game.mulle.actors.mulle = this.mulleActor
+
+    this.buffa = new MulleActor(this.game, 763, 170, 'buffa')
+    this.buffa.animations.play('idle')
+    this.game.add.existing(this.buffa)
+    this.buffaMode = 'wait'
+    this.buffa.inputEnabled = true
+    this.buffa.events.onInputUp.add(() => {
+      if (this.buffaMode === 'wait') this.buffaLieDown()
+      else if (this.buffaMode === 'sleep') this.buffaGetUp()
+    })
+    // BuffaShopBH: while waiting, 1 in 100 frames (12 per second) he lies down; asleep, 1 in 30 steps he gets up
+    this.game.time.events.loop(1000 / 12, () => {
+      if (this.buffaMode === 'wait' && this.game.rnd.integerInRange(1, 100) === 1) this.buffaLieDown()
+    })
+    this.game.time.events.loop(1000, () => {
+      if (this.buffaMode === 'sleep' && this.game.rnd.integerInRange(1, 30) === 1) this.buffaGetUp()
+    })
 
     // this.mulleActor.talk('20d001v0');
     // console.log('actor', this.mulleActor);

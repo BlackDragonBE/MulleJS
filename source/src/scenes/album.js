@@ -348,7 +348,7 @@ class AlbumState extends MulleState {
 
       this.showPasteFrame()
 
-      this.export_button = new MulleButton(this.game, 487, 413, {
+      this.export_button = new MulleButton(this.game, 515, 440, {
         imageDefault: ['06.DXR', 164],
         click: () => {
           this.exportCar()
@@ -368,7 +368,7 @@ class AlbumState extends MulleState {
 
       this.album_ui.add(this.fetchButton)
 
-      this.importButton = new MulleButton(this.game, 487, 413, {
+      this.importButton = new MulleButton(this.game, 514, 441, {
         imageDefault: ['06.DXR', 161],
         click: () => {
           this.importCar()
@@ -377,7 +377,7 @@ class AlbumState extends MulleState {
       this.album_ui.add(this.importButton)
     }
 
-    this.close_button = new MulleButton(this.game, 554, 414, {
+    this.close_button = new MulleButton(this.game, 573, 440, {
       imageDefault: ['06.DXR', 153],
       click: () => {
         if (!this.replaceDialog && !this.browser) this.close()

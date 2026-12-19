@@ -114,6 +114,7 @@ class MulleActor extends MulleSprite {
       this.addAnimation('scratch1', [ [b, 214], [b, 215] ], 10, true, false)
       this.addAnimation('sleep_intro', [ [b, 214], [b, 216], [b, 217], [b, 218] ], 10, false, false)
       this.addAnimation('sleep_loop', [ [b, 219], [b, 220] ], 1, false, false)
+      this.addAnimation('sleep_outro', [ [b, 218], [b, 217], [b, 216], [b, 214] ], 10, false, false)
       this.addAnimation('bark', [ [b, 222], [b, 223] ], 10, true, false)
     } else if (this.actorName === 'judge') {
       b = '94.DXR'

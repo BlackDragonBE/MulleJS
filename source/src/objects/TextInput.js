@@ -8,6 +8,7 @@ class TextInput {
     this.input.style.top = px(y)
     this.input.style.left = px(x)
     this.input.style.border = 'none'
+    this.input.style.outline = 'none'
     this.input.style.font = `${px(fontSize)} ${fontStyle}`
     this.input.style.background = 'none'
     this.input.style.width = px(w)
