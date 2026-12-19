@@ -1,9 +1,9 @@
 'use strict'
 
 export default {
-  onCreate () {
-    if (this.opt.Show) this.animationHelper.play('normal')
-  },
+  // The station is already painted into every map background; the object is only a hitbox.
+  // Defining onCreate keeps the base class from playing the 'normal' sprite on top of it.
+  onCreate () {},
 
   onEnterInner (car) {
     if (car.getQuickProperty('fuelconsumption') <= 0 && !car.gotElectricEngine) return
