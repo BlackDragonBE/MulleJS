@@ -47,7 +47,36 @@ class WorldState extends MulleState {
       carMaxFuel: this.driveCar.fuelMax
     }
 
-    if (obj) this.game.mulle.lastSession.mapObject = obj.id
+    if (obj) {
+      this.game.mulle.lastSession.mapObject = obj.id
+      if (obj.def.DirResource === '83') this.backOffFromTree(obj)
+    }
+  }
+
+  // A car too weak to pull the tree away returns outside the tree's outer radius, facing it.
+  // Left inside the radius it could drive straight through the tree, because the trigger only re-arms after leaving.
+  backOffFromTree (tree) {
+    const user = this.game.mulle.user
+    if (user.Car.hasCache('#TreeInRoad') || user.Car.getProperty('strength') > 3) return
+    const car = this.driveCar
+    const here = car.showPosition()
+    let dx = here.x - tree.x
+    let dy = here.y - tree.y
+    const length = Math.hypot(dx, dy) || 1
+    dx /= length
+    dy /= length
+    const lift = 3 * car.altitude
+    const session = this.game.mulle.lastSession
+    // Farthest-first would skip the road; take the nearest clear spot just outside the outer radius.
+    for (let extra = 4; extra <= 40; extra += 4) {
+      const distance = tree.OuterRadius + extra
+      const target = new Phaser.Point(Math.round(tree.x + dx * distance), Math.round(tree.y + dy * distance + lift))
+      if (car.quickCheck(target)) {
+        session.carPosition = target
+        session.carDirection = tree.directionTo(target, tree.position)
+        return
+      }
+    }
   }
 
   loadSession () {
