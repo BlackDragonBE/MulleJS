@@ -134,7 +134,8 @@ class GarageState extends MulleState {
         figge.talk('03d044v0', () => {
           mulle.silenceAnimation = 'idle'
           mulle.talkAnimation = 'talkRegular'
-          mulle.talk('03d045v0', () => figge.talk('03d046v0', leave))
+          // Defer: the actor's own stop handler resets it to its silence animation and would cancel the exit animation.
+          mulle.talk('03d045v0', () => figge.talk('03d046v0', () => game.time.events.add(1, leave)))
         })
       })
     }

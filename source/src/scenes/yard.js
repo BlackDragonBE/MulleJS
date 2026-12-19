@@ -14,6 +14,10 @@ import { installToolbox, installBuffa } from './garage'
 import { addJunkPart, setPartPosition } from '../struct/junkpiles'
 import { ENGINE_START } from './destination'
 
+// Parts from the extra plugin packs (pakket1-10.cst, #Postal lists). One may arrive per yard visit.
+const EXTRA_PACK_PARTS = [5, 300, 302, 301, 281, 69, 291, 282, 279, 280, 289, 184]
+const EXTRA_PACK_CHANCE = 0.25
+
 class YardState extends MulleState {
   preload () {
     super.preload()
@@ -130,6 +134,11 @@ class YardState extends MulleState {
     const user = game.mulle.user
     user.calculateParts()
     for (const id of user.availableParts.Postal) user.gifts.push([id])
+    const pending = EXTRA_PACK_PARTS.filter(id => !user.hasPart(id))
+    if (pending.length && game.rnd.frac() < EXTRA_PACK_CHANCE) {
+      user.gifts.push([game.rnd.pick(pending)])
+      user.save()
+    }
     if (!user.gifts.length) {
       if (user.figgeBeenHere) {
         user.figgeBeenHere = false
