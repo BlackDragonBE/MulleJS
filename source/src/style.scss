@@ -59,6 +59,19 @@ body {
 
 	margin-top: 4px;
 
+	select { margin: 0 4px; }
+
+	.button { padding: 4px 8px; }
+
+}
+
+#debug-status {
+
+	display: block;
+	color: #fff;
+	font: 12px monospace;
+	margin-top: 4px;
+
 }
 
 #cheats {

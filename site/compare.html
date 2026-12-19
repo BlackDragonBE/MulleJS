@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- MIGRATION-TEMP: side-by-side CE (left) and current build (right). Serve with play.cmd, open /compare.html -->
+<html><head><meta charset="UTF-8"><title>compare</title>
+<style>body{background:#222;color:#fff;font:14px sans-serif;margin:8px}iframe{width:660px;height:560px;border:1px solid #555;margin-right:8px}</style></head>
+<body>
+<select id="scene"><option>intro</option><option>farewell</option><option>menu</option><option>junk</option><option>garage</option><option>yard</option><option>world</option><option>album</option><option>diploma</option><option>mudcar</option><option>treecar</option><option>roadthing</option><option>roaddog</option><option>solhem</option><option>saftfabrik</option><option>sturestortand</option><option>viola</option><option>dorisdigital</option><option>luddelabb</option><option>figgeferrum</option><option>ocean</option><option>carshow</option></select> <button id="reload">reload both</button>
+<div><iframe id="left"></iframe><iframe id="right"></iframe></div>
+<script>
+const q = () => '?dev=Cmp&scene=' + document.getElementById('scene').value + '&seed=1';
+function load () { left.src = 'ce.html' + q(); right.src = 'index.html' + q(); }
+document.getElementById('scene').addEventListener('change', load);
+document.getElementById('reload').addEventListener('click', load);
+load();
+</script></body></html>

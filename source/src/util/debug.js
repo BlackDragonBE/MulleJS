@@ -2,7 +2,7 @@
 
 import { addJunkPart } from '../struct/junkpiles'
 
-// Debug and test tools. Active only when the page URL has ?debug (or window.MULLE_CHEATS).
+// Debug and test tools. Always installed: the debug panel and the Playwright tests use them.
 // Everything lives on window.dbg. Use it from the browser console or from a test driver:
 //   await dbg.world({ car: 'weak' })          fresh world scene, tutorial skipped, working car
 //   await dbg.visit(8)                        drive a car to map object 8 and report what happened
@@ -20,17 +20,18 @@ const CAR_PRESETS = {
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
 export function installDebug (game) {
-  const params = new URLSearchParams(window.location.search)
-  if (!params.has('debug') && window.MULLE_CHEATS !== true) return
-
-  const mulle = () => game.mulle
+    const mulle = () => game.mulle
   const user = () => game.mulle.user
+  // Engine-specific access lives in these few helpers.
   const scene = () => game.state.getCurrentState()
+  const sceneKey = () => game.state.current
+  const isReady = key => game.state.current === key && game.state._created && !game.load.isLoading
+  const frame = () => new Promise(resolve => requestAnimationFrame(() => resolve()))
   const car = () => scene().driveCar
 
   const events = []
   const log = (type, data) => {
-    events.push({ t: Math.round(performance.now()), scene: game.state.current, type, data })
+    events.push({ t: Math.round(performance.now()), scene: sceneKey(), type, data })
     if (events.length > 2000) events.shift()
   }
 
@@ -93,7 +94,7 @@ export function installDebug (game) {
     const s = scene()
     const u = user()
     const out = {
-      scene: game.state.current,
+      scene: sceneKey(),
       user: u && u.UserId,
       carParts: u && u.Car.Parts.join(','),
       strength: u && u.Car.getProperty('strength'),
@@ -123,7 +124,7 @@ export function installDebug (game) {
   // ---- scene / save control ----
   const go = async (name, wait = 4000) => {
     game.state.start(name)
-    await until(() => game.state.current === name && game.state._created, wait)
+    await until(() => isReady(name), wait)
     return state()
   }
 
@@ -144,7 +145,7 @@ export function installDebug (game) {
     u.NrOfBuiltCars = opts.built === undefined ? 4 : opts.built
     mulle().lastSession = null
     game.state.start('world')
-    await until(() => game.state.current === 'world' && game.state._created && car() && typeof scene().changeMap === 'function' && scene().mapObjects, 8000)
+    await until(() => isReady('world') && car() && typeof scene().changeMap === 'function' && scene().mapObjects, 8000)
     const s = scene()
     if (s.tutorial) s.endTutorial()
     if (!s.mapId) s.changeMap(s.mapCoordinate, true)
@@ -188,7 +189,7 @@ export function installDebug (game) {
    */
   const drive = async (x, y, { timeout = 20000, radius = 6 } = {}) => {
     stopDrive()
-    const startScene = game.state.current
+    const startScene = sceneKey()
     // Feed steering through the scene's own control reader, like a player holding keys.
     // Once a map object takes program control, the reader is no longer called, as in the real game.
     const s = scene()
@@ -204,13 +205,13 @@ export function installDebug (game) {
       this.lastAccelInput = 1
     }
     const result = await until(() => {
-      if (game.state.current !== startScene) return 'scene:' + game.state.current
+      if (sceneKey() !== startScene) return 'scene:' + sceneKey()
       const cc = car()
       if (!cc.enabled) return 'disabled'
       if (cc.showPosition().distance({ x, y }) <= radius) return 'arrived'
       return false
     }, timeout, 50)
-    if (game.state.current === startScene) stopDrive()
+    if (sceneKey() === startScene) stopDrive()
     else autopilot = null
     return result || 'timeout'
   }
@@ -287,16 +288,16 @@ export function installDebug (game) {
     const sampler = setInterval(() => {
       const c = car()
       const o = objectsOnMap().find(x => x.id === Number(id))
-      if (!c || game.state.current !== 'world') return
+      if (!c || sceneKey() !== 'world') return
       trace.push([scene().mapCoordinate.x + ',' + scene().mapCoordinate.y, Math.round(c.x) + ',' + Math.round(c.y), c.speed, 'dir' + c.direction, o ? 'd' + o.dist + (o.enteredOuter ? ' O' : '') + (o.enteredInner ? ' I' : '') + (o.readyToGo ? ' R' : '') : 'noobj'].join(' | '))
     }, 250)
     const result = await drive(where.object.x, where.object.y, { timeout: opts.timeout || 15000, radius: (before && before.inner ? before.inner : 25) - 1 })
     clearInterval(sampler)
     let finalResult = result
     if (result === 'arrived' || result === 'disabled') {
-      const startScene = game.state.current
+      const startScene = sceneKey()
       // the object plays its voice line first, then starts its scene
-      const changed = await until(() => game.state.current !== startScene && game.state.current, opts.settle || 10000, 100)
+      const changed = await until(() => sceneKey() !== startScene && sceneKey(), opts.settle || 10000, 100)
       finalResult = changed ? 'scene:' + changed : result + ', no scene'
     }
     const obj = scene().mapObjects && scene().mapObjects.children.find(o => o.id === Number(id))
@@ -306,7 +307,7 @@ export function installDebug (game) {
       medalPlaying: mulle().medalPlaying,
       carEnabled: car().enabled
     }
-    return { result: finalResult, scene: game.state.current, where, before, after: objectsOnMap().find(o => o.id === Number(id)), internals, trace, state: state() }
+    return { result: finalResult, scene: sceneKey(), where, before, after: objectsOnMap().find(o => o.id === Number(id)), internals, trace, state: state() }
   }
 
   // ---- inventory / progress ----
@@ -344,6 +345,25 @@ export function installDebug (game) {
     visited: id => user().setVisited(id),
     built: n => { user().NrOfBuiltCars = n; user().save(); return n },
     figge: async () => { await go('garage'); user().figgeIsComing = true; scene().figge(); return state() },
+    /** Current scene key, or null. */
+    scene: sceneKey,
+    /** Resolves after 2 animation frames once scene `key` is created and the loader is idle. */
+    ready: async (key, timeout = 20000) => {
+      const ok = await until(() => isReady(key), timeout, 50)
+      if (!ok) throw new Error('scene ' + key + ' not ready, current: ' + sceneKey())
+      await frame(); await frame()
+      return true
+    },
+    freeze: () => { game.enableStep(); return true },
+    unfreeze: () => { game.disableStep(); return true },
+    step: () => { game.step(); return true },
+    /** PNG data URL of the backbuffer. */
+    snapshot: () => game.canvas.toDataURL('image/png'),
+    /** Pointer position in 640x480 game pixels. */
+    pointer: () => { const p = game.input.activePointer; return [Math.round(p.x), Math.round(p.y)] },
+    fps: () => { game.time.advancedTiming = true; return game.time.fps },
+    /** Junk parts as [{id, x, y}]. */
+    junkParts: () => scene().junkParts.children.map(p => ({ id: p.part_id, x: p.x, y: p.y })),
     /** Time scale: 1 normal. Values below 1 run game logic faster. */
     speed: factor => { game.time.slowMotion = factor; return factor },
     /** Skip long voice lines: audio callbacks fire after `ms` instead of the real duration. */
@@ -383,6 +403,14 @@ export function installDebug (game) {
     teleport: 'teleport({map, pos, dir, fuel})',
     shortTalk: 'shortTalk(ms) make voice lines end after ms; longTalk() restores',
     speed: 'speed(0.25) run game logic faster',
+    scene: 'scene() current scene key or null',
+    ready: 'ready(key, timeout) resolves when scene key is created and idle',
+    freeze: 'freeze() stop the game loop; step() advances one frame; unfreeze() resumes',
+    step: 'step() advance one frame while frozen',
+    snapshot: 'snapshot() PNG data URL of the canvas',
+    pointer: 'pointer() [x, y] in 640x480 game pixels',
+    fps: 'fps() frames per second',
+    junkParts: 'junkParts() [{id, x, y}] of the junk scene parts, bottom first',
     figge: 'figge() open garage and run Staf Schroot',
     car: 'car(preset|parts) set car parts; presets in dbg.presets',
     cache: 'cache(name) add a car cache flag (e.g. #TreeInRoad)'

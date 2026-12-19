@@ -1,0 +1,46 @@
+{
+ "ids": [
+  2,
+  4,
+  5,
+  8,
+  9,
+  10,
+  11,
+  12,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "results": {
+  "2": "scene:solhem",
+  "4": "arrived, no scene",
+  "5": "scene:sturestortand",
+  "9": "scene:roaddog",
+  "10": "timeout",
+  "11": "error: page.evaluate: Error: no clear approach to object 11 at distance 90",
+  "12": "scene:viola",
+  "14": "scene:figgeferrum",
+  "15": "error: page.evaluate: Error: no clear approach to object 15 at distance 90",
+  "16": "timeout",
+  "17": "arrived, no scene",
+  "18": "error: page.evaluate: Error: no clear approach to object 18 at distance 90",
+  "19": "scene:roadthing",
+  "20": "scene:roadthing",
+  "21": "timeout",
+  "22": "scene:roadthing",
+  "23": "error: page.evaluate: Error: no clear approach to object 23 at distance 90",
+  "24": "scene:roadthing"
+ },
+ "unstable": [
+  8
+ ]
+}

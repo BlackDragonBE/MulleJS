@@ -19,6 +19,7 @@
 	"license": "ISC",
 	"homepage": "https://bitbucket.org/MrBrax/mulle.js#readme",
 	"devDependencies": {
+		"@playwright/test": "^1.66.1",
 		"eslint": "^10.8.0",
 		"free-tex-packer-core": "github:astrocreep/free-tex-packer-core",
 		"phaser-ce": "^2.9.1",

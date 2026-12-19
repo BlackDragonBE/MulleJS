@@ -70,6 +70,9 @@ class MulleGame extends Phaser.Game {
       parent: 'player',
       antialias: false,
 
+      // Lets dbg.snapshot() read the canvas at any time
+      preserveDrawingBuffer: true,
+
       // 2 when the 2x sprites are installed (set in index.html), so the canvas is rendered at 1280x960
       resolution: window.MULLE_RESOLUTION || 1
 

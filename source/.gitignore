@@ -9,3 +9,5 @@ cst_out_new/
 *.pyc
 /bin
 iso
+tests/e2e/.results/
+tests/e2e/.report/

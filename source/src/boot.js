@@ -5,6 +5,7 @@
 
 import { installSettings } from './util/settings'
 import { installCutsceneHold } from './util/cutscene'
+import { installDebugPanel } from './util/debugPanel'
 
 class BootState extends Phaser.State {
   preload () {
@@ -12,7 +13,10 @@ class BootState extends Phaser.State {
   }
 
   create () {
+    const seed = new URLSearchParams(location.search).get('seed')
+    if (seed !== null) this.game.rnd.sow([seed])
     installSettings(this.game)
+    installDebugPanel(this.game)
     installCutsceneHold(this.game)
     // Fullscreen the container, not the canvas, so the DOM text fields stay visible
     this.game.scale.fullScreenTarget = document.getElementById('stage')

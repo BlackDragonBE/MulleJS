@@ -33,6 +33,9 @@ body {
 #debug {
   margin-top: 4px;
 }
+#debug select { margin: 0 4px; }
+#debug-status { display: block; color: #fff; font: 12px monospace; margin-top: 4px; }
+#debug .button { padding: 4px 8px; }
 
 #cheats {
   margin-top: 4px;
