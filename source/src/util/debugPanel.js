@@ -70,12 +70,19 @@ export function installDebugPanel (game) {
   })
   button('step', () => dbg().step())
 
+  // state: shows the snapshot below the panel (click again to hide), logs it and copies it
+  const state = document.createElement('pre')
+  state.id = 'debug-state'
+  state.hidden = true
   button('state', () => {
+    if (!state.hidden) { state.hidden = true; return }
     const st = dbg().state()
     console.table(st)
     const text = JSON.stringify(st, null, 1)
+    state.textContent = text
+    state.hidden = false
     if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {})
-  })
+  }, 'show the game state here, log it to the console and copy it as JSON')
 
   button('screenshot', () => {
     const a = document.createElement('a')
@@ -93,10 +100,31 @@ export function installDebugPanel (game) {
     location.reload()
   })
 
+  // car stats: the properties of the current car, refreshed twice a second while shown
+  let showStats = false
+  toggle('car stats', () => showStats, v => { showStats = v; stats.hidden = !v; refreshStats() }, 'properties and criteria of the current car')
+  const stats = document.createElement('pre')
+  stats.id = 'debug-car'
+  stats.hidden = true
+  const refreshStats = () => {
+    if (!showStats) return
+    const car = mulle.user && mulle.user.Car
+    if (!car) { stats.textContent = 'no user'; return }
+    const lines = ['parts   ' + car.Parts.join(',')]
+    for (const [name, value] of Object.entries(car.properties || {})) lines.push(name.padEnd(20) + value)
+    const on = Object.entries(car.criteria || {}).filter(([, v]) => v).map(([k]) => k)
+    lines.push('criteria ' + (on.join(', ') || '-'))
+    lines.push('road legal ' + car.isRoadLegal())
+    stats.textContent = lines.join('\n')
+  }
+
   const status = document.createElement('span')
   status.id = 'debug-status'
   host.appendChild(status)
+  host.appendChild(stats)
+  host.appendChild(state)
   setInterval(() => {
+    refreshStats()
     status.textContent = `${dbg().scene()} | ${dbg().pointer().join(',')} | ${Math.round(dbg().fps())} fps`
   }, 500)
 }

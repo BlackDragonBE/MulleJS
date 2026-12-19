@@ -34,7 +34,7 @@ Handled in `source/src/load.js` (near line 82).
 
 ## Debug panel
 
-The `#debug` block under the game is always visible (`source/src/util/debugPanel.js`). It has: world overlay toggle, cheats toggle (applies when a scene starts), scene picker with `go`, `world weak/strong/fast`, short talk, speed (1x, 2x, 4x), freeze and step, `state` (console table and clipboard), `screenshot` (PNG download), `wipe save`, and a status line with scene, pointer and fps. It only uses `window.dbg` and `game.mulle`.
+The `#debug` block under the game is always visible (`source/src/util/debugPanel.js`). It has: world overlay toggle, cheats toggle (applies when a scene starts), scene picker with `go`, `world weak/strong/fast`, short talk, speed (1x, 2x, 4x), freeze and step, `car stats` (properties, criteria and road legality of the current car, live), `state` (shows the game state as JSON below the panel, click again to hide; also console table and clipboard), `screenshot` (PNG download), `wipe save`, and a status line with scene, pointer and fps. It only uses `window.dbg` and `game.mulle`.
 
 ## Checks
 

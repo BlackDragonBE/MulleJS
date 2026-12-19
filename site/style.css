@@ -34,6 +34,10 @@ body {
   margin-top: 4px;
 }
 #debug select { margin: 0 4px; }
+#debug-car { color: #fff; font: 12px monospace; margin: 4px 0 0; text-align: left; display: inline-block; }
+#debug-car[hidden] { display: none; }
+#debug-state { color: #fff; font: 12px monospace; margin: 4px 0 0; text-align: left; display: block; max-height: 240px; overflow: auto; }
+#debug-state[hidden] { display: none; }
 #debug-status { display: block; color: #fff; font: 12px monospace; margin-top: 4px; }
 #debug .button { padding: 4px 8px; }
 
