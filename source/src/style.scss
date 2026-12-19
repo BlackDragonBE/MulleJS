@@ -183,10 +183,85 @@ body {
 
 #cheats {
 
-	margin-top: 4px;
+	margin: 6px auto 0;
+	max-width: 1100px;
+	color: #bcd;
+	font: 13px sans-serif;
+	text-align: left;
 
-	button {
-		margin: 0.5px;
+	[hidden] { display: none !important; }
+
+	button { margin: 1px; }
+
+	.ck-tabs .tab { padding: 4px 14px; &.current { background: #7a8cd8; color: #fff; } }
+
+	.ck-message { margin: 6px 2px; min-height: 1.3em; color: #9d9; &.bad { color: #f77; } }
+
+	.ck-help { margin: 4px 2px; color: #889; }
+
+	.ck-group {
+		display: inline-block;
+		vertical-align: top;
+		margin: 4px;
+		padding: 2px 6px 6px;
+		border: 1px solid #2c2e4e;
+		border-radius: 4px;
+		legend { padding: 0 4px; color: #fc6; }
+	}
+
+	.current { outline: 2px solid #7a8cd8; }
+
+	.ck-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
+	.ck-chips .chip.current { background: #7a8cd8; color: #fff; outline: none; }
+	.ck-check { color: #bcd; }
+	.ck-count { color: #889; margin-left: auto; }
+
+	.ck-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+		gap: 4px;
+		max-height: 340px;
+		overflow: auto;
+	}
+
+	.ck-card {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		margin: 0;
+		padding: 4px;
+		background: #2c2e4e;
+		border: 1px solid transparent;
+		border-radius: 4px;
+		color: #dde;
+		cursor: pointer;
+		font: 12px sans-serif;
+
+		&:hover { border-color: #7a8cd8; }
+		&.owned { background: #1a1b2e; color: #889; img { opacity: 0.5; } }
+		img, .ck-noimg { height: 52px; max-width: 90px; object-fit: contain; }
+		.ck-noimg { line-height: 52px; color: #667; }
+		b { font-weight: normal; text-align: center; line-height: 1.2; }
+		small { color: #889; }
+		.ck-state { font-style: normal; color: #fc6; min-height: 1.2em; }
+	}
+
+	.ck-mapgrid { display: inline-block; }
+	.ck-maprow { display: flex; }
+	.ck-map-cell {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 84px;
+		margin: 1px;
+		padding: 3px;
+		background: #2c2e4e;
+		border: 0;
+		border-radius: 3px;
+		color: #bcd;
+		cursor: pointer;
+		img { max-width: 72px; max-height: 54px; }
+		&:hover { background: #3a3d68; }
 	}
 
 }

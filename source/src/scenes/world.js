@@ -378,28 +378,6 @@ class WorldState extends MulleScene {
       return true
     }
 
-    // cheats
-    if (this.game.mulle.cheats) {
-      for (let y = 0; y < this.activeWorld.map.length; y++) {
-        let row = document.createElement('div')
-
-        for (let x = 0; x < this.activeWorld.map[y].length; x++) {
-          let m = this.activeWorld.map[y][x]
-
-          let b = document.createElement('button')
-          b.innerHTML = m.MapId
-          b.className = 'button'
-
-          b.addEventListener('click', (e) => {
-            this.changeMap({ x: x + 1, y: y + 1 }, true)
-          })
-
-          row.appendChild(b)
-        }
-
-        document.getElementById('cheats').appendChild(row)
-      }
-    }
   }
 
   startTutorial () {

@@ -518,6 +518,13 @@ class MulleCarPart extends MulleSprite {
 
     this.cancelProtest()
 
+    // a visible snap preview is the promise to the player: releasing now attaches
+    if (this.previewHit !== null) {
+      this.canAttach = true
+      this.noAttach = false
+      this.activeMorph = this.morphs ? this.previewHit : null
+    }
+
     this.clearPreview()
 
     if (!this.justDetached) {
@@ -533,8 +540,8 @@ class MulleCarPart extends MulleSprite {
 
     this.snapSound = false
 
-    this.justDetached = false
     this.noSnapUntilLeave = false
+    this.justDetached = false
 
     if (!this.noAttach && this.canAttach) {
       var partId = this.part_id

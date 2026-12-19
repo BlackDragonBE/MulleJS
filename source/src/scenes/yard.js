@@ -275,22 +275,6 @@ class YardState extends MulleScene {
     installToolbox(this)
     this.game.mulle.playAudio('02e010v0')
 
-    if (this.game.mulle.cheats) {
-      document.getElementById('cheats').innerHTML = ''
-      for (const scene of Object.values(this.game.mulle.scenes))   {
-        const b = document.createElement('button')
-        b.innerHTML = scene
-        b.className = 'button'
-
-        b.addEventListener('click', (e) => {
-          this.game.mulle.goto(scene, this.scene.key)
-        })
-
-        document.getElementById('cheats').appendChild(b)
-      }
-
-    }
-
     console.log('Yard', 'through door')
   }
 

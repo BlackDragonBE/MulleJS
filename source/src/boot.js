@@ -8,6 +8,7 @@ import MulleScene from './scenes/base'
 import { installSettings } from './util/settings'
 import { installCutsceneHold } from './util/cutscene'
 import { installDebugPanel } from './util/debugPanel'
+import { installCheatsPanel } from './util/cheatsPanel'
 
 class BootState extends MulleScene {
   preload () {
@@ -19,6 +20,7 @@ class BootState extends MulleScene {
     if (seed !== null) Phaser.Math.RND.sow([seed])
     installSettings(this.game)
     installDebugPanel(this.game)
+    installCheatsPanel(this.game)
     installCutsceneHold(this.game)
     // Publish the canvas scale so DOM overlays (name/file inputs) track it
     const updateScale = () => {

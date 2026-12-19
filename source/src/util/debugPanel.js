@@ -1,4 +1,5 @@
 // Always-visible debug panel in #debug. Uses only window.dbg and game.mulle.
+import { createPartInfo } from './partInfo'
 
 export function installDebugPanel (game) {
   const host = document.getElementById('debug')
@@ -39,7 +40,7 @@ export function installDebugPanel (game) {
   }
 
   toggle('overlay', () => mulle.debug, v => { mulle.debug = v })
-  toggle('cheats', () => mulle.cheats, v => { mulle.cheats = v }, 'applies when a scene starts')
+  toggle('cheats', () => mulle.cheats, v => { mulle.cheats = v; window.dispatchEvent(new Event('mulle-cheats')) }, 'show the cheats panel below')
 
   const scenes = select(Object.keys(mulle.states).filter(k => k !== 'boot' && k !== 'load').map(k => [k, k]))
   button('go', async () => {
@@ -153,34 +154,11 @@ export function installDebugPanel (game) {
   const SOUND_NOTES = {
     '04d004v0': 'no acceleration', '04d022v0': 'no engine type', '04d003v0': 'no battery', '04d002v0': 'no fuel tank'
   }
-  // Part names (data/part_names.json) and sprite thumbnails (junkView, cut from the atlas once per part)
-  let partNames = {}
-  fetch('data/part_names.json').then(r => r.json()).then(n => { partNames = n }).catch(() => {})
-  const thumbs = new Map()
-  // Sub-parts (master set) have no junk sprite or name of their own: use the master
-  const rootOf = part => (part.master && mulle.getPart(part.master)) || part
-  const thumb = part => {
-    if (!thumbs.has(part.partId)) {
-      let url = ''
-      try {
-        const root = rootOf(part)
-        const img = mulle.getDirectorImage('CDDATA.CXT', root.junkView || root.UseView)
-        const f = img && img.frame
-        if (f && f.source && f.source.image) {
-          const c = document.createElement('canvas')
-          c.width = f.cutWidth
-          c.height = f.cutHeight
-          c.getContext('2d').drawImage(f.source.image, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight)
-          url = c.toDataURL()
-        }
-      } catch (e) { url = '' }
-      thumbs.set(part.partId, url)
-    }
-    return thumbs.get(part.partId)
-  }
-  const partName = part => partNames[part.partId] || partNames[rootOf(part).partId] || ''
+  // Part names, descriptions and sprite thumbnails
+  const { thumb, partText, partName, partLabel } = createPartInfo(mulle)
+  const isWheel = part => !!part.Covers && (part.Covers.includes('#a1') || part.Covers.includes('#a13'))
   const partImg = (part, cls) => { const u = thumb(part); return u ? `<img class="${cls}" src="${u}" alt="">` : '' }
-  const partTip = part => esc(`#${part.partId} ${partName(part)}`.trim())
+  const partTip = part => esc(`#${part.partId} ${partName(part)} ${partText(part)}`.replace(/\s+/g, ' ').trim())
   let lastHtml = ''
   const renderCar = car => {
     const p = car.properties || {}
@@ -204,7 +182,7 @@ export function installDebugPanel (game) {
       const game = q[name]
       const gameCell = game !== undefined && game !== value ? `<span class="game">${num(game)}</span>` : ''
       const rule = RULES[name]
-      const who = givers(name).map(part => `<span class="chip" title="${partTip(part)}">${partImg(part, 'mini')}${esc(partName(part) || part.partId)}<sup>${num(part.getProperty(name, 0))}</sup></span>`).join('')
+      const who = givers(name).map(part => `<span class="chip" title="${partTip(part)}">${partImg(part, 'mini')}${esc(partLabel(part))}<sup>${num(part.getProperty(name, 0))}</sup></span>`).join('')
       const checks = marks.map(([at, what]) => `${esc(what)} ${badge(value > at)}`).join(' &middot; ')
       const shown = name === 'enginetype' ? (ENGINES[value] || value) : num(value)
       return `<tr class="${value ? '' : 'zero'}"><th>${label}</th><td class="n">${shown}</td><td class="n">${gameCell}</td>` +
@@ -213,7 +191,7 @@ export function installDebugPanel (game) {
 
     // Parts table: every property a part gives, one column per property
     const cols = Object.keys(RULES).filter(name => parts.some(part => part.getProperty(name, 0)))
-    const partRows = parts.map(part => `<tr><th>${partImg(part, 'thumb')}</th><td class="desc"><b>${esc(partName(part) || 'unnamed')}</b> <small>#${part.partId}</small></td>` +
+    const partRows = parts.map(part => `<tr><th>${partImg(part, 'thumb')}</th><td class="desc" title="${partTip(part)}"><b>${esc(partLabel(part))}</b> <small>#${part.partId}</small>${isWheel(part) ? ' <span class="chip">wheel</span>' : ''}</td>` +
       cols.map(name => { const x = part.getProperty(name, 0); return `<td class="n${x ? '' : ' zero'}">${x ? num(x) : '&middot;'}</td>` }).join('') + '</tr>')
     const totals = cols.map(name => `<td class="n"><b>${num(v(name))}</b></td>`).join('')
 
@@ -225,6 +203,7 @@ export function installDebugPanel (game) {
 
     return `<div class="head"><span><b>${esc(car.Name || 'unnamed car')}</b> &middot; ${parts.length} parts</span>` +
       `<span>road legal ${badge(car.isRoadLegal())} <small>wheels ${badge(wheels)} comfort ${badge(v('comfort') > 0)}</small></span>` +
+      `<span>wheels ${parts.filter(isWheel).map(part => `<span class="chip" title="${partTip(part)}">${partImg(part, 'mini')}${esc(partLabel(part))} <small>#${part.partId}</small></span>`).join('') || badge(false)}</span>` +
       `<span>start ${start}</span>` +
       `<span>medals ${(car.Medals || []).length ? car.Medals.map(esc).join(', ') : 'none'}</span>` +
       `<span>cache ${cache.length ? cache.map(esc).join(', ') : 'none'}</span>` +

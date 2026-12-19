@@ -248,10 +248,148 @@ body {
 }
 
 #cheats {
-  margin-top: 4px;
+  margin: 6px auto 0;
+  max-width: 1100px;
+  color: #bcd;
+  font: 13px sans-serif;
+  text-align: left;
+}
+#cheats [hidden] {
+  display: none !important;
 }
 #cheats button {
-  margin: 0.5px;
+  margin: 1px;
+}
+#cheats .ck-tabs .tab {
+  padding: 4px 14px;
+}
+#cheats .ck-tabs .tab.current {
+  background: #7a8cd8;
+  color: #fff;
+}
+#cheats .ck-message {
+  margin: 6px 2px;
+  min-height: 1.3em;
+  color: #9d9;
+}
+#cheats .ck-message.bad {
+  color: #f77;
+}
+#cheats .ck-help {
+  margin: 4px 2px;
+  color: #889;
+}
+#cheats .ck-group {
+  display: inline-block;
+  vertical-align: top;
+  margin: 4px;
+  padding: 2px 6px 6px;
+  border: 1px solid #2c2e4e;
+  border-radius: 4px;
+}
+#cheats .ck-group legend {
+  padding: 0 4px;
+  color: #fc6;
+}
+#cheats .current {
+  outline: 2px solid #7a8cd8;
+}
+#cheats .ck-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+#cheats .ck-chips .chip.current {
+  background: #7a8cd8;
+  color: #fff;
+  outline: none;
+}
+#cheats .ck-check {
+  color: #bcd;
+}
+#cheats .ck-count {
+  color: #889;
+  margin-left: auto;
+}
+#cheats .ck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 4px;
+  max-height: 340px;
+  overflow: auto;
+}
+#cheats .ck-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 4px;
+  background: #2c2e4e;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #dde;
+  cursor: pointer;
+  font: 12px sans-serif;
+}
+#cheats .ck-card:hover {
+  border-color: #7a8cd8;
+}
+#cheats .ck-card.owned {
+  background: #1a1b2e;
+  color: #889;
+}
+#cheats .ck-card.owned img {
+  opacity: 0.5;
+}
+#cheats .ck-card img, #cheats .ck-card .ck-noimg {
+  height: 52px;
+  max-width: 90px;
+  object-fit: contain;
+}
+#cheats .ck-card .ck-noimg {
+  line-height: 52px;
+  color: #667;
+}
+#cheats .ck-card b {
+  font-weight: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+#cheats .ck-card small {
+  color: #889;
+}
+#cheats .ck-card .ck-state {
+  font-style: normal;
+  color: #fc6;
+  min-height: 1.2em;
+}
+#cheats .ck-mapgrid {
+  display: inline-block;
+}
+#cheats .ck-maprow {
+  display: flex;
+}
+#cheats .ck-map-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 84px;
+  margin: 1px;
+  padding: 3px;
+  background: #2c2e4e;
+  border: 0;
+  border-radius: 3px;
+  color: #bcd;
+  cursor: pointer;
+}
+#cheats .ck-map-cell img {
+  max-width: 72px;
+  max-height: 54px;
+}
+#cheats .ck-map-cell:hover {
+  background: #3a3d68;
 }
 
 #content {
@@ -317,5 +455,3 @@ body {
   background: #222;
   cursor: not-allowed;
 }
-
-/*# sourceMappingURL=style.css.map */

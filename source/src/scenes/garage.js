@@ -28,7 +28,6 @@ class GarageState extends MulleScene {
 
     this.load.pack('garage', 'assets/garage-pack.json')
     this.load.pack('mission', 'assets/mission-pack.json')
-    this.load.json('partNames', 'data/part_names.json')
     this.subtitles = new SubtitleLoader(this.game, 'garage', ['english'])
     this.subtitles.preload()
     this.subtitles.preload('carparts')
@@ -363,49 +362,6 @@ class GarageState extends MulleScene {
       this.speak(size >= 12 ? [37, 38] : size >= 8 ? [34, 35, 36, 61] : [27, 60, 62])
     } })
 
-    // spawn parts cheat
-
-    if (this.game.mulle.cheats) {
-      const partNames = this.cache.json.get('partNames')
-      document.getElementById('cheats').innerHTML = ''
-
-      const b_figge = document.createElement('button')
-      b_figge.innerHTML = 'Figge'
-      b_figge.className = 'button'
-      b_figge.addEventListener('click', () => {
-        this.figge()
-      })
-      document.getElementById('cheats').appendChild(b_figge)
-
-      for (const partId in this.game.mulle.PartsDB) {
-        const partData = this.game.mulle.PartsDB[partId]
-
-        if (partData.master) continue
-
-        const has = this.game.mulle.user.hasPart(partId)
-
-        const b = document.createElement('button')
-        b.innerHTML = (partNames && partNames[partId]) ? '(' + partId + ') ' + partNames[partId] : partId
-        b.className = 'button'
-
-        if (has) b.setAttribute('style', 'background: #222')
-
-        b.addEventListener('click', () => {
-          if (has) {
-            for (const pile in this.game.mulle.user.Junk) {
-              if (partId in this.game.mulle.user.Junk[pile]) {
-                console.log(`Remove part ${partId} from ${pile}`)
-                delete this.game.mulle.user.Junk[pile][partId]
-              }
-            }
-          }
-
-          this.makePart(partId, 320, 240)
-        })
-
-        document.getElementById('cheats').appendChild(b)
-      }
-    }
   }
 
   shutdown () {
@@ -423,8 +379,6 @@ class GarageState extends MulleScene {
 
 
     this.game.mulle.actors.mulle = null
-
-    document.getElementById('cheats').innerHTML = ''
 
     super.shutdown()
   }
