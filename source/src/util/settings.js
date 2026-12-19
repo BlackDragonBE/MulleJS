@@ -82,6 +82,8 @@ export function installSettings (game) {
     if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return
     const tag = e.target && e.target.tagName
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+    // A text field on screen (name entry, file browser) may have lost focus; do not steal its keys
+    if (document.querySelector('#player input[type=text], #player input:not([type])')) return
     toggleMute()
   })
 
