@@ -4,15 +4,16 @@
 
 | Script | Action |
 |---|---|
-| `dev.cmd` | Installs build tools on first run, then runs `webpack serve` on port 8080. Serves `site/` as static files. Live reload on changes in `source/src`. Opens `/?dev=Dev`. |
-| `rebuild.cmd` | Runs `webpack-cli -c webpack.prod.js --output-path ..\site`. Writes `site/bundle.js`. Hard refresh (Ctrl+F5) afterwards. |
+| `dev.cmd` | Installs build tools on first run, then runs the Vite dev server on port 8080. Serves `site/` as static files and loads `source/src/index.js` as an ES module. Live reload on changes in `source/src`. Opens `/?dev=Dev`. |
+| `rebuild.cmd` | Runs `vite build`. Writes `site/bundle.js` as one IIFE script and drops `console.debug` calls. Stamps the hash in `site/index.html`. Hard refresh (Ctrl+F5) afterwards. |
+| `test.cmd` | Runs the Vitest unit tests in `source/tests/`. Pass Vitest arguments after it, for example `test.cmd -t junk`. |
 | `play.cmd` | Runs `python -m http.server 37465` in `site/`. Fixed port, because saves are tied to the address. |
 
-Both build scripts install tools with `npm i --no-save --ignore-scripts` if `node_modules` is missing.
+All three scripts install Vite and Vitest with `npm i --no-save --ignore-scripts` if `node_modules` is missing.
 
 ## npm scripts (`source/package.json`)
 
-`build` and `build-prod` call `build_scripts/build.py` (asset pipeline, needs Python and the original game files). `start` runs webpack-dev-server with `webpack.dev.js`. `server` runs `server/server.js`.
+`build` and `build-prod` call `build_scripts/build.py` (asset pipeline, needs Python and the original game files). `start` runs the Vite dev server, `bundle` runs `vite build` (writes to `site/`), `test` runs Vitest. `build.py bundle-prod` builds into `source/dist`. `server` runs `server/server.js`.
 
 ## Dev URL parameters
 
@@ -30,4 +31,4 @@ Handled in `source/src/load.js` (near line 82).
 
 ## Checks
 
-No test suite or lint script is defined in `package.json`. Verify by building (`rebuild.cmd`) and loading the game.
+Unit tests cover pure logic: `struct/cardata.js` and `struct/junkpiles.js` (run `test.cmd`). `tests/setup.js` stubs `Phaser.Point`. There is no lint script. For other changes, build (`rebuild.cmd`) and load the game.

@@ -259,7 +259,6 @@ class MenuState extends MulleState {
     }
     mulle.user = user
     this.game.mulle.justStarted = true
-    mulle.net.send({ name: user.UserId })
     this.phase = 'intro'
     if (this.mouth.isTalking) this.mouth.resetTalk()
     this.game.sound.stopAll()

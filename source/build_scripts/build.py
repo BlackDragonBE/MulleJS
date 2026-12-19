@@ -139,12 +139,9 @@ class Build:
         shutil.copy(os.path.join(folder, 'dist', 'phaser.min.js'), self.dist_folder)
         shutil.copy(os.path.join(folder, 'dist', 'phaser.map'), self.dist_folder)
 
-    def webpack(self, prod=False):
-        if not prod:
-            config = os.path.join(self.project_folder, 'webpack.dev.js')
-        else:
-            config = os.path.join(self.project_folder, 'webpack.prod.js')
-        process = subprocess.run([self.npx, 'webpack-cli', '-c', config])
+    def bundle(self, prod=False):
+        mode = 'production' if prod else 'development'
+        process = subprocess.run([self.npx, 'vite', 'build', '--mode', mode, '--outDir', self.dist_folder], cwd=self.project_folder)
         process.check_returncode()
 
     def html(self):
@@ -293,15 +290,15 @@ if __name__ == '__main__':
         build = Build()
 
     if 'build-prod' in sys.argv:
-        sys.argv = ['webpack-prod', 'phaser', 'download', 'scores', 'html_css', 'data', 'topography', 'assets-prod']
+        sys.argv = ['bundle-prod', 'phaser', 'download', 'scores', 'html_css', 'data', 'topography', 'assets-prod']
 
     if 'build' in sys.argv:
-        sys.argv = ['webpack-dev', 'phaser', 'download', 'scores', 'html_css', 'data', 'topography', 'assets']
+        sys.argv = ['bundle-dev', 'phaser', 'download', 'scores', 'html_css', 'data', 'topography', 'assets']
 
-    if 'webpack-dev' in sys.argv:
-        build.webpack()
-    elif 'webpack-prod' in sys.argv:
-        build.webpack(True)
+    if 'bundle-dev' in sys.argv:
+        build.bundle()
+    elif 'bundle-prod' in sys.argv:
+        build.bundle(True)
 
     if 'download-only' in sys.argv:
         build.download_game(False)

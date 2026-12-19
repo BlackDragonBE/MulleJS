@@ -20,21 +20,6 @@ export default {
     const style = { font: '20px Arial', fill: '#00ff00' }
     this.rows = [0, 1].map(i => board.addChild(new Phaser.Text(this.game, 8, 8 + 30 * i, '', style)))
     this.showScores()
-    this.socket = this.game.mulle.net.socket
-    if (this.socket) {
-      this.networkListener = event => {
-        const race = JSON.parse(event.data).race
-        if (!race || this.racing || this.delay) return
-        this.rows.forEach((row, i) => {
-          if (race[i]) row.text = format(Math.floor(race[i].time * 10), race[i].name)
-        })
-      }
-      this.socket.addEventListener('message', this.networkListener)
-    }
-  },
-
-  onDestroy () {
-    if (this.socket) this.socket.removeEventListener('message', this.networkListener)
   },
 
   showScores () {
@@ -82,7 +67,6 @@ export default {
         this.scores.sort((a, b) => a[0] - b[0])
         window.localStorage.setItem(SCORE_KEY, JSON.stringify(this.scores))
       }
-      mulle.net.send({ race: this.ticks / FPS })
     }
   },
 

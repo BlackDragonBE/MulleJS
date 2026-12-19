@@ -1,6 +1,6 @@
 # Architecture (`source/src/`)
 
-Entry: `index.js` patches the Phaser atlas parser (supports a `meta.scale` for upscaled sprites), then creates `MulleGame` from `game.js`. `boot.js` and `load.js` set up and preload. Webpack resolves modules from `src/`, so imports look like `import MulleGame from 'game'`.
+Entry: `index.js` patches the Phaser atlas parser (supports a `meta.scale` for upscaled sprites), then creates `MulleGame` from `game.js`. `boot.js` and `load.js` set up and preload. `vite.config.mjs` resolves bare imports from `src/`, so imports look like `import MulleGame from 'game'`.
 
 ## Folders
 

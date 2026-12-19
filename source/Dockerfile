@@ -60,11 +60,10 @@ RUN node ./topography.js ./topography
 
  # Copy source
 COPY ./src ./src
-COPY ./webpack.common.js .
-COPY ./webpack.prod.js .
+COPY ./vite.config.mjs .
 
-# Build webpack
-RUN npx webpack-cli -c webpack.prod.js
+# Build bundle
+RUN npx vite build --outDir dist
 
 # Build sass
 RUN npx sass src/style.scss dist/style.css

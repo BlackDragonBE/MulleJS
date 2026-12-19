@@ -86,7 +86,6 @@ class LoadState extends Phaser.State {
       const { mulle } = this.game
       const known = mulle.findUserName(devName)
       mulle.user = known === null ? mulle.createUser(devName) : mulle.UsersDB[known]
-      mulle.net.send({ name: mulle.user.UserId })
       this.game.state.start(params.get('scene') || 'garage')
       return
     }

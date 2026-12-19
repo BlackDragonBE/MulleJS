@@ -7,7 +7,6 @@
 import BootState from 'boot'
 import LoadState from 'load'
 
-import MulleNet from 'util/network'
 import MulleCursor from 'util/cursor'
 
 import MenuState from 'scenes/menu'
@@ -90,12 +89,6 @@ class MulleGame extends Phaser.Game {
 
     this.mulle.debug = false
     this.mulle.cheats = window.MULLE_CHEATS === true
-
-    // Multiplayer talks to a third-party server; offline unless a build opts in.
-    this.mulle.networkEnabled = window.MULLE_NETWORK === true
-
-    this.mulle.networkServer = 'mulle.datagutten.net:8765'
-    this.mulle.networkDevServer = 'localhost:8765'
 
     this.mulle.defaultLanguage = window.MULLE_LANGUAGE || 'english'
     // this.mulle.defaultLanguage = 'swedish';
@@ -459,8 +452,6 @@ class MulleGame extends Phaser.Game {
         return false
       }
     }
-
-    this.mulle.net = new MulleNet(this)
   }
 
   /**

@@ -55,8 +55,8 @@ jobs:
     - run: npm install
     - run: pip install poetry
     - run: poetry update
-    - name: Build webpack
-      run: poetry run python build_scripts/build.py webpack-prod
+    - name: Build bundle
+      run: poetry run python build_scripts/build.py bundle-prod
     - name: Build phaser
       run: poetry run python build_scripts/build.py phaser
     - name: Build CSS

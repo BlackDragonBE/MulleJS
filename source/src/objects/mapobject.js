@@ -2,12 +2,21 @@
 
 import MulleSprite from 'objects/sprite'
 import ObjectAnimation from './mapobjects/animation'
+import Cows from './mapobjects/Cows'
+import Goats from './mapobjects/Goats'
+import Ferry from './mapobjects/Ferry'
+import Gas from './mapobjects/Gas'
+import Racing from './mapobjects/Racing'
+import WBridge from './mapobjects/WBridge'
+import CBridge from './mapobjects/CBridge'
+import FarAway from './mapobjects/FarAway'
+import Picture from './mapobjects/Picture'
+import Hill from './mapobjects/Hill'
+import Stop from './mapobjects/Stop'
+import Sound from './mapobjects/Sound'
+import Teleport from './mapobjects/Teleport'
 
-const handlers = {}
-for (const name of ['Cows', 'Goats', 'Ferry', 'Gas', 'Racing', 'WBridge', 'CBridge',
-  'FarAway', 'Picture', 'Hill', 'Stop', 'Sound', 'Teleport']) {
-  handlers[name] = require('objects/mapobjects/' + name).default
-}
+const handlers = { Cows, Goats, Ferry, Gas, Racing, WBridge, CBridge, FarAway, Picture, Hill, Stop, Sound, Teleport }
 
 function found (user, check) {
   return (check.Cache && check.Cache.some(key => user.Car.hasCache(key))) ||
