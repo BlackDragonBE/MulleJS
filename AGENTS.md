@@ -22,3 +22,4 @@ Project: Mulle.js, a browser port (Phaser CE) of the game "Mulle Meck Bygger Bil
 - `audit/lingo/` holds extracted original Lingo scripts. Treat it as read-only.
 - Keep the port number 37465 in `play.cmd`. The browser stores saves per address and port.
 - Windows host. Use `.cmd` and PowerShell, not bash-only scripts, for user-facing tooling.
+- You may build new debug tools whenever they seem useful. Examples: dev URL parameters, in-game overlays, log helpers, extraction or comparison scripts. Keep them out of the normal game flow. Document each new tool in `docs/build-and-run.md`.
