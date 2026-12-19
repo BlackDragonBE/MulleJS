@@ -106,6 +106,19 @@ class MulleBuildCar extends Phaser.Group {
       }
     }
 
+    // A part is covered when another part on the car covers a point it requires.
+    // The original allows taking it out anyway; here it stays put until the cover is removed.
+    const covered = {}
+    for (const id of this.parts) {
+      const partData = this.game.mulle.getPart(id)
+      if (!partData || !partData.Requires) continue
+      covered[id] = this.parts.some(otherId => {
+        if (otherId === id) return false
+        const other = this.game.mulle.getPart(otherId)
+        return other && other.Covers && partData.Requires.some(point => other.Covers.includes(point))
+      })
+    }
+
     for (let partNum in this.parts) {
       let partId = this.parts[partNum]
       let partData = this.game.mulle.getPart(partId) // this.game.mulle.PartsDB[partId];
@@ -114,7 +127,7 @@ class MulleBuildCar extends Phaser.Group {
 
       this.partSprites[ partId ] = {}
 
-      const grabbable = !this.locked && partData.Requires && !bound[partId]
+      const grabbable = !this.locked && partData.Requires && !bound[partId] && !covered[partId]
       const makeGrabbable = (sprite) => {
         sprite.inputEnabled = true
 
