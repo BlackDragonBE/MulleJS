@@ -114,18 +114,19 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
       }
     }
 
-    // A part is covered when another part on the car covers a point it requires.
+    // A part is covered when a part attached after it covers a point it requires.
     // The original allows taking it out anyway; here it stays put until the cover is removed.
+    // Only later parts count: if two parts hold the same point (a car saved in that state),
+    // each one covering the other would lock both for good.
     const covered = {}
-    for (const id of this.parts) {
+    this.parts.forEach((id, index) => {
       const partData = this.game.mulle.getPart(id)
-      if (!partData || !partData.Requires) continue
-      covered[id] = this.parts.some(otherId => {
-        if (otherId === id) return false
+      if (!partData || !partData.Requires) return
+      covered[id] = this.parts.slice(index + 1).some(otherId => {
         const other = this.game.mulle.getPart(otherId)
         return other && other.Covers && partData.Requires.some(point => other.Covers.includes(point))
       })
-    }
+    })
 
     for (let partNum in this.parts) {
       let partId = this.parts[partNum]
