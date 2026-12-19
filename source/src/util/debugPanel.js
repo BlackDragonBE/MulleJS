@@ -106,16 +106,51 @@ export function installDebugPanel (game) {
   const stats = document.createElement('pre')
   stats.id = 'debug-car'
   stats.hidden = true
+  const yes = ok => ok ? 'yes' : 'NO '
   const refreshStats = () => {
     if (!showStats) return
     const car = mulle.user && mulle.user.Car
     if (!car) { stats.textContent = 'no user'; return }
-    const lines = ['parts   ' + car.Parts.join(',')]
-    for (const [name, value] of Object.entries(car.properties || {})) lines.push(name.padEnd(20) + value)
-    const on = Object.entries(car.criteria || {}).filter(([, v]) => v).map(([k]) => k)
-    lines.push('criteria ' + (on.join(', ') || '-'))
-    lines.push('road legal ' + car.isRoadLegal())
-    stats.textContent = lines.join('\n')
+    const p = car.properties || {}
+    const v = name => p[name] || 0
+    const row = (label, value, note = '') => '  ' + label.padEnd(24) + String(value).padEnd(6) + note
+    // The thresholds are the ones in struct/cardata.js (criteria) and objects/drivecar.js
+    const need = (value, min) => ' needs more than ' + min + ' ' + yes(value > min)
+    const parts = car.getParts()
+    const wheels = ['#a1', '#a13'].every(point => parts.some(part => part.Covers && part.Covers.includes(point)))
+    stats.textContent = [
+      'Parts: ' + car.Parts.join(', '),
+      '',
+      'Terrain (what the car can drive over)',
+      row('Mud (grip)', v('grip'), need(v('grip'), 8)),
+      row('Potholes (durability)', v('durability'), need(v('durability'), 3)),
+      row('Steep hill (strength)', v('strength'), need(v('strength'), 3)),
+      row('Gentle hill (strength)', v('strength'), need(v('strength'), 2)),
+      row('Road legal', yes(car.isRoadLegal()), 'needs wheels (' + yes(wheels) + ') and comfort (' + yes(v('comfort') > 0) + ')'),
+      '',
+      'Driving',
+      row('Top speed', v('speed')),
+      row('Acceleration', v('acceleration')),
+      row('Braking', v('break')),
+      row('Steering', v('steering')),
+      row('Weight', v('weight')),
+      row('Engine type', v('enginetype')),
+      '',
+      'Fuel and power',
+      row('Fuel tank', v('fuelvolume')),
+      row('Fuel use', v('fuelconsumption')),
+      row('Battery', v('electricvolume')),
+      row('Battery use', v('electricconsumption')),
+      '',
+      'Extras',
+      row('Comfort', v('comfort')),
+      row('Load capacity', v('loadcapacity')),
+      row('Funny factor', v('funnyfactor')),
+      row('Horn', yes(v('horn'))),
+      row('Exhaust pipe', yes(v('exhaustpipe'))),
+      row('Lamps', yes(v('lamps'))),
+      row('Pedals', yes(v('pedals')))
+    ].join('\n')
   }
 
   const status = document.createElement('span')
