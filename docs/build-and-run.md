@@ -38,6 +38,8 @@ The `#debug` block under the game is always visible (`source/src/util/debugPanel
 
 The cheats panel (`source/src/util/cheatsPanel.js`, in `#cheats`) shows while the `cheats` toggle is on, or when `window.MULLE_CHEATS = true`. It follows the active scene and works at once, with no scene change. Tabs: `Go to` (scenes in groups, plus the road map with a weak, strong or fast test car), `Parts` (every part with its sprite, category filter, search, and an "only parts I do not have" filter; a click drops the part on the garage floor, or adds it to the yard in other scenes), `Garage` (call Figge; garage only) and `Road map` (map thumbnails, click to move the car there; world only).
 
+`site/style.css` is compiled from `source/src/style.scss` and `rebuild.cmd` does not do it. After a style change run `cd source` then `npx sass --no-source-map src/style.scss ../site/style.css`.
+
 ## Checks
 
 Unit tests cover pure logic: `struct/cardata.js` and `struct/junkpiles.js` (run `test.cmd`). Playwright tests (`e2e.cmd`) cover scenes, flows and the world map objects; they talk only to `window.dbg`, the DOM and canvas pixels. There is no lint script. For other changes, build (`rebuild.cmd`) and load the game.
