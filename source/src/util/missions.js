@@ -40,9 +40,13 @@ export function startPhone (scene) {
     shake.stop()
     phone.x = 319
     phone.setDirectorMember('03.DXR', 100)
+    // The call picture covers the room: draw it above the floor parts and the car
+    const layer = phone.parent.getChildIndex(phone)
+    phone.bringToTop()
     play(game, mission.sound, () => {
       delivered(game.mulle.user, mission)
       phone.setDirectorMember('03.DXR', 102)
+      phone.parent.setChildIndex(phone, layer)
       blocker.destroy()
     })
   })
