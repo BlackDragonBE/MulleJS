@@ -1,67 +1,237 @@
-* { box-sizing: border-box; }
-
-// html {
-// 	height: 100%;
-// }
-
-body {
-
-	background: #000;
-
-	padding: 0;
-	margin: 0;
-	
-	// display: flex;
-	// justify-content: center;
-	// align-items: center;
-
-	// height: 100%;
-
+// ---------------------------------------------------------------------------
+// THEME. Design tokens for the page around the game.
+// Tune them in tools/ui-lab.html and paste the exported block over this one.
+// ---------------------------------------------------------------------------
+:root {
+	--bg-1: #121a2e;
+	--bg-2: #06080f;
+	--bg-gradient: radial-gradient(circle at 50% 40%, var(--bg-1), var(--bg-2) 75%);
+	--bg-angle: 160deg;
+	--pattern: none;
+	--pattern-size: 22px;
+	--pattern-ink: #f2b134;
+	--pattern-alpha: 0.07;
+	--halo-color: #7a8cd8;
+	--halo-alpha: 0.12;
+	--halo-size: 55%;
+	--halo-y: 45%;
+	--frame-color: #33406b;
+	--frame-color-2: #161c33;
+	--frame-angle: 145deg;
+	--frame-width: 4px;
+	--frame-radius: 4px;
+	--screen-radius: 0px;
+	--frame-border-color: #000000;
+	--frame-border-alpha: 0;
+	--frame-border-width: 1px;
+	--frame-highlight: 0.35;
+	--frame-lowlight: 0.25;
+	--glow-color: #7a8cd8;
+	--glow-alpha: 0.35;
+	--glow-size: 70px;
+	--shadow-alpha: 0.55;
+	--shadow-y: 14px;
+	--shadow-blur: 40px;
+	--screen-ring: 0px;
+	--screen-ring-color: #000000;
+	--screen-ring-alpha: 0;
+	--screen-glow: 0px;
+	--vignette: 0;
+	--vignette-start: 0%;
+	--scanlines: 0;
+	--scan-size: 3px;
+	--screen-brightness: 1;
+	--screen-contrast: 1;
+	--screen-saturate: 1;
+	--screen-hue: 0deg;
+	--ui-bg: #1a2140;
+	--ui-alpha: 0.85;
+	--ui-fg: #dfe6ff;
+	--ui-radius: 5px;
+	--ui-blur: 5px;
+	--ui-padding: 8px;
+	--ui-gap: 5px;
+	--ui-border-alpha: 0.14;
+	--ui-shadow-alpha: 0.24;
+	--ui-offset: 8px;
+	--ui-width: fit-content;
+	--ui-align: center;
+	--btn-radius: 5px;
+	--btn-pad-y: 8px;
+	--btn-pad-x: 15px;
+	--btn-alpha: 0.1;
+	--btn-border-alpha: 0.24;
+	--btn-shadow: 0 2px 0 rgba(0,0,0,.4);
+	--btn-lift: 2px;
+	--btn-weight: 400;
+	--btn-spacing: 0px;
+	--accent: #7a8cd8;
+	--accent-ink: #0a1030;
+	--slider-width: 100px;
+	--ui-font: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+	--ui-size: 13px;
+	--ui-case: none;
+	--dev-alpha: 0;
+	--dev-radius: 5px;
+	--gutter: 6px;
+	--chrome-h: 60px;
+	--size: 0.9;
+	--stage-mt: auto;
 }
 
+
+
+
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	padding: 0;
+	background: var(--bg-2);
+	font-family: var(--ui-font);
+}
+
+// Page: backdrop, with the game centred between the top and the dev tools
 #wrapper {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-height: var(--page-h, 100vh);
+	padding: var(--gutter);
+	color: var(--ui-fg);
+	background:
+		radial-gradient(ellipse var(--halo-size) var(--halo-size) at 50% var(--halo-y), color-mix(in srgb, var(--halo-color) calc(var(--halo-alpha) * 100%), transparent), transparent),
+		var(--pattern),
+		var(--bg-gradient);
+	background-size: auto, var(--pattern-size) var(--pattern-size), auto;
+	--pattern-color: color-mix(in srgb, var(--pattern-ink) calc(var(--pattern-alpha) * 100%), transparent);
+	--pw: calc(min(
+		calc(var(--page-w, 100vw) - 2 * var(--gutter) - 2 * var(--frame-width)),
+		calc((var(--page-h, 100vh) - var(--chrome-h)) * 4 / 3)
+	) * var(--size));
+}
 
-	// text-align: center;
+// Frame. #stage is the fullscreen target, so the frame lives on it.
+#stage {
+	margin-top: var(--stage-mt);
+	padding: var(--frame-width);
+	border-radius: var(--frame-radius);
+	background: linear-gradient(var(--frame-angle), var(--frame-color), var(--frame-color-2));
+	border: var(--frame-border-width) solid color-mix(in srgb, var(--frame-border-color) calc(var(--frame-border-alpha) * 100%), transparent);
+	box-shadow:
+		0 0 var(--glow-size) color-mix(in srgb, var(--glow-color) calc(var(--glow-alpha) * 100%), transparent),
+		0 var(--shadow-y) var(--shadow-blur) rgba(0, 0, 0, var(--shadow-alpha)),
+		inset 0 1px 0 rgba(255, 255, 255, var(--frame-highlight)),
+		inset 0 -2px 0 rgba(0, 0, 0, var(--frame-lowlight));
+}
 
-	max-width: none;
+#stage:fullscreen {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: #000;
+	box-shadow: none;
+}
 
-	margin: 10px auto;
-	
-	// height: 100%;
+// Toolbar under the frame
+#settings {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: var(--ui-align);
+	gap: var(--ui-gap) calc(var(--ui-gap) + 2px);
+	width: var(--ui-width);
+	margin: var(--ui-offset) 0 auto;
+	padding: var(--ui-padding) calc(var(--ui-padding) + 2px);
+	max-width: 100%;
+	font: var(--btn-weight) var(--ui-size) / 1 var(--ui-font);
+	letter-spacing: var(--btn-spacing);
+	text-transform: var(--ui-case);
+	background: color-mix(in srgb, var(--ui-bg) calc(var(--ui-alpha) * 100%), transparent);
+	border: 1px solid color-mix(in srgb, var(--ui-fg) calc(var(--ui-border-alpha) * 100%), transparent);
+	border-radius: var(--ui-radius);
+	-webkit-backdrop-filter: blur(var(--ui-blur));
+	backdrop-filter: blur(var(--ui-blur));
+	box-shadow: 0 6px 18px rgba(0, 0, 0, var(--ui-shadow-alpha));
 
+	.volume {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 0 10px 0 6px;
+		color: color-mix(in srgb, var(--ui-fg) 80%, transparent);
+	}
+
+	input[type=range] {
+		width: var(--slider-width);
+		height: 18px;
+		margin: 0;
+		accent-color: var(--accent);
+		cursor: pointer;
+	}
+}
+
+// Dev tools drawer. Closed by default, open with ?dev= or ?seed= in the URL.
+#devtools {
+	width: 100%;
+	max-width: 1100px;
+	margin-top: auto;
+	padding-top: 12px;
+	font: 12px / 1.3 var(--ui-font);
+
+	> summary {
+		display: block;
+		width: max-content;
+		margin: 0 auto;
+		padding: 4px 12px;
+		cursor: pointer;
+		user-select: none;
+		list-style: none;
+		color: color-mix(in srgb, var(--ui-fg) 55%, transparent);
+		border-radius: 999px;
+		transition: 0.15s;
+
+		&::-webkit-details-marker { display: none; }
+		&::before { content: "\25B8\00a0"; }
+		&:hover { color: var(--accent); }
+	}
+
+	&[open] > summary::before { content: "\25BE\00a0"; }
+
+	&[open] > div {
+		margin-top: 8px;
+		padding: 10px;
+		background: rgba(0, 0, 0, var(--dev-alpha));
+		border: 1px solid color-mix(in srgb, var(--ui-fg) 12%, transparent);
+		border-radius: var(--dev-radius);
+	}
 }
 
 #settings, #debug {
-
 	text-align: center;
-
-}
-
-#settings {
-
-	margin-top: 4px;
-
-	.button {
-
-		padding: 6px 12px;
-
-		background: #40426C;
-
-		&:hover {
-			background: #4F517C;
-		}
-
-	}
-
 }
 
 #debug {
 
-	margin-top: 4px;
+	select {
+		margin: 0 4px;
+		padding: 4px 6px;
+		color: var(--ui-fg);
+		background: #2c2e4e;
+		border: 1px solid #40426C;
+		border-radius: 6px;
+		font: inherit;
+	}
 
-	select { margin: 0 4px; }
-
-	.button { padding: 4px 8px; }
+	.button {
+		margin: 1px;
+		padding: 5px 10px;
+		border-radius: 6px;
+	}
 
 }
 
@@ -267,34 +437,46 @@ body {
 }
 
 
-#content {
-
-	height: 90%;
-
-	margin: auto;
-
-}
-
-
 #player {
 
 	position: relative;
 
-	/*
-	height: 90vh;
-	max-width: 90vw;
-	*/
-
-	/*
-	width: 100%;
-	height: 100%;
-	*/
-
-	// Largest 4:3 box that fits the window (leaves room for the buttons below)
-	width: min(98vw, calc((100vh - 110px) * 4 / 3));
-	height: calc(min(98vw, calc((100vh - 110px) * 4 / 3)) * 3 / 4);
+	// Largest 4:3 box that fits the window (--pw is set on #wrapper)
+	width: var(--pw);
+	height: calc(var(--pw) * 3 / 4);
 	margin: 0 auto;
+	overflow: hidden;
+	border-radius: var(--screen-radius);
+	background: #000;
 
+	// Screen effects above the canvas. They never take pointer input.
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 5;
+		pointer-events: none;
+		border-radius: inherit;
+		background:
+			repeating-linear-gradient(0deg, rgba(0, 0, 0, var(--scanlines)) 0 1px, transparent 1px var(--scan-size)),
+			radial-gradient(ellipse at center, transparent var(--vignette-start), rgba(0, 0, 0, var(--vignette)) 100%);
+		box-shadow:
+			inset 0 0 0 var(--screen-ring) color-mix(in srgb, var(--screen-ring-color) calc(var(--screen-ring-alpha) * 100%), transparent),
+			inset 0 0 var(--screen-glow) color-mix(in srgb, var(--glow-color) 60%, transparent);
+	}
+
+	canvas {
+		filter: brightness(var(--screen-brightness)) contrast(var(--screen-contrast)) saturate(var(--screen-saturate)) hue-rotate(var(--screen-hue));
+	}
+
+}
+
+#stage:fullscreen #player {
+	display: flex;
+	justify-content: center;
+	width: 100vw;
+	height: 100vh;
+	border-radius: 0;
 }
 
 #player canvas {
@@ -345,29 +527,41 @@ body {
 }
 
 .button {
-	
+
 	cursor: pointer;
 
-	font: 12px Arial;
-	color: #ccc;
-	background: #333;
+	font: inherit;
+	color: var(--ui-fg);
+	background: color-mix(in srgb, var(--ui-fg) calc(var(--btn-alpha) * 100%), transparent);
 
-	border: none;
+	border: 1px solid color-mix(in srgb, var(--ui-fg) calc(var(--btn-border-alpha) * 100%), transparent);
+	border-radius: var(--btn-radius);
+	box-shadow: var(--btn-shadow);
 
-	padding: 3px 6px;	
+	padding: var(--btn-pad-y) var(--btn-pad-x);
 
-	transition: 0.1s all linear;
+	transition: background 0.12s, color 0.12s, transform 0.08s;
 
 	text-decoration: none;
 
 	&:hover {
-		background: #444;
+		color: var(--accent-ink);
+		background: var(--accent);
+		transform: translateY(calc(var(--btn-lift) * -1));
+	}
+
+	&:active {
+		transform: translateY(1px);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
 	}
 
 	&:disabled {
-		background: #222;
+		opacity: 0.4;
 		cursor: not-allowed;
 	}
 
 }
-

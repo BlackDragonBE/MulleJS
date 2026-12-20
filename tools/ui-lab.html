@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mulle.js UI lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The preview loads the real site/style.css, so what you see is what the game page gets. -->
+<link rel="stylesheet" href="../site/style.css">
+<style>
+  html, body { height: 100%; }
+  body.lab { margin: 0; display: grid; grid-template-columns: 340px 1fr; background: #14141c; color: #dcdce6; font: 13px/1.35 system-ui, sans-serif; }
+  #panel { height: 100vh; overflow-y: auto; padding: 14px 14px 40px; background: #1b1b27; border-right: 1px solid #2c2c3d; }
+  #panel h1 { margin: 0 0 2px; font-size: 16px; }
+  #panel p.sub { margin: 0 0 12px; color: #8b8ba3; }
+  #panel h2 { margin: 18px 0 6px; padding-top: 10px; border-top: 1px solid #2c2c3d; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #f2b134; }
+  #controls details { margin-top: 8px; border-top: 1px solid #2c2c3d; padding-top: 6px; }
+  #controls summary { cursor: pointer; padding: 4px 0; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #f2b134; }
+  .row { display: grid; grid-template-columns: 112px 1fr 52px; align-items: center; gap: 6px; margin: 4px 0; }
+  .row label { color: #aeaec4; }
+  .row output { text-align: right; color: #8b8ba3; font-variant-numeric: tabular-nums; font-size: 11px; }
+  .row input[type=range] { width: 100%; accent-color: #f2b134; }
+  .row input[type=color] { width: 100%; height: 24px; padding: 0; border: 1px solid #3a3a52; background: none; }
+  .row select { grid-column: 2 / 4; width: 100%; padding: 3px; color: inherit; background: #25253a; border: 1px solid #3a3a52; border-radius: 4px; }
+  .row.wide { grid-template-columns: 112px 1fr; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .presets button, .actions button { padding: 6px 10px; color: #dcdce6; background: #2a2a40; border: 1px solid #3a3a52; border-radius: 6px; cursor: pointer; font: inherit; }
+  .presets button:hover, .actions button:hover { background: #f2b134; color: #2a1c00; border-color: #f2b134; }
+  .presets button.on { border-color: #f2b134; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  #out { width: 100%; height: 150px; margin-top: 8px; padding: 8px; color: #b9e3b0; background: #101018; border: 1px solid #2c2c3d; border-radius: 6px; font: 11px/1.4 Consolas, monospace; resize: vertical; }
+  #notes { margin-top: 16px; color: #8b8ba3; font-size: 12px; }
+  #notes a { color: #9ab4ff; }
+
+  #view { position: relative; overflow: auto; padding: 18px; }
+  #viewbox { margin: 0 auto; overflow: hidden; border-radius: 8px; outline: 1px solid #333349; transition: width .15s, height .15s; }
+  /* Same hooks as site/index.html; the screenshot stands in for the canvas */
+  #viewbox #player img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
+  #viewbox #player { background: linear-gradient(#e8b050, #b88a50); }
+  #viewbox #devtools > div { color: #bcd; }
+  #viewbox #debug .button { font-size: 12px; }
+  #viewbox #wrapper { min-height: var(--page-h); }
+  .fake-sel { margin: 0 4px; padding: 4px 6px; color: var(--ui-fg); background: #2c2e4e; border: 1px solid #40426C; border-radius: 6px; font: 12px var(--ui-font); }
+</style>
+</head>
+<body class="lab">
+<aside id="panel">
+  <h1>Mulle.js UI lab</h1>
+  <p class="sub">Tune the page around the game. Settings are saved in this browser.</p>
+
+  <div class="presets" id="presets"></div>
+  <div class="actions">
+    <button id="randomize">Randomize colours</button>
+    <button id="randomizeShape">Randomize shapes</button>
+    <button id="reset">Reset</button>
+  </div>
+
+  <div id="controls"></div>
+
+  <h2>Export</h2>
+  <textarea id="out" spellcheck="false"></textarea>
+  <div class="actions">
+    <button id="copy">Copy theme block</button>
+    <button id="applyPaste">Apply pasted block</button>
+    <button id="download">Download theme.scss</button>
+  </div>
+  <div id="notes">
+    Paste the block over the <code>:root { … }</code> at the top of <code>src/style.scss</code>, then run
+    <code>npx sass --no-source-map src/style.scss site/style.css</code>.<br><br>
+    References: itch.io and Ruffle (frame stays out of the way, one fullscreen control),
+    <a href="https://superdesign.dev/styles/retro">retro web design recipes</a> (CRT scanlines, vignette, glow),
+    <a href="https://codefronts.com/design-styles/css-retro-designs">CSS retro UI collection</a> (bevel, bezel, phosphor),
+    glass toolbars (backdrop blur, 1px light border).
+  </div>
+</aside>
+
+<main id="view">
+  <div id="viewbox">
+    <!-- Mirrors the body of site/index.html -->
+    <div id="vars" style="min-height:100%">
+      <div id="wrapper">
+        <div id="stage"><div id="player"><img alt="" src="../tests/e2e/__screenshots__/garage.png" onerror="this.remove()"></div></div>
+        <div id="settings">
+          <button class="button">fullscreen</button>
+          <button class="button">mute</button>
+          <label class="volume">volume <input type="range" min="0" max="100" step="5" value="80"></label>
+          <button class="button">subtitles on</button>
+          <button class="button">back up saves</button>
+          <button class="button">restore saves</button>
+        </div>
+        <details id="devtools">
+          <summary>dev tools</summary>
+          <div>
+            <div id="debug">
+              <button class="button">overlay off</button>
+              <button class="button">cheats off</button>
+              <span class="fake-sel">garage</span>
+              <button class="button">go</button>
+              <button class="button">world weak</button>
+              <button class="button">world strong</button>
+              <button class="button">car stats</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const FONTS = {
+  'Trebuchet (friendly)': '"Trebuchet MS", "Segoe UI", system-ui, sans-serif',
+  'Segoe UI (system)': '"Segoe UI", system-ui, sans-serif',
+  'Verdana (wide)': 'Verdana, Geneva, sans-serif',
+  'Rounded': '"Arial Rounded MT Bold", "Nunito", "Segoe UI", system-ui, sans-serif',
+  'Georgia (storybook)': 'Georgia, "Times New Roman", serif',
+  'Palatino (book)': '"Palatino Linotype", Palatino, serif',
+  'Consolas (terminal)': 'Consolas, "Courier New", monospace',
+  'Courier (typewriter)': '"Courier New", Courier, monospace',
+  'Impact (poster)': 'Impact, "Arial Narrow Bold", sans-serif',
+  'Comic (playful)': '"Comic Sans MS", "Chalkboard SE", cursive',
+};
+const PATTERNS = {
+  none: 'none',
+  dots: 'radial-gradient(var(--pattern-color) 1.2px, transparent 1.7px)',
+  'big dots': 'radial-gradient(var(--pattern-color) 3px, transparent 3.5px)',
+  grid: 'linear-gradient(var(--pattern-color) 1px, transparent 1px), linear-gradient(90deg, var(--pattern-color) 1px, transparent 1px)',
+  stripes: 'repeating-linear-gradient(45deg, var(--pattern-color) 0 2px, transparent 2px 10px)',
+  'h-lines': 'repeating-linear-gradient(0deg, var(--pattern-color) 0 1px, transparent 1px 8px)',
+  checker: 'conic-gradient(var(--pattern-color) 25%, transparent 0 50%, var(--pattern-color) 0 75%, transparent 0)',
+  'cross': 'linear-gradient(var(--pattern-color) 2px, transparent 2px), linear-gradient(90deg, var(--pattern-color) 2px, transparent 2px)',
+};
+const GRADIENTS = {
+  linear: 'linear-gradient(var(--bg-angle), var(--bg-1), var(--bg-2))',
+  'radial (spotlight)': 'radial-gradient(circle at 50% 40%, var(--bg-1), var(--bg-2) 75%)',
+  'radial (corner)': 'radial-gradient(circle at 0% 0%, var(--bg-1), var(--bg-2) 80%)',
+  conic: 'conic-gradient(from var(--bg-angle) at 50% 50%, var(--bg-1), var(--bg-2), var(--bg-1))',
+  'wide stripes': 'repeating-linear-gradient(var(--bg-angle), var(--bg-1) 0 40px, var(--bg-2) 40px 80px)',
+  solid: 'linear-gradient(var(--bg-1), var(--bg-1))',
+};
+const BTN_SHADOWS = {
+  flat: 'none',
+  'drop 2px': '0 2px 0 rgba(0,0,0,.4)',
+  'raised bevel': '0 3px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25)',
+  sunken: 'inset 0 1px 3px rgba(0,0,0,.55)',
+  'soft glow': '0 0 12px color-mix(in srgb, var(--accent) 50%, transparent)',
+  'hard outline': '0 0 0 2px rgba(0,0,0,.6)',
+};
+const lit = o => o; // select options are name -> CSS value
+const SEL = {
+  case: { none: 'none', UPPERCASE: 'uppercase', lowercase: 'lowercase', Capitalize: 'capitalize' },
+  width: { 'fit content': 'fit-content', 'full width': '100%', 'match game': 'calc(var(--pw) + 2 * var(--frame-width))' },
+  align: { center: 'center', left: 'flex-start', right: 'flex-end', 'space between': 'space-between', 'space around': 'space-around' },
+  mt: { 'centre vertically': 'auto', 'stick to top': '0px' },
+};
+
+// [css var, label, type, ...args]. range args: min, max, step, unit. select arg: map of name -> value.
+const SCHEMA = [
+  ['Backdrop', [
+    ['--bg-gradient', 'Gradient type', 'select', GRADIENTS],
+    ['--bg-1', 'Colour A', 'color'],
+    ['--bg-2', 'Colour B', 'color'],
+    ['--bg-angle', 'Angle', 'range', 0, 360, 5, 'deg'],
+    ['--pattern', 'Pattern', 'select', PATTERNS],
+    ['--pattern-size', 'Pattern size', 'range', 6, 120, 1, 'px'],
+    ['--pattern-ink', 'Pattern colour', 'color'],
+    ['--pattern-alpha', 'Pattern strength', 'range', 0, 0.5, 0.01, ''],
+    ['--halo-color', 'Halo colour', 'color'],
+    ['--halo-alpha', 'Halo strength', 'range', 0, 0.6, 0.01, ''],
+    ['--halo-size', 'Halo size', 'range', 10, 120, 1, '%'],
+    ['--halo-y', 'Halo height', 'range', 0, 100, 1, '%'],
+  ]],
+  ['Frame', [
+    ['--frame-color', 'Frame colour 1', 'color'],
+    ['--frame-color-2', 'Frame colour 2', 'color'],
+    ['--frame-angle', 'Frame gradient', 'range', 0, 360, 5, 'deg'],
+    ['--frame-width', 'Width', 'range', 0, 48, 1, 'px'],
+    ['--frame-radius', 'Outer radius', 'range', 0, 70, 1, 'px'],
+    ['--screen-radius', 'Screen radius', 'range', 0, 60, 1, 'px'],
+    ['--frame-border-color', 'Outline colour', 'color'],
+    ['--frame-border-alpha', 'Outline strength', 'range', 0, 1, 0.01, ''],
+    ['--frame-border-width', 'Outline width', 'range', 0, 8, 1, 'px'],
+    ['--frame-highlight', 'Top highlight', 'range', 0, 1, 0.01, ''],
+    ['--frame-lowlight', 'Bottom shade', 'range', 0, 1, 0.01, ''],
+    ['--glow-color', 'Glow colour', 'color'],
+    ['--glow-alpha', 'Glow strength', 'range', 0, 1, 0.01, ''],
+    ['--glow-size', 'Glow size', 'range', 0, 160, 1, 'px'],
+    ['--shadow-alpha', 'Drop shadow', 'range', 0, 1, 0.01, ''],
+    ['--shadow-y', 'Shadow offset', 'range', -20, 60, 1, 'px'],
+    ['--shadow-blur', 'Shadow blur', 'range', 0, 120, 1, 'px'],
+  ]],
+  ['Screen', [
+    ['--screen-ring', 'Inner ring', 'range', 0, 12, 1, 'px'],
+    ['--screen-ring-color', 'Ring colour', 'color'],
+    ['--screen-ring-alpha', 'Ring strength', 'range', 0, 1, 0.01, ''],
+    ['--screen-glow', 'Inner glow', 'range', 0, 80, 1, 'px'],
+    ['--vignette', 'Vignette', 'range', 0, 0.9, 0.01, ''],
+    ['--vignette-start', 'Vignette start', 'range', 0, 95, 1, '%'],
+    ['--scanlines', 'Scanlines', 'range', 0, 0.6, 0.01, ''],
+    ['--scan-size', 'Scanline pitch', 'range', 2, 8, 1, 'px'],
+    ['--screen-brightness', 'Brightness', 'range', 0.5, 1.5, 0.01, ''],
+    ['--screen-contrast', 'Contrast', 'range', 0.5, 1.5, 0.01, ''],
+    ['--screen-saturate', 'Saturation', 'range', 0, 2, 0.01, ''],
+    ['--screen-hue', 'Hue shift', 'range', -180, 180, 1, 'deg'],
+  ]],
+  ['Toolbar', [
+    ['--ui-bg', 'Colour', 'color'],
+    ['--ui-alpha', 'Opacity', 'range', 0, 1, 0.01, ''],
+    ['--ui-fg', 'Text colour', 'color'],
+    ['--ui-radius', 'Corner radius', 'range', 0, 40, 1, 'px'],
+    ['--ui-blur', 'Glass blur', 'range', 0, 40, 1, 'px'],
+    ['--ui-padding', 'Padding', 'range', 0, 24, 1, 'px'],
+    ['--ui-gap', 'Gap between buttons', 'range', 0, 24, 1, 'px'],
+    ['--ui-border-alpha', 'Border strength', 'range', 0, 1, 0.01, ''],
+    ['--ui-shadow-alpha', 'Shadow', 'range', 0, 1, 0.01, ''],
+    ['--ui-offset', 'Distance from game', 'range', 0, 60, 1, 'px'],
+    ['--ui-width', 'Width', 'select', SEL.width],
+    ['--ui-align', 'Alignment', 'select', SEL.align],
+    ['--slider-width', 'Volume slider', 'range', 50, 260, 2, 'px'],
+  ]],
+  ['Buttons and text', [
+    ['--accent', 'Accent colour', 'color'],
+    ['--accent-ink', 'Accent text', 'color'],
+    ['--btn-radius', 'Corner radius', 'range', 0, 40, 1, 'px'],
+    ['--btn-pad-y', 'Padding vertical', 'range', 2, 24, 1, 'px'],
+    ['--btn-pad-x', 'Padding horizontal', 'range', 4, 40, 1, 'px'],
+    ['--btn-alpha', 'Fill strength', 'range', 0, 0.5, 0.01, ''],
+    ['--btn-border-alpha', 'Border strength', 'range', 0, 1, 0.01, ''],
+    ['--btn-shadow', 'Shadow style', 'select', BTN_SHADOWS],
+    ['--btn-lift', 'Hover lift', 'range', 0, 8, 1, 'px'],
+    ['--ui-font', 'Font', 'select', FONTS],
+    ['--ui-size', 'Font size', 'range', 10, 22, 1, 'px'],
+    ['--btn-weight', 'Font weight', 'range', 300, 900, 100, ''],
+    ['--btn-spacing', 'Letter spacing', 'range', -1, 4, 0.1, 'px'],
+    ['--ui-case', 'Text case', 'select', SEL.case],
+  ]],
+  ['Dev drawer', [
+    ['--dev-alpha', 'Panel darkness', 'range', 0, 1, 0.01, ''],
+    ['--dev-radius', 'Panel radius', 'range', 0, 40, 1, 'px'],
+  ]],
+  ['Layout', [
+    ['--size', 'Game size', 'range', 0.4, 1, 0.01, ''],
+    ['--stage-mt', 'Vertical position', 'select', SEL.mt],
+    ['--gutter', 'Page padding', 'range', 0, 80, 1, 'px'],
+    ['--chrome-h', 'Reserved height', 'range', 60, 300, 2, 'px'],
+  ]],
+];
+
+const BASE = {
+  '--bg-1': '#1d1b33', '--bg-2': '#0d0c18', '--bg-gradient': GRADIENTS.linear, '--bg-angle': '160deg',
+  '--pattern': PATTERNS.dots, '--pattern-size': '22px', '--pattern-ink': '#f2b134', '--pattern-alpha': '0.07',
+  '--halo-color': '#f2b134', '--halo-alpha': '0.08', '--halo-size': '55%', '--halo-y': '45%',
+  '--frame-color': '#f2b134', '--frame-color-2': '#c9801a', '--frame-angle': '145deg', '--frame-width': '10px',
+  '--frame-radius': '20px', '--screen-radius': '10px', '--frame-border-color': '#000000', '--frame-border-alpha': '0',
+  '--frame-border-width': '1px', '--frame-highlight': '0.35', '--frame-lowlight': '0.25',
+  '--glow-color': '#f2b134', '--glow-alpha': '0.22', '--glow-size': '48px', '--shadow-alpha': '0.55',
+  '--shadow-y': '14px', '--shadow-blur': '40px',
+  '--screen-ring': '0px', '--screen-ring-color': '#000000', '--screen-ring-alpha': '0.6', '--screen-glow': '0px',
+  '--vignette': '0.12', '--vignette-start': '55%', '--scanlines': '0', '--scan-size': '3px',
+  '--screen-brightness': '1', '--screen-contrast': '1', '--screen-saturate': '1', '--screen-hue': '0deg',
+  '--ui-bg': '#262449', '--ui-alpha': '0.85', '--ui-fg': '#f3eedc', '--ui-radius': '999px', '--ui-blur': '10px',
+  '--ui-padding': '6px', '--ui-gap': '6px', '--ui-border-alpha': '0.14', '--ui-shadow-alpha': '0.35',
+  '--ui-offset': '14px', '--ui-width': SEL.width['fit content'], '--ui-align': 'center',
+  '--btn-radius': '999px', '--btn-pad-y': '8px', '--btn-pad-x': '14px', '--btn-alpha': '0.1', '--btn-border-alpha': '0',
+  '--btn-shadow': 'none', '--btn-lift': '1px', '--btn-weight': '400', '--btn-spacing': '0px',
+  '--accent': '#f2b134', '--accent-ink': '#2a1c00', '--slider-width': '110px',
+  '--ui-font': FONTS['Trebuchet (friendly)'], '--ui-size': '13px', '--ui-case': 'none',
+  '--dev-alpha': '0.35', '--dev-radius': '14px',
+  '--gutter': '16px', '--chrome-h': '150px', '--size': '1', '--stage-mt': 'auto',
+};
+const PRESETS = {
+  'Garage (default)': {},
+  'Workshop light': {
+    '--bg-1': '#f1e6c9', '--bg-2': '#d6c196', '--bg-angle': '180deg', '--pattern': PATTERNS.grid, '--pattern-size': '28px',
+    '--pattern-ink': '#7a5a2a', '--pattern-alpha': '0.10', '--halo-color': '#ffffff', '--halo-alpha': '0.35',
+    '--frame-color': '#9a6a36', '--frame-color-2': '#5b3716', '--frame-width': '12px', '--frame-radius': '10px', '--screen-radius': '3px',
+    '--glow-color': '#7a4a10', '--glow-alpha': '0.12', '--glow-size': '30px', '--shadow-alpha': '0.4', '--vignette': '0.1',
+    '--screen-ring': '2px', '--screen-ring-alpha': '0.5',
+    '--ui-bg': '#fff7e0', '--ui-alpha': '0.92', '--ui-fg': '#3b2a14', '--ui-radius': '12px', '--btn-radius': '8px', '--btn-alpha': '0.08',
+    '--btn-shadow': BTN_SHADOWS['drop 2px'], '--btn-border-alpha': '0.2',
+    '--accent': '#2f7d32', '--accent-ink': '#ffffff', '--ui-font': FONTS['Georgia (storybook)'],
+  },
+  'Night blue': {
+    '--bg-1': '#121a2e', '--bg-2': '#06080f', '--bg-gradient': GRADIENTS['radial (spotlight)'], '--pattern': PATTERNS.none,
+    '--halo-color': '#7a8cd8', '--halo-alpha': '0.12',
+    '--frame-color': '#33406b', '--frame-color-2': '#161c33', '--frame-width': '6px', '--frame-radius': '14px', '--screen-radius': '8px',
+    '--glow-color': '#7a8cd8', '--glow-alpha': '0.35', '--glow-size': '70px', '--vignette': '0.25',
+    '--ui-bg': '#1a2140', '--ui-fg': '#dfe6ff', '--ui-radius': '14px', '--btn-radius': '8px',
+    '--accent': '#7a8cd8', '--accent-ink': '#0a1030', '--ui-font': FONTS['Segoe UI (system)'],
+  },
+  'CRT bezel': {
+    '--bg-1': '#101410', '--bg-2': '#030503', '--pattern': PATTERNS.stripes, '--pattern-size': '10px', '--pattern-ink': '#33ff88', '--pattern-alpha': '0.03',
+    '--halo-color': '#33ff88', '--halo-alpha': '0.12',
+    '--frame-color': '#d3cbb4', '--frame-color-2': '#9d967f', '--frame-width': '24px', '--frame-radius': '40px', '--screen-radius': '28px',
+    '--glow-color': '#33ff88', '--glow-alpha': '0.35', '--glow-size': '80px', '--vignette': '0.55', '--scanlines': '0.22',
+    '--screen-ring': '4px', '--screen-ring-alpha': '0.7', '--screen-glow': '30px', '--screen-saturate': '1.15',
+    '--ui-bg': '#0b1a0f', '--ui-alpha': '0.9', '--ui-fg': '#7dffae', '--ui-radius': '4px', '--btn-radius': '2px', '--ui-blur': '0px',
+    '--btn-border-alpha': '0.3', '--accent': '#33ff88', '--accent-ink': '#02210f',
+    '--ui-font': FONTS['Consolas (terminal)'], '--ui-case': 'uppercase', '--ui-size': '12px', '--btn-spacing': '1px',
+  },
+  'Minimal black': {
+    '--bg-1': '#000000', '--bg-2': '#000000', '--pattern': PATTERNS.none, '--halo-alpha': '0',
+    '--frame-width': '0px', '--frame-radius': '0px', '--screen-radius': '0px', '--glow-alpha': '0', '--shadow-alpha': '0', '--vignette': '0',
+    '--ui-alpha': '0', '--ui-radius': '0px', '--ui-blur': '0px', '--ui-fg': '#cfcfcf', '--ui-border-alpha': '0', '--ui-shadow-alpha': '0',
+    '--btn-radius': '4px', '--accent': '#ffffff', '--accent-ink': '#000000', '--ui-font': FONTS['Segoe UI (system)'], '--chrome-h': '90px',
+  },
+  'Candy': {
+    '--bg-1': '#5ad1e6', '--bg-2': '#a67cff', '--bg-angle': '135deg', '--pattern': PATTERNS['big dots'], '--pattern-size': '36px', '--pattern-ink': '#ffffff', '--pattern-alpha': '0.18',
+    '--halo-color': '#ffffff', '--halo-alpha': '0.25',
+    '--frame-color': '#ffffff', '--frame-color-2': '#ffe3f0', '--frame-width': '14px', '--frame-radius': '32px', '--screen-radius': '20px',
+    '--glow-color': '#ff5c8a', '--glow-alpha': '0.35', '--glow-size': '60px', '--shadow-alpha': '0.3', '--vignette': '0.06',
+    '--ui-bg': '#ffffff', '--ui-alpha': '0.95', '--ui-fg': '#3a2a5e', '--ui-radius': '999px', '--ui-blur': '0px',
+    '--btn-alpha': '0.08', '--btn-shadow': BTN_SHADOWS['raised bevel'], '--btn-lift': '2px', '--btn-weight': '700',
+    '--accent': '#ff5c8a', '--accent-ink': '#ffffff', '--ui-font': FONTS['Rounded'], '--ui-size': '14px',
+  },
+  'Comic poster': {
+    '--bg-1': '#ffd93b', '--bg-2': '#ff7a3b', '--bg-gradient': GRADIENTS['wide stripes'], '--bg-angle': '45deg', '--pattern': PATTERNS['big dots'], '--pattern-size': '24px', '--pattern-ink': '#000000', '--pattern-alpha': '0.1',
+    '--halo-alpha': '0',
+    '--frame-color': '#ffffff', '--frame-color-2': '#ffffff', '--frame-width': '8px', '--frame-radius': '6px', '--screen-radius': '0px',
+    '--frame-border-color': '#000000', '--frame-border-alpha': '1', '--frame-border-width': '5px', '--frame-highlight': '0', '--frame-lowlight': '0',
+    '--glow-alpha': '0', '--shadow-alpha': '1', '--shadow-y': '10px', '--shadow-blur': '0px', '--vignette': '0',
+    '--screen-ring': '4px', '--screen-ring-alpha': '1',
+    '--ui-bg': '#ffffff', '--ui-alpha': '1', '--ui-fg': '#000000', '--ui-radius': '6px', '--ui-blur': '0px', '--ui-border-alpha': '1', '--ui-shadow-alpha': '1',
+    '--btn-radius': '4px', '--btn-alpha': '0.06', '--btn-border-alpha': '1', '--btn-weight': '900', '--btn-spacing': '1px',
+    '--accent': '#e8262d', '--accent-ink': '#ffffff', '--ui-font': FONTS['Impact (poster)'], '--ui-case': 'uppercase', '--ui-size': '14px',
+  },
+};
+
+const KEY = 'mulle-ui-lab-v2';
+const $ = s => document.querySelector(s);
+const vars = $('#vars');
+const viewbox = $('#viewbox');
+let state = { ...BASE };
+try { Object.assign(state, JSON.parse(localStorage[KEY] || '{}')); } catch (e) {}
+
+const inputs = {};
+function section(title, open = true) {
+  const d = document.createElement('details'); d.open = open;
+  const s = document.createElement('summary'); s.textContent = title; d.append(s);
+  $('#controls').append(d);
+  return d;
+}
+function rowFor(host, label, control, out) {
+  const row = document.createElement('div'); row.className = 'row' + (out ? '' : ' wide');
+  const l = document.createElement('label'); l.textContent = label; row.append(l, control);
+  if (out) row.append(out);
+  host.append(row);
+  return row;
+}
+function build() {
+  // Preview-only controls (not exported)
+  const pv = section('Preview');
+  const sel = document.createElement('select');
+  for (const [n, v] of [['Fit panel', ''], ['1920 x 1080', '1920x1080'], ['1366 x 768', '1366x768'], ['1024 x 768', '1024x768'], ['800 x 600', '800x600'], ['Phone 390 x 844', '390x844']]) sel.add(new Option(n, v));
+  sel.onchange = () => {
+    const [w, h] = sel.value ? sel.value.split('x') : [null, null];
+    viewbox.style.width = w ? w + 'px' : '';
+    viewbox.style.height = h ? h + 'px' : (innerHeight - 36) + 'px';
+    viewbox.style.zoom = w ? Math.min(1, ($('#view').clientWidth - 36) / w) : '';
+    sizeView(); apply();
+  };
+  rowFor(pv, 'Window size', sel);
+  const cb = document.createElement('input'); cb.type = 'checkbox';
+  cb.onchange = () => { $('#devtools').open = cb.checked; };
+  $('#devtools').addEventListener('toggle', () => { cb.checked = $('#devtools').open; });
+  rowFor(pv, 'Show dev drawer', cb);
+  const bgPick = document.createElement('select');
+  for (const [n, v] of [['Garage screenshot', '../tests/e2e/__screenshots__/garage.png'], ['Menu screenshot', '../tests/e2e/__screenshots__/menu.png'], ['Intro screenshot', '../tests/e2e/__screenshots__/intro.png'], ['Ocean screenshot', '../tests/e2e/__screenshots__/ocean.png'], ['Blank white (loading)', '']]) bgPick.add(new Option(n, v));
+  bgPick.onchange = () => { const img = $('#player img'); if (bgPick.value) { img.hidden = false; img.src = bgPick.value; } else img.hidden = true; };
+  rowFor(pv, 'Game image', bgPick);
+
+  for (const [title, rows] of SCHEMA) {
+    const host = section(title, title === 'Frame' || title === 'Toolbar');
+    for (const [key, label, type, a, b, c, unit] of rows) {
+      let input, out;
+      if (type === 'select') {
+        input = document.createElement('select');
+        for (const [name, val] of Object.entries(a)) input.add(new Option(name, val));
+        input.addEventListener('input', () => set(key, input.value));
+      } else {
+        input = document.createElement('input'); input.type = type;
+        if (type === 'range') { input.min = a; input.max = b; input.step = c; out = document.createElement('output'); }
+        input.addEventListener('input', () => set(key, type === 'range' ? input.value + unit : input.value));
+      }
+      inputs[key] = { input, out, type, unit };
+      rowFor(host, label, input, out);
+    }
+  }
+}
+function set(key, val) { state[key] = val; apply(); }
+function sync() {
+  for (const [key, { input, out, type, unit }] of Object.entries(inputs)) {
+    const v = state[key];
+    if (type === 'range') { const n = parseFloat(v); input.value = n; out.textContent = n + unit; }
+    else if (type === 'select') {
+      if (![...input.options].some(o => o.value === v)) input.add(new Option('custom', v));
+      input.value = v;
+    } else input.value = v;
+  }
+}
+function apply() {
+  for (const [k, v] of Object.entries(state)) vars.style.setProperty(k, v);
+  localStorage[KEY] = JSON.stringify(state);
+  for (const [k, { out, type, unit }] of Object.entries(inputs)) if (type === 'range') out.textContent = parseFloat(state[k]) + unit;
+  if (document.activeElement !== $('#out')) $('#out').value = exportBlock();
+}
+function exportBlock() {
+  const lines = Object.entries(state).map(([k, v]) => `\t${k}: ${v};`);
+  return ':root {\n' + lines.join('\n') + '\n}\n';
+}
+function importBlock(text) {
+  // Values may contain ';' only inside strings/parens we never use, so a line-based parse is enough.
+  let n = 0;
+  for (const m of text.matchAll(/^\s*(--[\w-]+)\s*:\s*(.+?)\s*;?\s*$/gm)) { state[m[1]] = m[2].replace(/;$/, ''); n++; }
+  sync(); apply();
+  return n;
+}
+function loadPreset(name) {
+  state = { ...BASE, ...PRESETS[name] };
+  document.querySelectorAll('#presets button').forEach(b => b.classList.toggle('on', b.textContent === name));
+  sync(); apply();
+}
+function sizeView() {
+  vars.style.setProperty('--page-w', viewbox.clientWidth + 'px');
+  vars.style.setProperty('--page-h', viewbox.clientHeight + 'px');
+}
+
+build();
+for (const name of Object.keys(PRESETS)) {
+  const b = document.createElement('button'); b.textContent = name; b.onclick = () => loadPreset(name); $('#presets').append(b);
+}
+
+const rnd = (a, b) => a + Math.random() * (b - a);
+const hsl = (h, s, l) => { h = ((h % 360) + 360) % 360; s /= 100; l /= 100; const a = s * Math.min(l, 1 - l); const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+$('#reset').onclick = () => loadPreset('Garage (default)');
+$('#randomize').onclick = () => {
+  const hue = rnd(0, 360), dark = Math.random() < 0.7, acc = hue + 150 + rnd(0, 60);
+  Object.assign(state, {
+    '--bg-1': hsl(hue, 40, dark ? 16 : 82), '--bg-2': hsl(hue + 20, 45, dark ? 6 : 66),
+    '--frame-color': hsl(acc, 75, 58), '--frame-color-2': hsl(acc, 70, 38), '--glow-color': hsl(acc, 80, 60),
+    '--pattern-ink': hsl(acc, 80, 60), '--halo-color': hsl(acc, 80, 60),
+    '--ui-bg': hsl(hue, 35, dark ? 20 : 94), '--ui-fg': hsl(hue, 20, dark ? 90 : 18),
+    '--accent': hsl(acc, 80, 58), '--accent-ink': hsl(acc, 80, 10),
+  });
+  sync(); apply();
+};
+$('#randomizeShape').onclick = () => {
+  const pick = o => Object.values(o)[Math.floor(Math.random() * Object.keys(o).length)];
+  Object.assign(state, {
+    '--bg-gradient': pick(GRADIENTS), '--pattern': pick(PATTERNS), '--bg-angle': Math.round(rnd(0, 72)) * 5 + 'deg',
+    '--frame-width': Math.round(rnd(0, 30)) + 'px', '--frame-radius': Math.round(rnd(0, 50)) + 'px', '--screen-radius': Math.round(rnd(0, 30)) + 'px',
+    '--glow-size': Math.round(rnd(0, 100)) + 'px', '--glow-alpha': rnd(0, 0.5).toFixed(2),
+    '--ui-radius': Math.round(rnd(0, 30)) + 'px', '--btn-radius': Math.round(rnd(0, 30)) + 'px', '--btn-shadow': pick(BTN_SHADOWS),
+    '--ui-font': pick(FONTS), '--ui-case': pick(SEL.case), '--ui-align': pick(SEL.align),
+    '--scanlines': Math.random() < 0.3 ? rnd(0.1, 0.4).toFixed(2) : '0',
+  });
+  sync(); apply();
+};
+$('#copy').onclick = async () => { await navigator.clipboard.writeText(exportBlock()); $('#copy').textContent = 'Copied'; setTimeout(() => $('#copy').textContent = 'Copy theme block', 1200); };
+$('#applyPaste').onclick = () => { const n = importBlock($('#out').value); $('#applyPaste').textContent = n + ' values applied'; setTimeout(() => $('#applyPaste').textContent = 'Apply pasted block', 1500); };
+$('#download').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([exportBlock()], { type: 'text/plain' }));
+  a.download = 'theme.scss'; a.click();
+};
+
+viewbox.style.height = (innerHeight - 36) + 'px';
+new ResizeObserver(sizeView).observe(viewbox);
+sizeView(); sync(); apply();
+addEventListener('resize', () => { if (!viewbox.style.width) viewbox.style.height = (innerHeight - 36) + 'px'; });
+</script>
+</body>
+</html>

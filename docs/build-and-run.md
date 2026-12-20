@@ -60,3 +60,9 @@ set MULLE_OVERLAY=.slices\a & set MULLE_PORT=37470 & set MULLE_TAG=a & npx playw
 ## Scene probe
 
 `tests/e2e/probe.mjs` opens one scene in a headless browser, waits until it is ready, and prints console warnings, page errors and the result of one JS expression. Start the test server first (`node tests/e2e/serve.mjs`), then run `node tests/e2e/probe.mjs <scene> <readyKey> "<expression>"` from the repo root. Set `SHOT=file.png` to save a screenshot (add `EL=1` to capture only `#debug-car`) and `MULLE_PORT` for another port.
+
+## UI lab
+
+`tools\ui-lab.html` is a standalone page (open it in a browser, no server needed) to tune the look of the page around the game. It loads the real `site/style.css` and shows a mock of `site/index.html`, so the preview is exact. About 80 controls (sliders, colour pickers, dropdowns) cover the backdrop, frame, screen effects, toolbar, buttons, fonts, dev drawer and layout. It also has presets, random colours and shapes, and window sizes. It stores your settings in the browser. `Copy theme block` exports the `:root { ... }` token block. Paste it over the `:root` at the top of `src/style.scss`, then run `npx sass --no-source-map src/style.scss site/style.css`. You can also paste a block into the export box and press `Apply pasted block`.
+
+The dev tools (`#debug`, `#cheats`) sit in a closed `<details id="devtools">` drawer. It opens by itself when the URL has `dev=`, `seed=` or `scene=`.

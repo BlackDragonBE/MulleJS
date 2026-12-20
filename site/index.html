@@ -38,9 +38,18 @@
 				<button class="button" onclick="window.game.scale.startFullscreen();">fullscreen</button>
 			</div>
 
-			<div id="debug"></div>
+			<details id="devtools">
+				<summary>dev tools</summary>
+				<div>
+					<div id="debug"></div>
+					<div id="cheats"></div>
+				</div>
+			</details>
 
-  <div id="cheats"></div>
+			<script>
+				// Dev tools stay closed for players. Dev and test URLs open them.
+				if (/[?&](dev|seed|scene)=/.test(location.search)) document.getElementById('devtools').open = true
+			</script>
 			
 		</div>
 
