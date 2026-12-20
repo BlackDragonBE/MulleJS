@@ -18,7 +18,7 @@ import { ENGINE_START } from './destination'
 
 // Parts from the extra plugin packs (pakket1-10.cst, #Postal lists). One may arrive per yard visit.
 const EXTRA_PACK_PARTS = [5, 300, 302, 301, 281, 69, 291, 282, 279, 280, 289, 184]
-const EXTRA_PACK_CHANCE = 0.25
+const EXTRA_PACK_CHANCE = 0.1
 
 class YardState extends MulleScene {
   preload () {
