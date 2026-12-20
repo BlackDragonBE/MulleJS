@@ -1,0 +1,1 @@
+{"resources": ["assets/roadthing-audio.ogg"], "spritemap": {"406": {"start": 0.0, "end": 1.08, "loop": false, "data": {"dirName": "00e028v0", "dirFile": "00.CXT", "dirNum": 446}}, "200": {"start": 2.08, "end": 3.931, "loop": false, "data": {"dirName": "84d001v0", "dirFile": "84.DXR", "dirNum": 201, "cue": [[0, "talk"]]}}}}

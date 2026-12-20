@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+	
+	<head>
+		
+		<meta charset="UTF-8" />
+		
+		<title>mulle.js</title>
+
+		<script>
+			window.MULLE_LANGUAGE = 'dutch'
+			window.MULLE_SUBTITLE_FILE = 'data/subtitles/dutch/all.json'
+		</script>
+		<script src="phaser.min.js"></script>
+		<script src="bundle.js"></script>
+
+		<link href="style.css" rel="stylesheet" />
+
+		<script>
+
+			window.addEventListener("DOMContentLoaded", function(e){
+				console.debug('Launch');
+				window.game.setup();
+			});
+
+		</script>
+
+	</head>
+	
+	<body>
+
+		<div id="wrapper">
+			
+			<div id="player"></div>
+
+			<div id="settings">
+				<button class="button" onclick="window.game.scale.startFullScreen();">fullscreen</button>
+			</div>
+
+			<div id="debug">
+				<button class="button" onclick="window.game.mulle.debug = !window.game.mulle.debug; this.innerHTML = 'debug ' + (window.game.mulle.debug ? 'on' : 'off');">debug off</button>
+				<button class="button" onclick="window.localStorage.removeItem('mulle_SaveData')">wipe save</button>
+			</div>
+
+			<div id="cheats"></div>
+			
+		</div>
+
+	</body>
+
+</html>

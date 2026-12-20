@@ -1,0 +1,1 @@
+{"SlangAnimChart": {"Still": [0], "Wait": [{"function": "RndHold", "args": [0, 10, 44]}, "#Blink"], "Pump": [2, 3, 4, 5, 6, 7, 8, 9], "Blink": [5]}, "NeighbourAnimChart": {"Still": [1], "Wait": [{"function": "RndHold", "args": [1, 11, 45]}, "#Blink"], "Talk": [2, 3, {"function": "RndFrame", "args": [2, 3, 4, 5]}, 4, 5], "Blink": [6]}}

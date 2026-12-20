@@ -1,0 +1,1 @@
+{"viola": [{"type": "atlasJSONHash", "key": "viola-sprites-0", "textureURL": "assets/viola-sprites-0.png", "atlasURL": "assets/viola-sprites-0.json", "atlasData": null}, {"type": "audiosprite", "key": "viola-audio", "urls": "assets/viola-audio.ogg", "jsonURL": "assets/viola-audio.json", "jsonData": null}]}
