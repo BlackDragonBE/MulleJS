@@ -649,6 +649,9 @@ body {
 }
 
 .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   cursor: pointer;
   font: inherit;
   color: var(--ui-fg);
@@ -659,6 +662,9 @@ body {
   padding: var(--btn-pad-y) var(--btn-pad-x);
   transition: background 0.12s, color 0.12s, transform 0.08s;
   text-decoration: none;
+}
+.button svg {
+  flex: none;
 }
 .button:hover {
   color: var(--accent-ink);

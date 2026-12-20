@@ -36,13 +36,24 @@ export function installSettings (game) {
   if (!host) return
 
   const persist = () => saveSettings(s)
-  const button = (label, onclick) => {
+  const svg = (inner) => '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>'
+  const ICON_SUBS_ON = svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/>')
+  const ICON_SUBS_OFF = svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3M4 20L20 4"/>')
+  const ICON_BACKUP = svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>')
+  const ICON_RESTORE = svg('<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>')
+  // A button is an optional icon plus a label span; setLabel changes the text only
+  const button = (label, onclick, icon = '') => {
     const b = document.createElement('button')
     b.className = 'button'
-    b.textContent = label
+    b.innerHTML = icon + '<span></span>'
+    b.lastChild.textContent = label
     b.addEventListener('click', onclick)
     host.appendChild(b)
     return b
+  }
+  const setLabel = (b, label, icon) => {
+    b.lastChild.textContent = label
+    if (icon) b.firstChild.outerHTML = icon
   }
 
   const ICON_SOUND = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
@@ -102,8 +113,8 @@ export function installSettings (game) {
     if (!s.subtitles && game.mulle.subtitle) game.mulle.subtitle.clearTimed()
     updateSub()
     persist()
-  })
-  const updateSub = () => { subBtn.textContent = s.subtitles ? 'Ondertitels: aan' : 'Ondertitels: uit' }
+  }, ICON_SUBS_ON)
+  const updateSub = () => setLabel(subBtn, s.subtitles ? 'Ondertitels: aan' : 'Ondertitels: uit', s.subtitles ? ICON_SUBS_ON : ICON_SUBS_OFF)
   updateSub()
 
   button('Back-up maken', () => {
@@ -127,7 +138,7 @@ export function installSettings (game) {
     a.click()
     document.body.removeChild(a)
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-  })
+  }, ICON_BACKUP)
 
   const file = document.createElement('input')
   file.type = 'file'
@@ -153,5 +164,5 @@ export function installSettings (game) {
     }).finally(() => { file.value = '' })
   })
   host.appendChild(file)
-  button('Back-up terugzetten', () => file.click())
+  button('Back-up terugzetten', () => file.click(), ICON_RESTORE)
 }
