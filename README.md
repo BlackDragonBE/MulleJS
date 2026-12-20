@@ -1,6 +1,6 @@
 # MulleJS
 
-A browser port of the game *Mulle Meck Bygger Bilar*. This copy is the Dutch version, *Miel Monteur Bouwt Auto's*. It runs on [Phaser](https://phaser.io/) 4 and is a fork of [mulle.js](https://bitbucket.org/MrBrax/mulle.js) by MrBrax.
+A browser port of the game *Mulle Meck Bygger Bilar*. This copy is the Dutch version, *Miel Monteur Bouwt Auto's*. It runs on [Phaser](https://phaser.io/) 4. The project is based on [Limero/mulle.js](https://github.com/Limero/mulle.js).
 
 ## Play
 
@@ -38,6 +38,6 @@ Edit `src/`. Do not edit `site/bundle.js`. See [docs/](docs/overview.md) for the
 
 ## Credits and license
 
-The code is under GPL-3.0 (see `LICENSE`). It builds on mulle.js by MrBrax and its contributors.
+The code is under GPL-3.0 (see `LICENSE`). It is based on [Limero/mulle.js](https://github.com/Limero/mulle.js) (GPL-3.0), which goes back to the original mulle.js by MrBrax. Thanks to them and to every contributor.
 
 *Mulle Meck Bygger Bilar* and its assets belong to their rights holders. This project is a fan project. It is not affiliated with them. The game assets in `site/` come from the original game.

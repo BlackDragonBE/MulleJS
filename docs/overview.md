@@ -24,4 +24,4 @@ vite.config.mjs, playwright.config.mjs, package.json
 
 - Engine: **Phaser 4.3.0** (npm package `phaser`, pinned in `package.json`, bundled into `site/bundle.js` by Vite). WebGL renderer. See [architecture.md](architecture.md) for how the game is built on it.
 - Bundler: Vite 8 (lib mode, IIFE output). Tests: Vitest and Playwright. Entry is `src/index.js`.
-- Origin: a fork of mulle.js by MrBrax. Branch `main` holds the Phaser 4 port. The old Phaser CE 2.20 version is in the history before merge `f3a72d3`. The old layout had a `source/` folder. Its contents now sit in the repo root and in `pipeline/`.
+- Origin: based on [Limero/mulle.js](https://github.com/Limero/mulle.js) (original mulle.js by MrBrax). Branch `main` holds the Phaser 4 port. The old Phaser CE 2.20 version is in the history before merge `f3a72d3`. The old layout had a `source/` folder. Its contents now sit in the repo root and in `pipeline/`.
