@@ -46,7 +46,7 @@ export function installSettings (game) {
   }
 
   const muteBtn = button('', () => toggleMute())
-  const updateMute = () => { muteBtn.textContent = s.muted ? 'unmute' : 'mute' }
+  const updateMute = () => { muteBtn.textContent = s.muted ? 'Geluid aan' : 'Geluid uit' }
   const toggleMute = () => {
     s.muted = !s.muted
     if (s.muted) {
@@ -62,7 +62,7 @@ export function installSettings (game) {
 
   const label = document.createElement('label')
   label.className = 'volume'
-  label.appendChild(document.createTextNode('volume '))
+  label.appendChild(document.createTextNode('Volume '))
   const range = document.createElement('input')
   range.type = 'range'
   range.min = 0
@@ -93,10 +93,10 @@ export function installSettings (game) {
     updateSub()
     persist()
   })
-  const updateSub = () => { subBtn.textContent = s.subtitles ? 'subtitles on' : 'subtitles off' }
+  const updateSub = () => { subBtn.textContent = s.subtitles ? 'Ondertitels: aan' : 'Ondertitels: uit' }
   updateSub()
 
-  button('back up saves', () => {
+  button('Back-up maken', () => {
     if (game.mulle.user) game.mulle.saveData()
     const parse = (k) => {
       try { return JSON.parse(window.localStorage.getItem(k)) } catch (e) { return null }
@@ -130,10 +130,10 @@ export function installSettings (game) {
       let b = null
       try { b = JSON.parse(text) } catch (e) {}
       if (!validBackup(b)) {
-        alert('This is not a Miel save backup.')
+        alert('Dit is geen back-up van Miel.')
         return
       }
-      if (!confirm('Replace all profiles in this browser with the backup? Current progress is lost.')) return
+      if (!confirm('Alle profielen in deze browser vervangen door de back-up? Je huidige voortgang gaat verloren.')) return
       game.mulle.savingDisabled = true
       window.localStorage.setItem('mulle_SaveData', JSON.stringify(b.saveData))
       if (b.racing !== null && b.racing !== undefined) {
@@ -143,5 +143,5 @@ export function installSettings (game) {
     }).finally(() => { file.value = '' })
   })
   host.appendChild(file)
-  button('restore saves', () => file.click())
+  button('Back-up terugzetten', () => file.click())
 }
