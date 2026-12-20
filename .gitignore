@@ -1,1 +1,12 @@
 node_modules/
+dist/
+.slices/
+*.swp
+*.pyc
+iso
+/pipeline/build_data
+/pipeline/cst_out_new
+tests/e2e/.results/
+tests/e2e/.report/
+tests/e2e/.results-*/
+tests/e2e/.report-*/

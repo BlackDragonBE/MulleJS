@@ -12,5 +12,5 @@ Reports in `audit/` compare the original Lingo code with the JS port. Each lists
 
 Notes:
 - Findings are static reads, not runtime tests. Entries marked `[INFERENCE]` or `[UNVERIFIED]` need a check.
-- Lingo paths in reports are relative to `audit/lingo/<MOVIE>/...`. JS paths are relative to `source/src/`.
+- Lingo paths in reports are relative to `audit/lingo/<MOVIE>/...`. JS paths are relative to `src/`.
 - Known ground truth: the original movie runs at 12 fps. The driving logic loop runs at 12 Hz (`drivecar.js`), the movie rate; per-tick values equal the Lingo values with decimalPrec 100 removed.

@@ -1,4 +1,4 @@
-# Architecture (`source/src/`)
+# Architecture (`src/`)
 
 Engine: **Phaser 4.3.0**. The game was ported from Phaser CE 2.20. This page describes the Phaser 4 structure.
 
@@ -28,9 +28,9 @@ flowchart TD
 
 ## Tests
 
-Vitest unit tests (`source/tests/unit`) cover pure logic. Playwright tests (`source/tests/e2e`) drive the built bundle in Chromium: visual screenshots, flows and a world golden master. See [build-and-run.md](build-and-run.md).
+Vitest unit tests (`tests/unit`) cover pure logic. Playwright tests (`tests/e2e`) drive the built bundle in Chromium: visual screenshots, flows and a world golden master. See [build-and-run.md](build-and-run.md).
 
-Entry: `index.js` creates `MulleGame` from `game.js` (a `Phaser.Game`, WebGL, `R` times 640x480 with the camera zoomed by `R`). `boot.js` and `load.js` are the first scenes. `engine/atlas.js` fixes atlas textures after load: it supports `meta.scale` for upscaled sprites and sets each frame pivot to its Director registration point. `engine/display.js` exports `R` and `toTop`. `vite.config.mjs` resolves bare imports from `src/`, so imports look like `import MulleGame from 'game'`.
+Entry: `index.js` creates `MulleGame`. `vite.config.mjs` resolves bare imports from `src/`, so imports look like `import MulleGame from 'game'`.
 
 ## Folders
 

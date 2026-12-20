@@ -2,7 +2,7 @@
 
 ## Runtime data (`site/data/`)
 
-JSON generated from the original game: `maps`, `missions`, `objects`, `parts`, `worlds` (each as `.array.json` and `.hash.json`), plus `part_names.json`, `82.DXR-animations.json`, `score/`, `subtitles/`. The source copies are in `source/data/`. The game reads the `.hash.json` files.
+JSON generated from the original game: `maps`, `missions`, `objects`, `parts`, `worlds` (each as `.array.json` and `.hash.json`), plus `part_names.json`, `82.DXR-animations.json`, `score/`, `subtitles/`. The source copies are in `pipeline/data/`. The game reads the `.hash.json` files.
 
 ## Assets (`site/assets/`)
 
@@ -10,7 +10,7 @@ Per scene groups: `<name>.json`, `<name>-sprites-N.json/.png` (texture atlases),
 
 ## Extraction pipeline (needs the original game, not in this repo)
 
-Tools in `source/`: `extract.py`, `mulle.py`, `build_scripts/` (`build.py`, `lingo_extractor.py`, `convert_image.py`, `upscale_sprites.py`, `topography.py`, `palette.py`, `MulleResource.py`), `audiosprite/`. Dependencies: Python 3, ImageMagick, ffmpeg (see `deployment/` and `source/README.md`).
+Tools in `pipeline/`: `extract.py`, `mulle.py`, `build_scripts/` (`build.py`, `lingo_extractor.py`, `convert_image.py`, `upscale_sprites.py`, `topography.py`, `palette.py`, `MulleResource.py`), `audiosprite/`. Dependencies: Python 3, ImageMagick, ffmpeg (install the Python packages in `pipeline/pyproject.toml`).
 
 ## Lingo sources
 
@@ -18,12 +18,12 @@ Tools in `source/`: `extract.py`, `mulle.py`, `build_scripts/` (`build.py`, `lin
 
 ## Game ISO
 
-The original game ISO is at `E:\Emulation\Emulators + Roms\Standalone Emulators\Windows Emulators\DOSBox_Win95\games\miel1.iso`. It is outside the repo. Mount it, then run `python extract.py <mounted dir>` from `source/` to extract assets.
+The original game ISO is not in the repo. You must own the game. Mount the ISO, then run `python extract.py <mounted dir>` from `pipeline/` to extract assets.
 
 ## Upscaled vs original
 
-`site/` has upscaled sprites. `site_original/` has the original ones. Upscaled atlases set `meta.scale` (for example 2) in their JSON. `index.js` divides frame sizes by this scale, so the game still works in original pixels. `build_scripts/upscale_sprites.py` makes the upscaled sprites. `build_scripts/upscale_atlas.py <assets dir> <atlas names>` upscales a finished scale-1 atlas in place (needs ComfyUI on port 8188).
+`site/` has upscaled sprites. `site_original/` has the original ones. Upscaled atlases set `meta.scale` (for example 2) in their JSON. `src/engine/atlas.js` divides frame sizes by this scale, so the game still works in original pixels. `pipeline/build_scripts/upscale_sprites.py` makes the upscaled sprites. `pipeline/build_scripts/upscale_atlas.py <assets dir> <atlas names>` upscales a finished scale-1 atlas in place (needs ComfyUI on port 8188).
 
 ## Map sign fix
 
-ESRGAN smears the lettering on the road signs baked into the map backgrounds, and the original letters are only a few pixels high. `build_scripts/fix_map_signs.py` measures each old sign in `site_original/`, paints the letters out, and draws the text again with Arial Narrow Bold at the same place and angle over `site/assets/map-sprites-*.png`. After a re-upscale of the map, run `git checkout site/assets/map-sprites-*.png` if you need a clean start, then `python source/build_scripts/fix_map_signs.py` from the repo root. The signs and their text are listed in the script. The same script also redraws the "MIEL MONTEUR" label of the yard mailbox in `site/assets/yard-sprites-0.png` (`OTHER_SIGNS`); after a re-upscale of the yard atlas, run `git checkout site/assets/yard-sprites-0.png` first if you need a clean start. The font is read from `C:/Windows/Fonts` (`--font` changes it).
+ESRGAN smears the lettering on the road signs baked into the map backgrounds, and the original letters are only a few pixels high. `pipeline/build_scripts/fix_map_signs.py` measures each old sign in `site_original/`, paints the letters out, and draws the text again with Arial Narrow Bold at the same place and angle over `site/assets/map-sprites-*.png`. After a re-upscale of the map, run `git checkout site/assets/map-sprites-*.png` if you need a clean start, then `python pipeline/build_scripts/fix_map_signs.py` from the repo root. The signs and their text are listed in the script. The same script also redraws the "MIEL MONTEUR" label of the yard mailbox in `site/assets/yard-sprites-0.png` (`OTHER_SIGNS`); after a re-upscale of the yard atlas, run `git checkout site/assets/yard-sprites-0.png` first if you need a clean start. The font is read from `C:/Windows/Fonts` (`--font` changes it).

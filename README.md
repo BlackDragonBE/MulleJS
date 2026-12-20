@@ -1,0 +1,39 @@
+# MulleJS
+
+A browser port of the game *Mulle Meck Bygger Bilar*. This copy is the Dutch version, *Miel Monteur Bouwt Auto's*. It runs on [Phaser](https://phaser.io/) 4 and is a fork of [mulle.js](https://bitbucket.org/MrBrax/mulle.js) by MrBrax.
+
+## Play
+
+You need Python 3 and a modern browser (Windows).
+
+1. Run `play.cmd`. It serves `site/` on `http://127.0.0.1:37465/` and opens the browser.
+2. Keep the port. The browser stores your saves per address and port.
+
+Any static file server works. Serve the `site/` folder.
+
+## Develop
+
+You need Node.js.
+
+| Command | Action |
+|---|---|
+| `dev.cmd` | Live-reload dev server on port 8080 |
+| `tools\rebuild.cmd` | Build `src/` into `site/bundle.js` |
+| `tools\test.cmd` | Unit tests (Vitest) |
+| `tools\e2e.cmd` | Rebuild, then run the Playwright tests |
+
+Edit `src/`. Do not edit `site/bundle.js`. See [docs/](docs/overview.md) for the layout, the architecture, dev URL parameters and the debug tools. The `audit/` folder compares the port with the original Lingo code.
+
+## Repository layout
+
+- `src/`: game code
+- `site/`: the served game, with upscaled sprites
+- `site_original/`: original, non-upscaled files
+- `pipeline/`: Python scripts that extract assets from the original game
+- `tests/`, `tools/`, `docs/`, `audit/`
+
+## Credits and license
+
+The code is under GPL-3.0 (see `LICENSE`). It builds on mulle.js by MrBrax and its contributors.
+
+*Mulle Meck Bygger Bilar* and its assets belong to their rights holders. This project is a fan project. It is not affiliated with them. The game assets in `site/` come from the original game.
