@@ -22,6 +22,6 @@ for file in os.scandir(build.movie_folder):
         os.mkdir(extract_folder)
     print(file.path)
     try:
-        subprocess.run(['projectorrays', file.path], cwd=extract_folder).check_returncode()
+        subprocess.run(['projectorrays', 'decompile', file.path, '-o', extract_folder, '--dump-scripts']).check_returncode()
     except subprocess.CalledProcessError as e:
         print(e.stderr)
