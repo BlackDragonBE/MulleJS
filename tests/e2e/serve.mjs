@@ -1,10 +1,10 @@
-// Zero-dependency static server for ../../site on 127.0.0.1:37466 (the play port is 37465).
+// Zero-dependency static server for site/ on 127.0.0.1:37466 (the play port is 37465).
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'site')
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'site')
 // MULLE_OVERLAY: a folder searched first, for a bundle built with MULLE_OUT. MULLE_PORT: another port.
 const overlay = process.env.MULLE_OVERLAY ? path.resolve(process.env.MULLE_OVERLAY) : null
 const port = Number(process.env.MULLE_PORT) || 37466

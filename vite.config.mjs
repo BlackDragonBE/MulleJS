@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const src = path.join(here, 'src')
-const site = path.resolve(here, '..', 'site')
+const site = path.join(here, 'site')
 
 // Imports look like `import MulleGame from 'game'` and `from 'objects/sprite'`: bare names resolve inside src/.
 const aliases = fs.readdirSync(src, { withFileTypes: true }).map((e) => {
@@ -26,7 +26,7 @@ const devEntry = {
 }
 
 export default defineConfig(({ command, mode }) => ({
-  // Dev serves site/ as static files. Build and tests run from source/. Build writes the classic script site/bundle.js.
+  // Dev serves site/ as static files. Build and tests run from the repo root. Build writes the classic script site/bundle.js.
   root: command === 'serve' && mode !== 'test' ? site : here,
   cacheDir: path.join(here, 'node_modules', '.vite'),
   publicDir: false,

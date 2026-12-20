@@ -9,7 +9,7 @@ pixels high. For every sign listed in SIGNS this script
   4. draws the sign text again with a condensed bold font, in the measured place and angle,
   5. blends the result over the upscaled atlas with a soft edge.
 
-    python source/build_scripts/fix_map_signs.py [--site site] [--original site_original] [--font ARIALNB.TTF]
+    python pipeline/build_scripts/fix_map_signs.py [--site site] [--original site_original] [--font ARIALNB.TTF]
 
 Run it from the repo root. It reads the original atlases and rewrites site/assets/map-sprites-*.png and yard-sprites-0.png in place. It must
 run on the ESRGAN output: restore the PNGs first (`git checkout site/assets/map-sprites-*.png`) if you want a clean

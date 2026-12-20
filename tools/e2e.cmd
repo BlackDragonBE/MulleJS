@@ -8,7 +8,7 @@ rem   e2e.cmd --ui                     Playwright UI mode
 rem   e2e.cmd --update-snapshots       re-record screenshot baselines
 rem   e2e.cmd report                   open the last HTML report
 rem   set MULLE_RECORD=1 && e2e.cmd world.spec   re-record the world golden data
-cd /d "%~dp0source" || exit /b 1
+cd /d "%~dp0.." || exit /b 1
 
 if not exist node_modules\@playwright\test (
   echo Installing Playwright...

@@ -1,0 +1,27 @@
+{
+  "name": "mulle-js",
+  "version": "3.0.8",
+  "description": "Browser port of Mulle Meck Bygger Bilar (Dutch: Miel Monteur Bouwt Auto's)",
+  "scripts": {
+    "start": "vite",
+    "bundle": "vite build",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "extract": "python3 pipeline/build_scripts/build.py build",
+    "extract-prod": "python3 pipeline/build_scripts/build.py build-prod"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlackDragonBE/MulleJS.git"
+  },
+  "license": "GPL-3.0-only",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "free-tex-packer-core": "github:astrocreep/free-tex-packer-core",
+    "phaser": "4.3.0",
+    "sass": "^1.102.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}

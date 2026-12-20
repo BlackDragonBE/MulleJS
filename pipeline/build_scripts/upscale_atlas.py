@@ -2,7 +2,7 @@
 Upscale existing scale-1 texture atlases in site/assets to 2x, in place (same ESRGAN pipeline as upscale_sprites.py).
 
     python build_scripts/upscale_atlas.py <assets_dir> <atlas name> [<atlas name> ...]
-    e.g. python build_scripts/upscale_atlas.py ../site/assets yard-sprites-0 viola-sprites-0
+    e.g. python pipeline/build_scripts/upscale_atlas.py site/assets yard-sprites-0 viola-sprites-0
 
 Each frame is cut out of the atlas, upscaled to 2x and pasted at 2x its old position. Frame rectangles and the
 atlas size double, and meta.scale becomes "2". Regpoints stay in game pixels. Atlases whose meta.scale is not 1
