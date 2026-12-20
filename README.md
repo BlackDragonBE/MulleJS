@@ -4,12 +4,12 @@ A browser port of the game *Mulle Meck Bygger Bilar*. This copy is the Dutch ver
 
 ## Play
 
-You need Python 3 and a modern browser (Windows).
+You need Windows and a modern browser. Nothing else to install: the server is a PowerShell script (`tools/serve.ps1`).
 
 1. Run `play.cmd`. It serves `site/` on `http://127.0.0.1:37465/` and opens the browser.
 2. Keep the port. The browser stores your saves per address and port.
 
-Any static file server works. Serve the `site/` folder.
+Any static file server works. On other systems, serve the `site/` folder with one of your own, for example `npx serve site`.
 
 ## Develop
 

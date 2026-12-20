@@ -4,8 +4,8 @@
 
 ```
 dev.cmd          Live-reload dev server (Vite, port 8080)
-play.cmd         Static server for site/ on 127.0.0.1:37465 (needs Python)
-tools/           rebuild.cmd, test.cmd, e2e.cmd, stamp_bundle.ps1, dump_scores.py
+play.cmd         Static server for site/ on 127.0.0.1:37465 (PowerShell, no install)
+tools/           rebuild.cmd, test.cmd, e2e.cmd, serve.ps1, stamp_bundle.ps1, dump_scores.py
 src/             Game JS (ES modules, Phaser 4). Entry: src/index.js
 tests/           unit/ (Vitest, pure logic) and e2e/ (Playwright)
 pipeline/        Asset extraction from the original game (Python). Not needed to play or to change the JS.
