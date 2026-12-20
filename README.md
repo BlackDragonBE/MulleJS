@@ -4,6 +4,10 @@ A browser port of the game *Mulle Meck Bygger Bilar*. This copy is the Dutch ver
 
 ## Play
 
+Play online: https://blackdragonbe.github.io/MulleJS/
+
+To run it on your own machine:
+
 You need Windows and a modern browser. Nothing else to install: the server is a PowerShell script (`tools/serve.ps1`).
 
 1. Run `play.cmd`. It serves `site/` on `http://127.0.0.1:37465/` and opens the browser.
