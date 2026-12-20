@@ -67,6 +67,7 @@ class MulleGame extends Phaser.Game {
       // Lets dbg.snapshot() read the canvas at any time
       preserveDrawingBuffer: true,
       banner: false,
+      disableContextMenu: true,
       scale: { mode: Phaser.Scale.FIT, fullscreenTarget: 'stage' }
     })
 

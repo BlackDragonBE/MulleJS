@@ -237,8 +237,6 @@ class WorldState extends MulleScene {
     this.directionCursor = new MulleSprite(this, 0, 0)
     this.directionCursor.visible = false
     this.add.existing(this.directionCursor)
-    this.previousContextMenu = this.game.canvas.oncontextmenu
-    this.game.canvas.oncontextmenu = e => e.preventDefault()
     this.keys = this.input.keyboard.addKeys({
       up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', shift: 'SHIFT', ctrl: 'CTRL',
       w: 'W', a: 'A', s: 'S', d: 'D'
@@ -595,7 +593,6 @@ class WorldState extends MulleScene {
 
   shutdown () {
     if (this.tutorial) this.endTutorial()
-    this.game.canvas.oncontextmenu = this.previousContextMenu
     this.game.canvas.style.cursor = ''
     const car = this.driveCar
     if (car) {
