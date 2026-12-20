@@ -5,5 +5,5 @@ export const SCENES = [
   'viola', 'dorisdigital', 'luddelabb', 'figgeferrum', 'ocean', 'carshow'
 ]
 
-// Scene key -> reason it has no visual test (cannot reach `ready` on the CE build with ?dev&scene=).
+// Scene key -> reason it has no visual test. Empty: every scene is covered.
 export const EXCLUDED = {}
