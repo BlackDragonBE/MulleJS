@@ -360,6 +360,18 @@ export function installDebug (game) {
       await frame(); await frame()
       return true
     },
+    /**
+     * Go to scene `key` and stop the game loop the moment the scene is created, before its first update.
+     * Then advance `frames` steps of 1/60 s. Timers and animations reach the same state on every run, whatever the load.
+     * Works for scenes that load assets first (create runs outside a game step).
+     */
+    enter: async (key, frames = 0) => {
+      const created = new Promise(resolve => game.scene.getScene(key).events.once('create', () => { game.loop.sleep(); resolve() }))
+      game.mulle.goto(key)
+      await created
+      for (let i = 0; i < frames; i++) game.step(performance.now(), 1000 / 60)
+      return true
+    },
     freeze: () => { game.loop.sleep(); return true },
     unfreeze: () => { game.loop.wake(); return true },
     step: () => { game.step(performance.now(), 1000 / 60); return true },
@@ -416,6 +428,7 @@ export function installDebug (game) {
     scene: 'scene() current scene key or null',
     ready: 'ready(key, timeout) resolves when scene key is created and idle',
     freeze: 'freeze() stop the game loop; step() advances one frame; unfreeze() resumes',
+    enter: 'enter(key, frames) go to a scene, freeze before its first update, then step `frames` times (deterministic snapshots)',
     step: 'step() advance one frame while frozen',
     snapshot: 'snapshot() PNG data URL of the canvas',
     pointer: 'pointer() [x, y] in 640x480 game pixels',

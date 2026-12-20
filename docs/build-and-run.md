@@ -9,7 +9,7 @@
 | `dev.cmd` | Installs build tools on first run, then runs the Vite dev server on port 8080. Serves `site/` as static files and loads `src/index.js` as an ES module. Live reload on changes in `src`. Opens `/?dev=Dev`. |
 | `tools\rebuild.cmd` | Runs `vite build`. Writes `site/bundle.js` as one IIFE script and drops `console.debug` calls. Stamps the hash in `site/index.html`. Hard refresh (Ctrl+F5) afterwards. |
 | `tools\test.cmd` | Runs the Vitest unit tests in `tests/unit/`. Pass Vitest arguments after it, for example `test.cmd -t junk`. |
-| `tools\e2e.cmd` | Rebuilds, then runs the Playwright tests in `tests/e2e/`: visual screenshots (`visual.spec.mjs`), flows (`flow.spec.mjs`) and the world golden master (`world.spec.mjs`, tag `@slow`). Options: `e2e.cmd --grep-invert @slow`, `--headed`, `--ui`, `--update-snapshots`, `e2e.cmd report` (HTML report). Re-record the golden data with `set MULLE_RECORD=1 && e2e.cmd world.spec`. The tests use their own server on port 37466 and their own Chromium. |
+| `tools\e2e.cmd` | Rebuilds, then runs the Playwright tests in `tests/e2e/`: visual screenshots of every scene and of the garage with five different cars (`visual.spec.mjs`, settings in `scenes.mjs`), flows (`flow.spec.mjs`) and the world golden master (`world.spec.mjs`, tag `@slow`). Options: `e2e.cmd --grep-invert @slow`, `--headed`, `--ui`, `--update-snapshots`, `e2e.cmd report` (HTML report). Re-record the golden data with `set MULLE_RECORD=1 && e2e.cmd world.spec`. The tests use their own server on port 37466 and their own Chromium. |
 | `play.cmd` | Opens the browser and runs `tools\serve.ps1` on `127.0.0.1:37465`. `serve.ps1` is a small static file server on the .NET `HttpListener` class, so it needs no install. It serves `site/` with 8 worker threads and prints a message if the port is busy. Fixed port, because saves are tied to the address. |
 
 `dev.cmd`, `rebuild.cmd` and `test.cmd` install Vite and Vitest with `npm i --no-save --ignore-scripts` if `node_modules` is missing. `e2e.cmd` installs Playwright and Chromium.
@@ -30,7 +30,7 @@ Handled in `src/load.js` (near line 82).
   - `await dbg.visit(id)`: teleport to a road approach of map object `id`, drive onto it, report the result, the object state and a trace.
   - `dbg.state()`, `dbg.log()`, `dbg.objects()`, `dbg.drive(x,y)`, `dbg.teleport()`, `dbg.near(id)`, `dbg.terrain(x,y)`.
   - `dbg.shortTalk(ms)` ends voice lines early. `dbg.cache(name)`, `dbg.gift(id)`, `dbg.giveJunk(id)`, `dbg.figge()`.
-  - Test hooks: `dbg.scene()`, `await dbg.ready(key)`, `dbg.freeze()`/`unfreeze()`/`step()`, `dbg.snapshot()` (PNG data URL), `dbg.pointer()`, `dbg.fps()`, `dbg.junkParts()`.
+  - Test hooks: `dbg.scene()`, `await dbg.ready(key)`, `await dbg.enter(key, frames)` (go to a scene, freeze before its first update, step `frames` times of 1/60 s: gives the same frame on every run), `dbg.freeze()`/`unfreeze()`/`step()`, `dbg.snapshot()` (PNG data URL), `dbg.pointer()`, `dbg.fps()`, `dbg.junkParts()`.
   - Use a separate port for tests (saves are stored per port).
 - In `cmd` escape `&` as `^&`.
 
