@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # package-lock.json pins one dependency over ssh (used only by the extraction pipeline). Fetch it over https.
+      - run: git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx vitest run
+      - run: npx vite build
+      # Same cache-busting stamp as tools/stamp_bundle.ps1
+      - name: Stamp bundle hash
+        run: |
+          hash=$(sha256sum site/bundle.js | cut -c1-10)
+          sed -i -E "s/bundle\.js(\?v=[^\"']*)?/bundle.js?v=$hash/" site/index.html
+          grep -n "bundle.js" site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
