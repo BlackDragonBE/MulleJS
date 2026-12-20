@@ -2,6 +2,44 @@
 
 A browser port of the game *Mulle Meck Bygger Bilar*. This copy is the Dutch version, *Miel Monteur Bouwt Auto's*. It runs on [Phaser](https://phaser.io/) 4. The project is based on [Limero/mulle.js](https://github.com/Limero/mulle.js).
 
+## What is different from the original
+
+This port aims to match the original game. Where it differs, the changes are listed here.
+
+### Engine and platform
+
+- Runs in a browser on Phaser 4.3.0. The original is a Director game for Windows.
+- Multiplayer code from the base project is removed.
+- Saves go to browser storage, per address and port.
+
+### Graphics
+
+- Sprites are upscaled to 2x (`site/`). The original files stay in `site_original/`.
+- Upscaling blurred some lettering. These were redrawn by script: the road signs on the map backgrounds, the "MIEL MONTEUR" mailbox label in the yard, and the button labels in the diploma, photo album and plugin scenes.
+
+### Quality of life
+
+- Volume control and mute (M key).
+- Subtitle toggle. Voice clips that play without an actor (letters, hover voices, phone calls, dialogs) now have subtitles too.
+- Save backup and restore (export and import).
+- Car building: a part that cannot be removed shows a "not allowed" cursor. Clicking it blinks the parts that hold it in place.
+- Extra plugin packs (`pakket1-10`): each yard visit has a 25% chance to mail one random part that you do not own yet.
+
+### Original bugs not carried over
+
+The audit found bugs in the original Lingo code. The port avoids them on purpose (see `audit/driving.md`):
+
+- With an empty gas tank, the original gives the car full speed again after you resume driving. The port keeps the reduced engine.
+- The original keeps its position history across map changes. A step back or a restore could teleport the car. The port clears the history.
+- In the original, `Car.removePart` gives a part's covered snap points back without checking for other parts. If you remove a part that another part covers, the snap points get out of step with the car. The port blocks the removal while another part covers the snap point. It also lets only later parts count as covers, so two parts on one snap point do not lock each other. The "not allowed" cursor and the blinking parts belong to this change.
+
+### Debug tools
+
+Hidden from normal play. See [docs/build-and-run.md](docs/build-and-run.md).
+
+- `window.dbg` console tools, a debug panel with live car stats, and a cheats panel (scene jump, any part, map jump).
+- A Playwright test suite with visual, flow and world tests.
+
 ## Play
 
 Play online: https://blackdragonbe.github.io/MulleJS/
