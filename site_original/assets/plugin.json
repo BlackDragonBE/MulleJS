@@ -1,1 +1,0 @@
-{"plugin": [{"type": "atlasJSONHash", "key": "plugin-sprites-0", "textureURL": "assets/plugin-sprites-0.png", "atlasURL": "assets/plugin-sprites-0.json", "atlasData": null}, {"type": "audiosprite", "key": "plugin-audio", "urls": "assets/plugin-audio.ogg", "jsonURL": "assets/plugin-audio.json", "jsonData": null}]}
