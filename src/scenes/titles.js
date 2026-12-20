@@ -124,6 +124,8 @@ export class FarewellState extends TitleState {
   create () {
     const game = this.game
     game.mulle.addAudio('farewell')
+    // Score ch2: member 5, a 634x92 shape at (4,5) under the picture. Its white fills the top of the screen.
+    this.add.rectangle(4, 5, 634, 92, 0xffffff).setOrigin(0, 0)
     this.show('12.DXR', 41, 321, 290)
     // Score positions of credit members 42-48
     const positions = [[321, 276], [319, 156], [321, 276], [321, 273], [330, 278], [320, 240], [320, 240]]

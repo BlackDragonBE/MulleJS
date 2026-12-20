@@ -320,6 +320,7 @@ farewellEnd:
     Internal:
       members:
         - [ 49, 59 ] # The match that lights the Eld logo at the end
+      opaque: [ [ 58, 59 ] ] # Eld and Macromedia logos: ink Copy, their white is real white
 
 menuIntro:
   10.DXR:
