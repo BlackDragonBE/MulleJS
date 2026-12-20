@@ -22,4 +22,8 @@ The original game ISO is at `E:\Emulation\Emulators + Roms\Standalone Emulators\
 
 ## Upscaled vs original
 
-`site/` has upscaled sprites. `site_original/` has the original ones. Upscaled atlases set `meta.scale` (for example 2) in their JSON. `index.js` divides frame sizes by this scale, so the game still works in original pixels. `build_scripts/upscale_sprites.py` makes the upscaled sprites.
+`site/` has upscaled sprites. `site_original/` has the original ones. Upscaled atlases set `meta.scale` (for example 2) in their JSON. `index.js` divides frame sizes by this scale, so the game still works in original pixels. `build_scripts/upscale_sprites.py` makes the upscaled sprites. `build_scripts/upscale_atlas.py <assets dir> <atlas names>` upscales a finished scale-1 atlas in place (needs ComfyUI on port 8188).
+
+## Map sign fix
+
+ESRGAN smears the lettering on the road signs baked into the map backgrounds, and the original letters are only a few pixels high. `build_scripts/fix_map_signs.py` measures each old sign in `site_original/`, paints the letters out, and draws the text again with Arial Narrow Bold at the same place and angle over `site/assets/map-sprites-*.png`. After a re-upscale of the map, run `git checkout site/assets/map-sprites-*.png` if you need a clean start, then `python source/build_scripts/fix_map_signs.py` from the repo root. The signs and their text are listed in the script. The font is read from `C:/Windows/Fonts` (`--font` changes it).
