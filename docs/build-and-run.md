@@ -14,6 +14,20 @@
 
 `dev.cmd`, `rebuild.cmd` and `test.cmd` install Vite and Vitest with `npm i --no-save --ignore-scripts` if `node_modules` is missing. `e2e.cmd` installs Playwright and Chromium.
 
+## Run on Linux and macOS
+
+The `.cmd` scripts are Windows only. The game itself is static, so no script is needed. From the repo root, serve `site/` on the fixed port:
+
+```
+python3 -m http.server 37465 --bind 127.0.0.1 --directory site
+```
+
+`npx serve -l 37465 site` also works. Open `http://127.0.0.1:37465/`. Keep the port, because saves are stored per address and port.
+
+To open the game on a phone or tablet, use `--bind 0.0.0.0` and open `http://<your-computer-ip>:37465/` on the device. Use the same address every time to keep the saves.
+
+For development, run `npx vite` (the `start` npm script) instead of `dev.cmd`. To build, run `npx vite build` instead of `tools\rebuild.cmd`. `npm test` and `npx playwright test` replace `test.cmd` and `e2e.cmd`. `tools\rebuild.cmd` also runs `tools\stamp_bundle.ps1` after the build, which stamps the bundle hash in `site/index.html`. That step is PowerShell only and is not part of `npx vite build`, so hard refresh the page (Ctrl+Shift+R) after a build. The `.cmd` files also install the build tools on first run; run `npm i --no-save --ignore-scripts` yourself first.
+
 ## npm scripts (`package.json`)
 
 `extract` and `extract-prod` call `pipeline/build_scripts/build.py` (asset pipeline, needs Python and the original game files). `start` runs the Vite dev server, `bundle` runs `vite build` (writes to `site/`), `test` runs Vitest, `e2e` runs Playwright. 
