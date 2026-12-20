@@ -74,11 +74,12 @@
 - Player-visible: the original shows only the plate, keys, demo car and dashboard over an empty stage. JS shows the live map, map objects and the parked real car behind the plate.
 - Fix: while `this.tutorial` is active, hide `mapSprite`, the `mapObjects` group and `driveCar`. Call `changeMap` and reveal them in `endTutorial`.
 
-**D9 · WRONG (minor) · Show-off actions not delayed 8 frames**
+**D9 · FIXED · Show-off actions not delayed 8 frames**
 - JS: `world.js:569-597`. Key highlight, demo motion and click sound all happen on the action frame.
 - Lingo: `ShowOffScript beginSprite`: `if the machineType = 256 then delayList = [0×9]`. `doIt` plays `P38ef005` immediately, but `memberChange(me, getAt(delayList, 1))` applies the action from 8 frames earlier.
 - Player-visible: on Windows the key lights and the car moves 8 frames (667 ms) after the click sound.
-- Fix: keep a 9-slot FIFO of actions. Play the sound on the action frame, apply keys and physics from the FIFO head, and don't reset `demo.x` at frame 111 (the original never resets; net drift is −1.4 px per cycle).
+- Fix (applied, `world.js` `startTutorial`/`stepTutorial`): an 8-frame FIFO of actions, including the `#stop` command. The sound plays on the action frame. Keys and physics come from the FIFO head. `demo.x` is never reset. The timeline now matches the `actionList`: forward 4–8 and 57–61, reverse 14–19 and 31–46, stop at 63, right 74–79, left 93–98, cycle of 108 frames.
+- Earlier bug: the stop ran undelayed at frame 64 and the cycle was 111 frames. The second forward burst then ran after the stop, and the car was still moving when it turned, so it slid through the corners. The 9-slot list in `delayList` gives a delay of 8 frames, not 9.
 
 **D10 · MINOR · Hill criteria not recomputed after engine loss**
 - JS: `drivecar.js:320-322` `const criteria = this.car.criteria` (full car) vs `this.props.strength` (reduced). `Hill.js` uses `user.Car.criteria`.

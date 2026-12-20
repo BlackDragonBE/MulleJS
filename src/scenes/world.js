@@ -403,7 +403,7 @@ class WorldState extends MulleScene {
       frame: 0,
       speed: 0,
       heading: 400,
-      queue: Array.from({ length: 9 }, () => ({ forward: false, reverse: false, left: false, right: false }))
+      queue: Array.from({ length: 8 }, () => ({ forward: false, reverse: false, left: false, right: false, halt: false }))
     }
     this.mapSprite.visible = false
     this.mapObjects.visible = false
@@ -416,17 +416,18 @@ class WorldState extends MulleScene {
   stepTutorial () {
     const t = this.tutorial
     const f = ++t.frame
-    const forward = (f >= 4 && f < 9) || (f >= 58 && f < 63)
+    const forward = (f >= 4 && f < 9) || (f >= 57 && f < 62)
     const reverse = (f >= 14 && f < 20) || (f >= 31 && f < 47)
-    const right = f >= 75 && f < 81
-    const left = f >= 94 && f < 100
+    const right = f >= 74 && f < 80
+    const left = f >= 93 && f < 99
     const action = left ? 0 : right ? 1 : forward ? 2 : reverse ? 3 : -1
     if (action !== t.action) {
       if (action >= 0) this.game.mulle.playAudio('P38ef005')
       t.action = action
     }
-    // Key highlight and demo physics trail the sound by nine frames
-    t.queue.push({ forward, reverse, left, right })
+    // Key highlight and demo physics trail the sound by eight frames.
+    // The stop command is delayed with them, so the car is still when it turns.
+    t.queue.push({ forward, reverse, left, right, halt: f === 63 })
     const head = t.queue.shift()
     const active = head.left ? 0 : head.right ? 1 : head.forward ? 2 : head.reverse ? 3 : -1
     if (active !== t.active) {
@@ -442,13 +443,13 @@ class WorldState extends MulleScene {
         t.speed = 0
       } else t.speed = Math.max(-1.5, Math.min(6, t.speed + acc * (braking ? 0.9 : 0.8)))
     }
-    if (f === 64) t.speed = 0
+    if (head.halt) t.speed = 0
     t.demo.x += t.speed
     if (head.left || head.right) {
       t.heading += head.right ? 70 : -70
       t.demo.setDirectorMember('05.DXR', 109 + Math.floor(t.heading / 100))
     }
-    if (f === 111) t.frame = 0
+    if (f === 108) t.frame = 0
 
     const car = this.driveCar
     if (car.soundOn) {
