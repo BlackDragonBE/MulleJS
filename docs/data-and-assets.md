@@ -16,6 +16,8 @@ Tools in `pipeline/`: `extract.py`, `mulle.py`, `build_scripts/` (`build.py`, `l
 
 `audit/lingo/<MOVIE>/` has extracted scripts for the original movies (`00.CXT`, `02.DXR` ... `13.DXR`). Use them as ground truth for original behavior.
 
+`pipeline/build_scripts/lingo_extractor.py` regenerates them with [ProjectorRays](https://github.com/ProjectorRays/ProjectorRays) v0.2.0 or newer. Put the executable on `PATH` as `projectorrays`. The script runs `projectorrays decompile <movie> -o <dir> --dump-scripts`. A test run on all movies from the ISO gave output identical to `audit/lingo/`.
+
 ## Game ISO
 
 The original game ISO is not in the repo. You must own the game. Mount the ISO, then run `python extract.py <mounted dir>` from `pipeline/` to extract assets.
