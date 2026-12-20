@@ -1,6 +1,7 @@
 'use strict'
 
 import { R } from '../engine/display'
+import { onSoundEnd, soundTime } from './audio'
 
 class MulleSubtitle {
   constructor (game) {
@@ -184,6 +185,43 @@ class MulleSubtitle {
   clearTimed () {
     this.textLines = []
     if (this.alive()) this.refresh()
+  }
+
+  /**
+   * Subtitle a voice clip that plays without an actor (letters, hover voices, dialogs)
+   * @param {string} id Audio member name
+   * @param {Phaser.Sound.BaseSound} sound
+   */
+  follow (id, sound) {
+    if (!/^\d\dd\d+v\d$/i.test(id)) return
+    const data = this.getData(id.toLowerCase())
+    if (!data) return
+    const scene = this.game.mulle.activeScene
+
+    if (!data.times) {
+      data.lines.forEach((line, i) => {
+        if (i === 0) this.showLine(line, data.actor)
+        else scene.time.delayedCall(900 * Math.log(data.lines[i - 1].length + 1), () => this.showLine(line, data.actor))
+      })
+      return
+    }
+
+    let shown = -1
+    const loop = scene.time.addEvent({ delay: 1000 / 30, loop: true, callback: () => {
+      const t = soundTime(sound)
+      let index = -1
+      for (let i = data.times.length - 1; i >= 0; i--) {
+        if (t >= data.times[i][0] - 80 && t <= data.times[i][1] + 250) { index = i; break }
+      }
+      if (index === shown) return
+      shown = index
+      if (index === -1) this.clearTimed()
+      else this.showTimed(data.lines[index], data.actor)
+    } })
+    onSoundEnd(sound, () => {
+      loop.remove(false)
+      this.clearTimed()
+    })
   }
 
   getData (file, language) {

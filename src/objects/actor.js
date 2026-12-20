@@ -261,7 +261,7 @@ class MulleActor extends MulleSprite {
       })
     }
 
-    this.talkAudio = this.game.mulle.playAudio(id)
+    this.talkAudio = this.game.mulle.playAudio(id, null, false)
 
     if (!this.talkAudio) {
       console.error('invalid talk audio', this, id)

@@ -189,11 +189,12 @@ class MulleGame extends Phaser.Game {
      */
     this.mulle.audioIndex = new Map()
 
-    this.mulle.playAudio = function (id, onStop = null) {
+    this.mulle.playAudio = function (id, onStop = null, subtitles = true) {
       const entry = this.audioIndex.get(String(id).toLowerCase())
       if (entry) {
         const snd = entry.audio.play(entry.id)
         if (snd && onStop) onSoundEnd(snd, onStop)
+        if (snd && subtitles && this.subtitle) this.subtitle.follow(String(id), snd)
         return snd
       }
 
