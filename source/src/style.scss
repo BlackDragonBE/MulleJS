@@ -320,6 +320,7 @@ body {
 		cursor: url(ui/grab.png) 13 10, grab;
 		cursor: url(ui/grab.png) 13 10, -webkit-grab;
 	}
+	&.C_Blocked { cursor: not-allowed; }
 	&.C_Left { cursor: url(ui/left.png) 0 5, pointer; }
 	&.C_MoveLeft { cursor: url(ui/drag_left.png) 20 17, w-resize; }
 	&.C_Click { cursor: url(ui/point.png) 1 1, pointer; }

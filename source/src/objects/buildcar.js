@@ -119,14 +119,30 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
     // Only later parts count: if two parts hold the same point (a car saved in that state),
     // each one covering the other would lock both for good.
     const covered = {}
+    // Parts that keep a part in place: the parts covering it and the parts attached to it
+    const blockers = {}
     this.parts.forEach((id, index) => {
       const partData = this.game.mulle.getPart(id)
       if (!partData || !partData.Requires) return
-      covered[id] = this.parts.slice(index + 1).some(otherId => {
+      blockers[id] = []
+      this.parts.slice(index + 1).forEach(otherId => {
         const other = this.game.mulle.getPart(otherId)
-        return other && other.Covers && partData.Requires.some(point => other.Covers.includes(point))
+        if (other && other.Covers && partData.Requires.some(point => other.Covers.includes(point))) {
+          blockers[id].push(otherId)
+        }
       })
+      covered[id] = blockers[id].length > 0
     })
+    for (const id in bound) {
+      const ownPoints = this.game.mulle.getPart(parseInt(id)).new.map(v => v.id)
+      if (!blockers[id]) blockers[id] = []
+      this.parts.forEach(otherId => {
+        const other = this.game.mulle.getPart(otherId)
+        if (otherId !== parseInt(id) && other && other.Requires && other.Requires.some(point => ownPoints.includes(point))) {
+          blockers[id].push(otherId)
+        }
+      })
+    }
 
     for (let partNum in this.parts) {
       let partId = this.parts[partNum]
@@ -137,6 +153,13 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
       this.partSprites[ partId ] = {}
 
       const grabbable = !this.locked && partData.Requires && !bound[partId] && !covered[partId]
+      // A part that is held in place: clicking it blinks the parts that block it
+      const makeBlocked = (sprite) => {
+        sprite.setInteractive()
+        sprite.on('pointerover', () => { this.game.mulle.cursor.current = 'Blocked' })
+        sprite.on('pointerout', () => { this.game.mulle.cursor.current = null })
+        sprite.on('pointerdown', () => this.blinkParts(blockers[partId]))
+      }
       const makeGrabbable = (sprite) => {
         sprite.setInteractive()
 
@@ -179,6 +202,7 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
         sprite_fg.setPosition(partData.offset.x + snapOffset.x, partData.offset.y + snapOffset.y)
 
         if (grabbable) makeGrabbable(sprite_fg)
+        else if (!this.locked && partData.Requires) makeBlocked(sprite_fg)
 
         this.addChild(sprite_fg)
 
@@ -201,6 +225,7 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
         sprite_bg.setPosition(partData.offset.x + snapOffset.x, partData.offset.y + snapOffset.y)
 
         if (grabbable) makeGrabbable(sprite_bg)
+        else if (!this.locked && partData.Requires) makeBlocked(sprite_bg)
 
         this.addChild(sprite_bg)
 
@@ -229,6 +254,25 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
     console.debug('[build-car]', 'attachment points', this.points)
     // console.log('sprites', this.sprites);
     // console.log('layers', this.layers);
+  }
+
+  /**
+   * Blink parts to show that they block another part
+   * @param {number[]} partIds
+   */
+  blinkParts (partIds) {
+    const targets = []
+    for (const id of partIds || []) {
+      const sprites = this.partSprites[id]
+      if (!sprites) continue
+      if (sprites.fg) targets.push(sprites.fg)
+      if (sprites.bg) targets.push(sprites.bg)
+    }
+    if (targets.length === 0) return
+
+    this.scene.tweens.killTweensOf(targets)
+    targets.forEach(s => { s.alpha = 1 })
+    this.scene.tweens.add({ targets, alpha: 0.2, duration: 150, yoyo: true, repeat: 2 })
   }
 
   sortLayers () {

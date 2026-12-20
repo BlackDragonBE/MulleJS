@@ -419,6 +419,9 @@ body {
   cursor: url(ui/grab.png) 13 10, grab;
   cursor: url(ui/grab.png) 13 10, -webkit-grab;
 }
+#player canvas.C_Blocked {
+  cursor: not-allowed;
+}
 #player canvas.C_Left {
   cursor: url(ui/left.png) 0 5, pointer;
 }
