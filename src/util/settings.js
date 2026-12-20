@@ -45,8 +45,17 @@ export function installSettings (game) {
     return b
   }
 
+  const ICON_SOUND = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+  const ICON_MUTED = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   const muteBtn = button('', () => toggleMute())
-  const updateMute = () => { muteBtn.textContent = s.muted ? 'Geluid aan' : 'Geluid uit' }
+  muteBtn.classList.add('icon-btn')
+  const updateMute = () => {
+    muteBtn.innerHTML = s.muted ? ICON_MUTED : ICON_SOUND
+    muteBtn.title = (s.muted ? 'Geluid aanzetten' : 'Geluid uitzetten') + ' (M)'
+    muteBtn.setAttribute('aria-label', s.muted ? 'Geluid aanzetten' : 'Geluid uitzetten')
+    muteBtn.setAttribute('aria-pressed', String(!s.muted))
+    host.classList.toggle('muted', s.muted)
+  }
   const toggleMute = () => {
     s.muted = !s.muted
     if (s.muted) {
@@ -62,8 +71,9 @@ export function installSettings (game) {
 
   const label = document.createElement('label')
   label.className = 'volume'
-  label.appendChild(document.createTextNode('Volume '))
   const range = document.createElement('input')
+  range.title = 'Volume'
+  range.setAttribute('aria-label', 'Volume')
   range.type = 'range'
   range.min = 0
   range.max = 100

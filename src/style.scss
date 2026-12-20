@@ -161,10 +161,25 @@ body {
 	.volume {
 		display: inline-flex;
 		align-items: center;
-		gap: 8px;
-		padding: 0 10px 0 6px;
-		color: color-mix(in srgb, var(--ui-fg) 80%, transparent);
+		padding: 0 10px 0 0;
+		transition: opacity 0.15s;
 	}
+
+	// Sound icon: round, sits next to the volume slider. Muted = red icon, dimmed slider.
+	.icon-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--ui-size) * 2.6);
+		height: calc(var(--ui-size) * 2.6);
+		padding: 0;
+		margin-right: -4px;
+		border-radius: 50%;
+	}
+
+	&.muted .icon-btn { color: #ff6b6b; }
+	&.muted .icon-btn:hover { color: var(--accent-ink); }
+	&.muted .volume { opacity: 0.35; }
 
 	input[type=range] {
 		width: var(--slider-width);

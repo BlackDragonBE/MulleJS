@@ -146,9 +146,27 @@ body {
 #settings .volume {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 10px 0 6px;
-  color: color-mix(in srgb, var(--ui-fg) 80%, transparent);
+  padding: 0 10px 0 0;
+  transition: opacity 0.15s;
+}
+#settings .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--ui-size) * 2.6);
+  height: calc(var(--ui-size) * 2.6);
+  padding: 0;
+  margin-right: -4px;
+  border-radius: 50%;
+}
+#settings.muted .icon-btn {
+  color: #ff6b6b;
+}
+#settings.muted .icon-btn:hover {
+  color: var(--accent-ink);
+}
+#settings.muted .volume {
+  opacity: 0.35;
 }
 #settings input[type=range] {
   width: var(--slider-width);
