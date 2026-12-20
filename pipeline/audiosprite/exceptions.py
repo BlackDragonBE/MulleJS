@@ -1,4 +1,0 @@
-
-class InvalidSource(Exception):
-    pass
-

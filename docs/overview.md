@@ -11,10 +11,9 @@ tests/           unit/ (Vitest, pure logic) and e2e/ (Playwright)
 pipeline/        Asset extraction from the original game (Python). Not needed to play or to change the JS.
   build_scripts/ build.py, lingo_extractor.py, upscale and sign-fix scripts
   data/          Source JSON data (maps, missions, objects, parts, worlds, subtitles)
-  audiosprite/   Audio sprite tooling
   extract.py     Entry point for the extraction (with mulle.py)
 site/            Served game with upscaled assets: index.html, bundle.js, assets/, data/, ui/, score/
-site_original/   Original (non-upscaled) game files
+site_original/   Original (non-upscaled) assets, data and UI images
 audit/           Audit reports: original Lingo vs JS port
   lingo/         Extracted Lingo scripts per movie (00.CXT, 02.DXR, ...)
 docs/            This documentation

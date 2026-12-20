@@ -8,7 +8,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "extract": "python3 pipeline/build_scripts/build.py build",
-    "extract-prod": "python3 pipeline/build_scripts/build.py build-prod"
+    "extract-prod": "python3 pipeline/build_scripts/build.py build-prod",
+    "clean": "python3 pipeline/build_scripts/cleanup.py"
   },
   "repository": {
     "type": "git",

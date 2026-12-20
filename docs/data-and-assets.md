@@ -10,7 +10,7 @@ Per scene groups: `<name>.json`, `<name>-sprites-N.json/.png` (texture atlases),
 
 ## Extraction pipeline (needs the original game, not in this repo)
 
-Tools in `pipeline/`: `extract.py`, `mulle.py`, `build_scripts/` (`build.py`, `lingo_extractor.py`, `convert_image.py`, `upscale_sprites.py`, `topography.py`, `palette.py`, `MulleResource.py`), `audiosprite/`. Dependencies: Python 3, ImageMagick, ffmpeg (install the Python packages in `pipeline/pyproject.toml`).
+Tools in `pipeline/`: `extract.py`, `mulle.py`, `build_scripts/` (`build.py`, `lingo_extractor.py`, `convert_image.py`, `upscale_sprites.py`, `topography.py`, `palette.py`, `MulleResource.py`). The audio sprite code is in `build_scripts/assets/audiosprite/`. Dependencies: Python 3, ImageMagick, ffmpeg (install the Python packages in `pipeline/pyproject.toml`).
 
 ## Lingo sources
 
