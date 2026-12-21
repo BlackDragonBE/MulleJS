@@ -1,0 +1,1 @@
+{"showboat": {"files": [{"type": "atlas", "key": "showboat-sprites-0", "textureURL": "assets/showboat-sprites-0.png", "atlasURL": "assets/showboat-sprites-0.json"}, {"type": "audioSprite", "key": "showboat-audio", "jsonURL": "assets/showboat-audio.json", "audioURL": ["assets/showboat-audio.ogg"]}]}}

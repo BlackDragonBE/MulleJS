@@ -22,7 +22,7 @@ This port aims to match the original games. Where it differs, the changes are li
 
 ### Graphics
 
-- Sprites are upscaled to 2x with ESRGAN (`site/` and `site2/`). The original files stay in `site_original/`. `site2_original/` is a local backup of the miel2 files before the upscale (git-ignored).
+- Sprites are upscaled to 2x with ESRGAN (`site/` and `site2/`). The original files stay in `site_original/`. `site2_original/` holds the miel2 files before the upscale (do not edit it).
 - miel1: upscaling blurred some lettering. These were redrawn by script: the road signs on the map backgrounds, the "MIEL MONTEUR" mailbox label in the yard, and the button labels in the diploma, photo album and plugin scenes. miel2 needed no redraw: its labels look the same as the originals.
 - miel2: the terrain data (`topography-*`) is not upscaled, because the game reads it as pixel data.
 

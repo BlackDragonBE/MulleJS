@@ -1,0 +1,684 @@
+@charset "UTF-8";
+:root {
+  --bg-1: #121a2e;
+  --bg-2: #06080f;
+  --bg-gradient: radial-gradient(circle at 50% 40%, var(--bg-1), var(--bg-2) 75%);
+  --bg-angle: 160deg;
+  --pattern: none;
+  --pattern-size: 22px;
+  --pattern-ink: #f2b134;
+  --pattern-alpha: 0.07;
+  --halo-color: #7a8cd8;
+  --halo-alpha: 0.12;
+  --halo-size: 55%;
+  --halo-y: 45%;
+  --frame-color: #33406b;
+  --frame-color-2: #161c33;
+  --frame-angle: 145deg;
+  --frame-width: 4px;
+  --frame-radius: 4px;
+  --screen-radius: 0px;
+  --frame-border-color: #000000;
+  --frame-border-alpha: 0;
+  --frame-border-width: 1px;
+  --frame-highlight: 0.35;
+  --frame-lowlight: 0.25;
+  --glow-color: #7a8cd8;
+  --glow-alpha: 0.35;
+  --glow-size: 70px;
+  --shadow-alpha: 0.55;
+  --shadow-y: 14px;
+  --shadow-blur: 40px;
+  --screen-ring: 0px;
+  --screen-ring-color: #000000;
+  --screen-ring-alpha: 0;
+  --screen-glow: 0px;
+  --vignette: 0;
+  --vignette-start: 0%;
+  --scanlines: 0;
+  --scan-size: 3px;
+  --screen-brightness: 1;
+  --screen-contrast: 1;
+  --screen-saturate: 1;
+  --screen-hue: 0deg;
+  --ui-bg: #1a2140;
+  --ui-alpha: 0.85;
+  --ui-fg: #dfe6ff;
+  --ui-radius: 5px;
+  --ui-blur: 5px;
+  --ui-padding: 8px;
+  --ui-gap: 5px;
+  --ui-border-alpha: 0.14;
+  --ui-shadow-alpha: 0.24;
+  --ui-offset: 8px;
+  --ui-width: fit-content;
+  --ui-align: center;
+  --btn-radius: 5px;
+  --btn-pad-y: 8px;
+  --btn-pad-x: 15px;
+  --btn-alpha: 0.1;
+  --btn-border-alpha: 0.24;
+  --btn-shadow: 0 2px 0 rgba(0,0,0,.4);
+  --btn-lift: 2px;
+  --btn-weight: 400;
+  --btn-spacing: 0px;
+  --accent: #7a8cd8;
+  --accent-ink: #0a1030;
+  --slider-width: 100px;
+  --ui-font: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --ui-size: 13px;
+  --ui-case: none;
+  --dev-alpha: 0;
+  --dev-radius: 5px;
+  --gutter: 6px;
+  --chrome-h: 60px;
+  --size: 0.9;
+  --stage-mt: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-2);
+  font-family: var(--ui-font);
+}
+
+#wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: var(--page-h, 100vh);
+  padding: var(--gutter);
+  color: var(--ui-fg);
+  background: radial-gradient(ellipse var(--halo-size) var(--halo-size) at 50% var(--halo-y), color-mix(in srgb, var(--halo-color) calc(var(--halo-alpha) * 100%), transparent), transparent), var(--pattern), var(--bg-gradient);
+  background-size: auto, var(--pattern-size) var(--pattern-size), auto;
+  --pattern-color: color-mix(in srgb, var(--pattern-ink) calc(var(--pattern-alpha) * 100%), transparent);
+  --pw: calc(min(
+  	calc(var(--page-w, 100vw) - 2 * var(--gutter) - 2 * var(--frame-width)),
+  	calc((var(--page-h, 100vh) - var(--chrome-h)) * 4 / 3)
+  ) * var(--size));
+}
+
+#stage {
+  margin-top: var(--stage-mt);
+  padding: var(--frame-width);
+  border-radius: var(--frame-radius);
+  background: linear-gradient(var(--frame-angle), var(--frame-color), var(--frame-color-2));
+  border: var(--frame-border-width) solid color-mix(in srgb, var(--frame-border-color) calc(var(--frame-border-alpha) * 100%), transparent);
+  box-shadow: 0 0 var(--glow-size) color-mix(in srgb, var(--glow-color) calc(var(--glow-alpha) * 100%), transparent), 0 var(--shadow-y) var(--shadow-blur) rgba(0, 0, 0, var(--shadow-alpha)), inset 0 1px 0 rgba(255, 255, 255, var(--frame-highlight)), inset 0 -2px 0 rgba(0, 0, 0, var(--frame-lowlight));
+}
+
+#stage:fullscreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  box-shadow: none;
+}
+
+#settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: var(--ui-align);
+  gap: var(--ui-gap) calc(var(--ui-gap) + 2px);
+  width: var(--ui-width);
+  margin: var(--ui-offset) 0 auto;
+  padding: var(--ui-padding) calc(var(--ui-padding) + 2px);
+  max-width: 100%;
+  font: var(--btn-weight) var(--ui-size)/1 var(--ui-font);
+  letter-spacing: var(--btn-spacing);
+  text-transform: var(--ui-case);
+  background: color-mix(in srgb, var(--ui-bg) calc(var(--ui-alpha) * 100%), transparent);
+  border: 1px solid color-mix(in srgb, var(--ui-fg) calc(var(--ui-border-alpha) * 100%), transparent);
+  border-radius: var(--ui-radius);
+  -webkit-backdrop-filter: blur(var(--ui-blur));
+  backdrop-filter: blur(var(--ui-blur));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, var(--ui-shadow-alpha));
+}
+#settings .volume {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px 0 0;
+  transition: opacity 0.15s;
+}
+#settings .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--ui-size) * 2.6);
+  height: calc(var(--ui-size) * 2.6);
+  padding: 0;
+  margin-right: -4px;
+  border-radius: 50%;
+}
+#settings.muted .icon-btn {
+  color: #ff6b6b;
+}
+#settings.muted .icon-btn:hover {
+  color: var(--accent-ink);
+}
+#settings.muted .volume {
+  opacity: 0.35;
+}
+#settings input[type=range] {
+  width: var(--slider-width);
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#devtools {
+  width: 100%;
+  max-width: 1100px;
+  margin-top: auto;
+  padding-top: 12px;
+  font: 12px/1.3 var(--ui-font);
+}
+#devtools > summary {
+  display: block;
+  width: max-content;
+  margin: 0 auto;
+  padding: 4px 12px;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  color: color-mix(in srgb, var(--ui-fg) 55%, transparent);
+  border-radius: 999px;
+  transition: 0.15s;
+}
+#devtools > summary::-webkit-details-marker {
+  display: none;
+}
+#devtools > summary::before {
+  content: "▸ ";
+}
+#devtools > summary:hover {
+  color: var(--accent);
+}
+#devtools[open] > summary::before {
+  content: "▾ ";
+}
+#devtools[open] > div {
+  margin-top: 8px;
+  padding: 10px;
+  background: rgba(0, 0, 0, var(--dev-alpha));
+  border: 1px solid color-mix(in srgb, var(--ui-fg) 12%, transparent);
+  border-radius: var(--dev-radius);
+}
+
+#settings, #debug {
+  text-align: center;
+}
+
+#debug select {
+  margin: 0 4px;
+  padding: 4px 6px;
+  color: var(--ui-fg);
+  background: #2c2e4e;
+  border: 1px solid #40426C;
+  border-radius: 6px;
+  font: inherit;
+}
+#debug .button {
+  margin: 1px;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+#debug-car {
+  color: #ddd;
+  font: 12px monospace;
+  margin: 6px auto 0;
+  padding: 8px 12px;
+  text-align: left;
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  background: #1d1e33;
+  border: 1px solid #40426C;
+  border-radius: 4px;
+}
+#debug-car[hidden] {
+  display: none;
+}
+#debug-car .head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #40426C;
+}
+#debug-car .head small {
+  color: #99a;
+}
+#debug-car h4 {
+  margin: 10px 0 3px;
+  color: #9ab;
+  font: bold 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+#debug-car b.ok {
+  color: #6d6;
+}
+#debug-car b.bad {
+  color: #f66;
+}
+#debug-car table.stats {
+  border-collapse: collapse;
+  width: 100%;
+}
+#debug-car table.stats th, #debug-car table.stats td {
+  padding: 1px 6px;
+  font-weight: normal;
+  vertical-align: middle;
+}
+#debug-car table.stats thead th {
+  color: #889;
+  font-size: 10px;
+  text-align: left;
+  border-bottom: 1px solid #333657;
+}
+#debug-car table.stats tbody th, #debug-car table.stats tfoot th {
+  text-align: left;
+  color: #fff;
+  white-space: nowrap;
+}
+#debug-car table.stats tbody tr:hover {
+  background: #2a2c4a;
+}
+#debug-car table.stats tr.zero th, #debug-car table.stats tr.zero td, #debug-car table.stats td.zero {
+  color: #667;
+}
+#debug-car table.stats td.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#debug-car table.stats td.rule {
+  color: #778;
+  font-size: 10px;
+  white-space: nowrap;
+}
+#debug-car table.stats td.desc {
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#debug-car table.stats tfoot td, #debug-car table.stats tfoot th {
+  border-top: 1px solid #40426C;
+  color: #fff;
+}
+#debug-car table.stats th.rot {
+  height: 90px;
+  padding: 0;
+  vertical-align: bottom;
+}
+#debug-car table.stats th.rot span {
+  display: block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  color: #889;
+  font-size: 10px;
+  margin: 0 auto;
+}
+#debug-car table.stats .game {
+  color: #fc6;
+}
+#debug-car table.stats .thumb {
+  height: 36px;
+  max-width: 64px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+#debug-car table.stats td.desc small {
+  color: #889;
+}
+#debug-car table.stats.parts {
+  width: auto;
+}
+#debug-car table.stats.parts th:nth-child(1) {
+  width: 70px;
+}
+#debug-car table.stats.parts td.desc {
+  padding-right: 24px;
+}
+#debug-car table.stats:not(.parts) {
+  table-layout: fixed;
+}
+#debug-car table.stats:not(.parts) th:nth-child(1) {
+  width: 110px;
+}
+#debug-car table.stats:not(.parts) th:nth-child(2), #debug-car table.stats:not(.parts) th:nth-child(3) {
+  width: 60px;
+}
+#debug-car table.stats:not(.parts) th:nth-child(4) {
+  width: 150px;
+}
+#debug-car table.stats:not(.parts) th:nth-child(5) {
+  width: 100px;
+}
+#debug-car .bar {
+  position: relative;
+  display: inline-block;
+  width: 140px;
+  height: 8px;
+  background: #2c2e4e;
+  vertical-align: middle;
+}
+#debug-car .bar u {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #7a8cd8;
+}
+#debug-car .bar.pass u {
+  background: #5c5;
+}
+#debug-car .bar.part u {
+  background: #ec4;
+}
+#debug-car .bar.fail u {
+  background: #d55;
+}
+#debug-car .bar .tick {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: #fff;
+}
+#debug-car .chip {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 0 4px;
+  background: #2c2e4e;
+  border-radius: 3px;
+  color: #bcd;
+}
+#debug-car .chip sup {
+  color: #fc6;
+  margin-left: 2px;
+}
+#debug-car .chip .mini {
+  height: 18px;
+  max-width: 30px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+#debug-car .chip.bad {
+  color: #f66;
+}
+
+#debug-state {
+  color: #fff;
+  font: 12px monospace;
+  margin: 4px 0 0;
+  text-align: left;
+  display: block;
+  max-height: 240px;
+  overflow: auto;
+}
+#debug-state[hidden] {
+  display: none;
+}
+
+#debug-status {
+  display: block;
+  color: #fff;
+  font: 12px monospace;
+  margin-top: 4px;
+}
+
+#cheats {
+  margin: 6px auto 0;
+  max-width: 1100px;
+  color: #bcd;
+  font: 13px sans-serif;
+  text-align: left;
+}
+#cheats [hidden] {
+  display: none !important;
+}
+#cheats button {
+  margin: 1px;
+}
+#cheats .ck-tabs .tab {
+  padding: 4px 14px;
+}
+#cheats .ck-tabs .tab.current {
+  background: #7a8cd8;
+  color: #fff;
+}
+#cheats .ck-message {
+  margin: 6px 2px;
+  min-height: 1.3em;
+  color: #9d9;
+}
+#cheats .ck-message.bad {
+  color: #f77;
+}
+#cheats .ck-help {
+  margin: 4px 2px;
+  color: #889;
+}
+#cheats .ck-group {
+  display: inline-block;
+  vertical-align: top;
+  margin: 4px;
+  padding: 2px 6px 6px;
+  border: 1px solid #2c2e4e;
+  border-radius: 4px;
+}
+#cheats .ck-group legend {
+  padding: 0 4px;
+  color: #fc6;
+}
+#cheats .current {
+  outline: 2px solid #7a8cd8;
+}
+#cheats .ck-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+#cheats .ck-chips .chip.current {
+  background: #7a8cd8;
+  color: #fff;
+  outline: none;
+}
+#cheats .ck-check {
+  color: #bcd;
+}
+#cheats .ck-count {
+  color: #889;
+  margin-left: auto;
+}
+#cheats .ck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 4px;
+  max-height: 340px;
+  overflow: auto;
+}
+#cheats .ck-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 4px;
+  background: #2c2e4e;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #dde;
+  cursor: pointer;
+  font: 12px sans-serif;
+}
+#cheats .ck-card:hover {
+  border-color: #7a8cd8;
+}
+#cheats .ck-card.owned {
+  background: #1a1b2e;
+  color: #889;
+}
+#cheats .ck-card.owned img {
+  opacity: 0.5;
+}
+#cheats .ck-card img, #cheats .ck-card .ck-noimg {
+  height: 52px;
+  max-width: 90px;
+  object-fit: contain;
+}
+#cheats .ck-card .ck-noimg {
+  line-height: 52px;
+  color: #667;
+}
+#cheats .ck-card b {
+  font-weight: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+#cheats .ck-card small {
+  color: #889;
+}
+#cheats .ck-card .ck-state {
+  font-style: normal;
+  color: #fc6;
+  min-height: 1.2em;
+}
+#cheats .ck-mapgrid {
+  display: inline-block;
+}
+#cheats .ck-maprow {
+  display: flex;
+}
+#cheats .ck-map-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 84px;
+  margin: 1px;
+  padding: 3px;
+  background: #2c2e4e;
+  border: 0;
+  border-radius: 3px;
+  color: #bcd;
+  cursor: pointer;
+}
+#cheats .ck-map-cell img {
+  max-width: 72px;
+  max-height: 54px;
+}
+#cheats .ck-map-cell:hover {
+  background: #3a3d68;
+}
+
+#player {
+  position: relative;
+  width: var(--pw);
+  height: calc(var(--pw) * 3 / 4);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--screen-radius);
+  background: #000;
+}
+#player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: inherit;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, var(--scanlines)) 0 1px, transparent 1px var(--scan-size)), radial-gradient(ellipse at center, transparent var(--vignette-start), rgba(0, 0, 0, var(--vignette)) 100%);
+  box-shadow: inset 0 0 0 var(--screen-ring) color-mix(in srgb, var(--screen-ring-color) calc(var(--screen-ring-alpha) * 100%), transparent), inset 0 0 var(--screen-glow) color-mix(in srgb, var(--glow-color) 60%, transparent);
+}
+#player canvas {
+  filter: brightness(var(--screen-brightness)) contrast(var(--screen-contrast)) saturate(var(--screen-saturate)) hue-rotate(var(--screen-hue));
+}
+
+#stage:fullscreen #player {
+  display: flex;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+
+#player canvas.C_Standard {
+  cursor: url(ui/default.png) 5 1, default;
+}
+#player canvas.C_Grab {
+  cursor: url(ui/grab.png) 13 10, grab;
+  cursor: url(ui/grab.png) 13 10, -webkit-grab;
+}
+#player canvas.C_Blocked {
+  cursor: not-allowed;
+}
+#player canvas.C_Left {
+  cursor: url(ui/left.png) 0 5, pointer;
+}
+#player canvas.C_MoveLeft {
+  cursor: url(ui/drag_left.png) 20 17, w-resize;
+}
+#player canvas.C_Click {
+  cursor: url(ui/point.png) 1 1, pointer;
+}
+#player canvas.C_MoveIn {
+  cursor: url(ui/drag_forward.png) 15 16, n-resize;
+}
+#player canvas.C_Right {
+  cursor: url(ui/right.png) 27 5, pointer;
+}
+#player canvas.C_MoveRight {
+  cursor: url(ui/drag_right.png) 16 15, e-resize;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ui-fg);
+  background: color-mix(in srgb, var(--ui-fg) calc(var(--btn-alpha) * 100%), transparent);
+  border: 1px solid color-mix(in srgb, var(--ui-fg) calc(var(--btn-border-alpha) * 100%), transparent);
+  border-radius: var(--btn-radius);
+  box-shadow: var(--btn-shadow);
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  transition: background 0.12s, color 0.12s, transform 0.08s;
+  text-decoration: none;
+}
+.button svg {
+  flex: none;
+}
+.button:hover {
+  color: var(--accent-ink);
+  background: var(--accent);
+  transform: translateY(calc(var(--btn-lift) * -1));
+}
+.button:active {
+  transform: translateY(1px);
+}
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

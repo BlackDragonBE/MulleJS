@@ -1,0 +1,1 @@
+{"lbstart": {"files": [{"type": "atlas", "key": "lbstart-sprites-0", "textureURL": "assets/lbstart-sprites-0.png", "atlasURL": "assets/lbstart-sprites-0.json"}, {"type": "audioSprite", "key": "lbstart-audio", "jsonURL": "assets/lbstart-audio.json", "audioURL": ["assets/lbstart-audio.ogg"]}]}}
