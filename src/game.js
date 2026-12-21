@@ -179,7 +179,7 @@ class MulleGame extends Phaser.Game {
     }
 
     if (config.id === 'miel2') {
-      // The boat game: scenes are added in games/miel2 as they are ported (see PLAN.md)
+      // The boat game: its scenes are in games/miel2
       this.mulle.states = { boot: BootState, load: LoadState, ...miel2States }
     }
 
