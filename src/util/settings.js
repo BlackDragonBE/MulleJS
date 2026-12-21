@@ -1,3 +1,6 @@
+import config from 'games/index'
+
+// Volume and subtitles are shared by all games of the series in one browser
 const KEY = 'mulle_Settings'
 const DEFAULTS = { volume: 1, muted: false, subtitles: true }
 
@@ -19,6 +22,10 @@ function isObject (v) {
 
 function validBackup (b) {
   if (!isObject(b) || b.format !== 'mulle-backup' || !isObject(b.saveData)) return false
+  // back-ups of the first game have no game field
+  if ((b.game || 'miel1') !== config.id) return false
+  // the save layout of the boat game is not fixed yet, so only the first game is checked in depth
+  if (config.id !== 'miel1') return Object.values(b.saveData).every(isObject)
   return Object.values(b.saveData).every(u => isObject(u) && isObject(u.Car) && isObject(u.Junk))
 }
 
@@ -126,8 +133,9 @@ export function installSettings (game) {
       format: 'mulle-backup',
       version: 1,
       created: new Date().toISOString(),
-      saveData: parse('mulle_SaveData') || {},
-      racing: parse('mulle_CustomRacingDB') || null
+      game: config.id,
+      saveData: parse(config.saveKey) || {},
+      racing: config.racingKey ? parse(config.racingKey) || null : null
     }
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
@@ -156,9 +164,9 @@ export function installSettings (game) {
       }
       if (!confirm('Alle profielen in deze browser vervangen door de back-up? Je huidige voortgang gaat verloren.')) return
       game.mulle.savingDisabled = true
-      window.localStorage.setItem('mulle_SaveData', JSON.stringify(b.saveData))
-      if (b.racing !== null && b.racing !== undefined) {
-        window.localStorage.setItem('mulle_CustomRacingDB', JSON.stringify(b.racing))
+      window.localStorage.setItem(config.saveKey, JSON.stringify(b.saveData))
+      if (config.racingKey && b.racing !== null && b.racing !== undefined) {
+        window.localStorage.setItem(config.racingKey, JSON.stringify(b.racing))
       }
       location.reload()
     }).finally(() => { file.value = '' })

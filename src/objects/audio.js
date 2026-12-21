@@ -14,12 +14,13 @@ class MulleAudio {
 
   /**
    * @param {string} id Marker name
+   * @param {boolean} loop Repeat until stopped
    * @return {Phaser.Sound.WebAudioSound}
    */
-  play (id) {
+  play (id, loop = false) {
     const s = this.sounds[id] || (this.sounds[id] = this.game.sound.addAudioSprite(this.key))
     s.extraData = this.spritemap[id].data
-    s.play(id)
+    s.play(id, { loop })
     return s
   }
 

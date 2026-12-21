@@ -1,5 +1,12 @@
 'use strict'
 
+// The first game writes the keys in lower case (partId, master, junkView, description, offset, new).
+// The boat game writes them capitalised (PartID, Master, JunkView, SndDescription, Offset, New),
+// and has more fields: ShelfView, UseViewInside, UseViewInside2, SndAttachOnBoat, SndDropOn, ClickArea.
+const pick = (data, ...names) => {
+  for (const n of names) if (data[n] !== undefined) return data[n]
+}
+
 class MullePartData {
   constructor (game, partId, partData) {
     this.game = game
@@ -8,17 +15,26 @@ class MullePartData {
 
     this.data = partData // game.mulle.PartsDB[ partId ];
 
-    this.junkView = this.data.junkView
+    this.junkView = pick(this.data, 'junkView', 'JunkView')
     this.UseView = this.data.UseView
     this.UseView2 = this.data.UseView2
 
-    this.description = this.data.description
+    this.description = pick(this.data, 'description', 'SndDescription')
+
+    // boat game only
+    this.shelfView = this.data.ShelfView
+    this.useViewInside = this.data.UseViewInside
+    this.useViewInside2 = this.data.UseViewInside2
+    this.sndAttachOnBoat = this.data.SndAttachOnBoat
+    this.sndDropOn = this.data.SndDropOn
+    this.clickArea = this.data.ClickArea
 
     this.Requires = this.data.Requires
     this.Covers = this.data.Covers
 
-    if (this.data.master !== 0) {
-      this.master = this.data.master
+    const master = pick(this.data, 'master', 'Master')
+    if (master !== 0) {
+      this.master = master
       // this.master = new MulleCarpart( this._master );
     } else {
       this.master = false
@@ -27,9 +43,10 @@ class MullePartData {
     this.MorphsTo = this.data.MorphsTo ? this.data.MorphsTo : false
 
     this.new = []
-    if (this.data.new) {
-      for (var i = 0; i < this.data.new.length; i++) {
-        var e = this.data.new[i]
+    const newPoints = pick(this.data, 'new', 'New')
+    if (newPoints) {
+      for (var i = 0; i < newPoints.length; i++) {
+        var e = newPoints[i]
         this.new.push({
           id: e[0],
           fg: e[1][0],
@@ -40,7 +57,8 @@ class MullePartData {
     }
 
     // car offset
-    this.offset = { x: this.data.offset[0], y: this.data.offset[1] }
+    const offset = pick(this.data, 'offset', 'Offset')
+    this.offset = { x: offset[0], y: offset[1] }
 
     // lowercase properties, thanks lingo
     this.properties = {}
@@ -50,6 +68,25 @@ class MullePartData {
         this.properties[ n.toLowerCase() ] = this.data.Properties[n]
       }
     }
+  }
+
+  // Boat game: a part with a `master` uses the pictures and sounds of the master part when it has none itself
+  getJunkView () {
+    return !this.junkView && this.master ? this.game.mulle.getPart(this.master).getJunkView() : this.junkView
+  }
+
+  getShelfView () {
+    return !this.shelfView && this.master ? this.game.mulle.getPart(this.master).getShelfView() : this.shelfView
+  }
+
+  getSndDescription () {
+    return !this.description && this.master ? this.game.mulle.getPart(this.master).getSndDescription() : this.description
+  }
+
+  /** @param {string} where 'Quay', 'Yard' or 'Shelf<n>' */
+  getSndDropOn (where) {
+    const snd = this.sndDropOn && this.sndDropOn[where.startsWith('Shelf') ? 'Shelf' : where]
+    return !snd && this.master ? this.game.mulle.getPart(this.master).getSndDropOn(where) : snd
   }
 
   getProperty (name, defVal = null) {

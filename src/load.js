@@ -1,23 +1,22 @@
 import MullePartData from 'struct/partdata'
 import MulleScene from 'scenes/base'
+import config from 'games/index'
 
 class LoadState extends MulleScene {
   preload () {
     // static data
-    this.load.json('MapsDB', 'data/maps.hash.json')
-    this.load.json('MissionsDB', 'data/missions.hash.json')
-    this.load.json('ObjectsDB', 'data/objects.hash.json')
-    this.load.json('PartsDB', 'data/parts.hash.json')
-    this.load.json('WorldsDB', 'data/worlds.hash.json')
+    for (const [key, name] of Object.entries(config.data)) {
+      this.load.json(key, 'data/' + name + '.hash.json')
+    }
 
-    for (const pack of ['cutscenes', 'characters', 'carparts', 'shared', 'ui']) {
+    for (const [key, file] of Object.entries(config.json || {})) this.load.json(key, 'data/' + file)
+
+    for (const pack of config.packs) {
       this.load.pack(pack, 'assets/' + pack + '-pack.json')
     }
 
-
-
     this.progress = this.add.graphics()
-    this.loadImage = this.add.image(320 - (235 / 2), 240 - (189 / 2), 'loading').setOrigin(0)
+    this.loadImage = this.add.image(320, 240, 'loading')
     this.load.on('progress', this.drawProgress, this)
   }
 
@@ -43,24 +42,26 @@ class LoadState extends MulleScene {
     this.game.mulle.ObjectsDB = this.cache.json.get('ObjectsDB')
 
 
-    this.game.mulle.addAudio('shared')
-
-    this.game.mulle.addAudio('carparts')
+    for (const pack of config.audio) this.game.mulle.addAudio(pack)
 
     this.game.mulle.loadData()
 
     // Dev shortcut: ?dev=Name[&scene=garage] logs in and skips the intro and name screen.
     const params = new URLSearchParams(window.location.search)
     const devName = params.get('dev')
-    if (devName) {
+    if (devName && config.devScene) {
       const { mulle } = this.game
-      const known = mulle.findUserName(devName)
-      mulle.user = known === null ? mulle.createUser(devName) : mulle.UsersDB[known]
-      this.game.mulle.goto(params.get('scene') || 'garage')
+      if (mulle.login) {
+        mulle.login(devName)
+      } else {
+        const known = mulle.findUserName(devName)
+        mulle.user = known === null ? mulle.createUser(devName) : mulle.UsersDB[known]
+      }
+      this.game.mulle.goto(params.get('scene') || config.devScene)
       return
     }
 
-    this.game.mulle.goto('intro')
+    this.game.mulle.goto(config.startScene)
   }
 
   shutdown () {

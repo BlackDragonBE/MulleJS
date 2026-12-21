@@ -6,8 +6,10 @@ import { R } from 'engine/display'
  * @module game
  */
 
+import config from 'games/index'
 import BootState from 'boot'
 import LoadState from 'load'
+import { states as miel2States, install as installMiel2 } from 'games/miel2'
 
 import MulleCursor from 'util/cursor'
 
@@ -176,6 +178,11 @@ class MulleGame extends Phaser.Game {
 
     }
 
+    if (config.id === 'miel2') {
+      // The boat game: scenes are added in games/miel2 as they are ported (see PLAN.md)
+      this.mulle.states = { boot: BootState, load: LoadState, ...miel2States }
+    }
+
     this.mulle.audio = {}
 
     this.mulle.subtitle = new MulleSubtitle(this)
@@ -190,10 +197,10 @@ class MulleGame extends Phaser.Game {
      */
     this.mulle.audioIndex = new Map()
 
-    this.mulle.playAudio = function (id, onStop = null, subtitles = true) {
+    this.mulle.playAudio = function (id, onStop = null, subtitles = true, loop = false) {
       const entry = this.audioIndex.get(String(id).toLowerCase())
       if (entry) {
-        const snd = entry.audio.play(entry.id)
+        const snd = entry.audio.play(entry.id, loop)
         if (snd && onStop) onSoundEnd(snd, onStop)
         if (snd && subtitles && this.subtitle) this.subtitle.follow(String(id), snd)
         return snd
@@ -239,7 +246,7 @@ class MulleGame extends Phaser.Game {
     this.mulle.saveData = function () {
       if (this.game.mulle.savingDisabled) return
       console.debug('SAVING DATA')
-      window.localStorage.setItem('mulle_SaveData', JSON.stringify(this.game.mulle.UsersDB))
+      window.localStorage.setItem(config.saveKey, JSON.stringify(this.game.mulle.UsersDB))
     }
 
     /**
@@ -309,7 +316,7 @@ class MulleGame extends Phaser.Game {
 
       this.game.mulle.UsersDB = Object.create(null)
 
-      var savedata = window.localStorage.getItem('mulle_SaveData')
+      var savedata = window.localStorage.getItem(config.saveKey)
 
       if (savedata) {
         var data = JSON.parse(savedata)
@@ -368,6 +375,8 @@ class MulleGame extends Phaser.Game {
         return false
       }
     }
+
+    if (config.id === 'miel2') installMiel2(this)
   }
 
   /**

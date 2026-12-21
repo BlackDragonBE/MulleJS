@@ -1,0 +1,54 @@
+// Shelf (movie 02): one of six shelves with parts. The arrows go to the next shelf. `mulle.enterShelf` says which one.
+import PlaceScene from './place'
+import { random } from './junkview'
+
+export default class ShelfScene extends PlaceScene {
+  constructor () {
+    super('shelf', '02')
+  }
+
+  create () {
+    super.create()
+    const { mulle } = this.game
+    const where = mulle.enterShelf
+    this.currentShelf = +where.slice(5)
+
+    this.setupPlace({
+      where,
+      firstKey: 'Shelf',
+      spriteList: { Sky: 1, ShelfNr: 3, JunkStart: 6, ToolBox: 87, DragPart: 90, dialog: 95, DialogOverlay: 96 },
+      firstDialogs: ['02d002v0', '02d003v0'],
+      genDialogs: ['02d004v0', '00d001v0', '00d002v0', '00d003v0', '00d004v0', '00d005v0']
+    })
+    this.firstInOrder = true
+    this.loopCounter = this.firstTime ? 12 : 120 + random(360)
+
+    this.showFrame('NewShelf')
+    this.startToolBox()
+    // Shelf pictures 02b002v0 to 02b007v0
+    this.setMember(this.sp('ShelfNr'), '02b00' + (this.currentShelf + 1) + 'v0').setPosition(320, 240)
+
+    this.mouseObject(null, [[111, 24, 137, 94]], 303, { cursor: { rollOver: 'Standard' } })
+    const arrow = (rect, layer, where) => this.mouseObject(this, [rect], layer, {
+      cursor: { rollOver: 'Clickable' }, click: { sound: '02e003v0' }, dragToWhere: where, report: 1
+    })
+    if (this.currentShelf <= 5) arrow([111, 24, 137, 50], 305, 'UpShelf')
+    if (this.currentShelf >= 2) arrow([111, 67, 137, 94], 304, 'DownShelf')
+    this.placeObject([48, 0, 137, 287], 301, 'Quay', 'quay', { rollOver: 'GoForward', DragRollover: 'DropForward' })
+    this.placeObject([0, 313, 137, 480], 302, 'Yard', 'yard', { rollOver: 'GoLeft', DragRollover: 'DropLeft' })
+
+    this.setSky()
+    this.startJunk()
+  }
+
+  mouse (obj, what) {
+    if (what !== 'click') return
+    if (obj.dragToWhere === 'DownShelf') this.newShelf(this.currentShelf - 1)
+    else if (obj.dragToWhere === 'UpShelf') this.newShelf(this.currentShelf + 1)
+  }
+
+  newShelf (n) {
+    this.game.mulle.enterShelf = 'Shelf' + n
+    this.game.mulle.goto('shelf')
+  }
+}

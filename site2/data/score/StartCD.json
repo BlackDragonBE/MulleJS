@@ -1,0 +1,1 @@
+{"movie":"STARTCD.DXR","frames":2,"fps":12,"labels":{},"frameScripts":[[1,1,2,"BehaviorScript 2","next"],[2,1,1,"Emergency exit","next"]],"sounds":[],"refs":[["STARTCD.DXR","Wait",15]],"sprites":{"2":[[1,2,0,2000,2000,122,14,36,16]]},"scripted":{},"anim":{"behaviors":[],"charts":{}}}

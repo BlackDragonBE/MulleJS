@@ -17,6 +17,9 @@ class MulleScene extends Phaser.Scene {
     return this.sys.game
   }
 
+  // Phaser's plugin manager assigns `scene.game`. The unbundled dev build (strict mode) throws on a getter without a setter.
+  set game (_) {}
+
   /**
    * @param {{arg: *}} data Argument passed through game.mulle.goto(key, arg)
    */

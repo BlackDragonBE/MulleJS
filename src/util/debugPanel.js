@@ -1,5 +1,6 @@
 // Always-visible debug panel in #debug. Uses only window.dbg and game.mulle.
 import { createPartInfo } from './partInfo'
+import config from 'games/index'
 
 export function installDebugPanel (game) {
   const host = document.getElementById('debug')
@@ -97,7 +98,7 @@ export function installDebugPanel (game) {
   button('wipe save', () => {
     if (!confirm('Delete all profiles in this browser?')) return
     mulle.savingDisabled = true
-    window.localStorage.removeItem('mulle_SaveData')
+    window.localStorage.removeItem(config.saveKey)
     location.reload()
   })
 

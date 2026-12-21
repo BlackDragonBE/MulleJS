@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const src = path.join(here, 'src')
-const site = path.join(here, 'site')
+// MULLE_SITE=site2 makes the dev server serve the boat game (dev2.cmd)
+const site = path.join(here, process.env.MULLE_SITE || 'site')
 
 // Imports look like `import MulleGame from 'game'` and `from 'objects/sprite'`: bare names resolve inside src/.
 const aliases = fs.readdirSync(src, { withFileTypes: true }).map((e) => {
@@ -16,12 +17,15 @@ const aliases = fs.readdirSync(src, { withFileTypes: true }).map((e) => {
   return null
 }).filter(Boolean)
 
-// site/index.html loads a classic `bundle.js`. In dev, swap it for the source entry as an ES module.
+// site/index.html and site2/index.html load the classic `bundle.js`. In dev, swap it for the source entry as an ES module.
 const devEntry = {
   name: 'mulle-dev-entry',
   apply: 'serve',
-  transformIndexHtml (html) {
-    return html.replace(/<script src="bundle\.js[^"]*"><\/script>/, '<script type="module" src="/@fs/' + encodeURI(path.join(src, 'index.js').replace(/\\/g, '/')) + '"></script>')
+  transformIndexHtml: {
+    order: 'pre', // before Vite turns `bundle.js` into `/bundle.js`
+    handler (html) {
+      return html.replace(/<script src="\/?bundle\.js[^"]*"><\/script>/, '<script type="module" src="/@fs/' + encodeURI(path.join(src, 'index.js').replace(/\\/g, '/')) + '"></script>')
+    }
   }
 }
 

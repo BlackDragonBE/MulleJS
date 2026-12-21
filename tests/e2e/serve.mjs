@@ -4,7 +4,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'site')
+// MULLE_ROOT_DIR: another web root (the boat game is served from site2/, see playwright.miel2.config.mjs)
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', process.env.MULLE_ROOT_DIR || 'site')
 // MULLE_OVERLAY: a folder searched first, for a bundle built with MULLE_OUT. MULLE_PORT: another port.
 const overlay = process.env.MULLE_OVERLAY ? path.resolve(process.env.MULLE_OVERLAY) : null
 const port = Number(process.env.MULLE_PORT) || 37466
