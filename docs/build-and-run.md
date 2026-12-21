@@ -2,7 +2,7 @@
 
 ## Scripts (Windows)
 
-`dev.cmd` and `play.cmd` are in the repo root. The others are in `tools/`.
+`dev.cmd`, `dev2.cmd`, `play.cmd` and `play2.cmd` are in the repo root. The others are in `tools/`.
 
 | Script | Action |
 |---|---|
@@ -11,7 +11,8 @@
 | `tools\rebuild.cmd` | Runs `vite build`. Writes `site/bundle.js` as one IIFE script and drops `console.debug` calls. Then runs `tools\stamp_bundle.ps1`, which copies the bundle and `style.css` to `site2/` (it is served alone) and stamps the hash in `site/index.html` and `site2/index.html`. Hard refresh (Ctrl+F5) afterwards. |
 | `tools\test.cmd` | Runs the Vitest unit tests in `tests/unit/`. Pass Vitest arguments after it, for example `test.cmd -t junk`. |
 | `tools\e2e.cmd` | Rebuilds, then runs the Playwright tests in `tests/e2e/`: visual screenshots of every scene and of the garage with five different cars (`visual.spec.mjs`, settings in `scenes.mjs`), flows (`flow.spec.mjs`) and the world golden master (`world.spec.mjs`, tag `@slow`). Options: `e2e.cmd --grep-invert @slow`, `--headed`, `--ui`, `--update-snapshots`, `e2e.cmd report` (HTML report). Re-record the golden data with `set MULLE_RECORD=1 && e2e.cmd world.spec`. The tests use their own server on port 37466 and their own Chromium. |
-| `play.cmd` | Opens the browser and runs `tools\serve.ps1` on `127.0.0.1:37465`. `serve.ps1` is a small static file server on the .NET `HttpListener` class, so it needs no install. It serves `site/` (miel1) with 8 worker threads and prints a message if the port is busy. Fixed port, because saves are tied to the address. There is no `play.cmd` for miel2: serve `site2/` yourself, see "Boat game (miel2) checks". |
+| `play.cmd` | Opens the browser and runs `tools\serve.ps1` on `127.0.0.1:37465`. `serve.ps1` is a small static file server on the .NET `HttpListener` class, so it needs no install. It serves `site/` (miel1) with 8 worker threads and prints a message if the port is busy. Fixed port, because saves are tied to the address. |
+| `play2.cmd` | Same as `play.cmd` for the boat game (miel2): runs `tools\serve.ps1 -Port 37470 -Root site2` and opens the browser on `127.0.0.1:37470`. |
 
 `dev.cmd`, `rebuild.cmd` and `test.cmd` install Vite and Vitest with `npm i --no-save --ignore-scripts` if `node_modules` is missing. `e2e.cmd` installs Playwright and Chromium.
 

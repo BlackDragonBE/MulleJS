@@ -5,6 +5,7 @@
 ```
 dev.cmd          Live-reload dev server (Vite, port 8080)
 play.cmd         Static server for site/ on 127.0.0.1:37465 (PowerShell, no install)
+play2.cmd        Same for site2/ (miel2) on 127.0.0.1:37470
 tools/           rebuild.cmd, test.cmd, e2e.cmd, serve.ps1, stamp_bundle.ps1, dump_scores.py
 src/             Game JS (ES modules, Phaser 4). Entry: src/index.js
 tests/           unit/ (Vitest, pure logic) and e2e/ (Playwright)

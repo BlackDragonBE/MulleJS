@@ -61,7 +61,7 @@ You need a modern browser. Nothing else to install: the server is a PowerShell s
 1. Run `play.cmd`. It serves `site/` (miel1) on `http://127.0.0.1:37465/` and opens the browser.
 2. Keep the port. The browser stores your saves per address and port.
 
-For miel2, serve `site2/` as its own web root, for example `python -m http.server 37470 --directory site2`, and open `http://127.0.0.1:37470/`.
+For miel2, run `play2.cmd`. It serves `site2/` on `http://127.0.0.1:37470/` and opens the browser. Keep this port too.
 
 ### Linux and macOS
 
