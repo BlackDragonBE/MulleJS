@@ -7,10 +7,11 @@
 | Script | Action |
 |---|---|
 | `dev.cmd` | Installs build tools on first run, then runs the Vite dev server on port 8080. Serves `site/` as static files and loads `src/index.js` as an ES module. Live reload on changes in `src`. Opens `/?dev=Dev`. |
-| `tools\rebuild.cmd` | Runs `vite build`. Writes `site/bundle.js` as one IIFE script and drops `console.debug` calls. Stamps the hash in `site/index.html`. Hard refresh (Ctrl+F5) afterwards. |
+| `dev2.cmd` | Same as `dev.cmd` for the boat game (miel2): sets `MULLE_SITE=site2`, runs the Vite dev server for `site2/` on port 8081 and opens `/?dev=Dev`. |
+| `tools\rebuild.cmd` | Runs `vite build`. Writes `site/bundle.js` as one IIFE script and drops `console.debug` calls. Then runs `tools\stamp_bundle.ps1`, which copies the bundle and `style.css` to `site2/` (it is served alone) and stamps the hash in `site/index.html` and `site2/index.html`. Hard refresh (Ctrl+F5) afterwards. |
 | `tools\test.cmd` | Runs the Vitest unit tests in `tests/unit/`. Pass Vitest arguments after it, for example `test.cmd -t junk`. |
 | `tools\e2e.cmd` | Rebuilds, then runs the Playwright tests in `tests/e2e/`: visual screenshots of every scene and of the garage with five different cars (`visual.spec.mjs`, settings in `scenes.mjs`), flows (`flow.spec.mjs`) and the world golden master (`world.spec.mjs`, tag `@slow`). Options: `e2e.cmd --grep-invert @slow`, `--headed`, `--ui`, `--update-snapshots`, `e2e.cmd report` (HTML report). Re-record the golden data with `set MULLE_RECORD=1 && e2e.cmd world.spec`. The tests use their own server on port 37466 and their own Chromium. |
-| `play.cmd` | Opens the browser and runs `tools\serve.ps1` on `127.0.0.1:37465`. `serve.ps1` is a small static file server on the .NET `HttpListener` class, so it needs no install. It serves `site/` with 8 worker threads and prints a message if the port is busy. Fixed port, because saves are tied to the address. |
+| `play.cmd` | Opens the browser and runs `tools\serve.ps1` on `127.0.0.1:37465`. `serve.ps1` is a small static file server on the .NET `HttpListener` class, so it needs no install. It serves `site/` (miel1) with 8 worker threads and prints a message if the port is busy. Fixed port, because saves are tied to the address. There is no `play.cmd` for miel2: serve `site2/` yourself, see "Boat game (miel2) checks". |
 
 `dev.cmd`, `rebuild.cmd` and `test.cmd` install Vite and Vitest with `npm i --no-save --ignore-scripts` if `node_modules` is missing. `e2e.cmd` installs Playwright and Chromium.
 
@@ -26,7 +27,7 @@ python3 -m http.server 37465 --bind 127.0.0.1 --directory site
 
 To open the game on a phone or tablet, use `--bind 0.0.0.0` and open `http://<your-computer-ip>:37465/` on the device. Use the same address every time to keep the saves.
 
-For development, run `npx vite` (the `start` npm script) instead of `dev.cmd`. To build, run `npx vite build` instead of `tools\rebuild.cmd`. `npm test` and `npx playwright test` replace `test.cmd` and `e2e.cmd`. `tools\rebuild.cmd` also runs `tools\stamp_bundle.ps1` after the build, which stamps the bundle hash in `site/index.html`. That step is PowerShell only and is not part of `npx vite build`, so hard refresh the page (Ctrl+Shift+R) after a build. The `.cmd` files also install the build tools on first run; run `npm i --no-save --ignore-scripts` yourself first.
+For development, run `npx vite` (the `start` npm script) instead of `dev.cmd`; for miel2 run `MULLE_SITE=site2 npx vite --port 8081` instead of `dev2.cmd`. To build, run `npx vite build` instead of `tools\rebuild.cmd`. `npm test` and `npx playwright test` replace `test.cmd` and `e2e.cmd`. `tools\rebuild.cmd` also runs `tools\stamp_bundle.ps1` after the build, which copies the bundle to `site2/` and stamps the bundle hash in both `index.html` files. That step is PowerShell only and is not part of `npx vite build`, so on Linux and macOS copy `site/bundle.js` and `site/style.css` to `site2/` yourself and hard refresh the page (Ctrl+Shift+R) after a build. The `.cmd` files also install the build tools on first run; run `npm i --no-save --ignore-scripts` yourself first.
 
 ## npm scripts (`package.json`)
 
@@ -75,10 +76,15 @@ set MULLE_OVERLAY=.slices\a & set MULLE_PORT=37470 & set MULLE_TAG=a & npx playw
 
 `tests/e2e/probe.mjs` opens one scene in a headless browser, waits until it is ready, and prints console warnings, page errors and the result of one JS expression. Start the test server first (`node tests/e2e/serve.mjs`), then run `node tests/e2e/probe.mjs <scene> <readyKey> "<expression>"` from the repo root. Set `SHOT=file.png` to save a screenshot (add `EL=1` to capture only `#debug-car`) and `MULLE_PORT` for another port.
 
+## Deploy (GitHub Pages)
+
+`.github/workflows/pages.yml` runs on every push to `main` and on manual dispatch. Steps: checkout, restore the Git LFS cache (`.git/lfs`, keyed by the hash of the LFS file list) and `git lfs pull`, `npm ci`, `vitest run`, `vite build`, copy the bundle and `style.css` to `site2/`, stamp the bundle hash in both pages, copy `site2/` to `site/miel2/`, upload `site/`. Pages serves one site per repo, so miel1 is at `/` and miel2 at `/miel2/`. The page limit is 1 GB; the site is about 700 MB (`site/` 238 MB, `site2/` 458 MB). `site2_original/` (local backup of the miel2 files before the 2x upscale) is git-ignored.
+
 ## Boat game (miel2) checks
 
 - `tests/e2e/probe2.mjs "<query>" "<js>" <ms>` opens `site2/index.html` (web root `site2/`, port `MULLE2_PORT`, default 37470), runs one JS expression and prints console errors, warnings and failed requests. Serve `site2/` first: `python -m http.server 37470 --directory site2`.
 - `tests/e2e/dest-paths.mjs` runs the destination paths (`MULLE2_PORT=<p> node tests/e2e/dest-paths.mjs [name...]`, `list` prints the names). It records frames, sounds, inventory, missions and gifts.
+- The sprites of `site2/assets` are 2x (`MULLE_RESOLUTION = 2` in `site2/index.html`). `python pipeline/build_scripts/upscale_atlas.py site2/assets <atlas names>` upscales atlases in place (needs ComfyUI on port 8188; about 0.35 s per frame; it skips atlases that are already scaled; do not upscale `topography-*`).
 - `npx playwright test -c playwright.miel2.config.mjs` runs `tests/miel2/` against `site2/` (start flow, boat, sailing, one destination). Run `tools\rebuild.cmd` first so `site2/bundle.js` is current.
 - `python iso/tools/test_score_behaviors.py` tests the Lingo parser of the score decoder.
 - Subtitles of miel2 (`site2/data/subtitles/dutch/all.json`, 679 voice clips) come from speech to text, not from the game data. Run `T:/AI/whisper-stt/venv/Scripts/python tools/transcribe_miel2.py` (faster-whisper large-v3 on the GPU; about 10 minutes for all clips). The words with times are cached in `T:/AI/whisper-stt/miel2_raw.json`, so a new run only does new clips. `--rebuild` rebuilds the JSON from the cache without the GPU. Spelling corrections for game names go in `tools/transcribe_miel2_fixes.py`. `scene.js play()` subtitles every voice clip. The subtitle toggle is the shared setting.

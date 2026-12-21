@@ -12,3 +12,5 @@ tests/e2e/.results-*/
 tests/e2e/.report-*/
 tests/miel2/.results/
 tmp/
+
+site2_original/

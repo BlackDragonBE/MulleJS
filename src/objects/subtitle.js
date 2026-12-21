@@ -3,6 +3,9 @@
 import { R } from '../engine/display'
 import { onSoundEnd, soundTime } from './audio'
 
+// Boat-game scenes give their sprites depth = Lingo sprite number; the text must stay above all of them
+const SUBTITLE_DEPTH = 100000
+
 class MulleSubtitle {
   constructor (game) {
     this.game = game
@@ -120,9 +123,7 @@ class MulleSubtitle {
       lineSpacing: -4,
       wordWrap: { width: 600 },
       resolution: R
-    }).setOrigin(0.5, 1)
-
-    console.log('add text', this.textObject)
+    }).setOrigin(0.5, 1).setDepth(SUBTITLE_DEPTH)
   }
 
   // A state change destroys the text object together with the world

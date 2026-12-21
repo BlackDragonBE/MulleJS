@@ -18,7 +18,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # site2/assets (miel2) lives in Git LFS. Cache the LFS objects so a run does not use the LFS bandwidth quota every time.
       - uses: actions/checkout@v4
+      - run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
+      - uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles('.lfs-assets-id') }}
+      - run: git lfs pull
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,12 +35,19 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx vitest run
       - run: npx vite build
-      # Same cache-busting stamp as tools/stamp_bundle.ps1
+      # Same copy and cache-busting stamp as tools/stamp_bundle.ps1. miel2 (site2/) is served from /miel2/ and gets its own copy of the bundle.
       - name: Stamp bundle hash
         run: |
+          cp site/bundle.js site2/bundle.js
+          cp site/style.css site2/style.css
           hash=$(sha256sum site/bundle.js | cut -c1-10)
-          sed -i -E "s/bundle\.js(\?v=[^\"']*)?/bundle.js?v=$hash/" site/index.html
-          grep -n "bundle.js" site/index.html
+          sed -i -E "s/bundle\.js(\?v=[^\"']*)?/bundle.js?v=$hash/" site/index.html site2/index.html
+          grep -n "bundle.js" site/index.html site2/index.html
+      - name: Add miel2 to the site
+        run: |
+          mkdir site/miel2
+          cp -r site2/. site/miel2/
+          du -sh site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

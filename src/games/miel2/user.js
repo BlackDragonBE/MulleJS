@@ -34,6 +34,11 @@ export class MielUser {
     this.veryFirstTime = 1
   }
 
+  /** Write all profiles to local storage */
+  save () {
+    this.game.mulle.saveData()
+  }
+
   /** New profile: template, then the shelves of InitialJunkDB (User.initJunk) */
   static create (game, id, name, misc) {
     const u = new MielUser(game)

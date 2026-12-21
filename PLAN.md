@@ -85,8 +85,8 @@ The original posts all 28 masters at once (`#Postal`). The web version follows m
 
 ### C. Needs outside tools or quota (ask first)
 
-- **Upscale the sprites** with ComfyUI, same as miel1, then set `window.MULLE_RESOLUTION = 2` in `site2/index.html`. Long job on a capped quota: say what is starting before you start it.
-- **Redraw smeared lettering** (map signs, button labels). Manual art work.
+- **Upscale the sprites**: **done**. `upscale_atlas.py` (ComfyUI, local) upscaled 50 atlases in `site2/assets` in place (`topography-*` is skipped: terrain pixel data). `site2/index.html` sets `MULLE_RESOLUTION = 2`. Backup of the old `site2/` is `site2_original/`. Checked: quay renders at 2x, no page errors. Not checked: every scene. Assets are now 455 MB (LFS).
+- **Redraw smeared lettering**: **checked, nothing to do**. The miel2 atlases have no road signs. The button labels (SLUITEN, IMPORTEREN, EXPORTEREN, the printer paper in `m08`/`m06`) look the same as the 1x originals, including the dotted "i"; the upscale did not smear them. Seen in game on `?dev=Test&scene=album` and `scene=diploma`. Not checked: the album save dialogs and the diploma medal captions (Swedish text in the unused "Diplom" variant).
 - **Game picker** at `site/` or a link between the two games. Small, but the design is the owner's choice.
 
 ## Done
