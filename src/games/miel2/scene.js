@@ -72,7 +72,8 @@ export default class MielScene extends MulleScene {
   }
 
   endAnims () {
-    if (!this.anims) return
+    // Before create() `this.anims` is still the animation state of Phaser, not our Map (a scene left while it loads)
+    if (!(this.anims instanceof Map)) return
     for (const anim of this.anims.values()) anim.end()
     this.anims.clear()
   }
