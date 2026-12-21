@@ -14,7 +14,6 @@ FIXES = [
     (r'\bVitamineiland\b', 'Vitamine-eiland'),
     (r'\bRivka\b', 'Rifka'),
     (r'\bVelting', 'Felting'),
-    (r'\bChristina Columbus\b', 'Christina Colombus'),
     (r'\bBakkerwilkiet\b', 'Bakker Birgit'),
     (r'\bstootmoedigste\b', 'stoutmoedigste'),
     (r'\bkruinige\b', 'kranige'),
