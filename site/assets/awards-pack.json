@@ -1,1 +1,1 @@
-{"awards":{"files":[{"type":"atlas","key":"awards-sprites-0","textureURL":"assets/awards-sprites-0.png","atlasURL":"assets/awards-sprites-0.json"},{"type":"audioSprite","key":"awards-audio","jsonURL":"assets/awards-audio.json","audioURL":["assets/awards-audio.ogg"]}]}}
+{"awards":{"files":[{"type":"atlas","key":"awards-sprites-0","textureURL":"assets/awards-sprites-0.webp","atlasURL":"assets/awards-sprites-0.json"},{"type":"audioSprite","key":"awards-audio","jsonURL":"assets/awards-audio.json","audioURL":["assets/awards-audio.ogg"]}]}}

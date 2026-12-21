@@ -1,4 +1,5 @@
 site2/assets/*.png filter=lfs diff=lfs merge=lfs -text
+site2/assets/*.webp filter=lfs diff=lfs merge=lfs -text
 site2/assets/*.ogg filter=lfs diff=lfs merge=lfs -text
 site2_original/assets/*.png filter=lfs diff=lfs merge=lfs -text
 site2_original/assets/*.ogg filter=lfs diff=lfs merge=lfs -text

@@ -1,1 +1,1 @@
-{"carshow":{"files":[{"type":"atlas","key":"carshow-sprites-0","textureURL":"assets/carshow-sprites-0.png","atlasURL":"assets/carshow-sprites-0.json"},{"type":"audioSprite","key":"carshow-audio","jsonURL":"assets/carshow-audio.json","audioURL":["assets/carshow-audio.ogg"]}]}}
+{"carshow":{"files":[{"type":"atlas","key":"carshow-sprites-0","textureURL":"assets/carshow-sprites-0.webp","atlasURL":"assets/carshow-sprites-0.json"},{"type":"audioSprite","key":"carshow-audio","jsonURL":"assets/carshow-audio.json","audioURL":["assets/carshow-audio.ogg"]}]}}

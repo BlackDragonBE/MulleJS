@@ -1,1 +1,1 @@
-{"roadtree":{"files":[{"type":"atlas","key":"roadtree-sprites-0","textureURL":"assets/roadtree-sprites-0.png","atlasURL":"assets/roadtree-sprites-0.json"},{"type":"audioSprite","key":"roadtree-audio","jsonURL":"assets/roadtree-audio.json","audioURL":["assets/roadtree-audio.ogg"]}]}}
+{"roadtree":{"files":[{"type":"atlas","key":"roadtree-sprites-0","textureURL":"assets/roadtree-sprites-0.webp","atlasURL":"assets/roadtree-sprites-0.json"},{"type":"audioSprite","key":"roadtree-audio","jsonURL":"assets/roadtree-audio.json","audioURL":["assets/roadtree-audio.ogg"]}]}}

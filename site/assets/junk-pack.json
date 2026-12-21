@@ -1,1 +1,1 @@
-{"junk":{"files":[{"type":"atlas","key":"junk-sprites-0","textureURL":"assets/junk-sprites-0.png","atlasURL":"assets/junk-sprites-0.json"},{"type":"audioSprite","key":"junk-audio","jsonURL":"assets/junk-audio.json","audioURL":["assets/junk-audio.ogg"]}]}}
+{"junk":{"files":[{"type":"atlas","key":"junk-sprites-0","textureURL":"assets/junk-sprites-0.webp","atlasURL":"assets/junk-sprites-0.json"},{"type":"audioSprite","key":"junk-audio","jsonURL":"assets/junk-audio.json","audioURL":["assets/junk-audio.ogg"]}]}}

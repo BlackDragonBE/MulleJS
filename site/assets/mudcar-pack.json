@@ -1,1 +1,1 @@
-{"mudcar":{"files":[{"type":"atlas","key":"mudcar-sprites-0","textureURL":"assets/mudcar-sprites-0.png","atlasURL":"assets/mudcar-sprites-0.json"},{"type":"audioSprite","key":"mudcar-audio","jsonURL":"assets/mudcar-audio.json","audioURL":["assets/mudcar-audio.ogg"]}]}}
+{"mudcar":{"files":[{"type":"atlas","key":"mudcar-sprites-0","textureURL":"assets/mudcar-sprites-0.webp","atlasURL":"assets/mudcar-sprites-0.json"},{"type":"audioSprite","key":"mudcar-audio","jsonURL":"assets/mudcar-audio.json","audioURL":["assets/mudcar-audio.ogg"]}]}}

@@ -1,1 +1,1 @@
-{"m71": {"files": [{"type": "atlas", "key": "m71-sprites-0", "textureURL": "assets/m71-sprites-0.png", "atlasURL": "assets/m71-sprites-0.json"}, {"type": "audioSprite", "key": "m71-audio", "jsonURL": "assets/m71-audio.json", "audioURL": ["assets/m71-audio.ogg"]}]}}
+{"m71": {"files": [{"type": "atlas", "key": "m71-sprites-0", "textureURL": "assets/m71-sprites-0.webp", "atlasURL": "assets/m71-sprites-0.json"}, {"type": "audioSprite", "key": "m71-audio", "jsonURL": "assets/m71-audio.json", "audioURL": ["assets/m71-audio.ogg"]}]}}

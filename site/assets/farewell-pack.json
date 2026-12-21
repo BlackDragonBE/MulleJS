@@ -1,1 +1,1 @@
-{"farewell":{"files":[{"type":"atlas","key":"farewell-sprites-0","textureURL":"assets/farewell-sprites-0.png","atlasURL":"assets/farewell-sprites-0.json"},{"type":"audioSprite","key":"farewell-audio","jsonURL":"assets/farewell-audio.json","audioURL":["assets/farewell-audio.ogg"]}]}}
+{"farewell":{"files":[{"type":"atlas","key":"farewell-sprites-0","textureURL":"assets/farewell-sprites-0.webp","atlasURL":"assets/farewell-sprites-0.json"},{"type":"audioSprite","key":"farewell-audio","jsonURL":"assets/farewell-audio.json","audioURL":["assets/farewell-audio.ogg"]}]}}
