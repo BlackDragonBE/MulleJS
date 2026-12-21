@@ -23,7 +23,7 @@ Branch `miel2`. Goal: run the boat game next to the car game, in the same bundle
 
 ## Remaining work
 
-Three groups. **A** is done. (Agent notes live in the A section, not in a separate scratchpad.) **A** could start now and needs nothing from outside. **B** needs a decision from the owner. **C** needs outside tools or costs quota, so ask before starting.
+Three groups. **A** and **B** are done. (Agent notes live in the A section, not in a separate scratchpad.) **C** needs outside tools or costs quota, so ask before starting.
 
 ### A. Can be done now
 
@@ -37,7 +37,7 @@ Status of every A task. "Open" items are in the right-hand column; the details f
 |A4|Scenes: album, diploma, showboat, intro, farewell, lbstart, radio, camera, photo book, toolbox, help button, `PlayheadScene`|**done**|none|
 |A5|Login polish|**done**: scroll bar, Mulle animation; no bitmap font exists in the data (serif text like miel1)|none|
 |A6|Tests|**done**: unit (SpriteAnim, score parser) and e2e `tests/miel2`|help button and score sound starts have probes only|
-|A7|Housekeeping|**done**: `partsview` kept as dev scene, `MielScene.shutdown` guard|commit not made (B3)|
+|A7|Housekeeping|**done**: `partsview` kept as dev scene, `MielScene.shutdown` guard|none (committed, B3)|
 
 **Gap fixes (all done):**
 1. Doris gift box: the original has no animation (label `Gift` is the static card `03b002v0` held 3 s). Fixed: opening the gift ends the Mulle behaviors and the toolbox.
@@ -63,13 +63,25 @@ Status of every A task. "Open" items are in the right-hand column; the details f
 
 **Last full check (after the gap fixes):** `npx vitest run` 58 green; `python iso/tools/test_score_behaviors.py` ok; miel2 e2e 2 passed; miel1 `flow.spec.mjs` 8 passed.
 
-### B. Needs a decision from the owner
+### B. Decisions from the owner (all resolved)
 
-1. **Plugin casts**: done. The ten `pakketN.cst` files (zip "2. Recht Door Zee - Extra Pakketjes (Oom August)", in `iso/miel2/Plugins/`) hold 220 parts (ID 1045-1205): 28 master parts with pictures and 192 morphs. Build: `python iso/tools/extract_movies.py iso/miel2/Plugins iso/extracted/miel2`, `python iso/tools/build_assets.py partspack` (atlas `partspack`), `python iso/tools/build_packs.py` (merges the records into `parts.*.json` and `datacst.json`), then `python iso/tools/install_miel2.py`. The original posts all 28 masters at once (`#Postal`). Decision: like miel1, one pending master arrives as a gift per yard visit with a 10% chance (`postPackPart` in `src/games/miel2/yard.js`; list in `datacst.json` `ExternalPartsDB.Packs`, `Postal` stays empty). Checked in the browser: gift box, parcel note, part in the yard with a transparent picture. Not checked: fitting a pack part on a boat; part 1151 names the sound `00e004v1`, which is not in the audio data.
-2. **`StartCD`**: CD check launcher. Default: not ported (a browser has no CD).
-3. **Assets in git**: `site2/assets` (77 MB). Options: commit as is, use Git LFS, or keep it out and document `install_miel2.py`.
-4. **Visit length**: dialogs now last as long as the real speech (movie 86 about 96 s). A click skips the whole visit. Is a skip per line wanted?
-5. **Subtitles**: done. Whisper large-v3 wrote 679 clips (`tools/transcribe_miel2.py`, see docs/build-and-run.md). Checked in the browser for movie 86 and the intro. Not checked: names that Whisper may still spell wrong (only the fixes in `tools/transcribe_miel2_fixes.py`).
+|Point|Decision|State|
+|---|---|---|
+|B1 Plugin casts|Port, with the miel1 rule: one pending master part per yard visit, 10% chance, as a gift|**done**|
+|B2 `StartCD`|Not ported (a browser has no CD)|closed|
+|B3 Assets in git|Git LFS for `site2/assets/*.png` and `*.ogg`|**done**|
+|B4 Visit length|Keep: a click skips the whole visit, no skip per line|closed|
+|B5 Subtitles|Write them from the audio with Whisper|**done**|
+
+**B1 notes.** The ten `pakketN.cst` files (zip "2. Recht Door Zee - Extra Pakketjes (Oom August)", in `iso/miel2/Plugins/`) hold 220 parts (ID 1045-1205): 28 master parts with pictures and 192 morphs. A morph is a version of a master that fits one place on the boat (`#Requires`/`#Covers` points); it has no picture and takes its properties from the master. Build steps (all under `iso/`, not in git):
+1. `python iso/tools/extract_movies.py iso/miel2/Plugins iso/extracted/miel2`
+2. `python iso/tools/build_assets.py partspack` (atlas `partspack`, 90 bitmaps)
+3. `python iso/tools/build_packs.py` (merges the records into `parts.*.json` and `datacst.json`)
+4. `python iso/tools/install_miel2.py`
+
+The original posts all 28 masters at once (`#Postal`). The web version follows miel1 instead: `postPackPart` in `src/games/miel2/yard.js` gives one pending master as a gift per yard visit with a 10% chance. The list is `ExternalPartsDB.Packs` in `datacst.json`; `Postal` stays empty. Checked in the browser: gift box, parcel note, part in the yard with a transparent picture. Not checked: fitting a pack part on a boat. Part 1151 names the sound `00e004v1`, which is not in the audio data.
+
+**B5 notes.** `tools/transcribe_miel2.py` (faster-whisper large-v3, CUDA, VAD on) wrote `site2/data/subtitles/dutch/all.json`: 679 clips, 1282 lines, with times per line. It covers the `NNdNNNvN` voice clips, the intro narration and the show boat narration. Whisper and Parakeet TDT 0.6B v3 were compared on 7 clips; Whisper made fewer errors. The install is in `T:/AI/whisper-stt` (see docs/build-and-run.md). `scene.js play()` subtitles every voice clip. Checked in the browser for movie 86 and the intro. Not checked: names that Whisper may still spell wrong (only the fixes in `tools/transcribe_miel2_fixes.py`), the other destination movies and the show boat.
 
 ### C. Needs outside tools or quota (ask first)
 
@@ -111,7 +123,7 @@ Scenes in `src/games/miel2/`: `start` (movie 10, progress meter while it preload
 - Engine pieces: `scene.js` (score-driven base scene: `showFrame`, `setMember`, `play`, `makeMulleTalk`, 12 Hz `loop`), `mouse.js`, `junk.js` + `junkview.js`, `user.js` (6 users in `miel2_SaveData`), `weather.js`, `place.js` (shared part of yard, shelf and quay).
 - Part data: `MullePartData` has the master-inheriting getters `getJunkView`, `getShelfView`, `getSndDescription`, `getSndDropOn`.
 - Debug tool: `python iso/tools/render_score.py <movie> <frame>` draws a frame of the score from the atlases (`iso/extracted/miel2/render/`).
-- Gaps: no character animation yet (A1), login skips the intro film (A4), login text is Arial and has no scroll bar (A5), no subtitles (B5).
+- Gaps: no character animation yet (A1), login skips the intro film (A4), login text is Arial and has no scroll bar (A5), no subtitles (B5). All of these are fixed now.
 
 ### 6. Boat builder
 - Login opens the shipyard (01) for a player without a boat. Open the blueprint book (15) to choose a hull and rudder. Choose wood or metal and click the ramp to launch.
@@ -136,7 +148,7 @@ Scenes in `src/games/miel2/`: `start` (movie 10, progress meter while it preload
 - Probes: `?dev=Test` opens the quay; `game.mulle.goto('dest77')` from the console starts a destination. A probe does not keep user state between runs unless the scene leaves.
 
 ## Known limits
-- `site2/assets` has 77 MB of binary files that are not committed (B3).
+- `site2/assets` has 77 MB of binary files. Git LFS stores the `.png` and `.ogg` files (`.gitattributes`), so they are committed (B3).
 - Opaque or transparent is a per-sprite ink in Director. The build uses one choice per member: opaque if the score draws it with ink 0 only, or by size and map rules (`iso/notes/miel2/assets.md`).
 - 18 miel2 sounds are checked by a signal test, not by their header (same note).
 - `79d001v0` and `84d002v0` are named in the score but have no data in the cast.
