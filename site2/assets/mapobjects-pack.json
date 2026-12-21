@@ -1,0 +1,1 @@
+{"mapobjects": {"files": [{"type": "atlas", "key": "mapobjects-sprites-0", "textureURL": "assets/mapobjects-sprites-0.png", "atlasURL": "assets/mapobjects-sprites-0.json"}, {"type": "audioSprite", "key": "mapobjects-audio", "jsonURL": "assets/mapobjects-audio.json", "audioURL": ["assets/mapobjects-audio.ogg"]}]}}

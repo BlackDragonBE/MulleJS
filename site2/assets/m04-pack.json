@@ -1,0 +1,1 @@
+{"m04": {"files": [{"type": "atlas", "key": "m04-sprites-0", "textureURL": "assets/m04-sprites-0.png", "atlasURL": "assets/m04-sprites-0.json"}, {"type": "audioSprite", "key": "m04-audio", "jsonURL": "assets/m04-audio.json", "audioURL": ["assets/m04-audio.ogg"]}]}}
