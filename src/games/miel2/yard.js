@@ -6,6 +6,9 @@ const SHELF_AREAS = [
   [131, 43, 206, 307], [207, 40, 288, 314], [289, 34, 380, 322],
   [381, 31, 479, 329], [480, 28, 579, 335], [580, 25, 640, 343]
 ]
+// Master parts of the plugin packs (pakket1-10.cst, datacst ExternalPartsDB.Packs). The original posts them all at once;
+// like miel1, one pending part arrives per yard visit, by chance, as a gift.
+const PACK_CHANCE = 0.1
 const GIFT_DIALOGS = ['GiftSnd1', 'GiftSnd2', 'GiftSnd3']
 const DORIS_DIALOGS = ['03d003v0', '03d004v0', '03d005v0']
 
@@ -36,6 +39,7 @@ export default class YardScene extends PlaceScene {
       this.placeObject(area, 302 + i, 'Shelf' + (i + 1), 'shelf', { rollOver: 'GoForward', DragRollover: 'DropForward' }, 'Shelf' + (i + 1))
     })
 
+    this.postPackPart()
     this.gotGifts = user.gifts.length > 0
     if (this.gotGifts) {
       this.setMember(this.sp('Gift'), '03b999v0').setPosition(320, 430)
@@ -47,6 +51,15 @@ export default class YardScene extends PlaceScene {
     this.setSky()
     this.startCharacters(this.sp('Mulle'), 'Yard')
     this.startJunk()
+  }
+
+  /** One pending plugin pack part may arrive as a gift */
+  postPackPart () {
+    const { mulle } = this.game
+    const pending = this.game.cache.json.get('DatacstDB').ExternalPartsDB.Packs.filter(id => !mulle.user.gotPart(id))
+    if (!pending.length || Math.random() >= PACK_CHANCE) return
+    mulle.user.gifts.push(pending[random(pending.length) - 1])
+    mulle.saveData()
   }
 
   mouse (obj, what) {

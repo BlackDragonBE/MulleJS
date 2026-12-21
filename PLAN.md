@@ -65,11 +65,11 @@ Status of every A task. "Open" items are in the right-hand column; the details f
 
 ### B. Needs a decision from the owner
 
-1. **Plugin casts** (`TEMPPLUG.CXT`, no plugin on the disc): is a plugin scene needed? Default: no, skip.
+1. **Plugin casts**: done. The ten `pakketN.cst` files (zip "2. Recht Door Zee - Extra Pakketjes (Oom August)", in `iso/miel2/Plugins/`) hold 220 parts (ID 1045-1205): 28 master parts with pictures and 192 morphs. Build: `python iso/tools/extract_movies.py iso/miel2/Plugins iso/extracted/miel2`, `python iso/tools/build_assets.py partspack` (atlas `partspack`), `python iso/tools/build_packs.py` (merges the records into `parts.*.json` and `datacst.json`), then `python iso/tools/install_miel2.py`. The original posts all 28 masters at once (`#Postal`). Decision: like miel1, one pending master arrives as a gift per yard visit with a 10% chance (`postPackPart` in `src/games/miel2/yard.js`; list in `datacst.json` `ExternalPartsDB.Packs`, `Postal` stays empty). Checked in the browser: gift box, parcel note, part in the yard with a transparent picture. Not checked: fitting a pack part on a boat; part 1151 names the sound `00e004v1`, which is not in the audio data.
 2. **`StartCD`**: CD check launcher. Default: not ported (a browser has no CD).
 3. **Assets in git**: `site2/assets` (77 MB). Options: commit as is, use Git LFS, or keep it out and document `install_miel2.py`.
 4. **Visit length**: dialogs now last as long as the real speech (movie 86 about 96 s). A click skips the whole visit. Is a skip per line wanted?
-5. **Subtitles**: none exist for miel2. Skip, or write them from the audio (large job)?
+5. **Subtitles**: done. Whisper large-v3 wrote 679 clips (`tools/transcribe_miel2.py`, see docs/build-and-run.md). Checked in the browser for movie 86 and the intro. Not checked: names that Whisper may still spell wrong (only the fixes in `tools/transcribe_miel2_fixes.py`).
 
 ### C. Needs outside tools or quota (ask first)
 

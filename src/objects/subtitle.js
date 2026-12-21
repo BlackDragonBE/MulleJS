@@ -193,7 +193,6 @@ class MulleSubtitle {
    * @param {Phaser.Sound.BaseSound} sound
    */
   follow (id, sound) {
-    if (!/^\d\dd\d+v\d$/i.test(id)) return
     const data = this.getData(id.toLowerCase())
     if (!data) return
     const scene = this.game.mulle.activeScene
@@ -225,7 +224,7 @@ class MulleSubtitle {
   }
 
   getData (file, language) {
-    if (!language) language = this.game.mulle.user ? this.game.mulle.user.language : this.game.mulle.defaultLanguage
+    if (!language) language = (this.game.mulle.user && this.game.mulle.user.language) || this.game.mulle.defaultLanguage
 
     if (!this.database[ language ] || !this.database[ language ][ file ]) return false
 

@@ -81,6 +81,7 @@ set MULLE_OVERLAY=.slices\a & set MULLE_PORT=37470 & set MULLE_TAG=a & npx playw
 - `tests/e2e/dest-paths.mjs` runs the destination paths (`MULLE2_PORT=<p> node tests/e2e/dest-paths.mjs [name...]`, `list` prints the names). It records frames, sounds, inventory, missions and gifts.
 - `npx playwright test -c playwright.miel2.config.mjs` runs `tests/miel2/` against `site2/` (start flow, boat, sailing, one destination). Run `tools\rebuild.cmd` first so `site2/bundle.js` is current.
 - `python iso/tools/test_score_behaviors.py` tests the Lingo parser of the score decoder.
+- Subtitles of miel2 (`site2/data/subtitles/dutch/all.json`, 679 voice clips) come from speech to text, not from the game data. Run `T:/AI/whisper-stt/venv/Scripts/python tools/transcribe_miel2.py` (faster-whisper large-v3 on the GPU; about 10 minutes for all clips). The words with times are cached in `T:/AI/whisper-stt/miel2_raw.json`, so a new run only does new clips. `--rebuild` rebuilds the JSON from the cache without the GPU. Spelling corrections for game names go in `tools/transcribe_miel2_fixes.py`. `scene.js play()` subtitles every voice clip. The subtitle toggle is the shared setting.
 
 ## UI lab
 

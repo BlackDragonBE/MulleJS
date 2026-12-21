@@ -191,7 +191,8 @@ export default class MielScene extends MulleScene {
   play (name, channel = 'EFFECT') {
     // Some sounds are in movies that are not ported yet
     if (!this.game.mulle.audioIndex.has(name.toLowerCase())) return false
-    const snd = this.game.mulle.playAudio(name, null, false, channel === 'BG')
+    // Voice clips (NNdNNNvN) are subtitled from site2/data/subtitles/dutch/all.json, as in miel1
+    const snd = this.game.mulle.playAudio(name, null, channel !== 'BG', channel === 'BG')
     if (snd && channel !== 'BG') {
       this.effects.add(snd)
       snd.once('complete', () => this.effects.delete(snd))

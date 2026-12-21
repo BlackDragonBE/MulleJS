@@ -27,7 +27,7 @@ const GAMES = {
     data: { MapsDB: 'maps', ObjectsDB: 'objects', PartsDB: 'parts', WorldsDB: 'worlds' },
     // other data files: key in the JSON cache -> data/<file>
     json: { MiscDB: 'misc.json', DatacstDB: 'datacst.json' },
-    packs: ['shared', 'parts'],
+    packs: ['shared', 'parts', 'partspack'],
     audio: ['shared', 'parts'],
     startScene: 'lbstart', // the publisher logo, then start
     devScene: 'quay',
