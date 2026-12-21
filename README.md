@@ -79,7 +79,7 @@ The games also work in a mobile browser. Serve the folder on your network (use `
 
 ### Git LFS
 
-The miel2 images and sounds (`site2/assets/*.png`, `*.ogg`) are stored in Git LFS. Install [Git LFS](https://git-lfs.com/) and run `git lfs pull` after you clone, or the miel2 assets are only small pointer files.
+The miel2 images and sounds (`site2/assets/*.webp`, `*.png`, `*.ogg`) are stored in Git LFS. Install [Git LFS](https://git-lfs.com/) and run `git lfs pull` after you clone, or the miel2 assets are only small pointer files.
 
 ## Develop
 

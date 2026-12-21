@@ -77,6 +77,10 @@ set MULLE_OVERLAY=.slices\a & set MULLE_PORT=37470 & set MULLE_TAG=a & npx playw
 
 `tests/e2e/probe.mjs` opens one scene in a headless browser, waits until it is ready, and prints console warnings, page errors and the result of one JS expression. Start the test server first (`node tests/e2e/serve.mjs`), then run `node tests/e2e/probe.mjs <scene> <readyKey> "<expression>"` from the repo root. Set `SHOT=file.png` to save a screenshot (add `EL=1` to capture only `#debug-car`) and `MULLE_PORT` for another port.
 
+## Image format (WebP)
+
+`python tools/to_webp.py site site2` converts the PNG atlases to lossless WebP and fixes the file names in the JSON files (details in docs/data-and-assets.md). `tools\serve.ps1` and `tests/e2e/serve.mjs` serve `.webp` as `image/webp`. `iso/tools/install_miel2.py` runs the converter for `site2/` by itself. After `pipeline/` rewrites the miel1 atlases, run `python tools/to_webp.py site`.
+
 ## Deploy (GitHub Pages)
 
 `.github/workflows/pages.yml` runs on every push to `main` and on manual dispatch. Steps: checkout, restore the Git LFS cache (`.git/lfs`, keyed by the hash of the LFS file list) and `git lfs pull`, `npm ci`, `vitest run`, `vite build`, copy the bundle and `style.css` to `site2/`, stamp the bundle hash in both pages, copy `site2/` to `site/miel2/`, upload `site/`. Pages serves one site per repo, so miel1 is at `/` and miel2 at `/miel2/`. The page limit is 1 GB; the site is about 700 MB (`site/` 238 MB, `site2/` 458 MB). `site2_original/` (the miel2 files before the 2x upscale, stored in Git LFS) is not published.

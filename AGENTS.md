@@ -15,6 +15,7 @@ Project: Mulle.js (based on https://github.com/Limero/mulle.js), a browser port 
 | [docs/architecture.md](docs/architecture.md) | You change JS code in `src/`: scenes, objects, structs, utils. |
 | [docs/data-and-assets.md](docs/data-and-assets.md) | You touch `site/data`, `site/assets`, or the Python extraction scripts. |
 | [docs/audits.md](docs/audits.md) | You compare the JS port with the original Lingo code. Index of `audit/*.md`. |
+| [docs/known-issues.md](docs/known-issues.md) | You look for known limits (sprite stretch rule, test timing). |
 
 ## Rules
 

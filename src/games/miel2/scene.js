@@ -6,6 +6,7 @@ import MulleSprite from 'objects/sprite'
 import { MouseMaster, MouseObject } from './mouse'
 import { findMember } from './members'
 import SpriteAnim from './spriteanim'
+import { stretchOf } from './stretch'
 
 const LOOP_MS = 1000 / 12 // The movies run at 12 frames a second
 const CURSOR_MEMBER = /^00b0(0[1-9]|10)v0$/
@@ -117,7 +118,7 @@ export default class MielScene extends MulleScene {
     const shown = new Set()
     this.spanStart ??= {}
     for (const [channel, spans] of Object.entries(this.score.sprites)) {
-      for (const [from, to, ref, x, y] of spans) {
+      for (const [from, to, ref, x, y, w, h] of spans) {
         if (frame < from || frame > to) continue
         // keep: the playhead moves on inside a sprite span, so what the Lingo did to the sprite stays
         const same = keep && this.spanStart[channel] === from && this.scoreChannels.has(+channel)
@@ -131,7 +132,8 @@ export default class MielScene extends MulleScene {
         if (CURSOR_MEMBER.test(name)) continue
         const e = name ? director.byFileName.get(file + '_' + name) : director.byFileNum.get(file + '_' + num)
         if (!e) continue
-        this.lingoSprite(+channel).setTexture(e.key, e.name).setPosition(x, y).setVisible(true)
+        const sprite = this.lingoSprite(+channel).setTexture(e.key, e.name).setPosition(x, y).setVisible(true)
+        sprite.setScale(...stretchOf(e.frame, w, h))
         shown.add(+channel)
       }
     }
@@ -163,7 +165,7 @@ export default class MielScene extends MulleScene {
       s.setVisible(false)
       return s
     }
-    s.setTexture(e.key, e.name).setVisible(true)
+    s.setTexture(e.key, e.name).setScale(1).setVisible(true)
     return s
   }
 
