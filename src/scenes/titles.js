@@ -1,7 +1,7 @@
 import MulleSprite from '../objects/sprite'
 import MulleScene from './base'
 import { clearSoundEnd } from '../objects/audio'
-import { R } from '../engine/display'
+import { addStartPrompt, preloadStartPrompt } from '../util/startPrompt'
 import { puppetTransition, endTransition, inTransition } from '../util/transition'
 
 // The studio logo of LBSTART.DXR, one list of [cast member, x, y] per score frame (12 per second), lowest channel first.
@@ -47,28 +47,13 @@ class TitleState extends MulleScene {
 export class IntroState extends TitleState {
   preload () {
     this.load.pack('lbstart', 'assets/lbstart-pack.json')
+    preloadStartPrompt(this)
   }
 
   create () {
     this.cameras.main.setBackgroundColor('#ffffff')
     this.input.on('pointerdown', this.onDown, this)
-    this.showStartPrompt()
-  }
-
-  showStartPrompt () {
-    const button = this.add.graphics()
-    button.fillStyle(0x1f4f9a)
-    button.fillRoundedRect(195, 212, 250, 56, 12)
-    button.lineStyle(3, 0x4d8de0)
-    button.strokeRoundedRect(195, 212, 250, 56, 12)
-    const label = this.add.text(320, 240, 'Klik om te starten', {
-      fontFamily: 'Arial',
-      fontSize: '25px',
-      fontStyle: 'bold',
-      color: '#ffffff',
-      resolution: R
-    }).setOrigin(0.5)
-    this.prompt = this.add.container(0, 0, [button, label])
+    this.prompt = addStartPrompt(this, 200)
   }
 
   onDown () {

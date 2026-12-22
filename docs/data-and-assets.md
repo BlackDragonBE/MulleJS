@@ -8,6 +8,8 @@ JSON generated from the original game: `maps`, `missions`, `objects`, `parts`, `
 
 **Image format.** The texture atlases of `site/assets` and `site2/assets` are lossless WebP (about 40% smaller than the PNG files). `python tools/to_webp.py site site2` converts every `assets/**/*.png` (not `topography*`, which the game reads as pixel data, and not `loading.png` or `ui/*.png`, which CSS and the boot scene load as PNG). It checks that the alpha and every visible pixel are identical, deletes the PNG and rewrites the file names in the JSON files. WebP drops only the colour under fully transparent pixels. Run it again after `pipeline/` (miel1: `python tools/to_webp.py site`) or `iso/tools/install_miel2.py` (miel2: it runs the tool itself) has written PNG atlases. `site_original/` and `site2_original/` keep the PNG files.
 
+`site/start.webp` and `site2/start.webp` are the backgrounds of the "Klik om te starten" screen: the title card of each game, copied by hand from the atlases (`menu-sprites-0` frame `29`, `m12-sprites-1` frame `4`) and saved at 1280 x 960.
+
 Per scene groups: `<name>.json`, `<name>-sprites-N.json/.webp` (texture atlases, lossless WebP, see above), `<name>-audio.json/.ogg` (audio sprites), and `<name>-strings.json`. `assets/topography/topography.png` encodes terrain for driving: R channel `0` flat, `1..11` altitude, `16` holes, `32` mud, `240` wall.
 
 ## Extraction pipeline (needs the original game, not in this repo)

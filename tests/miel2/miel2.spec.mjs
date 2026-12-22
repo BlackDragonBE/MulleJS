@@ -17,6 +17,8 @@ const waitScene = (page, key, timeout = 60000) =>
 test('the start flow opens the login without failed requests', async ({ page }) => {
   const errors = watch(page)
   await page.goto('/index.html')
+  await waitScene(page, 'lbstart', 90000)
+  await page.locator('canvas').first().click()
   await waitScene(page, 'login', 90000)
   expect(errors()).toEqual([])
 })

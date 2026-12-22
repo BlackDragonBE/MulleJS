@@ -2,7 +2,7 @@
 // a click skips to the end (frame script 1: go("Leave")). Frames 9 and 70 have a 3.2 s "dissolve pixels" transition
 // (members 107 and 98), so that the logo keeps step with the jingle.
 import { PlayheadScene } from './scene'
-import { R } from 'engine/display'
+import { addStartPrompt, preloadStartPrompt } from '../../util/startPrompt'
 
 const WAIT_FOR_SOUND_FRAME = 71 // BehaviorScript 95: go(the frame) while soundBusy(2)
 const TRANSITIONS = { 9: ['dissolve', 3200], 70: ['dissolve', 3200] }
@@ -13,22 +13,25 @@ export default class LogoScene extends PlayheadScene {
     this.movieFile = 'LBSTART.DXR'
   }
 
+  preload () {
+    super.preload()
+    preloadStartPrompt(this)
+  }
+
   create () {
     super.create()
     this.cameras.main.setBackgroundColor('#ffffff')
-    this.input.on('pointerup', () => this.leave())
     // A browser keeps the sound locked until the first click, so the logo waits for it
-    if (!this.sound.locked) return this.begin()
-    const prompt = this.add.text(320, 240, 'Klik om te starten', {
-      fontFamily: 'Arial', fontSize: '25px', fontStyle: 'bold', color: '#1f4f9a', resolution: R
-    }).setOrigin(0.5)
-    this.sound.once('unlocked', () => {
-      prompt.destroy()
+    const prompt = addStartPrompt(this, 220)
+    this.input.once('pointerdown', () => {
+      prompt.destroy(true)
       this.begin()
     })
   }
 
   begin () {
+    // not in the same click that started the logo
+    this.time.delayedCall(300, () => this.input.on('pointerdown', () => this.leave()))
     this.startPlayhead(1)
   }
 
