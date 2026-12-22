@@ -15,8 +15,9 @@ ASSETS = os.path.join(ROOT, 'site2', 'assets')
 OUT = os.path.join(ROOT, 'site2', 'data', 'subtitles', 'dutch', 'all.json')
 RAW = 'T:/AI/whisper-stt/miel2_raw.json'
 MODELS = 'T:/AI/whisper-stt/models'
-# Voice clips: NNdNNNvN, the intro narration of movie 12 ('sound') and the show boat narration (ShowBOAT_NN)
-NAME_RE = re.compile(r'^(\d\dd\d+v\d|sound|showboat_\d+)$', re.I)
+# Voice clips: NNdNNNvN, the intro narration of movie 12 ('sound'), the show boat narration (ShowBOAT_NN)
+# and what Miel says when a parcel has arrived in the yard (GiftSndN)
+NAME_RE = re.compile(r'^(\d\dd\d+v\d|sound|showboat_\d+|giftsnd\d)$', re.I)
 
 # Whisper spells some game names wrong. Pattern -> replacement, applied to every line.
 FIXES = []

@@ -24,4 +24,5 @@ FIXES = [
     (r'(pekelading|piekenlading|pekelaring)', 'pekelharing'),
     (r'vrachtpekelharing', 'vracht pekelharing'),
     (r'\bbotententonstelling\b', 'botententoonstelling'),
+    (r'\bNeem maar kijk\b', 'Nee maar, kijk'),
 ]
