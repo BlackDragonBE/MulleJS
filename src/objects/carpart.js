@@ -46,6 +46,7 @@ class MulleCarPart extends MulleSprite {
     this.noSnapUntilLeave = false
 
     this.protestTimer = null
+    this.hintTimer = null
 
     this.groundSound = false
 
@@ -451,13 +452,18 @@ class MulleCarPart extends MulleSprite {
 
     this.cancelProtest()
 
-    // GaragePortBH/MulleShopBH.waitForProtest: Mulle protests after about 14 frames at 12 fps.
-    // Not in the original: the parts in the way blink at the same moment, to show why.
+    // GaragePortBH/MulleShopBH.waitForProtest: Mulle protests after about 14 frames at 12 fps
     if (this.noAttach && !this.justDetached) {
+      // Not in the original: show why for as long as the part is held. A click for the description is shorter.
+      this.hintTimer = this.scene.time.delayedCall(200, () => {
+        const variants = this.morphs ? this.morphs.map((m) => m.partData.Requires) : [this.partData.Requires]
+        const blockers = this.car.blockingParts(variants)
+        this.car.showBlockers(blockers)
+        // the held part is often on top of the parts in the way
+        if (blockers.length) this.alpha = 0.4
+      })
       this.protestTimer = this.scene.time.delayedCall(14 * 1000 / 12, () => {
         this.protestTimer = null
-        const variants = this.morphs ? this.morphs.map((m) => m.partData.Requires) : [this.partData.Requires]
-        this.car.blinkParts(this.car.blockingParts(variants))
         if (this.game.mulle.actors.mulle) {
           this.game.mulle.actors.mulle.talk('03d04' + this.game.rnd.integerInRange(0, 2) + 'v0')
         }
@@ -491,6 +497,13 @@ class MulleCarPart extends MulleSprite {
   }
 
   cancelProtest () {
+    if (this.hintTimer) {
+      this.hintTimer.remove(false)
+      this.hintTimer = null
+      this.alpha = 1
+      this.car.clearBlockers()
+    }
+
     if (this.protestTimer) {
       this.protestTimer.remove(false)
       this.protestTimer = null

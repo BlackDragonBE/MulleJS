@@ -71,6 +71,7 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
    */
   refresh () {
     // console.log('refresh car', this.parts);
+    this.clearBlockers()
 
     this.points = {}
     this.layers = {}
@@ -312,6 +313,41 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
     }
 
     return best
+  }
+
+  /**
+   * Flash the parts in the way solid red, until clearBlockers
+   * @param {number[]} partIds
+   */
+  showBlockers (partIds) {
+    this.clearBlockers()
+
+    const sprites = partIds.flatMap((id) => Object.values(this.partSprites[id] || {}))
+    let red = false
+    const flash = () => {
+      red = !red
+      for (const s of sprites) {
+        if (red) s.setTint(0xff2020).setTintMode(Phaser.TintModes.FILL)
+        else s.clearTint().setTintMode(Phaser.TintModes.MULTIPLY)
+      }
+    }
+    flash()
+
+    this.blockHint = {
+      sprites,
+      timer: this.scene.time.addEvent({ delay: 350, loop: true, callback: flash })
+    }
+  }
+
+  clearBlockers () {
+    if (!this.blockHint) return
+
+    const { sprites, timer } = this.blockHint
+    this.blockHint = null
+    timer.remove(false)
+    for (const s of sprites) {
+      if (s.active) s.clearTint().setTintMode(Phaser.TintModes.MULTIPLY)
+    }
   }
 
   /**
