@@ -44,7 +44,7 @@ export default class YardScene extends PlaceScene {
     this.gotGifts = user.gifts.length > 0
     if (this.gotGifts) {
       this.setMember(this.sp('Gift'), '03b999v0').setPosition(320, 430)
-      this.giftObject = this.mouseObject(this, [[262, 383, 379, 478]], 308, {
+      this.mouseObject(this, [[262, 383, 379, 478]], 308, {
         cursor: { rollOver: 'Clickable' }, dragToWhere: 'Gift', report: 1
       })
     }
@@ -66,10 +66,11 @@ export default class YardScene extends PlaceScene {
   mouse (obj, what) {
     if (what !== 'click' || obj.dragToWhere !== 'Gift') return
     const { user } = this.game.mulle
-    for (const id of user.gifts.slice()) {
-      if (!user.addJunkPart('Yard', id)) user.addNewPart(id)
-    }
+    // Empty the list first: gotPart() counts a pending gift as owned, so addNewPart would refuse it.
+    // A full yard sends its oldest part to a shelf; a part that fits nowhere stays a gift.
+    const gifts = user.gifts
     user.gifts = []
+    user.gifts = gifts.filter(id => !user.addNewPart(id) && !user.gotPart(id))
     this.game.mulle.saveData()
     // Label Gift: the open gift box for three seconds, then the yard again
     this.junk.kill()
@@ -80,7 +81,8 @@ export default class YardScene extends PlaceScene {
     this.toolBox = null
     this.showFrame('Gift')
     for (const s of Object.values(this.sprites)) if (!this.scoreChannels.has(+s.depth)) s.setVisible(false)
-    this.giftObject.kill()
+    // Nothing under the picture may react to the mouse
+    for (const o of this.mouseMaster.objects.slice()) o.kill()
     this.time.delayedCall(3000, () => this.game.mulle.goto('yard'))
   }
 
