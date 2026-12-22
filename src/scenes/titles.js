@@ -21,9 +21,11 @@ class TitleState extends MulleScene {
     return sprite
   }
 
+  // The picture on screen stays until the menu has loaded, so there is no black screen in between
   finish () {
     this.clearTimers()
-    this.game.mulle.goto('menu')
+    this.input.off('pointerdown', this.finish, this)
+    this.game.scene.getScene('prefetch').fetch('menu').then(() => this.game.mulle.goto('menu'))
   }
 
   clearTimers () {
@@ -45,12 +47,15 @@ class TitleState extends MulleScene {
 
 // No logo animation: this screen only exists because browsers block sound until the first click.
 export class IntroState extends TitleState {
+  next = ['menu'] // loads while the start screen and the logo show
+
   preload () {
     this.load.pack('lbstart', 'assets/lbstart-pack.json')
     preloadStartPrompt(this)
   }
 
   create () {
+    super.create()
     this.cameras.main.setBackgroundColor('#ffffff')
     this.input.on('pointerdown', this.onDown, this)
     this.prompt = addStartPrompt(this, 200)

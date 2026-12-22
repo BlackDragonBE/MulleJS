@@ -83,7 +83,7 @@ set MULLE_OVERLAY=.slices\a & set MULLE_PORT=37470 & set MULLE_TAG=a & npx playw
 
 ## Deploy (GitHub Pages)
 
-`.github/workflows/pages.yml` runs on every push to `main` and on manual dispatch. Steps: checkout, restore the Git LFS cache (`.git/lfs`, keyed by the hash of the LFS file list) and `git lfs pull`, `npm ci`, `vitest run`, `vite build`, copy the bundle and `style.css` to `site2/`, stamp the bundle hash in both pages, copy `site2/` to `site/miel2/`, upload `site/`. Pages serves one site per repo, so miel1 is at `/` and miel2 at `/miel2/`. The page limit is 1 GB; the site is about 700 MB (`site/` 238 MB, `site2/` 458 MB). `site2_original/` (the miel2 files before the 2x upscale, stored in Git LFS) is not published.
+`.github/workflows/pages.yml` runs on every push to `main` and on manual dispatch. Steps: checkout, restore the Git LFS cache (`.git/lfs`, keyed by the hash of the LFS file list) and `git lfs pull`, `npm ci`, `vitest run`, `vite build`, copy the bundle and `style.css` to `site2/`, stamp the bundle hash in both pages, copy `site2/` to `site/miel2/`, `python3 tools/to_lossy_webp.py site` (lossy WebP quality 92 with lossless alpha, so the download is several times smaller; only the deployed copy changes, and `topography*.png` is not touched), upload `site/`. Pages serves one site per repo, so miel1 is at `/` and miel2 at `/miel2/`. The page limit is 1 GB; the checkout is about 700 MB (`site/` 238 MB, `site2/` 458 MB) and the image step makes the upload about 300 MB smaller. `site2_original/` (the miel2 files before the 2x upscale, stored in Git LFS) is not published.
 
 ## Boat game (miel2) checks
 

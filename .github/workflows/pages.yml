@@ -48,6 +48,14 @@ jobs:
           mkdir site/miel2
           cp -r site2/. site/miel2/
           du -sh site
+      # Smaller downloads: lossy WebP for the deployed copy only. The repository keeps the lossless images.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Compress images
+        run: |
+          pip install --quiet pillow
+          python3 tools/to_lossy_webp.py site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
