@@ -1,5 +1,5 @@
 // Port of Weather (00.CXT ParentScript 142) and LevelHandler (ParentScript 31).
-// The weather changes with the frame count of the movie, so a scene calls weather.loop() 12 times a second.
+// The weather changes with the frame count of the movie, so a scene calls weather.loop() once every frame.
 import { random } from './junkview'
 
 const MIN_BUILT_BOATS = [0, 6, 9, 12, 15]

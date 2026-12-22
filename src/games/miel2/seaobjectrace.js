@@ -65,7 +65,7 @@ export default class SeaObjectRace {
     } else if (this.crossings === 1) {
       this.racing = false
       this.delay = 60
-      const tenths = Math.floor(10 * this.frames / 12)
+      const tenths = Math.floor(10 * this.frames / this.scene.fps)
       const score = [tenths, mulle.user.userName.slice(0, 6)]
       this.result = line(score)
       if (tenths < 150) this.scene.objects.medal(data.SetWhenDone.Medals[0], data.Sounds[2])
@@ -88,7 +88,7 @@ export default class SeaObjectRace {
     }
     if (this.racing) {
       this.frames++
-      this.first.setText(time(Math.floor(10 * this.frames / 12)))
+      this.first.setText(time(Math.floor(10 * this.frames / this.scene.fps)))
     } else if (this.delay) {
       this.delay--
       if (!this.delay) this.showScores()

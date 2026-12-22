@@ -10,7 +10,7 @@ import { stretchOf } from './stretch'
 import { R } from 'engine/display'
 import { puppetTransition, endTransition, inTransition } from 'util/transition'
 
-const LOOP_MS = 1000 / 12 // The movies run at 12 frames a second
+const FPS = 12 // The tempo of most movies
 const CURSOR_MEMBER = /^00b0(0[1-9]|10)v0$/
 
 export default class MielScene extends MulleScene {
@@ -315,13 +315,17 @@ export default class MielScene extends MulleScene {
     if (!this.mouseMaster) return
     this.mouseMaster.update()
     this.loopTime += delta
-    while (this.loopTime >= LOOP_MS) {
-      this.loopTime -= LOOP_MS
+    const ms = 1000 / this.fps
+    while (this.loopTime >= ms) {
+      this.loopTime -= ms
       this.loop()
     }
   }
 
-  /** The Dir `loop` handler: runs 12 times a second */
+  /** The tempo of the movie */
+  get fps () { return FPS }
+
+  /** The Dir `loop` handler: runs `fps` times a second */
   loop () {}
 
   shutdown () {

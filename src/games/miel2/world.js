@@ -133,6 +133,9 @@ export default class WorldScene extends MielScene {
     if (this.bigWave) this.bigWave.setVolume(0.75)
   }
 
+  /** 05.DXR runs twice as fast as the other movies */
+  get fps () { return 24 }
+
   loop () {
     if (this.leaving) return
     this.hud.tick()
