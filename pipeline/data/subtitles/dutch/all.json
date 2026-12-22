@@ -1,1 +1,2623 @@
-{"02d001v0": {"lines": ["Afval? Afval bestaat niet.", "Dat zijn gewoon wat oude spullen die je zo kunt recycleren."], "times": [[0, 2220], [2520, 6060]], "actor": null}, "02d002v0": {"lines": ["Alles werkt prima.", "Je moet maar hard genoeg je best doen.", "Wil je het eens proberen?"], "times": [[0, 840], [1160, 2960], [3240, 4420]], "actor": null}, "02d003v0": {"lines": ["Alles komt ooit nog wel eens van pas."], "times": [[0, 1840]], "actor": null}, "02d004v0": {"lines": ["Toestellen, apparaten, groot of klein, je zegt het maar.", "Gewoonweg alles kun je opnieuw gebruiken.", "Neem dat maar van me aan."], "times": [[0, 3140], [3760, 5860], [6000, 7120]], "actor": null}, "02d005v0": {"lines": ["Draaien en keren, prutsen en proberen, zo kun je met oude spullen altijd weer iets", "nieuws maken."], "times": [[0, 4560], [4560, 5180]], "actor": null}, "02d006v0": {"lines": ["Wat een rommel!", "Het wordt dringend tijd om al die spullen eens te sorteren, anders is er geen", "beginnen meer aan.", "Je zou alle wielen bij elkaar moeten leggen, de grote stukken bij de grote en de", "kleine bij de kleine.", "Dat zal al een heel stuk beter zijn."], "times": [[0, 1100], [1280, 5240], [5240, 6060], [6280, 10960], [10960, 12040], [12240, 13760]], "actor": null}, "02d007v0": {"lines": ["Alles heeft zijn plaats, onthoud dat maar.", "Geen wonder dat je niets kunt terugvinden in deze rommel.", "Maar niets houdt je tegen om wat op te ruimen hoor.", "Doe maar!"], "times": [[0, 2160], [2420, 5180], [5400, 8000], [8220, 8640]], "actor": null}, "02d008v0": {"lines": ["Wat een rommel!", "Je moet opruimen.", "Groot bij groot en klein bij klein.", "En de stuurwielen allemaal bij elkaar.", "Hoe vaak moet ik het je nog uitleggen?"], "times": [[0, 880], [1140, 2420], [2620, 4720], [4880, 7380], [7600, 9580]], "actor": null}, "02d009v0": {"lines": ["Wacht eens even, maar", "de hele garage ligt vol."], "times": [[0, 1640], [2540, 4780]], "actor": null}, "02d010v0": {"lines": ["Maar die werkplaats ligt propvol.", "Er kan geen moertje meer bij.", "Dat kan zo niet verder.", "Daar moet dringend iets aan gedaan worden."], "times": [[0, 1720], [1960, 3720], [3920, 5100], [5400, 7280]], "actor": null}, "02d011v0": {"lines": ["De werkplaats ligt helemaal vol.", "Als je dit ding er nog bij wilt krijgen, zul je eerst wat moeten opruimen hoor."], "times": [[0, 2000], [2220, 6560]], "actor": null}, "02d012v0": {"lines": ["Minns han?", "Fegge heeft op het schrothegen.", "Hij weet dat hij heeft om nieuwe prylar te gaan met."], "times": [[0, 920], [1240, 3620], [3800, 7240]], "actor": null}, "02d013v0": {"lines": ["Nee, hier is geen plaats meer voor nog meer rommel."], "times": [[0, 2820]], "actor": null}, "02d014v0": {"lines": ["Wil je het hier nog rommeliger maken?", "Het ligt hier al helemaal vol."], "times": [[0, 1700], [1920, 3360]], "actor": null}, "02d015v0": {"lines": ["Nee, dat gaat niet.", "Die schroothoop ligt al propvol."], "times": [[0, 940], [1160, 3120]], "actor": null}, "03d001v0": {"lines": ["Wat doe je nou?", "Ben je vergeten dat je geen auto's hebt opgeslagen?"], "times": [[0, 580], [1390, 3930]], "actor": null}, "03d005v0": {"lines": ["Zal ik de auto mee naar buiten duwen of wil je er nog wat aan knutselen?"], "times": [[0, 3680]], "actor": null}, "03d006v0": {"lines": ["Ziezo, de wielen zitten erop.", "Nu kunnen we de auto naar buiten duwen.", "Of wil je er nog wat aan verder morrelen?"], "times": [[0, 2120], [2340, 4280], [4440, 6780]], "actor": null}, "03d007v0": {"lines": ["Nu kunnen we de auto eindelijk verplaatsen.", "Als je niets meer wilt toevoegen, help ik je wel even om hem uit de garage te duwen."], "times": [[0, 2380], [2480, 7020]], "actor": null}, "03d009v0": {"lines": ["Nu rollen we de auto naar buiten."], "times": [[0, 1940]], "actor": null}, "03d010v0": {"lines": ["Klaar voor de start?", "Dan rollen we de auto naar buiten."], "times": [[0, 840], [1080, 2760]], "actor": null}, "03d011v0": {"lines": ["Maar hier klopt iets niet.", "Even nadenken hoe we die auto kunnen laten rijden.", "Maar zitten er wel wielen op?"], "times": [[0, 1460], [1760, 4800], [5080, 6760]], "actor": null}, "03d012v0": {"lines": ["Nou, zonder wielen lukt het niet hoor.", "Zelfs geen halve centimeter krijg je die auto vooruit.", "Neem dat maar van me aan."], "times": [[0, 2400], [2920, 5940], [6120, 7380]], "actor": null}, "03d013v0": {"lines": ["Volgens mij is er iets mis met de motor."], "times": [[0, 2160]], "actor": null}, "03d014v0": {"lines": ["Waar zit de accu?", "Die heb je nodig voor de stroom."], "times": [[0, 920], [1160, 2860]], "actor": null}, "03d015v0": {"lines": ["Geen benzine.", "De benzinetank is niet gewoon leeg, er is zelfs helemaal geen benzinetank, klungel!"], "times": [[0, 820], [940, 6520]], "actor": null}, "03d016v0": {"lines": ["Zeg, zit er wel een versnellingsbak in je kar?", "Nou, zonder versnellingsbak kan de motor de wielen niet laten draaien.", "Dus van rijden komt in zo 'n geval niks terecht, zeker weten."], "times": [[0, 2560], [2860, 6560], [6660, 10540]], "actor": null}, "03d017v0": {"lines": ["Het stuurwiel, het woord zegt het zelf al, om de auto te besturen.", "Het wordt wel eens het vijfde wiel aan de wagen genoemd.", "En ik ook soms, maar dat is een ander verhaal."], "times": [[0, 4440], [4680, 7520], [7760, 10980]], "actor": null}, "03d018v0": {"lines": ["Stop, stop, stop.", "Wacht eens even.", "Hoe ga je remmen dan?"], "times": [[0, 1220], [1540, 2580], [2760, 4180]], "actor": null}, "03d019v0": {"lines": ["Tuut, tuut, je kunt toch niet rijden zonder toeter?"], "times": [[0, 3260]], "actor": null}, "03d020v0": {"lines": ["De uitlaatgassen moeten toch ergens uitkomen en dat kan het best uit de uitlaatpijp", "als je het mij vraagt."], "times": [[0, 5320], [5320, 6520]], "actor": null}, "03d021v0": {"lines": ["Zonder koplampen is het s 'nachts gewoon stik donker.", "Dan rij je voor je het weet met je smikkel tegen de eerste de beste boom aan."], "times": [[0, 3040], [3200, 7700]], "actor": null}, "03d027v0": {"lines": ["Denk je dat je nog wat andere spullen kunt monteren?"], "times": [[0, 2700]], "actor": null}, "03d028v0": {"lines": ["Ziezo, de accu, de versnellingsbak en de remmen zitten erin.", "Dan kan ik nu de rest monteren."], "times": [[0, 4220], [4400, 6700]], "actor": null}, "03d029v0": {"lines": ["Moet je kijken, de versnellingsbak zit niet op de juiste plek.", "Hoe wil je nou dat ik bij die versnellingspool kan om te schakelen terwijl ik achter", "het stuur zit?"], "times": [[0, 3640], [3860, 8240], [8240, 8980]], "actor": null}, "03d030v0": {"lines": ["Ik wil me niet te veel bemoeien hoor, maar je hebt geen remmen.", "Die moeten op de as van de wielen zitten en je moet ze monteren voordat je de wielen", "op de assen schroeft."], "times": [[0, 3400], [3600, 9260], [9260, 10600]], "actor": null}, "03d031v0": {"lines": ["Vergeet niet de accu te monteren, want zonder accu kun je de motor niet starten.", "De accu kan voorin of achterin zitten.", "Dat mag je zelf kiezen."], "times": [[0, 5260], [5420, 8160], [8380, 9640]], "actor": null}, "03d033v0": {"lines": ["De schroothoop ligt vol.", "Er kan zelfs geen moertje meer bij."], "times": [[0, 1860], [2060, 4120]], "actor": null}, "03d034v0": {"lines": ["Nou, dat ziet er niet slecht uit.", "Dat moet ik toegeven."], "times": [[0, 1920], [2120, 3360]], "actor": null}, "03d035v0": {"lines": ["Wat een vernuftig staaltje techniek.", "Echt een blitse koets hoor.", "Dit lijkt poetpoet wel."], "times": [[0, 2040], [2240, 4100], [4360, 5540]], "actor": null}, "03d036v0": {"lines": ["Kijk eens aan, dat heb je alleraardigst geknutseld."], "times": [[0, 3140]], "actor": null}, "03d037v0": {"lines": ["Mooi gedaan, dat is een te gekke kar."], "times": [[0, 2520]], "actor": null}, "03d038v0": {"lines": ["Wat een lijn!", "Dat ziet er fraai uit."], "times": [[0, 1080], [1180, 2540]], "actor": null}, "03d039v0": {"lines": ["Er zit geen bank in.", "Waar wil je nou dat ik zit?"], "times": [[0, 1180], [1360, 2940]], "actor": null}, "03d040v0": {"lines": ["Met dit onderdeel kun je nu niets aanvangen."], "times": [[0, 2760]], "actor": null}, "03d041v0": {"lines": ["Wat wil je daar nou mee aanvangen?", "Leg maar weer weg.", "Je kunt het nu niet gebruiken."], "times": [[0, 1840], [2140, 3420], [3580, 5240]], "actor": null}, "03d042v0": {"lines": ["Daar kun je nu net niets mee beginnen."], "times": [[0, 2920]], "actor": null}, "03d043v0": {"lines": ["Nu komt Stafs Groot zeker met nieuwe onderdelen naar Miels Garage."], "times": [[0, 3960]], "actor": null}, "03d044v0": {"lines": ["Zeg, Miel."], "times": [[0, 1140]], "actor": null}, "03d045v0": {"lines": ["Kijk eens aan wie we daar hebben, Stafsgroot en heb je wat onderdelen voor me", "meegebracht?"], "times": [[0, 5760], [5760, 6320]], "actor": null}, "03d046v0": {"lines": ["Ja, ja, maak je maar geen zorgen.", "Ik leg ze op het erf en dan kun je ze zelf sorteren.", "Sorry, maar ik moet ervan door.", "Daag."], "times": [[0, 2800], [3230, 7970], [9180, 11980], [12640, 13320]], "actor": null}, "03d047v0": {"lines": ["Hmm, ik ben benieuwd."], "times": [[0, 1900]], "actor": null}, "03d048v0": {"lines": ["Even kijken."], "times": [[0, 1780]], "actor": null}, "03d049v0": {"lines": ["Hmm, ja ja."], "times": [[0, 1560]], "actor": null}, "03d050v0": {"lines": ["We zullen eens kijken."], "times": [[0, 1840]], "actor": null}, "03d051v0": {"lines": ["Hmm, goed zo."], "times": [[0, 1420]], "actor": null}, "03d052v0": {"lines": ["Nou, dan kunnen we nu beginnen te knutselen.", "Je vindt de nodige stukken voor de auto op de schroothoop.", "Ga naar buiten door die kleine deur met het raam erin.", "Dan vind je het wel."], "times": [[0, 2320], [2500, 6040], [6300, 9240], [9360, 10360]], "actor": null}, "03d053v0": {"lines": ["Oké, aan de slag.", "Zullen we dan nu eens gaan kijken wat er allemaal op de schroothoop ligt?"], "times": [[0, 1400], [1640, 5140]], "actor": null}, "03d054v0": {"lines": ["Joepie, dan gaan we nu auto's bouwen."], "times": [[0, 2660]], "actor": null}, "03d055v0": {"lines": ["Zullen we er maar aan beginnen?", "Buiten op de schroothoop vind je alles wat je nodig hebt.", "Daar is de deur."], "times": [[0, 1220], [1680, 5160], [5380, 6320]], "actor": null}, "03d056v0": {"lines": ["Ja, ja, nu is het de hoogste tijd om snel een auto te bouwen."], "times": [[0, 3940]], "actor": null}, "03d057v0": {"lines": ["Als je de carrosserie wilt losmaken, zul je eerst alles wat je erop hebt gemonteerd", "moeten weghalen."], "times": [[0, 5040], [5040, 6040]], "actor": null}, "03d058v0": {"lines": ["Heb je wat hulp nodig bij het monteren van de spullen?", "Klik dan even op de voorwerpen om te zien waar ze moeten komen."], "times": [[0, 2600], [3020, 6340]], "actor": null}, "03d059v0": {"lines": ["Was dat alles wat je wilde weten?", "Oké, dan kunnen we rustig verder bouwen."], "times": [[0, 1580], [1980, 4820]], "actor": null}, "03d060v0": {"lines": ["Looking good, zoals ze in Amerika zeggen."], "times": [[0, 2540]], "actor": null}, "03d061v0": {"lines": ["Ben je tevreden met deze auto of wil je er nog wat aan morrelen?"], "times": [[0, 3780]], "actor": null}, "03d062v0": {"lines": ["Wil je wat goede raad van een oude rot in het vak?", "Om auto's te bouwen moet je heel precies te werk gaan.", "Zo hoort dat nu eenmaal."], "times": [[0, 2560], [2900, 6140], [6300, 7900]], "actor": null}, "04d001v0": {"lines": ["Wat jammer.", "Geen post."], "times": [[0, 600], [860, 1840]], "actor": null}, "04d002v0": {"lines": ["Volgens mij zijn we de benzinetank vergeten."], "times": [[0, 2780]], "actor": null}, "04d003v0": {"lines": ["Zal ik je eens verklappen waarom we niet vooruit komen?", "Omdat er geen accu in je kar zit.", "Daarom krijg je de motor niet aan de praat.", "En kom je geen stap vooruit?", "Simpel toch?", "Maar je moet het wel weten."], "times": [[0, 2600], [3100, 5240], [5720, 7940], [8060, 9700], [10020, 10740], [10960, 12460]], "actor": null}, "04d004v0": {"lines": ["We hebben geen versnellingsbak.", "Hoe wil je nou dat de wielen gaan draaien als je gas geeft?", "Nou, zonder versnellingsbak krijg je die kar nooit vooruit.", "Dat staat als een paal boven water."], "times": [[0, 1420], [1680, 5140], [5480, 8980], [9100, 11120]], "actor": null}, "04d005v0": {"lines": ["Nou, als je het mij vraagt, rijden we helemaal scheef.", "Kan ook moeilijk anders.", "We hebben geen stuurwiel."], "times": [[0, 2740], [3200, 4380], [4660, 5960]], "actor": null}, "04d006v0": {"lines": ["Oei oei, volle vaart zonder remmen.", "Wil je in de sloot terechtkomen ofzo?"], "times": [[0, 2140], [2340, 4300]], "actor": null}, "04d007v0": {"lines": ["Goed zo, volgens mij zit alles zo ongeveer op zijn plaats.", "Even toeteren en rijden maar."], "times": [[0, 3700], [4080, 6040]], "actor": null}, "04d008v0": {"lines": ["Ja, vol gas en recht vooruit.", "Daar gaan we!"], "times": [[0, 2660], [2880, 3760]], "actor": null}, "04d009v0": {"lines": ["Oei oei, in volle vaart over takken en stenen laten we het stuur maar goed", "vasthouden."], "times": [[0, 5360], [5360, 6020]], "actor": null}, "04d010v0": {"lines": ["Joepie, nu rijden we de wijde wereld in."], "times": [[0, 2600]], "actor": null}, "04d013v0": {"lines": ["Kijk daar eens.", "Een pakje.", "Spannend. Ik ben dol op pakjes.", "Wat zou daar nou in zitten?"], "times": [[0, 980], [1220, 2280], [2940, 5280], [5620, 7360]], "actor": null}, "04d014v0": {"lines": ["Nee maar, er is een pakje gekomen.", "Wat leuk! Ik ben dol op pakjes."], "times": [[0, 2360], [2560, 5020]], "actor": null}, "04d015v0": {"lines": ["Haha! Een pakje!", "Fantastisch!"], "times": [[0, 1500], [2140, 2700]], "actor": null}, "04d016v0": {"lines": ["Nee, de hele werkplaats ligt al vol met onderdelen."], "times": [[0, 3360]], "actor": null}, "04d017v0": {"lines": ["Er is gewoon geen plaats voor nog meer spullen in de werkplaats."], "times": [[0, 3560]], "actor": null}, "04d018v0": {"lines": ["Nu ligt de werkplaats propvol."], "times": [[0, 1920]], "actor": null}, "04d020v0": {"lines": ["Kijk, er is een brief gekomen.", "Maak hem maar snel open."], "times": [[0, 1880], [2080, 3780]], "actor": null}, "04d021v0": {"lines": ["Leuk zeg, Staf heeft nieuwe spullen gebracht."], "times": [[0, 2680]], "actor": null}, "04d022v0": {"lines": ["Zeg eens, zonder motor zullen we niet ver komen, dat snap je toch?"], "times": [[0, 3940]], "actor": null}, "04d023v0": {"lines": ["Amiel Monteur, auto -onderdelen van Oom Otto uit Amerika."], "times": [[0, 4720]], "actor": null}, "05d001v0": {"lines": ["Tja, we staan droog.", "Dat wordt gezegd als de benzine op is."], "times": [[0, 1560], [1760, 3920]], "actor": null}, "05d002v0": {"lines": ["Oei, wat is het hier hobbelig.", "We hebben betere banden nodig om hier doorheen te komen."], "times": [[0, 2000], [2200, 5140]], "actor": null}, "05d003v0": {"lines": ["Het is hier veel te modderig.", "We hebben banden met een betere grip nodig om verder te kunnen."], "times": [[0, 1740], [1960, 5720]], "actor": null}, "05d004v0": {"lines": ["Als je het mij vraagt, is die motor te zwak.", "We komen de helling niet op.", "We zullen dus een andere weg moeten nemen."], "times": [[0, 2160], [2440, 4140], [4380, 6580]], "actor": null}, "05d005v0": {"lines": ["Tja, als je deze helling op wilt, heb je wel een andere motor nodig."], "times": [[0, 4020]], "actor": null}, "05d006v0": {"lines": ["Nou, ik moet toegeven dat je erg snel en heel goed gereden hebt, dus die", "snelheidsmedaille heb je meer dan verdiend.", "Gefeliciteerd!"], "times": [[0, 5120], [5120, 7940], [8720, 9300]], "actor": null}, "05d007v0": {"lines": ["Nou, kijk eens aan, we zijn door de smurrie gekomen.", "Je hebt dus echt een prima auto gebouwd.", "En daarom krijg je van mij de medaille van moddersoffeur.", "Goed zo!"], "times": [[0, 3580], [3700, 6540], [6700, 10500], [10700, 11200]], "actor": null}, "05d008v0": {"lines": ["Nou, dat was wel even moeilijk en toch ben je boven gekomen.", "Die hellingmedaille heb je dus meer dan verdiend."], "times": [[0, 4520], [4720, 7960]], "actor": null}, "05d009v0": {"lines": ["Lieve deugd, heb je me hier even een auto gebouwd die ontzettend lang kan rijden?", "Alsjeblieft, de lange afstandsmedaille.", "Je hebt ze meer dan verdiend."], "times": [[0, 5460], [6160, 8500], [8660, 10260]], "actor": null}, "05d010v0": {"lines": ["Dat was me nogal eens een lichte auto.", "Je bent er zelfs mee over een gammele brug gekomen.", "Je krijgt dus de medaille voor de lichtste auto."], "times": [[0, 1980], [2240, 5020], [5200, 8500]], "actor": null}, "05d011v0": {"lines": ["De benzine is op, er zit niets anders op dan terug te keren."], "times": [[0, 4240]], "actor": null}, "05d012v0": {"lines": ["De benzine is bijna op.", "We moeten naar huis rijden om te tanken."], "times": [[0, 1540], [1760, 3860]], "actor": null}, "05d013v0": {"lines": ["Hier komt Mielmonter!"], "times": [[1490, 3310]], "actor": null}, "05d014v0": {"lines": ["We hebben geen stroom meer.", "We moeten de accu opladen."], "times": [[0, 1380], [1520, 3200]], "actor": null}, "05d015v0": {"lines": ["De benzine is op.", "Slim dat je ook een elektrische motor in je auto hebt gezet, want nu kunnen we toch", "nog verder."], "times": [[0, 1160], [1360, 6560], [6560, 7180]], "actor": null}, "05d016v0": {"lines": ["Geen stroom meer.", "Maar we kunnen toch nog doorrijden, omdat je ook een benzinemotor in de auto hebt", "gezet. Slim gevonden hoor, dat moet ik toegeven."], "times": [[0, 1040], [1220, 5960], [5960, 9160]], "actor": null}, "05d017v0": {"lines": ["Geen brandstof meer.", "Wat een geluk dat we nog op een andere manier verder kunnen rijden."], "times": [[0, 1420], [1700, 5220]], "actor": null}, "06d001v0": {"lines": ["Kies op welke pagina je de foto wil plakken.", "Klik daarna op de pijl."], "times": [[0, 2660], [2860, 4320]], "actor": null}, "06d002v0": {"lines": ["Hoe wil je je auto noemen?"], "times": [[0, 1200]], "actor": null}, "06d003v0": {"lines": ["Wil je je kar geen naam geven?"], "times": [[0, 1480]], "actor": null}, "06d004v0": {"lines": ["Wil je deze auto echt vervangen door een andere?"], "times": [[0, 2240]], "actor": null}, "06d007v0": {"lines": ["Hiermee sla je auto's op de harde schijf van je computer op.", "Daarna kun je ze via het internet versturen.", "Dan kunnen je vriendjes er ook eens mee rijden."], "times": [[0, 3360], [4020, 6740], [7040, 9300]], "actor": null}, "07d001v0": {"lines": ["Welke auto wil je nu bouwen?", "Kies een pagina en klik op de pijl."], "times": [[0, 1700], [2090, 5010]], "actor": null}, "07d002v0": {"lines": ["Om deze auto te bouwen heb je jammer genoeg niet genoeg materiaal in voorraad.", "Je zult nog even moeten wachten tot je meer onderdelen op je schroothoop hebt."], "times": [[0, 4560], [4880, 9020]], "actor": null}, "07d003v0": {"lines": ["Wat doe je nou?", "Ben je vergeten dat je geen auto's hebt opgeslagen?"], "times": [[0, 580], [1390, 3930]], "actor": null}, "07d004v0": {"lines": ["Hiermee roep je een auto op die je hebt opgeslagen in het fotoalbum."], "times": [[0, 4300]], "actor": null}, "07d005v0": {"lines": ["Hier roep je auto's op van de harde schijf van je computer.", "Als je bijvoorbeeld auto's van het internet hebt gehaald, dan vind je die hier."], "times": [[0, 3140], [3720, 7860]], "actor": null}, "07d006v0": {"lines": ["Je weet toch dat de auto die in de werkplaats staat afgebroken wordt?"], "times": [[0, 3440]], "actor": null}, "09d001v0": {"lines": ["Klik hier om de auto af te breken."], "times": [[0, 2280]], "actor": null}, "09d002v0": {"lines": ["Klik hier om je diploma te bekijken."], "times": [[0, 2260]], "actor": null}, "09d003v0": {"lines": ["Wil je stoppen met spelen?", "Klik dan hier."], "times": [[0, 1340], [1560, 2540]], "actor": null}, "09d004v0": {"lines": ["Klik hier als je dit scherm wil afsluiten om verder te spelen."], "times": [[0, 3620]], "actor": null}, "09d005v0": {"lines": ["Kies of je de auto wil besturen met de pijltoetsen of met de muis."], "times": [[0, 4040]], "actor": null}, "09d006v0": {"lines": ["Als je hier klikt, kom je op Miels Erf terecht."], "times": [[0, 2820]], "actor": null}, "11d001v0": {"lines": ["Hallo, ik ben Miel Monteur.", "Wil jij me helpen om auto's te bouwen?", "Vul dan maar snel je naam in, dan kunnen we beginnen.", "Als je al eerder auto's hebt gebouwd, klik dan op je naam in de lijst."], "times": [[0, 2000], [2220, 4540], [4960, 7720], [7920, 12440]], "actor": null}, "11d002v0": {"lines": ["We gaan auto's bouwen.", "Vul snel je naam in, dan kunnen we naar de werkplaats gaan."], "times": [[0, 1320], [1540, 4840]], "actor": null}, "11d003v0": {"lines": ["Hé, jij daar.", "Je moet eerst even je naam invullen voordat we kunnen beginnen, hoor.", "Ik kan niet zomaar iedereen in mijn garage binnenlaten.", "Ik wil weten met wie ik te maken heb, hoor."], "times": [[0, 1080], [1440, 4940], [5240, 8340], [8580, 11100]], "actor": null}, "11d004v0": {"lines": ["Wat een leuke spullen allemaal.", "Meenemen en bijhouden is mijn motto."], "times": [[0, 1780], [2380, 4860]], "actor": null}, "11d005v0": {"lines": ["Als we erop uit willen trekken, moeten we nu beginnen te knutselen."], "times": [[0, 3840]], "actor": null}, "11d006v0": {"lines": ["Vooruit haast je toch eens wat, dan kunnen we aan de slag."], "times": [[0, 3600]], "actor": null}, "11d007v0": {"lines": ["Wil je deze naam echt wissen?"], "times": [[0, 2040]], "actor": null}, "11d008v0": {"lines": ["Er is geen plaats meer.", "Je moet eerst een naam wissen voordat je een nieuwe kunt invullen."], "times": [[0, 1520], [1640, 5700]], "actor": null}, "18d001v0": {"lines": ["Hier kun je kiezen waar je heen wilt rijden.", "Klik op één van de wegwijzers."], "times": [[0, 2620], [2860, 5060]], "actor": null}, "20d001v0": {"lines": ["Ja, dit is het tandwiel van de lift in de oude kolenmijn van Diepwater."], "times": [[0, 4680]], "actor": null}, "20d002v0": {"lines": ["Die wielen zaten vroeger aan de paardenkar van mijn grootvader.", "Die hebben een ongelooflijk goede grip."], "times": [[0, 3480], [3640, 6380]], "actor": null}, "20d003v0": {"lines": ["Oh, een grote raketmotor.", "Die moet nog verder naar achter staan dan een gewone motor."], "times": [[0, 2340], [2540, 5740]], "actor": null}, "20d004v0": {"lines": ["De mand van een luchtballon.", "Misschien kan ze dienen als carrosserie voor een auto."], "times": [[0, 1520], [2080, 4680]], "actor": null}, "20d005v0": {"lines": ["De paardenkar van Boris Blaf kunnen we vast wel tot een auto ombouwen."], "times": [[0, 4600]], "actor": null}, "20d006v0": {"lines": ["Hmm, de fiets van tante Mona, die komt zeker nog wel van pas."], "times": [[0, 4540]], "actor": null}, "20d007v0": {"lines": ["Dat zijn de lampen van grootvaders paardenkar.", "Vind je ze mooi?"], "times": [[0, 2600], [2860, 3740]], "actor": null}, "20d008v0": {"lines": ["Die buis kunnen we misschien gebruiken als uitlaat of als versiering."], "times": [[0, 4480]], "actor": null}, "20d009v0": {"lines": ["Een elektrische motor werkt zolang de accu niet leeg is.", "Deze motor kan voorin of achterin staan."], "times": [[0, 3940], [4100, 7000]], "actor": null}, "20d010v0": {"lines": ["In zo 'n stoel moet je wel heerlijk zitten."], "times": [[0, 2760]], "actor": null}, "20d011v0": {"lines": ["Die telefooncel kan dienen als cockpit voor de auto.", "Er zit al een deur in en zelfs een voorruit."], "times": [[0, 3140], [3380, 6480]], "actor": null}, "20d012v0": {"lines": ["Ja, dat is een accu.", "Zonder accu kan de motor niet starten.", "De accu moet naast de wielen staan, dicht bij de motor."], "times": [[0, 1460], [2060, 4300], [4480, 7860]], "actor": null}, "20d013v0": {"lines": ["De motor van een Ford T.", "Die kan voorin of achterin.", "Handig toch?"], "times": [[0, 1520], [1740, 3720], [3900, 4680]], "actor": null}, "20d014v0": {"lines": ["de stuurknuppel van een vliegtuig,"], "times": [[0, 2040]], "actor": null}, "20d015v0": {"lines": ["Je hebt de versnellingsbak van een tractor gevonden.", "Goed zo. Zet hem dicht bij de plek waar ik moet zitten, zodat ik bij de", "versnellingspook kan."], "times": [[0, 2740], [3100, 7640], [7640, 8660]], "actor": null}, "20d016v0": {"lines": ["Die waterkan kan dienst doen als brandstoftank.", "Ze past zowel voorin als achterin, maar wel in de buurt van de wielen."], "times": [[0, 3020], [3280, 7620]], "actor": null}, "20d017v0": {"lines": ["Dat zijn kleine lichte wielen."], "times": [[0, 2060]], "actor": null}, "20d018v0": {"lines": ["De wielen van een tractor zijn uitstekend geschikt om over stenen en takken te", "rijden."], "times": [[0, 4600], [4600, 4980]], "actor": null}, "20d019v0": {"lines": ["Haha, de kant -en -klare neus van een fort, die kun je maar beter goed bijhouden."], "times": [[0, 5780]], "actor": null}, "20d020v0": {"lines": ["Met de rupsbanden van een oude bostrector kom je overal doorheen."], "times": [[0, 4420]], "actor": null}, "20d021v0": {"lines": ["De trommel van een wasmachine, dat is nu eens een wiel dat je niet schoon hoeft te", "maken."], "times": [[0, 4760], [4760, 5040]], "actor": null}, "20d022v0": {"lines": ["De neus van een Volvo, prima staalplaat, echte topkwaliteit uit het hoge noorden."], "times": [[0, 5780]], "actor": null}, "20d023v0": {"lines": ["Het stuurwiel van een boot, dat is goed om mee te sturen."], "times": [[0, 3900]], "actor": null}, "20d024v0": {"lines": ["Een echt melkkrukje."], "times": [[0, 1600]], "actor": null}, "20d025v0": {"lines": ["Met zo 'n kleine benzinetank van een motorfiets spaar je wel plaats uit, maar er kan", "niet zoveel benzine in.", "Deze tank past zowel voorin als achterin, in de buurt van de wielen."], "times": [[0, 5120], [5120, 6400], [6740, 11240]], "actor": null}, "20d026v0": {"lines": ["Een leuke kleine versnellingsbak van een oude MG Sport.", "Zet hem zo dat ik gemakkelijk bij de versnellingspook kan."], "times": [[0, 4080], [4380, 7700]], "actor": null}, "20d027v0": {"lines": ["Een accu, goed zo, die heb je nodig om de motor te starten.", "Die accu past naast de wielen, dicht bij de motor."], "times": [[0, 4180], [4340, 7780]], "actor": null}, "20d028v0": {"lines": ["Met die mooie lampenkap van Tante Truus gaan we nu een auto bouwen."], "times": [[0, 4400]], "actor": null}, "20d029v0": {"lines": ["De wielen van een fiets, ze zijn licht en soepel."], "times": [[0, 3100]], "actor": null}, "20d030v0": {"lines": ["Deze bumper heeft horens net als een koe."], "times": [[0, 3140]], "actor": null}, "20d031v0": {"lines": ["Zo, een dashboard met plaats voor een snelheidsmeter."], "times": [[0, 2980]], "actor": null}, "20d032v0": {"lines": ["Die scheepsklok kan misschien dienen als toeter.", "Zullen we deze op het dak monteren?"], "times": [[0, 3120], [3360, 5380]], "actor": null}, "20d033v0": {"lines": ["Hier zat vroeger wijn in.", "Nu kunnen we dat vat gebruiken als benzinetank.", "Zet het voorin of achterin in de buurt van de wielen."], "times": [[0, 1420], [1660, 4580], [4860, 8000]], "actor": null}, "20d034v0": {"lines": ["Ja, ja, natuurlijk kun je van een boot een auto maken.", "Wacht maar af."], "times": [[0, 3400], [3560, 4560]], "actor": null}, "20d035v0": {"lines": ["Een motor."], "times": [[0, 800]], "actor": null}, "20d036v0": {"lines": ["Een dak boven je hoofd en een goed uitzicht door het raam.", "Wie zegt dat een oud kippenhok geen autocarrosserie kan worden?"], "times": [[0, 3340], [3580, 6980]], "actor": null}, "20d037v0": {"lines": ["Die oude sofa van Karel Knetter past perfect."], "times": [[0, 3020]], "actor": null}, "20d038v0": {"lines": ["De brouwer reed met zijn auto langs alle huizen om drank te verkopen."], "times": [[0, 4500]], "actor": null}, "20d039v0": {"lines": ["Dit is een kleine lichte accu.", "Zet hem naast de wielen in de buurt van de motor, zodat de motor stroom krijgt."], "times": [[0, 1920], [2100, 7080]], "actor": null}, "20d040v0": {"lines": ["Een dashboard."], "times": [[0, 520]], "actor": null}, "20d041v0": {"lines": ["Die motorkap van een kever kan nog best van pas komen."], "times": [[0, 3320]], "actor": null}, "20d042v0": {"lines": ["Een mooie cockpit van een helikopter."], "times": [[0, 2100]], "actor": null}, "20d043v0": {"lines": ["Een luxueuze Amerikaan is laag en lang, zo hoort dat nu eenmaal."], "times": [[0, 4800]], "actor": null}, "20d044v0": {"lines": ["In zo 'n serre heb je een prima zicht."], "times": [[0, 2500]], "actor": null}, "20d045v0": {"lines": ["De wielen moet je aan de buitenkant van de assen monteren."], "times": [[0, 3420]], "actor": null}, "20d046v0": {"lines": ["Wauw, een oude V8 motor.", "Zo 'n krachtig ding.", "Daarmee kun je gewoonweg alles trekken.", "Je kunt hem voorin of achterin de auto zetten."], "times": [[0, 2480], [2800, 4360], [4860, 7320], [7540, 10340]], "actor": null}, "20d047v0": {"lines": ["Met zo 'n kleine locomotief van een pleziertreintje trek je bijna alles."], "times": [[0, 4400]], "actor": null}, "20d048v0": {"lines": ["Een toilet met een deksel erop.", "Lekker praktisch.", "Dan hoef je niet eens uit te stappen als je zo nodig moet."], "times": [[0, 1880], [2140, 3140], [3300, 6220]], "actor": null}, "20d049v0": {"lines": ["Volgens mij komt die bumper uit het wilde westen, helemaal uit Amerika.", "Het zou me niks verwonderen mocht die uit loslekke bandels komen en kun je daar ook", "poetpoet nog eens tegenkomen."], "times": [[750, 6330], [6730, 12630], [12630, 14590]], "actor": null}, "20d050v0": {"lines": ["Het oude tuinhuisje van Paul Bloembol, dat wordt een leuke carrosserie, daar kun je", "van op aan."], "times": [[0, 5680], [5680, 6320]], "actor": null}, "20d051v0": {"lines": ["Een oude melkkan van 50 liter, dat wordt dus een benzinetank van 50 liter.", "Prima, zet hem in de buurt van de wielen, voorin of achterin."], "times": [[0, 5600], [5960, 10440]], "actor": null}, "20d052v0": {"lines": ["De neus van een saap uit grootvaders tijd, die komt zeker nog van pas."], "times": [[0, 5440]], "actor": null}, "20d053v0": {"lines": ["Met zo 'n tent kun je een te gekke cockpit maken."], "times": [[0, 3860]], "actor": null}, "20d054v0": {"lines": ["En nu met die oude kar naar buiten.", "Eens kijken wat hij kan."], "times": [[0, 2520], [2820, 4320]], "actor": null}, "20d055v0": {"lines": ["Grote schijfremmen, ideaal voor een echte snelheidsmanjak.", "Maar vergeet niet dat je eerst de remmen moet monteren voordat je de wielen", "vastschroeft."], "times": [[0, 4240], [4500, 8360], [8360, 9080]], "actor": null}, "20d056v0": {"lines": ["Een mooi stel schijfremmen, een prachtig staaltje 20ste eeuwse techniek.", "De schijven duwen tegen de remvoering en dan stopt de auto.", "Schijfremmen moeten altijd in de buurt van de wielen gemonteerd worden, maar dat had", "je waarschijnlijk al wel geraden."], "times": [[0, 5440], [5680, 10720], [11660, 16260], [16260, 17920]], "actor": null}, "20d057v0": {"lines": ["Dit is een ventiel van een enorm groot oorlogsschip."], "times": [[0, 3500]], "actor": null}, "20d058v0": {"lines": ["Die toeter moeten we nog op het dak monteren."], "times": [[0, 2680]], "actor": null}, "20d059v0": {"lines": ["Zie je dat?", "Die radiator heeft een speciale uitsnijding voor een slang van een brandweerwagen."], "times": [[0, 540], [1040, 5480]], "actor": null}, "20d060v0": {"lines": ["Met zo 'n trektormotor ben je niet een van de snelste, maar je raakt er wel de", "stijlste hellingen mee op.", "En ook een trektormotor kun je niet alleen voorin, maar ook achterin monteren."], "times": [[0, 4520], [4520, 6040], [6220, 11340]], "actor": null}, "20d061v0": {"lines": ["Wat een oude sirene.", "Maar ze doet het nog altijd prima, denk ik."], "times": [[0, 2000], [2300, 4800]], "actor": null}, "20d062v0": {"lines": ["Deze lamp kunnen we nog op het dak monteren."], "times": [[0, 2720]], "actor": null}, "20d063v0": {"lines": ["Met zonnecellen kun je een elektrische motor aandrijven."], "times": [[0, 3760]], "actor": null}, "20d064v0": {"lines": ["Dit zwart -witte achterstuk was vroeger van een politiewagen."], "times": [[0, 4120]], "actor": null}, "20d065v0": {"lines": ["Klim erin en voel je een echte brandweerman."], "times": [[0, 2580]], "actor": null}, "20d066v0": {"lines": ["Een toeter?"], "times": [[0, 720]], "actor": null}, "20d067v0": {"lines": ["Het voorstuk van een politiewagen.", "Pas maar op, boeven en bandieten.", "Hier komt Miel Monteur."], "times": [[0, 1980], [2160, 4040], [4240, 6020]], "actor": null}, "20d068v0": {"lines": ["De cabine van een politiewagen.", "Op weg naar de noord."], "times": [[0, 1860], [2140, 3400]], "actor": null}, "20d069v0": {"lines": ["Je kunt nooit genoeg oude kisten hebben.", "Deze hier zijn bijvoorbeeld prima om op te zitten."], "times": [[0, 2420], [2820, 5980]], "actor": null}, "20d070v0": {"lines": ["Een echte zwaailamp voor op het dak."], "times": [[0, 2240]], "actor": null}, "20d071v0": {"lines": ["Een brandplusapparaat komt altijd van pas."], "times": [[0, 3140]], "actor": null}, "20d072v0": {"lines": ["Zo 'n grote hoorn hoor je enorm ver.", "Als je zelf niet doof wilt worden, kun je hem maar beter boven op het dak monteren."], "times": [[0, 2760], [3060, 8080]], "actor": null}, "20d073v0": {"lines": ["Die bureaulamp kun je op het dak zetten.", "Dat is een prima lamp, dat zul je wel zien."], "times": [[0, 2280], [2460, 4920]], "actor": null}, "20d074v0": {"lines": ["Zo 'n motor van een boot is niet erg snel, maar wel erg betrouwbaar.", "Je kunt hem zowel voorin als achterin in de auto zetten."], "times": [[0, 4700], [4980, 8360]], "actor": null}, "20d075v0": {"lines": ["Als je die grasmaaier nu eens als motor gebruikte, voorin of achterin, dat mag je", "zelf kiezen."], "times": [[0, 5660], [5660, 6340]], "actor": null}, "20d076v0": {"lines": ["Remmen, die heb je altijd nodig, want zonder remmen kun je niet remmen.", "En dan rij je meteen tegen een boom aan.", "Maar denk erom bij het monteren, eerst de remmen en dan pas de wielen en dichtbij de", "wielen natuurlijk.", "Anders hebben die remmen helemaal geen zin."], "times": [[0, 4820], [5220, 7740], [7980, 14760], [14760, 15660], [16060, 18220]], "actor": null}, "20d077v0": {"lines": ["Een auto zonder toeter vind ik eerlijk gezegd maar niks.", "Dit modelletje hier is heel veelzijdig.", "Je kunt het zowel op het dashboard monteren als op het dak.", "Handig hè?"], "times": [[0, 4040], [4260, 7360], [7480, 10900], [11240, 11900]], "actor": null}, "20d078v0": {"lines": ["De neus van een ziekenwagen."], "times": [[0, 1400]], "actor": null}, "20d079v0": {"lines": ["De cabine van een ziekenwagen.", "Tatoo, tata, daar gaan we!"], "times": [[0, 1600], [2300, 4620]], "actor": null}, "20d080v0": {"lines": ["In deze schommel zat ik altijd om de krant te lezen."], "times": [[0, 3740]], "actor": null}, "20d081v0": {"lines": ["Het hele achterstuk van een ziekenwagen.", "Kijk eens hoe elegant."], "times": [[0, 2080], [2320, 3700]], "actor": null}, "20d082v0": {"lines": ["Tja, een kist."], "times": [[0, 1300]], "actor": null}, "20d083v0": {"lines": ["Kijk, ik dacht dat ik deze lamp kwijt was.", "Goed dat ik ze heb teruggevonden."], "times": [[0, 3120], [3340, 5160]], "actor": null}, "20d084v0": {"lines": ["De neus van een brandweerwagen."], "times": [[0, 2080]], "actor": null}, "20d085v0": {"lines": ["Zal ik je eens wat vertellen?", "Voor deze tube tandpasta hier terecht kwam, stond hij op een wolkenkrabber in New", "York. Maar nu ligt hij hier."], "times": [[0, 1280], [1540, 6600], [6600, 8520]], "actor": null}, "20d086v0": {"lines": ["Ultradent, reclame voor tandpasta.", "Dit is de grootste tube tandpasta ter wereld."], "times": [[0, 2720], [2880, 6740]], "actor": null}, "20d087v0": {"lines": ["Echte racebanden.", "Lekker breed voor een perfecte wegligging."], "times": [[0, 1360], [1500, 4180]], "actor": null}, "20d088v0": {"lines": ["Dit is een echte lederenbank.", "Poepchiek!"], "times": [[0, 2320], [2940, 3500]], "actor": null}, "20d089v0": {"lines": ["Wil je dit ding misschien als brandstoftank gebruiken?", "Wel, zet hem dan maar dicht bij de wielen.", "Voor of achterin, dat speelt niet zo 'n rol."], "times": [[0, 2960], [3240, 5480], [5740, 8600]], "actor": null}, "20d090v0": {"lines": ["De motor van een Harley Davidson.", "Prima spul! De motor kan voorin of achterin staan."], "times": [[0, 2040], [2320, 6300]], "actor": null}, "20d091v0": {"lines": ["Een jerrycan.", "Ook die kun je gebruiken als benzinetank.", "Je kunt hem zowel voorin als achterin monteren, maar wel liefst zo dicht mogelijk", "bij de wielen."], "times": [[0, 1020], [1260, 3920], [4080, 9700], [9700, 10340]], "actor": null}, "20d092v0": {"lines": ["Wat denk je, zouden we deze schoorsteen niet kunnen gebruiken als uitlaat?"], "times": [[0, 4120]], "actor": null}, "20d093v0": {"lines": ["Die witte krullen moeten tandpasta voorstellen.", "Deze reclame voor tandpasta stond ooit bovenop een wolkenkrabber."], "times": [[0, 3200], [3360, 8560]], "actor": null}, "20d094v0": {"lines": ["Daar ligt een uitlaat."], "times": [[0, 1340]], "actor": null}, "20d095v0": {"lines": ["Dat ziet er spannend uit."], "times": [[0, 1700]], "actor": null}, "20d096v0": {"lines": ["Waarschijnlijk een onderdeel van een oude Sputnik."], "times": [[0, 3060]], "actor": null}, "20d097v0": {"lines": ["Dat kun je op het dak zetten.", "Haha, het lijkt wel een paardenstaart."], "times": [[0, 1400], [1680, 4420]], "actor": null}, "20d098v0": {"lines": ["Een echte zwaailam van de Amerikaanse politie.", "Dat zal nogal eens indruk maken als we die op onze auto monteren.", "Ik durf te wedden dat Poetpoet dan wel jaloers zal zijn."], "times": [[0, 3540], [3680, 8100], [8240, 11880]], "actor": null}, "20d099v0": {"lines": ["De achtervleugel van een Ferrari.", "Te gaaf!"], "times": [[0, 2100], [2380, 3320]], "actor": null}, "20d100v0": {"lines": ["FC de carrossiers.", "Dat is pas een ploeg.", "Probeer eens of die op het dak past."], "times": [[0, 1720], [1940, 3180], [3660, 5760]], "actor": null}, "20d101v0": {"lines": ["En zwaaien maar met die vlaggen van FC Ruiten Spray."], "times": [[0, 3140]], "actor": null}, "20d102v0": {"lines": ["Volgens mij kun je die rollschaatsen ook als wielen gebruiken."], "times": [[0, 3300]], "actor": null}, "20d103v0": {"lines": ["Kijk, het oude wijnvat van Frank Petanke."], "times": [[0, 3080]], "actor": null}, "20d104v0": {"lines": ["Even die schaatsen proberen.", "Die hebben al veel meegemaakt, haha."], "times": [[0, 1820], [1960, 4060]], "actor": null}, "20d105v0": {"lines": ["Een megafoon?"], "times": [[0, 1100]], "actor": null}, "20d106v0": {"lines": ["Kijk hier eens, een toeter.", "Dit modelletje hoort thuis onder de motorkap."], "times": [[0, 2120], [2360, 5520]], "actor": null}, "20d107v0": {"lines": ["De neus van een Ferrari, een zeer elegante sportwagen."], "times": [[0, 4240]], "actor": null}, "20d108v0": {"lines": ["De koplampen van een oude Ford T.", "Ze branden zelfs nog.", "De Ford T was een van de eerste auto's ooit.", "Goh, waar is de tijd?"], "times": [[0, 2240], [2440, 4040], [4340, 7960], [8300, 10180]], "actor": null}, "20d110v0": {"lines": ["Die bank stond vroeger in een Russische auto.", "Maar toen was jij nog niet eens geboren, denk ik."], "times": [[0, 2680], [2900, 5800]], "actor": null}, "20d111v0": {"lines": ["Een grote voorruit hoort bij een echte Amerikaan."], "times": [[0, 3280]], "actor": null}, "20d112v0": {"lines": ["Tjonge tjonge!", "Het stuurwiel van een Formule 1 auto!"], "times": [[0, 1140], [1340, 4020]], "actor": null}, "20d113v0": {"lines": ["Dat komt vast en zeker uit een Sputnik."], "times": [[0, 2000]], "actor": null}, "20d114v0": {"lines": ["Een uitlaat."], "times": [[0, 960]], "actor": null}, "20d115v0": {"lines": ["Een versnellingsbak.", "Alle auto's hebben een versnellingsbak nodig.", "Zonder versnellingsbak.", "Geen schakelplezier zeg ik altijd.", "Zet hem liefst zo dicht mogelijk bij mijn stoel, zodat ik makkelijk bij de", "versnellingspook kan."], "times": [[0, 1020], [1240, 4360], [4680, 6120], [6260, 8380], [8860, 13440], [13440, 14560]], "actor": null}, "20d116v0": {"lines": ["Juist, een accu mag je zeker niet vergeten.", "Zet hem naast de wielen in de buurt van de motor."], "times": [[0, 3340], [3540, 6440]], "actor": null}, "20d117v0": {"lines": ["Bij regenachtig weer kan het interessant zijn om een Amerikaan met een dak te", "hebben."], "times": [[0, 4280], [4280, 4540]], "actor": null}, "20d118v0": {"lines": ["Elegante vinnen van het achterstuk van een Amerikaan."], "times": [[0, 3920]], "actor": null}, "20d119v0": {"lines": ["Een bumper."], "times": [[0, 720]], "actor": null}, "20d120v0": {"lines": ["Ja, hier heb ik al een beetje aan zitten klungelen.", "Dat wordt een portier met een wc -handvat.", "Wel een beetje raar, dat geef ik toe, maar prima in orde hoor."], "times": [[0, 2860], [3080, 5860], [6040, 9860]], "actor": null}, "20d121v0": {"lines": ["Een voorbumper.", "Lekker hip."], "times": [[0, 1240], [1560, 2480]], "actor": null}, "20d122v0": {"lines": ["De neus van een tractor.", "Goed spul."], "times": [[0, 1100], [1420, 2260]], "actor": null}, "20d123v0": {"lines": ["De neus van een Ford A, compleet met radiator."], "times": [[0, 3440]], "actor": null}, "20d124v0": {"lines": ["Goede wielen met passende velgen."], "times": [[0, 2220]], "actor": null}, "20d125v0": {"lines": ["Dat is een versnellingsbak.", "Die heb je nodig om te kunnen rijden.", "Monteer hem alsjeblieft zo dat ik makkelijk bij de pook kan als ik rijd.", "Anders wordt het zo 'n onhandig geklungel."], "times": [[0, 1440], [1600, 3700], [4220, 8320], [8480, 10820]], "actor": null}, "20d126v0": {"lines": ["Daar hebben aardappelen in gezeten.", "Zou het niet kunnen dienen als carrosserie, denk je?"], "times": [[0, 1980], [2240, 5080]], "actor": null}, "20d127v0": {"lines": ["Een benzinetank, die hoort voorin of achterin, dat speelt niet zo 'n rol, maar wel", "in de buurt van de wielen."], "times": [[0, 5320], [5320, 6400]], "actor": null}, "20d128v0": {"lines": ["Daar ligt een accu.", "Alle auto's hebben een accu nodig.", "Monteer hem in de buurt van de motor naast de wielen."], "times": [[0, 1140], [1460, 3540], [4180, 7340]], "actor": null}, "20d129v0": {"lines": ["Dat fietsstuur kunnen we als stuurwiel gebruiken, denk je niet?"], "times": [[0, 3960]], "actor": null}, "20d130v0": {"lines": ["Goed zo, we mogen de accu niet vergeten.", "Als je een elektrische motor hebt, levert de accu de nodige stroom.", "De accu moet naast de wielen staan in de buurt van de motor."], "times": [[0, 2640], [2740, 7340], [7620, 11240]], "actor": null}, "20d131v0": {"lines": ["Een stuurwiel van een Formule 1 wagen voor snelle ritten."], "times": [[0, 3680]], "actor": null}, "20d132v0": {"lines": ["Een laadbak die kan kiepen.", "Te gek."], "times": [[0, 1580], [1780, 2420]], "actor": null}, "20d133v0": {"lines": ["Heb je al eens met een vrachtwagen gereden?", "Dat is pas een heerlijk gevoel."], "times": [[0, 2420], [2660, 4800]], "actor": null}, "20d134v0": {"lines": ["Een goed stuurwiel."], "times": [[0, 1340]], "actor": null}, "20d135v0": {"lines": ["Mijn speciale motorkap."], "times": [[0, 1860]], "actor": null}, "20d136v0": {"lines": ["Deze motor heeft geen benzine nodig, hij werkt op elektriciteit.", "Je kunt hem zetten waar je maar wilt, voorin of achterin."], "times": [[0, 4320], [4580, 8720]], "actor": null}, "20d137v0": {"lines": ["Een paar trommelremmen, ook prima spul.", "Als de trommels tegen de remvoering duwen, stopt de auto.", "En vergeet niet, eerst de remmen monteren en dan pas de wielen."], "times": [[0, 2640], [2900, 7080], [7300, 11440]], "actor": null}, "20d138v0": {"lines": ["een kleine lichtaccu te monteren in de buurt van de motor naast de wielen."], "times": [[0, 5000]], "actor": null}, "20d139v0": {"lines": ["Misschien kunnen we die skis gebruiken als bumper."], "times": [[0, 2400]], "actor": null}, "20d140v0": {"lines": ["Dat is een paar trommelremmen.", "Heb ik je al uitgelegd hoe trommelremmen werken?", "En ook voor trommelremmen geldt, eerst de remmetjes en dan pas de wielen."], "times": [[0, 1460], [1680, 4260], [4460, 8940]], "actor": null}, "20d141v0": {"lines": ["Fantastisch!", "Daar kun je veel mee bouwen!"], "times": [[540, 1020], [1220, 3260]], "actor": null}, "20d142v0": {"lines": ["Geel staat altijd elegant."], "times": [[0, 2220]], "actor": null}, "20d143v0": {"lines": ["Zeilen en een mast, dat kan van pas komen als de benzine op is."], "times": [[0, 4140]], "actor": null}, "20d144v0": {"lines": ["Een onderdeel van een ruimteschip met van die elegante vleugels.", "Lekker hip."], "times": [[0, 3920], [4340, 5000]], "actor": null}, "20d145v0": {"lines": ["Ik heb een oom in Amerika die vliegtuig gebouwd.", "Deze neus heb ik van hem gekregen."], "times": [[0, 3180], [3360, 5700]], "actor": null}, "20d146v0": {"lines": ["Een degelijke benzinetank voor lange ritten.", "Je kunt hem zowel voorin als achterin monteren en het liefst in de buurt van de", "wielen."], "times": [[0, 2980], [3180, 7840], [7840, 8140]], "actor": null}, "20d147v0": {"lines": ["Daarin bewaarde men vroeger bier."], "times": [[0, 2460]], "actor": null}, "20d148v0": {"lines": ["Een bumper?"], "times": [[0, 420]], "actor": null}, "20d150v0": {"lines": ["Stukken van oude vliegtuigen zijn volgens mij onverslijtbaar."], "times": [[0, 4240]], "actor": null}, "20d151v0": {"lines": ["Een naaimachine met pedalen.", "Als je dit als motor gebruikt, kun je jezelf op gang trappen.", "Dat is nog gezond ook!"], "times": [[0, 2080], [2380, 6600], [6840, 7940]], "actor": null}, "20d152v0": {"lines": ["De kassa van de dierentuin van Autostad krijgt een ereplaatsje op onze kar."], "times": [[0, 5000]], "actor": null}, "20d153v0": {"lines": ["Gebruik dit als neus voor je auto, dan heb je een mooi gestroomlijnde wagen."], "times": [[0, 4800]], "actor": null}, "20d154v0": {"lines": ["Tja, en waar wil je dat balkon monteren?"], "times": [[0, 2940]], "actor": null}, "20d155v0": {"lines": ["Een hakblok.", "Lekker veelzijdig.", "Je kunt erop zitten, maar je kunt het ook als wiel gebruiken."], "times": [[0, 1080], [1440, 2780], [2980, 6780]], "actor": null}, "20d156v0": {"lines": ["Dat is de toeter van een Forté."], "times": [[0, 1680]], "actor": null}, "20d157v0": {"lines": ["een degelijke accu en onthoud, een accu hoort in de buurt van de motor te zitten", "naast de wielen."], "times": [[0, 5980], [5980, 6960]], "actor": null}, "20d158v0": {"lines": ["Tja, dat is zo 'n kleine pruttelende één -cilinder -tweetaktmotor.", "Je kunt hem zowel voorin als achterin de auto zetten."], "times": [[0, 4140], [4340, 7560]], "actor": null}, "20d159v0": {"lines": ["Fraaie velgen, geknipt voor een Amerikaan."], "times": [[0, 3580]], "actor": null}, "20d160v0": {"lines": ["Dubbele wielen.", "Prima spul."], "times": [[0, 680], [980, 1940]], "actor": null}, "20d161v0": {"lines": ["Ja, dat is echt prima spul."], "times": [[0, 2780]], "actor": null}, "20d162v0": {"lines": ["Ik dacht dat ik die oude spullen kwijt was."], "times": [[0, 2660]], "actor": null}, "20d163v0": {"lines": ["Je hebt daar prachtig materiaal gevonden."], "times": [[0, 2540]], "actor": null}, "20d164v0": {"lines": ["Heb je al eens met een vrachtwagen gereden?", "Dat is pas een heerlijk gevoel."], "times": [[0, 2240], [2600, 4740]], "actor": null}, "20d165v0": {"lines": ["Nee maar, de carrosserie van een Ferrari."], "times": [[210, 2810]], "actor": null}, "20d166v0": {"lines": ["In een vorig leven was dat een stofzuiger.", "Nu kun je hem gebruiken als uitlaat."], "times": [[0, 3060], [3380, 5580]], "actor": null}, "20d167v0": {"lines": ["De wielen van een kruiwagen."], "times": [[0, 1700]], "actor": null}, "20d168v0": {"lines": ["Moet je hier eens kijken.", "Die ladder kan volgens mij goed van pas komen."], "times": [[0, 1280], [1600, 4120]], "actor": null}, "20d169v0": {"lines": ["Mooie oude rommel."], "times": [[0, 1880]], "actor": null}, "20d170v0": {"lines": ["Wat heb je nu allemaal gevonden?"], "times": [[0, 1860]], "actor": null}, "20d171v0": {"lines": ["Wat leuk! Je hebt spullen gevonden die ik al jaren kwijt was."], "times": [[0, 3440]], "actor": null}, "20d172v0": {"lines": ["Voor sommige mensen is dat afval, maar ik kan zowat alles opnieuw gebruiken en dat", "is goed voor het milieu."], "times": [[0, 5100], [5100, 6140]], "actor": null}, "20d173v0": {"lines": ["Mooie versiering."], "times": [[0, 1300]], "actor": null}, "20d174v0": {"lines": ["Ik vraag me af wat die spullen allemaal doorgemaakt hebben voor ze hier zijn beland."], "times": [[0, 4120]], "actor": null}, "20d175v0": {"lines": ["Waar is al die oude rommel eigenlijk heen?"], "times": [[0, 2380]], "actor": null}, "20d176v0": {"lines": ["Een sofa."], "times": [[0, 820]], "actor": null}, "20d177v0": {"lines": ["Dit is de voorkant van de oude racewagen van Jackie Nix."], "times": [[0, 4120]], "actor": null}, "20d178v0": {"lines": ["Vroeger was Jackie Nix een eerste klasse racepiloot.", "Daar staat de carrosserie van een van zijn auto's."], "times": [[0, 3700], [3800, 6400]], "actor": null}, "20d179v0": {"lines": ["Nou ja, eerste klasse.", "Tweede is eigenlijk juister.", "Jackie Nix heeft nooit een race gewonnen.", "Eén keer werd hij tweede in die auto daar."], "times": [[0, 1940], [2240, 4120], [4600, 6880], [7220, 10200]], "actor": null}, "20d180v0": {"lines": ["Mooie velgen op die banden."], "times": [[0, 1460]], "actor": null}, "31d001v0": {"lines": ["Doe het er eens, misschien gaan ze dan wel opzij."], "times": [[0, 2540]], "actor": null}, "31d002v0": {"lines": ["Die luie geiten gaan pas opzij als je een megafoon gebruikt."], "times": [[0, 4340]], "actor": null}, "31d003v0": {"lines": ["Nu komen we bij een brug."], "times": [[0, 1260]], "actor": null}, "31d004v0": {"lines": ["Nu gaat de brug open om de boten door te laten.", "We zullen moeten wachten, vrees ik.", "Er zit niks anders op."], "times": [[0, 2840], [3060, 4980], [5180, 6560]], "actor": null}, "31d005v0": {"lines": ["Daar komt de ferry."], "times": [[0, 1220]], "actor": null}, "31d006v0": {"lines": ["Een tankstation.", "Mooi zo. Hier kun je benzine tanken of je elektrische motor opladen."], "times": [[0, 860], [1220, 5920]], "actor": null}, "31d007v0": {"lines": ["Daar ligt de racebaan, de pitstop.", "Daar kun je testen hoe snel je wagen is, als je het durft tenminste."], "times": [[0, 2380], [2700, 7780]], "actor": null}, "31d008v0": {"lines": ["Tja, als je mee wilt varen, moet je een ticket hebben."], "times": [[0, 3460]], "actor": null}, "31d009v0": {"lines": ["Haha, dat gaat goed, maar je hebt wel een ticket nodig."], "times": [[0, 3420]], "actor": null}, "31d010v0": {"lines": ["Zware auto's wegen soms wel erg veel en dan zakt de brug in."], "times": [[0, 4900]], "actor": null}, "31d011v0": {"lines": ["Ja, daar is een tankstation."], "times": [[0, 1800]], "actor": null}, "31d012v0": {"lines": ["Nog een tankstation."], "times": [[0, 1000]], "actor": null}, "31d013v0": {"lines": ["Moet je tanken, dan heb je daar een tankstation."], "times": [[0, 2580]], "actor": null}, "31d014v0": {"lines": ["Jeetje, daar zit iemand vast in de modder.", "Die moeten we gaan helpen."], "times": [[0, 2840], [3020, 4460]], "actor": null}, "31d015v0": {"lines": ["Een boom op de weg.", "Hier kan ik niet meer door.", "Wat een pech."], "times": [[340, 1720], [1960, 3620], [3940, 5040]], "actor": null}, "31d016v0": {"lines": ["Tja, we moeten stoppen.", "Daar staat een hond langs de weg."], "times": [[0, 1660], [1960, 4000]], "actor": null}, "31d017v0": {"lines": ["Daar ligt Villa de beschonken boskrekel.", "Daar woont juffrouw Zien."], "times": [[0, 2840], [3020, 4540]], "actor": null}, "31d018v0": {"lines": ["Hier is de fruitsapfabriek van Frank Petanke."], "times": [[0, 3240]], "actor": null}, "31d019v0": {"lines": ["Hier organiseert Jackie Nix een fruitsap vuif."], "times": [[0, 3380]], "actor": null}, "31d020v0": {"lines": ["Dit is Vitamineiland.", "Hier woont Vicky Vitamine.", "Ze speelt dolgraag accordeon."], "times": [[0, 1560], [1680, 3540], [3800, 5860]], "actor": null}, "31d021v0": {"lines": ["Nu zijn we heel ver weg van huis.", "Hier woont niemand, behalve Peggy PC.", "Helemaal alleen of toch niet?", "Met haar computer voelt ze zich verbonden met de hele wereld."], "times": [[0, 2060], [2300, 6020], [6460, 8360], [8580, 12640]], "actor": null}, "31d022v0": {"lines": ["Boris Plaf woont met zijn honden hoog in de bergen."], "times": [[0, 3580]], "actor": null}, "31d023v0": {"lines": ["Hier woont Staf Schroot, de schroothandelaar, maar dat had je wel al door zeker."], "times": [[0, 5040]], "actor": null}, "31d024v0": {"lines": ["Hier ligt de zee."], "times": [[0, 920]], "actor": null}, "31d025v0": {"lines": ["Dit hier is de autoshow.", "Zeg eens, zou jij je mooie kar hier ook niet eens tentoonstellen?", "Dan win je misschien wel een medaille.", "Je weet maar nooit."], "times": [[0, 1720], [2400, 6420], [6560, 8320], [8500, 9760]], "actor": null}, "31d026v0": {"lines": ["Kijk hier eens.", "Wat is dat voor een ding?"], "times": [[0, 1080], [1500, 2860]], "actor": null}, "31d027v0": {"lines": ["Nee, jammer, maar deze kar hebben we al geshouwd.", "Je mag elke auto maar één keer tentoonstellen.", "Ik vind het ook jammer, maar dat zijn nu eenmaal de regels.", "Niks aan te doen."], "times": [[0, 3340], [3540, 7140], [7280, 10960], [11180, 12000]], "actor": null}, "50d001v0": {"lines": ["Zal ik je nu eens wat vertellen?", "Die dekselse hond van mij, Laika, is er weer vandoor.", "Verdorie toch,", "dat is al de tweede keer deze week.", "Ik moet hem zo snel mogelijk terugvinden.", "Miguel, zou jij me kunnen helpen met zoeken?"], "times": [[0, 1720], [2060, 6800], [7940, 8840], [9660, 11600], [11860, 14410], [15570, 18410]], "actor": null}, "50d016v0": {"lines": ["Maak gebruik van onze gloednieuwe infrastructuur en stel je auto ten toon op de", "meest fantastische autoshow ter wereld.", "Alle auto's zijn welkom.", "Grote en kleine, hoge en lage, dikke en dunne, glanzende Amerikanen en roestige oude", "knarren. Kom en beproef je geluk.", "Hoeveel punten zal jouw auto krijgen?", "Hoe origineerder, hoe specialer, hoe extravaganter, des te meer kans je maakt op een", "medaille. Hoe je onze autoshow kunt bereiken?", "Gewoon richting noorden en dan altijd maar rechtdoor.", "Sla niet af naar Schrootland, want dan ben je mis.", "Haast u, want er is maar een beperkt aantal plaatsen.", "Tot dan en alvast veel geluk!"], "times": [[0, 4220], [4220, 6300], [6500, 7780], [8060, 13220], [13220, 15340], [15700, 17800], [18060, 22780], [22780, 25300], [25560, 27920], [27920, 30640], [30940, 33320], [33520, 35760]], "actor": null}, "50d017v0": {"lines": ["Beste Miel, hierbij nodig ik u uit op de grootste freudsapvijf ter wereld bij mij.", "Jacky, niks.", "Je weet me waarschijnlijk nog wel wonen, maar voor alle zekerheid leg ik het nog", "even uit. Om naar mijn boerderij en Villa de Roos te komen, rijd ik in de richting", "van de autoshow, noordtus, maar even voor de autoshow moet de ringstakken.", "Links, dat is de aand waar dat op een duim recht zou.", "Dan even rechter en die is de zijstraat.", "Ik hoop dat je kunt komen en dat je geen problemen met je auto hebt.", "Graapke, tot binnenkort.", "Uw bevriend, Jacky.", "***"], "times": [[0, 4560], [5080, 5760], [6220, 8980], [8980, 12960], [12960, 17440], [18680, 20600], [20980, 23400], [24100, 27040], [27930, 29390], [29830, 30750], [30770, 30850]], "actor": null}, "50d018v0": {"lines": ["Dag Miel.", "Peggy hier.", "Peggy PC. Ik heb net een nieuw spelletje van het internet gehaald.", "Het ziet er erg leuk uit, maar je moet wel met z 'n tweeën zijn om het te spelen.", "Heb je geen zin om te komen?", "Alsjeblieft.", "Je weet wel waar ik woon, hè?", "Richting autoshow en net ervoor naar het zuiden en dan altijd rechtdoor.", "Kom maar snel.", "Ik zet de computer alvast aan.", "Vele groetjes.", "Haast je. Ik heb zo 'n zin om te spelen.", "Tot dan."], "times": [[0, 560], [980, 1760], [2100, 6300], [6540, 10220], [10990, 12170], [13030, 13510], [14120, 15480], [15920, 19640], [20140, 21060], [21320, 22780], [23700, 24660], [25120, 27380], [27820, 28340]], "actor": null}, "50d019v0": {"lines": ["Miel, zien hier.", "Ik ben helemaal overstuur.", "Mijn kat is weer in de boom geklommen en ze kan er niet meer uit.", "Ze ziet daar zo hard verscheurende miauwen.", "Volgens mij heeft ze hoogtevrees en is ze doodsbang.", "Het is echt vreselijk.", "Lieve Miel, wil je me alsjeblieft komen helpen?", "Kom snel en neem de kortste weg, want het is dringend.", "Rij voorbij Schrootland.", "Je weet wel, de schroothandel van Stafsgroot.", "Bij de splitsing sla je links af.", "Ik hoop dat je snel kunt komen.", "Groetjes!"], "times": [[0, 1800], [2040, 4180], [4560, 8600], [8920, 11980], [12730, 16630], [17110, 19110], [19870, 23150], [23720, 27660], [28690, 30090], [30390, 33170], [33640, 36060], [36580, 38480], [39080, 39720]], "actor": null}, "50d020v0": {"lines": ["Hoi, die Miel.", "Boris hier, Boris Blath.", "Volgens mij is het alweer eeuwig geleden dat je nog hier bent geweest.", "Waarom leg je je moersleutel niet even aan de kant om me nog eens te bezoeken?", "De boog kan toch niet altijd gespannen staan?", "Kom gewoon eens een borrel drinken.", "De fles staat altijd klaar.", "Ik woon nog altijd in de bergen.", "Volg gewoon de wegwijzers naar de hondenpas.", "Dan vind je het wel.", "Tot binnenkort.", "Dat", "zou ik leuk vinden.", "Je oude gabber, Boris."], "times": [[140, 1480], [1820, 4280], [4820, 10340], [10580, 15660], [16260, 19460], [20080, 22520], [22700, 24880], [25120, 27540], [28080, 31140], [31300, 32660], [32920, 34020], [34180, 34560], [37220, 38300], [38580, 40440]], "actor": null}, "50d021v0": {"lines": ["Liefste Miel, een ritje naar Vitamineiland zou je zeker goed doen.", "Ik heb pruimentaart voor je gepakken en ik zou zo graag nog eens accordeon voor je", "spelen. Je weet toch nog wel hoe je naar Vitamineiland moet rijden?", "Voorbij de autoshow en dan de brug naar het eiland.", "Lieve groetjes van Vicky, ik wacht op je."], "times": [[0, 5090], [5450, 10930], [10930, 15230], [15770, 19450], [20350, 23890]], "actor": null}, "50d022v0": {"lines": ["Aan alle autobouwers.", "Als u wilt testen wat de maximumsnelheid van uw wagen is of als u uw rijvaardigheid", "wilt bijschaven, kunt u zich met uw voertuig uiteraard aanmelden bij de racebaan De", "Pitstop, de snelste piste van Blauwwater.", "Snelle wagens en behendige chauffeurs maken kans op een medaille.", "U kunt de racebaan bereiken door de hele tijd links te houden als u van het erf", "rijdt. De directie herinnert u eraan dat u een ferry ticket nodig hebt om tot bij de", "racebaan te geraken."], "times": [[0, 1600], [1920, 7540], [7540, 13780], [13780, 16600], [17530, 21210], [21770, 25970], [25970, 31550], [31550, 32550]], "actor": null}, "66d001v0": {"lines": ["Nee, maar, ser man op.", "Fegge Färrum, egenhuis persoon."], "times": [[0, 1020], [1680, 4040]], "actor": null}, "66d002v0": {"lines": ["Jajamensan, vad bra ni kom just nu.", "Inte skulle ni kunna hjälpa mig att flytta undan skrotögen jag hittat."], "times": [[780, 4160], [4640, 8820]], "actor": null}, "66d003v0": {"lines": ["Ni sköter kranen met piltangenterna.", "Ja, ta upp skrotet met pil, upp.", "Och ni vrider kranen met vänster - och högerpil.", "Och sen släpper ni ner skrotet met nerpilen.", "Ja, nu är det bara att flytta på skrotet."], "times": [[0, 2600], [2980, 5580], [6760, 10560], [11120, 14620], [15200, 18100]], "actor": null}, "66d004v0": {"lines": ["Niet zo goed.", "Ja, ik weet het wel dat het nog een gebruik van het onder het skrot.", "Ni får het hier, som dank voor het helpen."], "times": [[0, 1180], [1580, 5360], [6040, 9640]], "actor": null}, "66d005v0": {"lines": ["Ja, nu har ni lärt er.", "Ni har flyttat undan all skrot.", "Men nu finns det inge användbart kvar att hämta."], "times": [[0, 2040], [2890, 4990], [5310, 8670]], "actor": null}, "82d003v0": {"lines": ["Nee, dat lukt niet.", "De motor is niet krachtig genoeg.", "We hebben niet voldoende paardenkracht."], "times": [[0, 1080], [1320, 3280], [3400, 5660]], "actor": null}, "82d006v0": {"lines": ["Zo, onze goede daad voor vandaag zit er weer op.", "En kijk eens, dat kan nog van pas komen."], "times": [[0, 3240], [3380, 6620]], "actor": null}, "82d009v0": {"lines": ["Ha -ha -halloh?", "Ha -hgilp! Ik zit vast in leran."], "times": [[0, 1300], [1480, 4640]], "actor": null}, "83d003v0": {"lines": ["Nou verdorie, die motor is veel te zwak.", "Zo lukt dat nooit."], "times": [[0, 3200], [3500, 4780]], "actor": null}, "83d006v0": {"lines": ["Dat ging snel!"], "times": [[530, 1590]], "actor": null}, "83d007v0": {"lines": ["Wat is dat daar?"], "times": [[1330, 2710]], "actor": null}, "83d008v0": {"lines": ["Net wat ik nodig heb."], "times": [[0, 1460]], "actor": null}, "83d009v0": {"lines": ["Wat een pech.", "Er ligt een boom op de weg.", "Hier kan ik niet door."], "times": [[0, 1080], [1300, 3300], [3880, 5920]], "actor": null}, "84d001v0": {"lines": ["Daar kun je nog iets mee bouwen."], "times": [[0, 1740]], "actor": null}, "85d001v0": {"lines": ["Welwel Laika, wat doe jij hier?", "Jij woont toch bij Stafsgroot?"], "times": [[0, 2260], [2520, 4520]], "actor": null}, "85d002v0": {"lines": ["Wel, kleine Laika, ben je weer eens verloren gelopen?", "Kom, dan breng ik je met de auto terug naar staf.", "Hij zal helemaal ongerust zijn."], "times": [[0, 3500], [3820, 6860], [7000, 9060]], "actor": null}, "86d001v0": {"lines": ["Juffrouw Sien is de lerares van het dorp.", "Ik denk dat ze een beetje verliefd is op Miel, maar Miel heeft dat nog niet gemerkt.", "Die zit altijd met zijn kop onder een of andere motorkap."], "times": [[0, 2420], [2800, 7900], [8120, 11920]], "actor": null}, "86d002v0": {"lines": ["Goed dat je er bent, Miel.", "Molly is weer in een boom geklommen.", "Kun jij haar weer naar beneden halen?", "Alsjeblieft."], "times": [[0, 1320], [1740, 3760], [4120, 6140], [7080, 7540]], "actor": null}, "86d003v0": {"lines": ["Goh, wat zou ik je graag helpen, maar ik kan niet.", "Ik heb niet de juiste spullen meegebracht.", "Maar als je even geduld hebt, ga ik snel mijn auto ombouwen.", "Ik ben zo terug.", "Tot straks!"], "times": [[0, 3380], [3600, 5880], [6160, 10180], [10320, 11500], [11740, 12440]], "actor": null}, "86d004v0": {"lines": ["Tjonge jonge, als je van een probleem spreekt."], "times": [[0, 3380]], "actor": null}, "86d005v0": {"lines": ["Bedankt voor je hulp, liefste Miel.", "Hier, een paar tickets voor de ferry.", "Misschien kun jij ze wel gebruiken.", "Ik kan hier toch niet weg."], "times": [[0, 2480], [2920, 5580], [5900, 7720], [7980, 9600]], "actor": null}, "86d006v0": {"lines": ["Nou, hartstikke bedankt!"], "times": [[0, 1640]], "actor": null}, "86d007v0": {"lines": ["Ja, ik heb je Frosien geholpen om haar kat uit de boom te halen.", "Wat was ze in de wolken?", "Ze heeft me zelfs een ticket voor de ferry gegeven.", "Zou ze een beetje verliefd op mij zijn?", "Ik kan het haast niet geloven."], "times": [[0, 4560], [4780, 6720], [6960, 9720], [9960, 12140], [12720, 14820]], "actor": null}, "87d001v0": {"lines": ["Frank Ptank heeft een hotel en een fruitsapfabriek.", "Dit is de fabriek.", "Sapcentrale.", "Wat een mooie plek."], "times": [[0, 3620], [3880, 5500], [6500, 7220], [7520, 8900]], "actor": null}, "87d002v0": {"lines": ["Monsieur Jacqui Nix houdt een Fritsapfeu op zijn Boudreur, maar zijn Fritsap is op,", "fini. Geen druppeltje meer over, rien.", "Emile, kun je hem nog wat Fritsap brengen?"], "times": [[0, 4980], [5060, 8520], [9260, 11480]], "actor": null}, "87d003v0": {"lines": ["Nee maar, wat vervelend.", "Ik heb niets om dat fruitsap mee te vervoeren."], "times": [[0, 2060], [2360, 5020]], "actor": null}, "87d004v0": {"lines": ["Natuurlijk, ik regel het vervoer van het fruitsap wel."], "times": [[0, 3680]], "actor": null}, "87d005v0": {"lines": ["Maar wie? Je rijdt gewoon rechtdoor over de brug en dan moet je tout le temps de", "hele tijd rechts au d 'un.", "Dan kom je bij het fruit sap vijf.", "De boerderij eet Villa de Roos, maar dat wist je wel."], "times": [[0, 5400], [5400, 6620], [6900, 9140], [9520, 13100]], "actor": null}, "87d006v0": {"lines": ["Gesnopen."], "times": [[0, 600]], "actor": null}, "87d007v0": {"lines": ["De fruitsapfabriek is nu gesloten, maar dat is niet erg, want we hebben al fruitsap", "gehaald."], "times": [[0, 5280], [5280, 5700]], "actor": null}, "88d001v0": {"lines": ["Frambozensap, sap van blauwe bessen, aardbeien sap en fruitsap van zwarte bessen.", "Hier hebben ze voor elke dorst wel een drankje."], "times": [[0, 5720], [5920, 8480]], "actor": null}, "88d002v0": {"lines": ["Miel, we hebben een probleem.", "Het freudsapp is op.", "Kunnen we maar een groot plezier doen en rap nog even wat neven halen?"], "times": [[0, 1340], [1620, 2380], [2780, 5320]], "actor": null}, "88d003v0": {"lines": ["Nou, ik zal mijn best doen."], "times": [[0, 1940]], "actor": null}, "88d004v0": {"lines": ["Ja, natuurlijk!"], "times": [[0, 580]], "actor": null}, "88d005v0": {"lines": ["Hartelijk bedankt, al dat vrouw het sap jong is.", "Vierste morgen, als dank krijgen we een oude melkwagen."], "times": [[0, 2700], [3570, 6310]], "actor": null}, "88d006v0": {"lines": ["Mooi zo. Die komt goed van pas."], "times": [[0, 2320]], "actor": null}, "89d001v0": {"lines": ["In de moestuin van Vicky groeien aardbeien, zwarte bessen, sla en nog heel wat", "andere groenten en fruit.", "Vicky wil er zo goed mogelijk uitzien en ze doet haar best om gezond te eten.", "Haar motto is, één stuk fruit per dag houd je aan de slag."], "times": [[0, 5720], [5720, 7000], [7700, 12460], [13020, 17160]], "actor": null}, "89d003v0": {"lines": ["Vicky zit in haar bloementuin accordeon te spelen wanneer Miel op bezoek komt.", "Soms krijgt Miel wat oude spullen die ze nog heeft liggen.", "Dit keer krijgt hij een tank waarin Vicky water voor de planten opsloeg."], "times": [[0, 4720], [5180, 8280], [8830, 13410]], "actor": null}, "89d007v0": {"lines": ["Vicky vindt het leuk om accordeon voor me te spelen.", "Het is toch zo 'n lieve meid."], "times": [[0, 2860], [3160, 5060]], "actor": null}, "90d001v0": {"lines": ["Peggy PC is computerconsulente.", "Ze woont ver weg, aan de andere kant van de bergen.", "Ze weet alles over computers.", "Peggy vindt het echt het einde om samen met Miel computerspelletjes te spelen."], "times": [[0, 2820], [3040, 6400], [6720, 8560], [8920, 13720]], "actor": null}, "90d003v0": {"lines": ["Peggy is zo blij dat Miel met haar komt spelen, dat ze hem als beloning een", "raketmotor cadeau doet."], "times": [[0, 4920], [4920, 6380]], "actor": null}, "90d007v0": {"lines": ["Dit vreemde huis is van Peggy PC.", "Ik speel vaak samen met haar computerspelletjes.", "Dat vindt ze leuk en ze is er verschrikkelijk goed in.", "Ik doe zo mijn best en toch wint ze keer op keer."], "times": [[0, 2540], [2880, 6120], [6320, 9860], [10140, 13300]], "actor": null}, "91d001v0": {"lines": ["Boris Blaf is een echte avonturier.", "Hij heeft de hele wereld rondgereisd.", "Nu heeft hij een hondenkennel.", "En hij kent honderden spannende verhalen over de verre landen die hij heeft gezien."], "times": [[0, 2500], [2740, 5140], [5340, 7100], [7260, 11960]], "actor": null}, "91d003v0": {"lines": ["Op een avond, toen Boris verteld had over de tijd toen hij goudzoeker was in Alaska,", "kreeg Miel de wagen waarin Boris al het goud bewaarde."], "times": [[0, 4980], [5540, 8440]], "actor": null}, "91d007v0": {"lines": ["Ik ga graag op bezoek bij die goede oude Boris.", "Hij kan zonspannende verhalen vertellen.", "Ik kan daar uren naar zitten luisteren.", "Zelfs zo lang dat ik alles en iedereen vergeet.", "Zelfs mijn garage."], "times": [[0, 2860], [3120, 6040], [6160, 9390], [9510, 13050], [13210, 14190]], "actor": null}, "92d001v0": {"lines": ["Stafs Groot is, inderdaad, schroothandelaar.", "Bij hem kun je gewoonweg alles vinden.", "En allemaal goed om te recycleren.", "Staf heeft ook een hond.", "Die heet Laika.", "Vriendelijk beestje, maar hij loopt wel altijd weg.", "En dan moet Miel hem gaan zoeken."], "times": [[0, 4040], [4280, 6940], [7080, 9460], [10290, 11770], [12010, 13090], [13750, 16590], [16850, 18850]], "actor": null}, "92d002v0": {"lines": ["Miel,", "raad eens.", "Laika is weer gaan lopen.", "Heb jij haar toevallig gezien?"], "times": [[20, 460], [1530, 2070], [3120, 4740], [5120, 7140]], "actor": null}, "92d003v0": {"lines": ["Nee, ik heb je hond niet gezien."], "times": [[0, 2580]], "actor": null}, "92d004v0": {"lines": ["Reken maar! Ze zit in mijn auto!"], "times": [[0, 2260]], "actor": null}, "92d005v0": {"lines": ["Bedankt, Miel, dat je Laika thuis hebt gebracht.", "Kleine rakker.", "Miel, voor de moeite krijg je een sherrycan benzine van me.", "Alsjeblieft."], "times": [[0, 3200], [3780, 5140], [5580, 10040], [10840, 11600]], "actor": null}, "92d006v0": {"lines": ["Nou, bedankt.", "Nu kan ik nog een heel eind verder rijden."], "times": [[0, 1100], [1340, 3620]], "actor": null}, "92d007v0": {"lines": ["Hier woont Stafsgroot, de schroothandelaar.", "Als ik onderweg ben, neem ik soms zijn hond mee als die weer eens is weggelopen."], "times": [[0, 2960], [3140, 7900]], "actor": null}, "93d001v0": {"lines": ["De zee en de horizon.", "Heerlijk!"], "times": [[0, 1800], [2400, 3180]], "actor": null}, "93d002v0": {"lines": ["Hier aan het strand begint de zee.", "Aan alles is een begin en een einde.", "Miel vraagt zich vaak af wat er aan de andere kant van de zee is.", "Hij geniet van de zilte lucht en van de wind.", "Hij droomt van het water dat tot aan een ander land reikt.", "Aan de overkant van de zee."], "times": [[0, 1860], [2490, 4790], [5510, 8970], [9480, 12140], [12800, 16580], [16880, 18800]], "actor": null}, "93d003v0": {"lines": ["Op het strand kun je leuke spullen vinden.", "Een stuurwiel van een zeilboot bijvoorbeeld.", "Zoiets kan Miel best gebruiken.", "Misschien bouwt hij ooit wel eens een boot."], "times": [[0, 2220], [2540, 5040], [5880, 7980], [8760, 11000]], "actor": null}, "94d001v0": {"lines": ["Nee, jammer, maar deze kar hebben we al geshouwd.", "Je mag elke auto maar één keer tentoonstellen.", "Ik vind het ook jammer, maar dat zijn nu eenmaal de regels.", "Niks aan te doen."], "times": [[0, 3340], [3540, 7140], [7280, 10960], [11180, 12000]], "actor": null}, "94d002v0": {"lines": ["Dit is de scheidsrechter.", "Luister maar goed naar hem als je wilt weten hoeveel punten je voor je auto krijgt."], "times": [[0, 1240], [1740, 6080]], "actor": null}, "94d003v0": {"lines": ["Komt hier, komt hier.", "Stel nu je fantastische auto's ten toon.", "Geen enkele auto is te klein of te groot, te zwak of te sterk.", "Kom je auto nu ten toon stellen.", "Er is plaats voor iedereen en maak kans op een leuke prijs."], "times": [[0, 1160], [1380, 3580], [3820, 7340], [7520, 9320], [9540, 12920]], "actor": null}, "94d004v0": {"lines": ["Fantastisch!", "Vijf punten, de hoogste scoren!", "We hebben een winnaar!"], "times": [[0, 940], [1120, 2860], [2940, 4640]], "actor": null}, "94d005v0": {"lines": ["Wat een succes.", "Vier punten.", "Bijna topklasse."], "times": [[0, 860], [1120, 1780], [2040, 2940]], "actor": null}, "94d006v0": {"lines": ["Slim gevonden!", "Drie punten!", "Een echte uitdager!"], "times": [[0, 1020], [1300, 1980], [2140, 3660]], "actor": null}, "94d007v0": {"lines": ["Ja, dat zijn dan twee punten.", "Als je nog beter wil scoren, kun je nog altijd wat meer spullen op je auto monteren."], "times": [[0, 1500], [1660, 5720]], "actor": null}, "94d008v0": {"lines": ["Goed geprobeerd, maar jammer genoeg veel te weinig toeters en bellen.", "Je krijgt dus maar één punt, maar geen nood.", "Je kunt het altijd nog eens proberen."], "times": [[0, 3220], [3340, 5660], [5840, 7760]], "actor": null}, "94d009v0": {"lines": ["Je hebt jezelf overtroffen, mijn beste.", "Deze auto is echt absolute topklasse.", "Je verdient de medaille voor meest blitse kar van Autostad.", "Daar kan Put Put een punt aan zuigen.", "Reken maar."], "times": [[0, 1720], [1920, 4500], [4720, 7720], [7900, 10380], [10540, 11180]], "actor": null}}
+{
+  "02d001v0": {
+    "lines": ["Afval? Afval bestaat niet.", "Dat zijn gewoon wat oude spullen die je zo kunt recycleren."],
+    "times": [
+      [0, 2220],
+      [2520, 6060]
+    ],
+    "actor": null
+  },
+  "02d002v0": {
+    "lines": ["Alles werkt prima.", "Je moet maar hard genoeg je best doen.", "Wil je het eens proberen?"],
+    "times": [
+      [0, 840],
+      [1160, 2960],
+      [3240, 4420]
+    ],
+    "actor": null
+  },
+  "02d003v0": { "lines": ["Alles komt ooit nog wel eens van pas."], "times": [[0, 1840]], "actor": null },
+  "02d004v0": {
+    "lines": ["Toestellen, apparaten, groot of klein, je zegt het maar.", "Gewoonweg alles kun je opnieuw gebruiken.", "Neem dat maar van me aan."],
+    "times": [
+      [0, 3140],
+      [3760, 5860],
+      [6000, 7120]
+    ],
+    "actor": null
+  },
+  "02d005v0": {
+    "lines": ["Draaien en keren, prutsen en proberen, zo kun je met oude spullen altijd weer iets", "nieuws maken."],
+    "times": [
+      [0, 4560],
+      [4560, 5180]
+    ],
+    "actor": null
+  },
+  "02d006v0": {
+    "lines": [
+      "Wat een rommel!",
+      "Het wordt dringend tijd om al die spullen eens te sorteren, anders is er geen",
+      "beginnen meer aan.",
+      "Je zou alle wielen bij elkaar moeten leggen, de grote stukken bij de grote en de",
+      "kleine bij de kleine.",
+      "Dat zal al een heel stuk beter zijn."
+    ],
+    "times": [
+      [0, 1100],
+      [1280, 5240],
+      [5240, 6060],
+      [6280, 10960],
+      [10960, 12040],
+      [12240, 13760]
+    ],
+    "actor": null
+  },
+  "02d007v0": {
+    "lines": ["Alles heeft zijn plaats, onthoud dat maar.", "Geen wonder dat je niets kunt terugvinden in deze rommel.", "Maar niets houdt je tegen om wat op te ruimen hoor.", "Doe maar!"],
+    "times": [
+      [0, 2160],
+      [2420, 5180],
+      [5400, 8000],
+      [8220, 8640]
+    ],
+    "actor": null
+  },
+  "02d008v0": {
+    "lines": ["Wat een rommel!", "Je moet opruimen.", "Groot bij groot en klein bij klein.", "En de stuurwielen allemaal bij elkaar.", "Hoe vaak moet ik het je nog uitleggen?"],
+    "times": [
+      [0, 880],
+      [1140, 2420],
+      [2620, 4720],
+      [4880, 7380],
+      [7600, 9580]
+    ],
+    "actor": null
+  },
+  "02d009v0": {
+    "lines": ["Wacht eens even, maar", "de hele garage ligt vol."],
+    "times": [
+      [0, 1640],
+      [2540, 4780]
+    ],
+    "actor": null
+  },
+  "02d010v0": {
+    "lines": ["Maar die werkplaats ligt propvol.", "Er kan geen moertje meer bij.", "Dat kan zo niet verder.", "Daar moet dringend iets aan gedaan worden."],
+    "times": [
+      [0, 1720],
+      [1960, 3720],
+      [3920, 5100],
+      [5400, 7280]
+    ],
+    "actor": null
+  },
+  "02d011v0": {
+    "lines": ["De werkplaats ligt helemaal vol.", "Als je dit ding er nog bij wilt krijgen, zul je eerst wat moeten opruimen hoor."],
+    "times": [
+      [0, 2000],
+      [2220, 6560]
+    ],
+    "actor": null
+  },
+  "02d012v0": {
+    "lines": ["Minns han?", "Fegge heeft op het schrothegen.", "Hij weet dat hij heeft om nieuwe prylar te gaan met."],
+    "times": [
+      [0, 920],
+      [1240, 3620],
+      [3800, 7240]
+    ],
+    "actor": null
+  },
+  "02d013v0": { "lines": ["Nee, hier is geen plaats meer voor nog meer rommel."], "times": [[0, 2820]], "actor": null },
+  "02d014v0": {
+    "lines": ["Wil je het hier nog rommeliger maken?", "Het ligt hier al helemaal vol."],
+    "times": [
+      [0, 1700],
+      [1920, 3360]
+    ],
+    "actor": null
+  },
+  "02d015v0": {
+    "lines": ["Nee, dat gaat niet.", "Die schroothoop ligt al propvol."],
+    "times": [
+      [0, 940],
+      [1160, 3120]
+    ],
+    "actor": null
+  },
+  "03d001v0": {
+    "lines": ["Wat doe je nou?", "Ben je vergeten dat je geen auto's hebt opgeslagen?"],
+    "times": [
+      [0, 580],
+      [1390, 3930]
+    ],
+    "actor": null
+  },
+  "03d005v0": { "lines": ["Zal ik de auto mee naar buiten duwen of wil je er nog wat aan knutselen?"], "times": [[0, 3680]], "actor": null },
+  "03d006v0": {
+    "lines": ["Ziezo, de wielen zitten erop.", "Nu kunnen we de auto naar buiten duwen.", "Of wil je er nog wat aan verder morrelen?"],
+    "times": [
+      [0, 2120],
+      [2340, 4280],
+      [4440, 6780]
+    ],
+    "actor": null
+  },
+  "03d007v0": {
+    "lines": ["Nu kunnen we de auto eindelijk verplaatsen.", "Als je niets meer wilt toevoegen, help ik je wel even om hem uit de garage te duwen."],
+    "times": [
+      [0, 2380],
+      [2480, 7020]
+    ],
+    "actor": null
+  },
+  "03d009v0": { "lines": ["Nu rollen we de auto naar buiten."], "times": [[0, 1940]], "actor": null },
+  "03d010v0": {
+    "lines": ["Klaar voor de start?", "Dan rollen we de auto naar buiten."],
+    "times": [
+      [0, 840],
+      [1080, 2760]
+    ],
+    "actor": null
+  },
+  "03d011v0": {
+    "lines": ["Maar hier klopt iets niet.", "Even nadenken hoe we die auto kunnen laten rijden.", "Maar zitten er wel wielen op?"],
+    "times": [
+      [0, 1460],
+      [1760, 4800],
+      [5080, 6760]
+    ],
+    "actor": null
+  },
+  "03d012v0": {
+    "lines": ["Nou, zonder wielen lukt het niet hoor.", "Zelfs geen halve centimeter krijg je die auto vooruit.", "Neem dat maar van me aan."],
+    "times": [
+      [0, 2400],
+      [2920, 5940],
+      [6120, 7380]
+    ],
+    "actor": null
+  },
+  "03d013v0": { "lines": ["Volgens mij is er iets mis met de motor."], "times": [[0, 2160]], "actor": null },
+  "03d014v0": {
+    "lines": ["Waar zit de accu?", "Die heb je nodig voor de stroom."],
+    "times": [
+      [0, 920],
+      [1160, 2860]
+    ],
+    "actor": null
+  },
+  "03d015v0": {
+    "lines": ["Geen benzine.", "De benzinetank is niet gewoon leeg, er is zelfs helemaal geen benzinetank, klungel!"],
+    "times": [
+      [0, 820],
+      [940, 6520]
+    ],
+    "actor": null
+  },
+  "03d016v0": {
+    "lines": [
+      "Zeg, zit er wel een versnellingsbak in je kar?",
+      "Nou, zonder versnellingsbak kan de motor de wielen niet laten draaien.",
+      "Dus van rijden komt in zo 'n geval niks terecht, zeker weten."
+    ],
+    "times": [
+      [0, 2560],
+      [2860, 6560],
+      [6660, 10540]
+    ],
+    "actor": null
+  },
+  "03d017v0": {
+    "lines": ["Het stuurwiel, het woord zegt het zelf al, om de auto te besturen.", "Het wordt wel eens het vijfde wiel aan de wagen genoemd.", "En ik ook soms, maar dat is een ander verhaal."],
+    "times": [
+      [0, 4440],
+      [4680, 7520],
+      [7760, 10980]
+    ],
+    "actor": null
+  },
+  "03d018v0": {
+    "lines": ["Stop, stop, stop.", "Wacht eens even.", "Hoe ga je remmen dan?"],
+    "times": [
+      [0, 1220],
+      [1540, 2580],
+      [2760, 4180]
+    ],
+    "actor": null
+  },
+  "03d019v0": { "lines": ["Tuut, tuut, je kunt toch niet rijden zonder toeter?"], "times": [[0, 3260]], "actor": null },
+  "03d020v0": {
+    "lines": ["De uitlaatgassen moeten toch ergens uitkomen en dat kan het best uit de uitlaatpijp", "als je het mij vraagt."],
+    "times": [
+      [0, 5320],
+      [5320, 6520]
+    ],
+    "actor": null
+  },
+  "03d021v0": {
+    "lines": ["Zonder koplampen is het s 'nachts gewoon stik donker.", "Dan rij je voor je het weet met je smikkel tegen de eerste de beste boom aan."],
+    "times": [
+      [0, 3040],
+      [3200, 7700]
+    ],
+    "actor": null
+  },
+  "03d027v0": { "lines": ["Denk je dat je nog wat andere spullen kunt monteren?"], "times": [[0, 2700]], "actor": null },
+  "03d028v0": {
+    "lines": ["Ziezo, de accu, de versnellingsbak en de remmen zitten erin.", "Dan kan ik nu de rest monteren."],
+    "times": [
+      [0, 4220],
+      [4400, 6700]
+    ],
+    "actor": null
+  },
+  "03d029v0": {
+    "lines": ["Moet je kijken, de versnellingsbak zit niet op de juiste plek.", "Hoe wil je nou dat ik bij die versnellingspool kan om te schakelen terwijl ik achter", "het stuur zit?"],
+    "times": [
+      [0, 3640],
+      [3860, 8240],
+      [8240, 8980]
+    ],
+    "actor": null
+  },
+  "03d030v0": {
+    "lines": ["Ik wil me niet te veel bemoeien hoor, maar je hebt geen remmen.", "Die moeten op de as van de wielen zitten en je moet ze monteren voordat je de wielen", "op de assen schroeft."],
+    "times": [
+      [0, 3400],
+      [3600, 9260],
+      [9260, 10600]
+    ],
+    "actor": null
+  },
+  "03d031v0": {
+    "lines": ["Vergeet niet de accu te monteren, want zonder accu kun je de motor niet starten.", "De accu kan voorin of achterin zitten.", "Dat mag je zelf kiezen."],
+    "times": [
+      [0, 5260],
+      [5420, 8160],
+      [8380, 9640]
+    ],
+    "actor": null
+  },
+  "03d033v0": {
+    "lines": ["De schroothoop ligt vol.", "Er kan zelfs geen moertje meer bij."],
+    "times": [
+      [0, 1860],
+      [2060, 4120]
+    ],
+    "actor": null
+  },
+  "03d034v0": {
+    "lines": ["Nou, dat ziet er niet slecht uit.", "Dat moet ik toegeven."],
+    "times": [
+      [0, 1920],
+      [2120, 3360]
+    ],
+    "actor": null
+  },
+  "03d035v0": {
+    "lines": ["Wat een vernuftig staaltje techniek.", "Echt een blitse koets hoor.", "Dit lijkt poetpoet wel."],
+    "times": [
+      [0, 2040],
+      [2240, 4100],
+      [4360, 5540]
+    ],
+    "actor": null
+  },
+  "03d036v0": { "lines": ["Kijk eens aan, dat heb je alleraardigst geknutseld."], "times": [[0, 3140]], "actor": null },
+  "03d037v0": { "lines": ["Mooi gedaan, dat is een te gekke kar."], "times": [[0, 2520]], "actor": null },
+  "03d038v0": {
+    "lines": ["Wat een lijn!", "Dat ziet er fraai uit."],
+    "times": [
+      [0, 1080],
+      [1180, 2540]
+    ],
+    "actor": null
+  },
+  "03d039v0": {
+    "lines": ["Er zit geen bank in.", "Waar wil je nou dat ik zit?"],
+    "times": [
+      [0, 1180],
+      [1360, 2940]
+    ],
+    "actor": null
+  },
+  "03d040v0": { "lines": ["Met dit onderdeel kun je nu niets aanvangen."], "times": [[0, 2760]], "actor": null },
+  "03d041v0": {
+    "lines": ["Wat wil je daar nou mee aanvangen?", "Leg maar weer weg.", "Je kunt het nu niet gebruiken."],
+    "times": [
+      [0, 1840],
+      [2140, 3420],
+      [3580, 5240]
+    ],
+    "actor": null
+  },
+  "03d042v0": { "lines": ["Daar kun je nu net niets mee beginnen."], "times": [[0, 2920]], "actor": null },
+  "03d043v0": { "lines": ["Nu komt Stafs Groot zeker met nieuwe onderdelen naar Miels Garage."], "times": [[0, 3960]], "actor": null },
+  "03d044v0": { "lines": ["Zeg, Miel."], "times": [[0, 1140]], "actor": null },
+  "03d045v0": {
+    "lines": ["Kijk eens aan wie we daar hebben, Stafsgroot en heb je wat onderdelen voor me", "meegebracht?"],
+    "times": [
+      [0, 5760],
+      [5760, 6320]
+    ],
+    "actor": null
+  },
+  "03d046v0": {
+    "lines": ["Ja, ja, maak je maar geen zorgen.", "Ik leg ze op het erf en dan kun je ze zelf sorteren.", "Sorry, maar ik moet ervan door.", "Daag."],
+    "times": [
+      [0, 2800],
+      [3230, 7970],
+      [9180, 11980],
+      [12640, 13320]
+    ],
+    "actor": null
+  },
+  "03d047v0": { "lines": ["Hmm, ik ben benieuwd."], "times": [[0, 1900]], "actor": null },
+  "03d048v0": { "lines": ["Even kijken."], "times": [[0, 1780]], "actor": null },
+  "03d049v0": { "lines": ["Hmm, ja ja."], "times": [[0, 1560]], "actor": null },
+  "03d050v0": { "lines": ["We zullen eens kijken."], "times": [[0, 1840]], "actor": null },
+  "03d051v0": { "lines": ["Hmm, goed zo."], "times": [[0, 1420]], "actor": null },
+  "03d052v0": {
+    "lines": [
+      "Nou, dan kunnen we nu beginnen te knutselen.",
+      "Je vindt de nodige stukken voor de auto op de schroothoop.",
+      "Ga naar buiten door die kleine deur met het raam erin.",
+      "Dan vind je het wel."
+    ],
+    "times": [
+      [0, 2320],
+      [2500, 6040],
+      [6300, 9240],
+      [9360, 10360]
+    ],
+    "actor": null
+  },
+  "03d053v0": {
+    "lines": ["Oké, aan de slag.", "Zullen we dan nu eens gaan kijken wat er allemaal op de schroothoop ligt?"],
+    "times": [
+      [0, 1400],
+      [1640, 5140]
+    ],
+    "actor": null
+  },
+  "03d054v0": { "lines": ["Joepie, dan gaan we nu auto's bouwen."], "times": [[0, 2660]], "actor": null },
+  "03d055v0": {
+    "lines": ["Zullen we er maar aan beginnen?", "Buiten op de schroothoop vind je alles wat je nodig hebt.", "Daar is de deur."],
+    "times": [
+      [0, 1220],
+      [1680, 5160],
+      [5380, 6320]
+    ],
+    "actor": null
+  },
+  "03d056v0": { "lines": ["Ja, ja, nu is het de hoogste tijd om snel een auto te bouwen."], "times": [[0, 3940]], "actor": null },
+  "03d057v0": {
+    "lines": ["Als je de carrosserie wilt losmaken, zul je eerst alles wat je erop hebt gemonteerd", "moeten weghalen."],
+    "times": [
+      [0, 5040],
+      [5040, 6040]
+    ],
+    "actor": null
+  },
+  "03d058v0": {
+    "lines": ["Heb je wat hulp nodig bij het monteren van de spullen?", "Klik dan even op de voorwerpen om te zien waar ze moeten komen."],
+    "times": [
+      [0, 2600],
+      [3020, 6340]
+    ],
+    "actor": null
+  },
+  "03d059v0": {
+    "lines": ["Was dat alles wat je wilde weten?", "Oké, dan kunnen we rustig verder bouwen."],
+    "times": [
+      [0, 1580],
+      [1980, 4820]
+    ],
+    "actor": null
+  },
+  "03d060v0": { "lines": ["Looking good, zoals ze in Amerika zeggen."], "times": [[0, 2540]], "actor": null },
+  "03d061v0": { "lines": ["Ben je tevreden met deze auto of wil je er nog wat aan morrelen?"], "times": [[0, 3780]], "actor": null },
+  "03d062v0": {
+    "lines": ["Wil je wat goede raad van een oude rot in het vak?", "Om auto's te bouwen moet je heel precies te werk gaan.", "Zo hoort dat nu eenmaal."],
+    "times": [
+      [0, 2560],
+      [2900, 6140],
+      [6300, 7900]
+    ],
+    "actor": null
+  },
+  "04d001v0": {
+    "lines": ["Wat jammer.", "Geen post."],
+    "times": [
+      [0, 600],
+      [860, 1840]
+    ],
+    "actor": null
+  },
+  "04d002v0": { "lines": ["Volgens mij zijn we de benzinetank vergeten."], "times": [[0, 2780]], "actor": null },
+  "04d003v0": {
+    "lines": [
+      "Zal ik je eens verklappen waarom we niet vooruit komen?",
+      "Omdat er geen accu in je kar zit.",
+      "Daarom krijg je de motor niet aan de praat.",
+      "En kom je geen stap vooruit?",
+      "Simpel toch?",
+      "Maar je moet het wel weten."
+    ],
+    "times": [
+      [0, 2600],
+      [3100, 5240],
+      [5720, 7940],
+      [8060, 9700],
+      [10020, 10740],
+      [10960, 12460]
+    ],
+    "actor": null
+  },
+  "04d004v0": {
+    "lines": [
+      "We hebben geen versnellingsbak.",
+      "Hoe wil je nou dat de wielen gaan draaien als je gas geeft?",
+      "Nou, zonder versnellingsbak krijg je die kar nooit vooruit.",
+      "Dat staat als een paal boven water."
+    ],
+    "times": [
+      [0, 1420],
+      [1680, 5140],
+      [5480, 8980],
+      [9100, 11120]
+    ],
+    "actor": null
+  },
+  "04d005v0": {
+    "lines": ["Nou, als je het mij vraagt, rijden we helemaal scheef.", "Kan ook moeilijk anders.", "We hebben geen stuurwiel."],
+    "times": [
+      [0, 2740],
+      [3200, 4380],
+      [4660, 5960]
+    ],
+    "actor": null
+  },
+  "04d006v0": {
+    "lines": ["Oei oei, volle vaart zonder remmen.", "Wil je in de sloot terechtkomen ofzo?"],
+    "times": [
+      [0, 2140],
+      [2340, 4300]
+    ],
+    "actor": null
+  },
+  "04d007v0": {
+    "lines": ["Goed zo, volgens mij zit alles zo ongeveer op zijn plaats.", "Even toeteren en rijden maar."],
+    "times": [
+      [0, 3700],
+      [4080, 6040]
+    ],
+    "actor": null
+  },
+  "04d008v0": {
+    "lines": ["Ja, vol gas en recht vooruit.", "Daar gaan we!"],
+    "times": [
+      [0, 2660],
+      [2880, 3760]
+    ],
+    "actor": null
+  },
+  "04d009v0": {
+    "lines": ["Oei oei, in volle vaart over takken en stenen laten we het stuur maar goed", "vasthouden."],
+    "times": [
+      [0, 5360],
+      [5360, 6020]
+    ],
+    "actor": null
+  },
+  "04d010v0": { "lines": ["Joepie, nu rijden we de wijde wereld in."], "times": [[0, 2600]], "actor": null },
+  "04d013v0": {
+    "lines": ["Kijk daar eens.", "Een pakje.", "Spannend. Ik ben dol op pakjes.", "Wat zou daar nou in zitten?"],
+    "times": [
+      [0, 980],
+      [1220, 2280],
+      [2940, 5280],
+      [5620, 7360]
+    ],
+    "actor": null
+  },
+  "04d014v0": {
+    "lines": ["Nee maar, er is een pakje gekomen.", "Wat leuk! Ik ben dol op pakjes."],
+    "times": [
+      [0, 2360],
+      [2560, 5020]
+    ],
+    "actor": null
+  },
+  "04d015v0": {
+    "lines": ["Haha! Een pakje!", "Fantastisch!"],
+    "times": [
+      [0, 1500],
+      [2140, 2700]
+    ],
+    "actor": null
+  },
+  "04d016v0": { "lines": ["Nee, de hele werkplaats ligt al vol met onderdelen."], "times": [[0, 3360]], "actor": null },
+  "04d017v0": { "lines": ["Er is gewoon geen plaats voor nog meer spullen in de werkplaats."], "times": [[0, 3560]], "actor": null },
+  "04d018v0": { "lines": ["Nu ligt de werkplaats propvol."], "times": [[0, 1920]], "actor": null },
+  "04d020v0": {
+    "lines": ["Kijk, er is een brief gekomen.", "Maak hem maar snel open."],
+    "times": [
+      [0, 1880],
+      [2080, 3780]
+    ],
+    "actor": null
+  },
+  "04d021v0": { "lines": ["Leuk zeg, Staf heeft nieuwe spullen gebracht."], "times": [[0, 2680]], "actor": null },
+  "04d022v0": { "lines": ["Zeg eens, zonder motor zullen we niet ver komen, dat snap je toch?"], "times": [[0, 3940]], "actor": null },
+  "04d023v0": { "lines": ["Amiel Monteur, auto -onderdelen van Oom Otto uit Amerika."], "times": [[0, 4720]], "actor": null },
+  "05d001v0": {
+    "lines": ["Tja, we staan droog.", "Dat wordt gezegd als de benzine op is."],
+    "times": [
+      [0, 1560],
+      [1760, 3920]
+    ],
+    "actor": null
+  },
+  "05d002v0": {
+    "lines": ["Oei, wat is het hier hobbelig.", "We hebben betere banden nodig om hier doorheen te komen."],
+    "times": [
+      [0, 2000],
+      [2200, 5140]
+    ],
+    "actor": null
+  },
+  "05d003v0": {
+    "lines": ["Het is hier veel te modderig.", "We hebben banden met een betere grip nodig om verder te kunnen."],
+    "times": [
+      [0, 1740],
+      [1960, 5720]
+    ],
+    "actor": null
+  },
+  "05d004v0": {
+    "lines": ["Als je het mij vraagt, is die motor te zwak.", "We komen de helling niet op.", "We zullen dus een andere weg moeten nemen."],
+    "times": [
+      [0, 2160],
+      [2440, 4140],
+      [4380, 6580]
+    ],
+    "actor": null
+  },
+  "05d005v0": { "lines": ["Tja, als je deze helling op wilt, heb je wel een andere motor nodig."], "times": [[0, 4020]], "actor": null },
+  "05d006v0": {
+    "lines": ["Nou, ik moet toegeven dat je erg snel en heel goed gereden hebt, dus die", "snelheidsmedaille heb je meer dan verdiend.", "Gefeliciteerd!"],
+    "times": [
+      [0, 5120],
+      [5120, 7940],
+      [8720, 9300]
+    ],
+    "actor": null
+  },
+  "05d007v0": {
+    "lines": ["Nou, kijk eens aan, we zijn door de smurrie gekomen.", "Je hebt dus echt een prima auto gebouwd.", "En daarom krijg je van mij de medaille van moddersoffeur.", "Goed zo!"],
+    "times": [
+      [0, 3580],
+      [3700, 6540],
+      [6700, 10500],
+      [10700, 11200]
+    ],
+    "actor": null
+  },
+  "05d008v0": {
+    "lines": ["Nou, dat was wel even moeilijk en toch ben je boven gekomen.", "Die hellingmedaille heb je dus meer dan verdiend."],
+    "times": [
+      [0, 4520],
+      [4720, 7960]
+    ],
+    "actor": null
+  },
+  "05d009v0": {
+    "lines": ["Lieve deugd, heb je me hier even een auto gebouwd die ontzettend lang kan rijden?", "Alsjeblieft, de lange afstandsmedaille.", "Je hebt ze meer dan verdiend."],
+    "times": [
+      [0, 5460],
+      [6160, 8500],
+      [8660, 10260]
+    ],
+    "actor": null
+  },
+  "05d010v0": {
+    "lines": ["Dat was me nogal eens een lichte auto.", "Je bent er zelfs mee over een gammele brug gekomen.", "Je krijgt dus de medaille voor de lichtste auto."],
+    "times": [
+      [0, 1980],
+      [2240, 5020],
+      [5200, 8500]
+    ],
+    "actor": null
+  },
+  "05d011v0": { "lines": ["De benzine is op, er zit niets anders op dan terug te keren."], "times": [[0, 4240]], "actor": null },
+  "05d012v0": {
+    "lines": ["De benzine is bijna op.", "We moeten naar huis rijden om te tanken."],
+    "times": [
+      [0, 1540],
+      [1760, 3860]
+    ],
+    "actor": null
+  },
+  "05d013v0": { "lines": ["Hier komt Mielmonter!"], "times": [[1490, 3310]], "actor": null },
+  "05d014v0": {
+    "lines": ["We hebben geen stroom meer.", "We moeten de accu opladen."],
+    "times": [
+      [0, 1380],
+      [1520, 3200]
+    ],
+    "actor": null
+  },
+  "05d015v0": {
+    "lines": ["De benzine is op.", "Slim dat je ook een elektrische motor in je auto hebt gezet, want nu kunnen we toch", "nog verder."],
+    "times": [
+      [0, 1160],
+      [1360, 6560],
+      [6560, 7180]
+    ],
+    "actor": null
+  },
+  "05d016v0": {
+    "lines": ["Geen stroom meer.", "Maar we kunnen toch nog doorrijden, omdat je ook een benzinemotor in de auto hebt", "gezet. Slim gevonden hoor, dat moet ik toegeven."],
+    "times": [
+      [0, 1040],
+      [1220, 5960],
+      [5960, 9160]
+    ],
+    "actor": null
+  },
+  "05d017v0": {
+    "lines": ["Geen brandstof meer.", "Wat een geluk dat we nog op een andere manier verder kunnen rijden."],
+    "times": [
+      [0, 1420],
+      [1700, 5220]
+    ],
+    "actor": null
+  },
+  "06d001v0": {
+    "lines": ["Kies op welke pagina je de foto wil plakken.", "Klik daarna op de pijl."],
+    "times": [
+      [0, 2660],
+      [2860, 4320]
+    ],
+    "actor": null
+  },
+  "06d002v0": { "lines": ["Hoe wil je je auto noemen?"], "times": [[0, 1200]], "actor": null },
+  "06d003v0": { "lines": ["Wil je je kar geen naam geven?"], "times": [[0, 1480]], "actor": null },
+  "06d004v0": { "lines": ["Wil je deze auto echt vervangen door een andere?"], "times": [[0, 2240]], "actor": null },
+  "06d007v0": {
+    "lines": ["Hiermee sla je auto's op de harde schijf van je computer op.", "Daarna kun je ze via het internet versturen.", "Dan kunnen je vriendjes er ook eens mee rijden."],
+    "times": [
+      [0, 3360],
+      [4020, 6740],
+      [7040, 9300]
+    ],
+    "actor": null
+  },
+  "07d001v0": {
+    "lines": ["Welke auto wil je nu bouwen?", "Kies een pagina en klik op de pijl."],
+    "times": [
+      [0, 1700],
+      [2090, 5010]
+    ],
+    "actor": null
+  },
+  "07d002v0": {
+    "lines": ["Om deze auto te bouwen heb je jammer genoeg niet genoeg materiaal in voorraad.", "Je zult nog even moeten wachten tot je meer onderdelen op je schroothoop hebt."],
+    "times": [
+      [0, 4560],
+      [4880, 9020]
+    ],
+    "actor": null
+  },
+  "07d003v0": {
+    "lines": ["Wat doe je nou?", "Ben je vergeten dat je geen auto's hebt opgeslagen?"],
+    "times": [
+      [0, 580],
+      [1390, 3930]
+    ],
+    "actor": null
+  },
+  "07d004v0": { "lines": ["Hiermee roep je een auto op die je hebt opgeslagen in het fotoalbum."], "times": [[0, 4300]], "actor": null },
+  "07d005v0": {
+    "lines": ["Hier roep je auto's op van de harde schijf van je computer.", "Als je bijvoorbeeld auto's van het internet hebt gehaald, dan vind je die hier."],
+    "times": [
+      [0, 3140],
+      [3720, 7860]
+    ],
+    "actor": null
+  },
+  "07d006v0": { "lines": ["Je weet toch dat de auto die in de werkplaats staat afgebroken wordt?"], "times": [[0, 3440]], "actor": null },
+  "09d001v0": { "lines": ["Klik hier om de auto af te breken."], "times": [[0, 2280]], "actor": null },
+  "09d002v0": { "lines": ["Klik hier om je diploma te bekijken."], "times": [[0, 2260]], "actor": null },
+  "09d003v0": {
+    "lines": ["Wil je stoppen met spelen?", "Klik dan hier."],
+    "times": [
+      [0, 1340],
+      [1560, 2540]
+    ],
+    "actor": null
+  },
+  "09d004v0": { "lines": ["Klik hier als je dit scherm wil afsluiten om verder te spelen."], "times": [[0, 3620]], "actor": null },
+  "09d005v0": { "lines": ["Kies of je de auto wil besturen met de pijltoetsen of met de muis."], "times": [[0, 4040]], "actor": null },
+  "09d006v0": { "lines": ["Als je hier klikt, kom je op Miels Erf terecht."], "times": [[0, 2820]], "actor": null },
+  "11d001v0": {
+    "lines": [
+      "Hallo, ik ben Miel Monteur.",
+      "Wil jij me helpen om auto's te bouwen?",
+      "Vul dan maar snel je naam in, dan kunnen we beginnen.",
+      "Als je al eerder auto's hebt gebouwd, klik dan op je naam in de lijst."
+    ],
+    "times": [
+      [0, 2000],
+      [2220, 4540],
+      [4960, 7720],
+      [7920, 12440]
+    ],
+    "actor": null
+  },
+  "11d002v0": {
+    "lines": ["We gaan auto's bouwen.", "Vul snel je naam in, dan kunnen we naar de werkplaats gaan."],
+    "times": [
+      [0, 1320],
+      [1540, 4840]
+    ],
+    "actor": null
+  },
+  "11d003v0": {
+    "lines": [
+      "Hé, jij daar.",
+      "Je moet eerst even je naam invullen voordat we kunnen beginnen, hoor.",
+      "Ik kan niet zomaar iedereen in mijn garage binnenlaten.",
+      "Ik wil weten met wie ik te maken heb, hoor."
+    ],
+    "times": [
+      [0, 1080],
+      [1440, 4940],
+      [5240, 8340],
+      [8580, 11100]
+    ],
+    "actor": null
+  },
+  "11d004v0": {
+    "lines": ["Wat een leuke spullen allemaal.", "Meenemen en bijhouden is mijn motto."],
+    "times": [
+      [0, 1780],
+      [2380, 4860]
+    ],
+    "actor": null
+  },
+  "11d005v0": { "lines": ["Als we erop uit willen trekken, moeten we nu beginnen te knutselen."], "times": [[0, 3840]], "actor": null },
+  "11d006v0": { "lines": ["Vooruit haast je toch eens wat, dan kunnen we aan de slag."], "times": [[0, 3600]], "actor": null },
+  "11d007v0": { "lines": ["Wil je deze naam echt wissen?"], "times": [[0, 2040]], "actor": null },
+  "11d008v0": {
+    "lines": ["Er is geen plaats meer.", "Je moet eerst een naam wissen voordat je een nieuwe kunt invullen."],
+    "times": [
+      [0, 1520],
+      [1640, 5700]
+    ],
+    "actor": null
+  },
+  "18d001v0": {
+    "lines": ["Hier kun je kiezen waar je heen wilt rijden.", "Klik op één van de wegwijzers."],
+    "times": [
+      [0, 2620],
+      [2860, 5060]
+    ],
+    "actor": null
+  },
+  "20d001v0": { "lines": ["Ja, dit is het tandwiel van de lift in de oude kolenmijn van Diepwater."], "times": [[0, 4680]], "actor": null },
+  "20d002v0": {
+    "lines": ["Die wielen zaten vroeger aan de paardenkar van mijn grootvader.", "Die hebben een ongelooflijk goede grip."],
+    "times": [
+      [0, 3480],
+      [3640, 6380]
+    ],
+    "actor": null
+  },
+  "20d003v0": {
+    "lines": ["Oh, een grote raketmotor.", "Die moet nog verder naar achter staan dan een gewone motor."],
+    "times": [
+      [0, 2340],
+      [2540, 5740]
+    ],
+    "actor": null
+  },
+  "20d004v0": {
+    "lines": ["De mand van een luchtballon.", "Misschien kan ze dienen als carrosserie voor een auto."],
+    "times": [
+      [0, 1520],
+      [2080, 4680]
+    ],
+    "actor": null
+  },
+  "20d005v0": { "lines": ["De paardenkar van Boris Blaf kunnen we vast wel tot een auto ombouwen."], "times": [[0, 4600]], "actor": null },
+  "20d006v0": { "lines": ["Hmm, de fiets van tante Mona, die komt zeker nog wel van pas."], "times": [[0, 4540]], "actor": null },
+  "20d007v0": {
+    "lines": ["Dat zijn de lampen van grootvaders paardenkar.", "Vind je ze mooi?"],
+    "times": [
+      [0, 2600],
+      [2860, 3740]
+    ],
+    "actor": null
+  },
+  "20d008v0": { "lines": ["Die buis kunnen we misschien gebruiken als uitlaat of als versiering."], "times": [[0, 4480]], "actor": null },
+  "20d009v0": {
+    "lines": ["Een elektrische motor werkt zolang de accu niet leeg is.", "Deze motor kan voorin of achterin staan."],
+    "times": [
+      [0, 3940],
+      [4100, 7000]
+    ],
+    "actor": null
+  },
+  "20d010v0": { "lines": ["In zo 'n stoel moet je wel heerlijk zitten."], "times": [[0, 2760]], "actor": null },
+  "20d011v0": {
+    "lines": ["Die telefooncel kan dienen als cockpit voor de auto.", "Er zit al een deur in en zelfs een voorruit."],
+    "times": [
+      [0, 3140],
+      [3380, 6480]
+    ],
+    "actor": null
+  },
+  "20d012v0": {
+    "lines": ["Ja, dat is een accu.", "Zonder accu kan de motor niet starten.", "De accu moet naast de wielen staan, dicht bij de motor."],
+    "times": [
+      [0, 1460],
+      [2060, 4300],
+      [4480, 7860]
+    ],
+    "actor": null
+  },
+  "20d013v0": {
+    "lines": ["De motor van een Ford T.", "Die kan voorin of achterin.", "Handig toch?"],
+    "times": [
+      [0, 1520],
+      [1740, 3720],
+      [3900, 4680]
+    ],
+    "actor": null
+  },
+  "20d014v0": { "lines": ["de stuurknuppel van een vliegtuig,"], "times": [[0, 2040]], "actor": null },
+  "20d015v0": {
+    "lines": ["Je hebt de versnellingsbak van een tractor gevonden.", "Goed zo. Zet hem dicht bij de plek waar ik moet zitten, zodat ik bij de", "versnellingspook kan."],
+    "times": [
+      [0, 2740],
+      [3100, 7640],
+      [7640, 8660]
+    ],
+    "actor": null
+  },
+  "20d016v0": {
+    "lines": ["Die waterkan kan dienst doen als brandstoftank.", "Ze past zowel voorin als achterin, maar wel in de buurt van de wielen."],
+    "times": [
+      [0, 3020],
+      [3280, 7620]
+    ],
+    "actor": null
+  },
+  "20d017v0": { "lines": ["Dat zijn kleine lichte wielen."], "times": [[0, 2060]], "actor": null },
+  "20d018v0": {
+    "lines": ["De wielen van een tractor zijn uitstekend geschikt om over stenen en takken te", "rijden."],
+    "times": [
+      [0, 4600],
+      [4600, 4980]
+    ],
+    "actor": null
+  },
+  "20d019v0": { "lines": ["Haha, de kant -en -klare neus van een fort, die kun je maar beter goed bijhouden."], "times": [[0, 5780]], "actor": null },
+  "20d020v0": { "lines": ["Met de rupsbanden van een oude bostrector kom je overal doorheen."], "times": [[0, 4420]], "actor": null },
+  "20d021v0": {
+    "lines": ["De trommel van een wasmachine, dat is nu eens een wiel dat je niet schoon hoeft te", "maken."],
+    "times": [
+      [0, 4760],
+      [4760, 5040]
+    ],
+    "actor": null
+  },
+  "20d022v0": { "lines": ["De neus van een Volvo, prima staalplaat, echte topkwaliteit uit het hoge noorden."], "times": [[0, 5780]], "actor": null },
+  "20d023v0": { "lines": ["Het stuurwiel van een boot, dat is goed om mee te sturen."], "times": [[0, 3900]], "actor": null },
+  "20d024v0": { "lines": ["Een echt melkkrukje."], "times": [[0, 1600]], "actor": null },
+  "20d025v0": {
+    "lines": [
+      "Met zo 'n kleine benzinetank van een motorfiets spaar je wel plaats uit, maar er kan",
+      "niet zoveel benzine in.",
+      "Deze tank past zowel voorin als achterin, in de buurt van de wielen."
+    ],
+    "times": [
+      [0, 5120],
+      [5120, 6400],
+      [6740, 11240]
+    ],
+    "actor": null
+  },
+  "20d026v0": {
+    "lines": ["Een leuke kleine versnellingsbak van een oude MG Sport.", "Zet hem zo dat ik gemakkelijk bij de versnellingspook kan."],
+    "times": [
+      [0, 4080],
+      [4380, 7700]
+    ],
+    "actor": null
+  },
+  "20d027v0": {
+    "lines": ["Een accu, goed zo, die heb je nodig om de motor te starten.", "Die accu past naast de wielen, dicht bij de motor."],
+    "times": [
+      [0, 4180],
+      [4340, 7780]
+    ],
+    "actor": null
+  },
+  "20d028v0": { "lines": ["Met die mooie lampenkap van Tante Truus gaan we nu een auto bouwen."], "times": [[0, 4400]], "actor": null },
+  "20d029v0": { "lines": ["De wielen van een fiets, ze zijn licht en soepel."], "times": [[0, 3100]], "actor": null },
+  "20d030v0": { "lines": ["Deze bumper heeft horens net als een koe."], "times": [[0, 3140]], "actor": null },
+  "20d031v0": { "lines": ["Zo, een dashboard met plaats voor een snelheidsmeter."], "times": [[0, 2980]], "actor": null },
+  "20d032v0": {
+    "lines": ["Die scheepsklok kan misschien dienen als toeter.", "Zullen we deze op het dak monteren?"],
+    "times": [
+      [0, 3120],
+      [3360, 5380]
+    ],
+    "actor": null
+  },
+  "20d033v0": {
+    "lines": ["Hier zat vroeger wijn in.", "Nu kunnen we dat vat gebruiken als benzinetank.", "Zet het voorin of achterin in de buurt van de wielen."],
+    "times": [
+      [0, 1420],
+      [1660, 4580],
+      [4860, 8000]
+    ],
+    "actor": null
+  },
+  "20d034v0": {
+    "lines": ["Ja, ja, natuurlijk kun je van een boot een auto maken.", "Wacht maar af."],
+    "times": [
+      [0, 3400],
+      [3560, 4560]
+    ],
+    "actor": null
+  },
+  "20d035v0": { "lines": ["Een motor."], "times": [[0, 800]], "actor": null },
+  "20d036v0": {
+    "lines": ["Een dak boven je hoofd en een goed uitzicht door het raam.", "Wie zegt dat een oud kippenhok geen autocarrosserie kan worden?"],
+    "times": [
+      [0, 3340],
+      [3580, 6980]
+    ],
+    "actor": null
+  },
+  "20d037v0": { "lines": ["Die oude sofa van Karel Knetter past perfect."], "times": [[0, 3020]], "actor": null },
+  "20d038v0": { "lines": ["De brouwer reed met zijn auto langs alle huizen om drank te verkopen."], "times": [[0, 4500]], "actor": null },
+  "20d039v0": {
+    "lines": ["Dit is een kleine lichte accu.", "Zet hem naast de wielen in de buurt van de motor, zodat de motor stroom krijgt."],
+    "times": [
+      [0, 1920],
+      [2100, 7080]
+    ],
+    "actor": null
+  },
+  "20d040v0": { "lines": ["Een dashboard."], "times": [[0, 520]], "actor": null },
+  "20d041v0": { "lines": ["Die motorkap van een kever kan nog best van pas komen."], "times": [[0, 3320]], "actor": null },
+  "20d042v0": { "lines": ["Een mooie cockpit van een helikopter."], "times": [[0, 2100]], "actor": null },
+  "20d043v0": { "lines": ["Een luxueuze Amerikaan is laag en lang, zo hoort dat nu eenmaal."], "times": [[0, 4800]], "actor": null },
+  "20d044v0": { "lines": ["In zo 'n serre heb je een prima zicht."], "times": [[0, 2500]], "actor": null },
+  "20d045v0": { "lines": ["De wielen moet je aan de buitenkant van de assen monteren."], "times": [[0, 3420]], "actor": null },
+  "20d046v0": {
+    "lines": ["Wauw, een oude V8 motor.", "Zo 'n krachtig ding.", "Daarmee kun je gewoonweg alles trekken.", "Je kunt hem voorin of achterin de auto zetten."],
+    "times": [
+      [0, 2480],
+      [2800, 4360],
+      [4860, 7320],
+      [7540, 10340]
+    ],
+    "actor": null
+  },
+  "20d047v0": { "lines": ["Met zo 'n kleine locomotief van een pleziertreintje trek je bijna alles."], "times": [[0, 4400]], "actor": null },
+  "20d048v0": {
+    "lines": ["Een toilet met een deksel erop.", "Lekker praktisch.", "Dan hoef je niet eens uit te stappen als je zo nodig moet."],
+    "times": [
+      [0, 1880],
+      [2140, 3140],
+      [3300, 6220]
+    ],
+    "actor": null
+  },
+  "20d049v0": {
+    "lines": [
+      "Volgens mij komt die bumper uit het wilde westen, helemaal uit Amerika.",
+      "Het zou me niks verwonderen mocht die uit loslekke bandels komen en kun je daar ook",
+      "poetpoet nog eens tegenkomen."
+    ],
+    "times": [
+      [750, 6330],
+      [6730, 12630],
+      [12630, 14590]
+    ],
+    "actor": null
+  },
+  "20d050v0": {
+    "lines": ["Het oude tuinhuisje van Paul Bloembol, dat wordt een leuke carrosserie, daar kun je", "van op aan."],
+    "times": [
+      [0, 5680],
+      [5680, 6320]
+    ],
+    "actor": null
+  },
+  "20d051v0": {
+    "lines": ["Een oude melkkan van 50 liter, dat wordt dus een benzinetank van 50 liter.", "Prima, zet hem in de buurt van de wielen, voorin of achterin."],
+    "times": [
+      [0, 5600],
+      [5960, 10440]
+    ],
+    "actor": null
+  },
+  "20d052v0": { "lines": ["De neus van een saap uit grootvaders tijd, die komt zeker nog van pas."], "times": [[0, 5440]], "actor": null },
+  "20d053v0": { "lines": ["Met zo 'n tent kun je een te gekke cockpit maken."], "times": [[0, 3860]], "actor": null },
+  "20d054v0": {
+    "lines": ["En nu met die oude kar naar buiten.", "Eens kijken wat hij kan."],
+    "times": [
+      [0, 2520],
+      [2820, 4320]
+    ],
+    "actor": null
+  },
+  "20d055v0": {
+    "lines": ["Grote schijfremmen, ideaal voor een echte snelheidsmanjak.", "Maar vergeet niet dat je eerst de remmen moet monteren voordat je de wielen", "vastschroeft."],
+    "times": [
+      [0, 4240],
+      [4500, 8360],
+      [8360, 9080]
+    ],
+    "actor": null
+  },
+  "20d056v0": {
+    "lines": [
+      "Een mooi stel schijfremmen, een prachtig staaltje 20ste eeuwse techniek.",
+      "De schijven duwen tegen de remvoering en dan stopt de auto.",
+      "Schijfremmen moeten altijd in de buurt van de wielen gemonteerd worden, maar dat had",
+      "je waarschijnlijk al wel geraden."
+    ],
+    "times": [
+      [0, 5440],
+      [5680, 10720],
+      [11660, 16260],
+      [16260, 17920]
+    ],
+    "actor": null
+  },
+  "20d057v0": { "lines": ["Dit is een ventiel van een enorm groot oorlogsschip."], "times": [[0, 3500]], "actor": null },
+  "20d058v0": { "lines": ["Die toeter moeten we nog op het dak monteren."], "times": [[0, 2680]], "actor": null },
+  "20d059v0": {
+    "lines": ["Zie je dat?", "Die radiator heeft een speciale uitsnijding voor een slang van een brandweerwagen."],
+    "times": [
+      [0, 540],
+      [1040, 5480]
+    ],
+    "actor": null
+  },
+  "20d060v0": {
+    "lines": [
+      "Met zo 'n trektormotor ben je niet een van de snelste, maar je raakt er wel de",
+      "stijlste hellingen mee op.",
+      "En ook een trektormotor kun je niet alleen voorin, maar ook achterin monteren."
+    ],
+    "times": [
+      [0, 4520],
+      [4520, 6040],
+      [6220, 11340]
+    ],
+    "actor": null
+  },
+  "20d061v0": {
+    "lines": ["Wat een oude sirene.", "Maar ze doet het nog altijd prima, denk ik."],
+    "times": [
+      [0, 2000],
+      [2300, 4800]
+    ],
+    "actor": null
+  },
+  "20d062v0": { "lines": ["Deze lamp kunnen we nog op het dak monteren."], "times": [[0, 2720]], "actor": null },
+  "20d063v0": { "lines": ["Met zonnecellen kun je een elektrische motor aandrijven."], "times": [[0, 3760]], "actor": null },
+  "20d064v0": { "lines": ["Dit zwart -witte achterstuk was vroeger van een politiewagen."], "times": [[0, 4120]], "actor": null },
+  "20d065v0": { "lines": ["Klim erin en voel je een echte brandweerman."], "times": [[0, 2580]], "actor": null },
+  "20d066v0": { "lines": ["Een toeter?"], "times": [[0, 720]], "actor": null },
+  "20d067v0": {
+    "lines": ["Het voorstuk van een politiewagen.", "Pas maar op, boeven en bandieten.", "Hier komt Miel Monteur."],
+    "times": [
+      [0, 1980],
+      [2160, 4040],
+      [4240, 6020]
+    ],
+    "actor": null
+  },
+  "20d068v0": {
+    "lines": ["De cabine van een politiewagen.", "Op weg naar de noord."],
+    "times": [
+      [0, 1860],
+      [2140, 3400]
+    ],
+    "actor": null
+  },
+  "20d069v0": {
+    "lines": ["Je kunt nooit genoeg oude kisten hebben.", "Deze hier zijn bijvoorbeeld prima om op te zitten."],
+    "times": [
+      [0, 2420],
+      [2820, 5980]
+    ],
+    "actor": null
+  },
+  "20d070v0": { "lines": ["Een echte zwaailamp voor op het dak."], "times": [[0, 2240]], "actor": null },
+  "20d071v0": { "lines": ["Een brandplusapparaat komt altijd van pas."], "times": [[0, 3140]], "actor": null },
+  "20d072v0": {
+    "lines": ["Zo 'n grote hoorn hoor je enorm ver.", "Als je zelf niet doof wilt worden, kun je hem maar beter boven op het dak monteren."],
+    "times": [
+      [0, 2760],
+      [3060, 8080]
+    ],
+    "actor": null
+  },
+  "20d073v0": {
+    "lines": ["Die bureaulamp kun je op het dak zetten.", "Dat is een prima lamp, dat zul je wel zien."],
+    "times": [
+      [0, 2280],
+      [2460, 4920]
+    ],
+    "actor": null
+  },
+  "20d074v0": {
+    "lines": ["Zo 'n motor van een boot is niet erg snel, maar wel erg betrouwbaar.", "Je kunt hem zowel voorin als achterin in de auto zetten."],
+    "times": [
+      [0, 4700],
+      [4980, 8360]
+    ],
+    "actor": null
+  },
+  "20d075v0": {
+    "lines": ["Als je die grasmaaier nu eens als motor gebruikte, voorin of achterin, dat mag je", "zelf kiezen."],
+    "times": [
+      [0, 5660],
+      [5660, 6340]
+    ],
+    "actor": null
+  },
+  "20d076v0": {
+    "lines": [
+      "Remmen, die heb je altijd nodig, want zonder remmen kun je niet remmen.",
+      "En dan rij je meteen tegen een boom aan.",
+      "Maar denk erom bij het monteren, eerst de remmen en dan pas de wielen en dichtbij de",
+      "wielen natuurlijk.",
+      "Anders hebben die remmen helemaal geen zin."
+    ],
+    "times": [
+      [0, 4820],
+      [5220, 7740],
+      [7980, 14760],
+      [14760, 15660],
+      [16060, 18220]
+    ],
+    "actor": null
+  },
+  "20d077v0": {
+    "lines": ["Een auto zonder toeter vind ik eerlijk gezegd maar niks.", "Dit modelletje hier is heel veelzijdig.", "Je kunt het zowel op het dashboard monteren als op het dak.", "Handig hè?"],
+    "times": [
+      [0, 4040],
+      [4260, 7360],
+      [7480, 10900],
+      [11240, 11900]
+    ],
+    "actor": null
+  },
+  "20d078v0": { "lines": ["De neus van een ziekenwagen."], "times": [[0, 1400]], "actor": null },
+  "20d079v0": {
+    "lines": ["De cabine van een ziekenwagen.", "Tatoo, tata, daar gaan we!"],
+    "times": [
+      [0, 1600],
+      [2300, 4620]
+    ],
+    "actor": null
+  },
+  "20d080v0": { "lines": ["In deze schommel zat ik altijd om de krant te lezen."], "times": [[0, 3740]], "actor": null },
+  "20d081v0": {
+    "lines": ["Het hele achterstuk van een ziekenwagen.", "Kijk eens hoe elegant."],
+    "times": [
+      [0, 2080],
+      [2320, 3700]
+    ],
+    "actor": null
+  },
+  "20d082v0": { "lines": ["Tja, een kist."], "times": [[0, 1300]], "actor": null },
+  "20d083v0": {
+    "lines": ["Kijk, ik dacht dat ik deze lamp kwijt was.", "Goed dat ik ze heb teruggevonden."],
+    "times": [
+      [0, 3120],
+      [3340, 5160]
+    ],
+    "actor": null
+  },
+  "20d084v0": { "lines": ["De neus van een brandweerwagen."], "times": [[0, 2080]], "actor": null },
+  "20d085v0": {
+    "lines": ["Zal ik je eens wat vertellen?", "Voor deze tube tandpasta hier terecht kwam, stond hij op een wolkenkrabber in New", "York. Maar nu ligt hij hier."],
+    "times": [
+      [0, 1280],
+      [1540, 6600],
+      [6600, 8520]
+    ],
+    "actor": null
+  },
+  "20d086v0": {
+    "lines": ["Ultradent, reclame voor tandpasta.", "Dit is de grootste tube tandpasta ter wereld."],
+    "times": [
+      [0, 2720],
+      [2880, 6740]
+    ],
+    "actor": null
+  },
+  "20d087v0": {
+    "lines": ["Echte racebanden.", "Lekker breed voor een perfecte wegligging."],
+    "times": [
+      [0, 1360],
+      [1500, 4180]
+    ],
+    "actor": null
+  },
+  "20d088v0": {
+    "lines": ["Dit is een echte lederenbank.", "Poepchiek!"],
+    "times": [
+      [0, 2320],
+      [2940, 3500]
+    ],
+    "actor": null
+  },
+  "20d089v0": {
+    "lines": ["Wil je dit ding misschien als brandstoftank gebruiken?", "Wel, zet hem dan maar dicht bij de wielen.", "Voor of achterin, dat speelt niet zo 'n rol."],
+    "times": [
+      [0, 2960],
+      [3240, 5480],
+      [5740, 8600]
+    ],
+    "actor": null
+  },
+  "20d090v0": {
+    "lines": ["De motor van een Harley Davidson.", "Prima spul! De motor kan voorin of achterin staan."],
+    "times": [
+      [0, 2040],
+      [2320, 6300]
+    ],
+    "actor": null
+  },
+  "20d091v0": {
+    "lines": ["Een jerrycan.", "Ook die kun je gebruiken als benzinetank.", "Je kunt hem zowel voorin als achterin monteren, maar wel liefst zo dicht mogelijk", "bij de wielen."],
+    "times": [
+      [0, 1020],
+      [1260, 3920],
+      [4080, 9700],
+      [9700, 10340]
+    ],
+    "actor": null
+  },
+  "20d092v0": { "lines": ["Wat denk je, zouden we deze schoorsteen niet kunnen gebruiken als uitlaat?"], "times": [[0, 4120]], "actor": null },
+  "20d093v0": {
+    "lines": ["Die witte krullen moeten tandpasta voorstellen.", "Deze reclame voor tandpasta stond ooit bovenop een wolkenkrabber."],
+    "times": [
+      [0, 3200],
+      [3360, 8560]
+    ],
+    "actor": null
+  },
+  "20d094v0": { "lines": ["Daar ligt een uitlaat."], "times": [[0, 1340]], "actor": null },
+  "20d095v0": { "lines": ["Dat ziet er spannend uit."], "times": [[0, 1700]], "actor": null },
+  "20d096v0": { "lines": ["Waarschijnlijk een onderdeel van een oude Sputnik."], "times": [[0, 3060]], "actor": null },
+  "20d097v0": {
+    "lines": ["Dat kun je op het dak zetten.", "Haha, het lijkt wel een paardenstaart."],
+    "times": [
+      [0, 1400],
+      [1680, 4420]
+    ],
+    "actor": null
+  },
+  "20d098v0": {
+    "lines": ["Een echte zwaailam van de Amerikaanse politie.", "Dat zal nogal eens indruk maken als we die op onze auto monteren.", "Ik durf te wedden dat Poetpoet dan wel jaloers zal zijn."],
+    "times": [
+      [0, 3540],
+      [3680, 8100],
+      [8240, 11880]
+    ],
+    "actor": null
+  },
+  "20d099v0": {
+    "lines": ["De achtervleugel van een Ferrari.", "Te gaaf!"],
+    "times": [
+      [0, 2100],
+      [2380, 3320]
+    ],
+    "actor": null
+  },
+  "20d100v0": {
+    "lines": ["FC de carrossiers.", "Dat is pas een ploeg.", "Probeer eens of die op het dak past."],
+    "times": [
+      [0, 1720],
+      [1940, 3180],
+      [3660, 5760]
+    ],
+    "actor": null
+  },
+  "20d101v0": { "lines": ["En zwaaien maar met die vlaggen van FC Ruiten Spray."], "times": [[0, 3140]], "actor": null },
+  "20d102v0": { "lines": ["Volgens mij kun je die rollschaatsen ook als wielen gebruiken."], "times": [[0, 3300]], "actor": null },
+  "20d103v0": { "lines": ["Kijk, het oude wijnvat van Frank Petanke."], "times": [[0, 3080]], "actor": null },
+  "20d104v0": {
+    "lines": ["Even die schaatsen proberen.", "Die hebben al veel meegemaakt, haha."],
+    "times": [
+      [0, 1820],
+      [1960, 4060]
+    ],
+    "actor": null
+  },
+  "20d105v0": { "lines": ["Een megafoon?"], "times": [[0, 1100]], "actor": null },
+  "20d106v0": {
+    "lines": ["Kijk hier eens, een toeter.", "Dit modelletje hoort thuis onder de motorkap."],
+    "times": [
+      [0, 2120],
+      [2360, 5520]
+    ],
+    "actor": null
+  },
+  "20d107v0": { "lines": ["De neus van een Ferrari, een zeer elegante sportwagen."], "times": [[0, 4240]], "actor": null },
+  "20d108v0": {
+    "lines": ["De koplampen van een oude Ford T.", "Ze branden zelfs nog.", "De Ford T was een van de eerste auto's ooit.", "Goh, waar is de tijd?"],
+    "times": [
+      [0, 2240],
+      [2440, 4040],
+      [4340, 7960],
+      [8300, 10180]
+    ],
+    "actor": null
+  },
+  "20d110v0": {
+    "lines": ["Die bank stond vroeger in een Russische auto.", "Maar toen was jij nog niet eens geboren, denk ik."],
+    "times": [
+      [0, 2680],
+      [2900, 5800]
+    ],
+    "actor": null
+  },
+  "20d111v0": { "lines": ["Een grote voorruit hoort bij een echte Amerikaan."], "times": [[0, 3280]], "actor": null },
+  "20d112v0": {
+    "lines": ["Tjonge tjonge!", "Het stuurwiel van een Formule 1 auto!"],
+    "times": [
+      [0, 1140],
+      [1340, 4020]
+    ],
+    "actor": null
+  },
+  "20d113v0": { "lines": ["Dat komt vast en zeker uit een Sputnik."], "times": [[0, 2000]], "actor": null },
+  "20d114v0": { "lines": ["Een uitlaat."], "times": [[0, 960]], "actor": null },
+  "20d115v0": {
+    "lines": [
+      "Een versnellingsbak.",
+      "Alle auto's hebben een versnellingsbak nodig.",
+      "Zonder versnellingsbak.",
+      "Geen schakelplezier zeg ik altijd.",
+      "Zet hem liefst zo dicht mogelijk bij mijn stoel, zodat ik makkelijk bij de",
+      "versnellingspook kan."
+    ],
+    "times": [
+      [0, 1020],
+      [1240, 4360],
+      [4680, 6120],
+      [6260, 8380],
+      [8860, 13440],
+      [13440, 14560]
+    ],
+    "actor": null
+  },
+  "20d116v0": {
+    "lines": ["Juist, een accu mag je zeker niet vergeten.", "Zet hem naast de wielen in de buurt van de motor."],
+    "times": [
+      [0, 3340],
+      [3540, 6440]
+    ],
+    "actor": null
+  },
+  "20d117v0": {
+    "lines": ["Bij regenachtig weer kan het interessant zijn om een Amerikaan met een dak te", "hebben."],
+    "times": [
+      [0, 4280],
+      [4280, 4540]
+    ],
+    "actor": null
+  },
+  "20d118v0": { "lines": ["Elegante vinnen van het achterstuk van een Amerikaan."], "times": [[0, 3920]], "actor": null },
+  "20d119v0": { "lines": ["Een bumper."], "times": [[0, 720]], "actor": null },
+  "20d120v0": {
+    "lines": ["Ja, hier heb ik al een beetje aan zitten klungelen.", "Dat wordt een portier met een wc -handvat.", "Wel een beetje raar, dat geef ik toe, maar prima in orde hoor."],
+    "times": [
+      [0, 2860],
+      [3080, 5860],
+      [6040, 9860]
+    ],
+    "actor": null
+  },
+  "20d121v0": {
+    "lines": ["Een voorbumper.", "Lekker hip."],
+    "times": [
+      [0, 1240],
+      [1560, 2480]
+    ],
+    "actor": null
+  },
+  "20d122v0": {
+    "lines": ["De neus van een tractor.", "Goed spul."],
+    "times": [
+      [0, 1100],
+      [1420, 2260]
+    ],
+    "actor": null
+  },
+  "20d123v0": { "lines": ["De neus van een Ford A, compleet met radiator."], "times": [[0, 3440]], "actor": null },
+  "20d124v0": { "lines": ["Goede wielen met passende velgen."], "times": [[0, 2220]], "actor": null },
+  "20d125v0": {
+    "lines": [
+      "Dat is een versnellingsbak.",
+      "Die heb je nodig om te kunnen rijden.",
+      "Monteer hem alsjeblieft zo dat ik makkelijk bij de pook kan als ik rijd.",
+      "Anders wordt het zo 'n onhandig geklungel."
+    ],
+    "times": [
+      [0, 1440],
+      [1600, 3700],
+      [4220, 8320],
+      [8480, 10820]
+    ],
+    "actor": null
+  },
+  "20d126v0": {
+    "lines": ["Daar hebben aardappelen in gezeten.", "Zou het niet kunnen dienen als carrosserie, denk je?"],
+    "times": [
+      [0, 1980],
+      [2240, 5080]
+    ],
+    "actor": null
+  },
+  "20d127v0": {
+    "lines": ["Een benzinetank, die hoort voorin of achterin, dat speelt niet zo 'n rol, maar wel", "in de buurt van de wielen."],
+    "times": [
+      [0, 5320],
+      [5320, 6400]
+    ],
+    "actor": null
+  },
+  "20d128v0": {
+    "lines": ["Daar ligt een accu.", "Alle auto's hebben een accu nodig.", "Monteer hem in de buurt van de motor naast de wielen."],
+    "times": [
+      [0, 1140],
+      [1460, 3540],
+      [4180, 7340]
+    ],
+    "actor": null
+  },
+  "20d129v0": { "lines": ["Dat fietsstuur kunnen we als stuurwiel gebruiken, denk je niet?"], "times": [[0, 3960]], "actor": null },
+  "20d130v0": {
+    "lines": ["Goed zo, we mogen de accu niet vergeten.", "Als je een elektrische motor hebt, levert de accu de nodige stroom.", "De accu moet naast de wielen staan in de buurt van de motor."],
+    "times": [
+      [0, 2640],
+      [2740, 7340],
+      [7620, 11240]
+    ],
+    "actor": null
+  },
+  "20d131v0": { "lines": ["Een stuurwiel van een Formule 1 wagen voor snelle ritten."], "times": [[0, 3680]], "actor": null },
+  "20d132v0": {
+    "lines": ["Een laadbak die kan kiepen.", "Te gek."],
+    "times": [
+      [0, 1580],
+      [1780, 2420]
+    ],
+    "actor": null
+  },
+  "20d133v0": {
+    "lines": ["Heb je al eens met een vrachtwagen gereden?", "Dat is pas een heerlijk gevoel."],
+    "times": [
+      [0, 2420],
+      [2660, 4800]
+    ],
+    "actor": null
+  },
+  "20d134v0": { "lines": ["Een goed stuurwiel."], "times": [[0, 1340]], "actor": null },
+  "20d135v0": { "lines": ["Mijn speciale motorkap."], "times": [[0, 1860]], "actor": null },
+  "20d136v0": {
+    "lines": ["Deze motor heeft geen benzine nodig, hij werkt op elektriciteit.", "Je kunt hem zetten waar je maar wilt, voorin of achterin."],
+    "times": [
+      [0, 4320],
+      [4580, 8720]
+    ],
+    "actor": null
+  },
+  "20d137v0": {
+    "lines": ["Een paar trommelremmen, ook prima spul.", "Als de trommels tegen de remvoering duwen, stopt de auto.", "En vergeet niet, eerst de remmen monteren en dan pas de wielen."],
+    "times": [
+      [0, 2640],
+      [2900, 7080],
+      [7300, 11440]
+    ],
+    "actor": null
+  },
+  "20d138v0": { "lines": ["een kleine lichtaccu te monteren in de buurt van de motor naast de wielen."], "times": [[0, 5000]], "actor": null },
+  "20d139v0": { "lines": ["Misschien kunnen we die skis gebruiken als bumper."], "times": [[0, 2400]], "actor": null },
+  "20d140v0": {
+    "lines": ["Dat is een paar trommelremmen.", "Heb ik je al uitgelegd hoe trommelremmen werken?", "En ook voor trommelremmen geldt, eerst de remmetjes en dan pas de wielen."],
+    "times": [
+      [0, 1460],
+      [1680, 4260],
+      [4460, 8940]
+    ],
+    "actor": null
+  },
+  "20d141v0": {
+    "lines": ["Fantastisch!", "Daar kun je veel mee bouwen!"],
+    "times": [
+      [540, 1020],
+      [1220, 3260]
+    ],
+    "actor": null
+  },
+  "20d142v0": { "lines": ["Geel staat altijd elegant."], "times": [[0, 2220]], "actor": null },
+  "20d143v0": { "lines": ["Zeilen en een mast, dat kan van pas komen als de benzine op is."], "times": [[0, 4140]], "actor": null },
+  "20d144v0": {
+    "lines": ["Een onderdeel van een ruimteschip met van die elegante vleugels.", "Lekker hip."],
+    "times": [
+      [0, 3920],
+      [4340, 5000]
+    ],
+    "actor": null
+  },
+  "20d145v0": {
+    "lines": ["Ik heb een oom in Amerika die vliegtuig gebouwd.", "Deze neus heb ik van hem gekregen."],
+    "times": [
+      [0, 3180],
+      [3360, 5700]
+    ],
+    "actor": null
+  },
+  "20d146v0": {
+    "lines": ["Een degelijke benzinetank voor lange ritten.", "Je kunt hem zowel voorin als achterin monteren en het liefst in de buurt van de", "wielen."],
+    "times": [
+      [0, 2980],
+      [3180, 7840],
+      [7840, 8140]
+    ],
+    "actor": null
+  },
+  "20d147v0": { "lines": ["Daarin bewaarde men vroeger bier."], "times": [[0, 2460]], "actor": null },
+  "20d148v0": { "lines": ["Een bumper?"], "times": [[0, 420]], "actor": null },
+  "20d150v0": { "lines": ["Stukken van oude vliegtuigen zijn volgens mij onverslijtbaar."], "times": [[0, 4240]], "actor": null },
+  "20d151v0": {
+    "lines": ["Een naaimachine met pedalen.", "Als je dit als motor gebruikt, kun je jezelf op gang trappen.", "Dat is nog gezond ook!"],
+    "times": [
+      [0, 2080],
+      [2380, 6600],
+      [6840, 7940]
+    ],
+    "actor": null
+  },
+  "20d152v0": { "lines": ["De kassa van de dierentuin van Autostad krijgt een ereplaatsje op onze kar."], "times": [[0, 5000]], "actor": null },
+  "20d153v0": { "lines": ["Gebruik dit als neus voor je auto, dan heb je een mooi gestroomlijnde wagen."], "times": [[0, 4800]], "actor": null },
+  "20d154v0": { "lines": ["Tja, en waar wil je dat balkon monteren?"], "times": [[0, 2940]], "actor": null },
+  "20d155v0": {
+    "lines": ["Een hakblok.", "Lekker veelzijdig.", "Je kunt erop zitten, maar je kunt het ook als wiel gebruiken."],
+    "times": [
+      [0, 1080],
+      [1440, 2780],
+      [2980, 6780]
+    ],
+    "actor": null
+  },
+  "20d156v0": { "lines": ["Dat is de toeter van een Forté."], "times": [[0, 1680]], "actor": null },
+  "20d157v0": {
+    "lines": ["een degelijke accu en onthoud, een accu hoort in de buurt van de motor te zitten", "naast de wielen."],
+    "times": [
+      [0, 5980],
+      [5980, 6960]
+    ],
+    "actor": null
+  },
+  "20d158v0": {
+    "lines": ["Tja, dat is zo 'n kleine pruttelende één -cilinder -tweetaktmotor.", "Je kunt hem zowel voorin als achterin de auto zetten."],
+    "times": [
+      [0, 4140],
+      [4340, 7560]
+    ],
+    "actor": null
+  },
+  "20d159v0": { "lines": ["Fraaie velgen, geknipt voor een Amerikaan."], "times": [[0, 3580]], "actor": null },
+  "20d160v0": {
+    "lines": ["Dubbele wielen.", "Prima spul."],
+    "times": [
+      [0, 680],
+      [980, 1940]
+    ],
+    "actor": null
+  },
+  "20d161v0": { "lines": ["Ja, dat is echt prima spul."], "times": [[0, 2780]], "actor": null },
+  "20d162v0": { "lines": ["Ik dacht dat ik die oude spullen kwijt was."], "times": [[0, 2660]], "actor": null },
+  "20d163v0": { "lines": ["Je hebt daar prachtig materiaal gevonden."], "times": [[0, 2540]], "actor": null },
+  "20d164v0": {
+    "lines": ["Heb je al eens met een vrachtwagen gereden?", "Dat is pas een heerlijk gevoel."],
+    "times": [
+      [0, 2240],
+      [2600, 4740]
+    ],
+    "actor": null
+  },
+  "20d165v0": { "lines": ["Nee maar, de carrosserie van een Ferrari."], "times": [[210, 2810]], "actor": null },
+  "20d166v0": {
+    "lines": ["In een vorig leven was dat een stofzuiger.", "Nu kun je hem gebruiken als uitlaat."],
+    "times": [
+      [0, 3060],
+      [3380, 5580]
+    ],
+    "actor": null
+  },
+  "20d167v0": { "lines": ["De wielen van een kruiwagen."], "times": [[0, 1700]], "actor": null },
+  "20d168v0": {
+    "lines": ["Moet je hier eens kijken.", "Die ladder kan volgens mij goed van pas komen."],
+    "times": [
+      [0, 1280],
+      [1600, 4120]
+    ],
+    "actor": null
+  },
+  "20d169v0": { "lines": ["Mooie oude rommel."], "times": [[0, 1880]], "actor": null },
+  "20d170v0": { "lines": ["Wat heb je nu allemaal gevonden?"], "times": [[0, 1860]], "actor": null },
+  "20d171v0": { "lines": ["Wat leuk! Je hebt spullen gevonden die ik al jaren kwijt was."], "times": [[0, 3440]], "actor": null },
+  "20d172v0": {
+    "lines": ["Voor sommige mensen is dat afval, maar ik kan zowat alles opnieuw gebruiken en dat", "is goed voor het milieu."],
+    "times": [
+      [0, 5100],
+      [5100, 6140]
+    ],
+    "actor": null
+  },
+  "20d173v0": { "lines": ["Mooie versiering."], "times": [[0, 1300]], "actor": null },
+  "20d174v0": { "lines": ["Ik vraag me af wat die spullen allemaal doorgemaakt hebben voor ze hier zijn beland."], "times": [[0, 4120]], "actor": null },
+  "20d175v0": { "lines": ["Waar is al die oude rommel eigenlijk heen?"], "times": [[0, 2380]], "actor": null },
+  "20d176v0": { "lines": ["Een sofa."], "times": [[0, 820]], "actor": null },
+  "20d177v0": { "lines": ["Dit is de voorkant van de oude racewagen van Jackie Nix."], "times": [[0, 4120]], "actor": null },
+  "20d178v0": {
+    "lines": ["Vroeger was Jackie Nix een eerste klasse racepiloot.", "Daar staat de carrosserie van een van zijn auto's."],
+    "times": [
+      [0, 3700],
+      [3800, 6400]
+    ],
+    "actor": null
+  },
+  "20d179v0": {
+    "lines": ["Nou ja, eerste klasse.", "Tweede is eigenlijk juister.", "Jackie Nix heeft nooit een race gewonnen.", "Eén keer werd hij tweede in die auto daar."],
+    "times": [
+      [0, 1940],
+      [2240, 4120],
+      [4600, 6880],
+      [7220, 10200]
+    ],
+    "actor": null
+  },
+  "20d180v0": { "lines": ["Mooie velgen op die banden."], "times": [[0, 1460]], "actor": null },
+  "31d001v0": { "lines": ["Doe het er eens, misschien gaan ze dan wel opzij."], "times": [[0, 2540]], "actor": null },
+  "31d002v0": { "lines": ["Die luie geiten gaan pas opzij als je een megafoon gebruikt."], "times": [[0, 4340]], "actor": null },
+  "31d003v0": { "lines": ["Nu komen we bij een brug."], "times": [[0, 1260]], "actor": null },
+  "31d004v0": {
+    "lines": ["Nu gaat de brug open om de boten door te laten.", "We zullen moeten wachten, vrees ik.", "Er zit niks anders op."],
+    "times": [
+      [0, 2840],
+      [3060, 4980],
+      [5180, 6560]
+    ],
+    "actor": null
+  },
+  "31d005v0": { "lines": ["Daar komt de ferry."], "times": [[0, 1220]], "actor": null },
+  "31d006v0": {
+    "lines": ["Een tankstation.", "Mooi zo. Hier kun je benzine tanken of je elektrische motor opladen."],
+    "times": [
+      [0, 860],
+      [1220, 5920]
+    ],
+    "actor": null
+  },
+  "31d007v0": {
+    "lines": ["Daar ligt de racebaan, de pitstop.", "Daar kun je testen hoe snel je wagen is, als je het durft tenminste."],
+    "times": [
+      [0, 2380],
+      [2700, 7780]
+    ],
+    "actor": null
+  },
+  "31d008v0": { "lines": ["Tja, als je mee wilt varen, moet je een ticket hebben."], "times": [[0, 3460]], "actor": null },
+  "31d009v0": { "lines": ["Haha, dat gaat goed, maar je hebt wel een ticket nodig."], "times": [[0, 3420]], "actor": null },
+  "31d010v0": { "lines": ["Zware auto's wegen soms wel erg veel en dan zakt de brug in."], "times": [[0, 4900]], "actor": null },
+  "31d011v0": { "lines": ["Ja, daar is een tankstation."], "times": [[0, 1800]], "actor": null },
+  "31d012v0": { "lines": ["Nog een tankstation."], "times": [[0, 1000]], "actor": null },
+  "31d013v0": { "lines": ["Moet je tanken, dan heb je daar een tankstation."], "times": [[0, 2580]], "actor": null },
+  "31d014v0": {
+    "lines": ["Jeetje, daar zit iemand vast in de modder.", "Die moeten we gaan helpen."],
+    "times": [
+      [0, 2840],
+      [3020, 4460]
+    ],
+    "actor": null
+  },
+  "31d015v0": {
+    "lines": ["Een boom op de weg.", "Hier kan ik niet meer door.", "Wat een pech."],
+    "times": [
+      [340, 1720],
+      [1960, 3620],
+      [3940, 5040]
+    ],
+    "actor": null
+  },
+  "31d016v0": {
+    "lines": ["Tja, we moeten stoppen.", "Daar staat een hond langs de weg."],
+    "times": [
+      [0, 1660],
+      [1960, 4000]
+    ],
+    "actor": null
+  },
+  "31d017v0": {
+    "lines": ["Daar ligt Villa de beschonken boskrekel.", "Daar woont juffrouw Zien."],
+    "times": [
+      [0, 2840],
+      [3020, 4540]
+    ],
+    "actor": null
+  },
+  "31d018v0": { "lines": ["Hier is de fruitsapfabriek van Frank Petanke."], "times": [[0, 3240]], "actor": null },
+  "31d019v0": { "lines": ["Hier organiseert Jackie Nix een fruitsap vuif."], "times": [[0, 3380]], "actor": null },
+  "31d020v0": {
+    "lines": ["Dit is Vitamineiland.", "Hier woont Vicky Vitamine.", "Ze speelt dolgraag accordeon."],
+    "times": [
+      [0, 1560],
+      [1680, 3540],
+      [3800, 5860]
+    ],
+    "actor": null
+  },
+  "31d021v0": {
+    "lines": ["Nu zijn we heel ver weg van huis.", "Hier woont niemand, behalve Peggy PC.", "Helemaal alleen of toch niet?", "Met haar computer voelt ze zich verbonden met de hele wereld."],
+    "times": [
+      [0, 2060],
+      [2300, 6020],
+      [6460, 8360],
+      [8580, 12640]
+    ],
+    "actor": null
+  },
+  "31d022v0": { "lines": ["Boris Plaf woont met zijn honden hoog in de bergen."], "times": [[0, 3580]], "actor": null },
+  "31d023v0": { "lines": ["Hier woont Staf Schroot, de schroothandelaar, maar dat had je wel al door zeker."], "times": [[0, 5040]], "actor": null },
+  "31d024v0": { "lines": ["Hier ligt de zee."], "times": [[0, 920]], "actor": null },
+  "31d025v0": {
+    "lines": ["Dit hier is de autoshow.", "Zeg eens, zou jij je mooie kar hier ook niet eens tentoonstellen?", "Dan win je misschien wel een medaille.", "Je weet maar nooit."],
+    "times": [
+      [0, 1720],
+      [2400, 6420],
+      [6560, 8320],
+      [8500, 9760]
+    ],
+    "actor": null
+  },
+  "31d026v0": {
+    "lines": ["Kijk hier eens.", "Wat is dat voor een ding?"],
+    "times": [
+      [0, 1080],
+      [1500, 2860]
+    ],
+    "actor": null
+  },
+  "31d027v0": {
+    "lines": [
+      "Nee, jammer, maar deze kar hebben we al geshouwd.",
+      "Je mag elke auto maar één keer tentoonstellen.",
+      "Ik vind het ook jammer, maar dat zijn nu eenmaal de regels.",
+      "Niks aan te doen."
+    ],
+    "times": [
+      [0, 3340],
+      [3540, 7140],
+      [7280, 10960],
+      [11180, 12000]
+    ],
+    "actor": null
+  },
+  "50d001v0": {
+    "lines": [
+      "Zal ik je nu eens wat vertellen?",
+      "Die dekselse hond van mij, Laika, is er weer vandoor.",
+      "Verdorie toch,",
+      "dat is al de tweede keer deze week.",
+      "Ik moet hem zo snel mogelijk terugvinden.",
+      "Miguel, zou jij me kunnen helpen met zoeken?"
+    ],
+    "times": [
+      [0, 1720],
+      [2060, 6800],
+      [7940, 8840],
+      [9660, 11600],
+      [11860, 14410],
+      [15570, 18410]
+    ],
+    "actor": null
+  },
+  "50d016v0": {
+    "lines": [
+      "Maak gebruik van onze gloednieuwe infrastructuur en stel je auto ten toon op de",
+      "meest fantastische autoshow ter wereld.",
+      "Alle auto's zijn welkom.",
+      "Grote en kleine, hoge en lage, dikke en dunne, glanzende Amerikanen en roestige oude",
+      "knarren. Kom en beproef je geluk.",
+      "Hoeveel punten zal jouw auto krijgen?",
+      "Hoe origineerder, hoe specialer, hoe extravaganter, des te meer kans je maakt op een",
+      "medaille. Hoe je onze autoshow kunt bereiken?",
+      "Gewoon richting noorden en dan altijd maar rechtdoor.",
+      "Sla niet af naar Schrootland, want dan ben je mis.",
+      "Haast u, want er is maar een beperkt aantal plaatsen.",
+      "Tot dan en alvast veel geluk!"
+    ],
+    "times": [
+      [0, 4220],
+      [4220, 6300],
+      [6500, 7780],
+      [8060, 13220],
+      [13220, 15340],
+      [15700, 17800],
+      [18060, 22780],
+      [22780, 25300],
+      [25560, 27920],
+      [27920, 30640],
+      [30940, 33320],
+      [33520, 35760]
+    ],
+    "actor": null
+  },
+  "50d017v0": {
+    "lines": [
+      "Beste Miel, hierbij nodig ik u uit op de grootste freudsapvijf ter wereld bij mij.",
+      "Jacky, niks.",
+      "Je weet me waarschijnlijk nog wel wonen, maar voor alle zekerheid leg ik het nog",
+      "even uit. Om naar mijn boerderij en Villa de Roos te komen, rijd ik in de richting",
+      "van de autoshow, noordtus, maar even voor de autoshow moet de ringstakken.",
+      "Links, dat is de aand waar dat op een duim recht zou.",
+      "Dan even rechter en die is de zijstraat.",
+      "Ik hoop dat je kunt komen en dat je geen problemen met je auto hebt.",
+      "Graapke, tot binnenkort.",
+      "Uw bevriend, Jacky.",
+      "***"
+    ],
+    "times": [
+      [0, 4560],
+      [5080, 5760],
+      [6220, 8980],
+      [8980, 12960],
+      [12960, 17440],
+      [18680, 20600],
+      [20980, 23400],
+      [24100, 27040],
+      [27930, 29390],
+      [29830, 30750],
+      [30770, 30850]
+    ],
+    "actor": null
+  },
+  "50d018v0": {
+    "lines": [
+      "Dag Miel.",
+      "Peggy hier.",
+      "Peggy PC. Ik heb net een nieuw spelletje van het internet gehaald.",
+      "Het ziet er erg leuk uit, maar je moet wel met z 'n tweeën zijn om het te spelen.",
+      "Heb je geen zin om te komen?",
+      "Alsjeblieft.",
+      "Je weet wel waar ik woon, hè?",
+      "Richting autoshow en net ervoor naar het zuiden en dan altijd rechtdoor.",
+      "Kom maar snel.",
+      "Ik zet de computer alvast aan.",
+      "Vele groetjes.",
+      "Haast je. Ik heb zo 'n zin om te spelen.",
+      "Tot dan."
+    ],
+    "times": [
+      [0, 560],
+      [980, 1760],
+      [2100, 6300],
+      [6540, 10220],
+      [10990, 12170],
+      [13030, 13510],
+      [14120, 15480],
+      [15920, 19640],
+      [20140, 21060],
+      [21320, 22780],
+      [23700, 24660],
+      [25120, 27380],
+      [27820, 28340]
+    ],
+    "actor": null
+  },
+  "50d019v0": {
+    "lines": [
+      "Miel, zien hier.",
+      "Ik ben helemaal overstuur.",
+      "Mijn kat is weer in de boom geklommen en ze kan er niet meer uit.",
+      "Ze ziet daar zo hard verscheurende miauwen.",
+      "Volgens mij heeft ze hoogtevrees en is ze doodsbang.",
+      "Het is echt vreselijk.",
+      "Lieve Miel, wil je me alsjeblieft komen helpen?",
+      "Kom snel en neem de kortste weg, want het is dringend.",
+      "Rij voorbij Schrootland.",
+      "Je weet wel, de schroothandel van Stafsgroot.",
+      "Bij de splitsing sla je links af.",
+      "Ik hoop dat je snel kunt komen.",
+      "Groetjes!"
+    ],
+    "times": [
+      [0, 1800],
+      [2040, 4180],
+      [4560, 8600],
+      [8920, 11980],
+      [12730, 16630],
+      [17110, 19110],
+      [19870, 23150],
+      [23720, 27660],
+      [28690, 30090],
+      [30390, 33170],
+      [33640, 36060],
+      [36580, 38480],
+      [39080, 39720]
+    ],
+    "actor": null
+  },
+  "50d020v0": {
+    "lines": [
+      "Hoi, die Miel.",
+      "Boris hier, Boris Blath.",
+      "Volgens mij is het alweer eeuwig geleden dat je nog hier bent geweest.",
+      "Waarom leg je je moersleutel niet even aan de kant om me nog eens te bezoeken?",
+      "De boog kan toch niet altijd gespannen staan?",
+      "Kom gewoon eens een borrel drinken.",
+      "De fles staat altijd klaar.",
+      "Ik woon nog altijd in de bergen.",
+      "Volg gewoon de wegwijzers naar de hondenpas.",
+      "Dan vind je het wel.",
+      "Tot binnenkort.",
+      "Dat",
+      "zou ik leuk vinden.",
+      "Je oude gabber, Boris."
+    ],
+    "times": [
+      [140, 1480],
+      [1820, 4280],
+      [4820, 10340],
+      [10580, 15660],
+      [16260, 19460],
+      [20080, 22520],
+      [22700, 24880],
+      [25120, 27540],
+      [28080, 31140],
+      [31300, 32660],
+      [32920, 34020],
+      [34180, 34560],
+      [37220, 38300],
+      [38580, 40440]
+    ],
+    "actor": null
+  },
+  "50d021v0": {
+    "lines": [
+      "Liefste Miel, een ritje naar Vitamineiland zou je zeker goed doen.",
+      "Ik heb pruimentaart voor je gepakken en ik zou zo graag nog eens accordeon voor je",
+      "spelen. Je weet toch nog wel hoe je naar Vitamineiland moet rijden?",
+      "Voorbij de autoshow en dan de brug naar het eiland.",
+      "Lieve groetjes van Vicky, ik wacht op je."
+    ],
+    "times": [
+      [0, 5090],
+      [5450, 10930],
+      [10930, 15230],
+      [15770, 19450],
+      [20350, 23890]
+    ],
+    "actor": null
+  },
+  "50d022v0": {
+    "lines": [
+      "Aan alle autobouwers.",
+      "Als u wilt testen wat de maximumsnelheid van uw wagen is of als u uw rijvaardigheid",
+      "wilt bijschaven, kunt u zich met uw voertuig uiteraard aanmelden bij de racebaan De",
+      "Pitstop, de snelste piste van Blauwwater.",
+      "Snelle wagens en behendige chauffeurs maken kans op een medaille.",
+      "U kunt de racebaan bereiken door de hele tijd links te houden als u van het erf",
+      "rijdt. De directie herinnert u eraan dat u een ferry ticket nodig hebt om tot bij de",
+      "racebaan te geraken."
+    ],
+    "times": [
+      [0, 1600],
+      [1920, 7540],
+      [7540, 13780],
+      [13780, 16600],
+      [17530, 21210],
+      [21770, 25970],
+      [25970, 31550],
+      [31550, 32550]
+    ],
+    "actor": null
+  },
+  "66d001v0": {
+    "lines": ["Nee, maar, ser man op.", "Fegge Färrum, egenhuis persoon."],
+    "times": [
+      [0, 1020],
+      [1680, 4040]
+    ],
+    "actor": null
+  },
+  "66d002v0": {
+    "lines": ["Jajamensan, vad bra ni kom just nu.", "Inte skulle ni kunna hjälpa mig att flytta undan skrotögen jag hittat."],
+    "times": [
+      [780, 4160],
+      [4640, 8820]
+    ],
+    "actor": null
+  },
+  "66d003v0": {
+    "lines": [
+      "Ni sköter kranen met piltangenterna.",
+      "Ja, ta upp skrotet met pil, upp.",
+      "Och ni vrider kranen met vänster - och högerpil.",
+      "Och sen släpper ni ner skrotet met nerpilen.",
+      "Ja, nu är det bara att flytta på skrotet."
+    ],
+    "times": [
+      [0, 2600],
+      [2980, 5580],
+      [6760, 10560],
+      [11120, 14620],
+      [15200, 18100]
+    ],
+    "actor": null
+  },
+  "66d004v0": {
+    "lines": ["Niet zo goed.", "Ja, ik weet het wel dat het nog een gebruik van het onder het skrot.", "Ni får het hier, som dank voor het helpen."],
+    "times": [
+      [0, 1180],
+      [1580, 5360],
+      [6040, 9640]
+    ],
+    "actor": null
+  },
+  "66d005v0": {
+    "lines": ["Ja, nu har ni lärt er.", "Ni har flyttat undan all skrot.", "Men nu finns det inge användbart kvar att hämta."],
+    "times": [
+      [0, 2040],
+      [2890, 4990],
+      [5310, 8670]
+    ],
+    "actor": null
+  },
+  "82d003v0": {
+    "lines": ["Nee, dat lukt niet.", "De motor is niet krachtig genoeg.", "We hebben niet voldoende paardenkracht."],
+    "times": [
+      [0, 1080],
+      [1320, 3280],
+      [3400, 5660]
+    ],
+    "actor": null
+  },
+  "82d006v0": {
+    "lines": ["Zo, onze goede daad voor vandaag zit er weer op.", "En kijk eens, dat kan nog van pas komen."],
+    "times": [
+      [0, 3240],
+      [3380, 6620]
+    ],
+    "actor": null
+  },
+  "82d009v0": {
+    "lines": ["Ha -ha -halloh?", "Ha -hgilp! Ik zit vast in leran."],
+    "times": [
+      [0, 1300],
+      [1480, 4640]
+    ],
+    "actor": null
+  },
+  "83d003v0": {
+    "lines": ["Nou verdorie, die motor is veel te zwak.", "Zo lukt dat nooit."],
+    "times": [
+      [0, 3200],
+      [3500, 4780]
+    ],
+    "actor": null
+  },
+  "83d006v0": { "lines": ["Dat ging snel!"], "times": [[530, 1590]], "actor": null },
+  "83d007v0": { "lines": ["Wat is dat daar?"], "times": [[1330, 2710]], "actor": null },
+  "83d008v0": { "lines": ["Net wat ik nodig heb."], "times": [[0, 1460]], "actor": null },
+  "83d009v0": {
+    "lines": ["Wat een pech.", "Er ligt een boom op de weg.", "Hier kan ik niet door."],
+    "times": [
+      [0, 1080],
+      [1300, 3300],
+      [3880, 5920]
+    ],
+    "actor": null
+  },
+  "84d001v0": { "lines": ["Daar kun je nog iets mee bouwen."], "times": [[0, 1740]], "actor": null },
+  "85d001v0": {
+    "lines": ["Welwel Laika, wat doe jij hier?", "Jij woont toch bij Stafsgroot?"],
+    "times": [
+      [0, 2260],
+      [2520, 4520]
+    ],
+    "actor": null
+  },
+  "85d002v0": {
+    "lines": ["Wel, kleine Laika, ben je weer eens verloren gelopen?", "Kom, dan breng ik je met de auto terug naar staf.", "Hij zal helemaal ongerust zijn."],
+    "times": [
+      [0, 3500],
+      [3820, 6860],
+      [7000, 9060]
+    ],
+    "actor": null
+  },
+  "86d001v0": {
+    "lines": [
+      "Juffrouw Sien is de lerares van het dorp.",
+      "Ik denk dat ze een beetje verliefd is op Miel, maar Miel heeft dat nog niet gemerkt.",
+      "Die zit altijd met zijn kop onder een of andere motorkap."
+    ],
+    "times": [
+      [0, 2420],
+      [2800, 7900],
+      [8120, 11920]
+    ],
+    "actor": null
+  },
+  "86d002v0": {
+    "lines": ["Goed dat je er bent, Miel.", "Molly is weer in een boom geklommen.", "Kun jij haar weer naar beneden halen?", "Alsjeblieft."],
+    "times": [
+      [0, 1320],
+      [1740, 3760],
+      [4120, 6140],
+      [7080, 7540]
+    ],
+    "actor": null
+  },
+  "86d003v0": {
+    "lines": [
+      "Goh, wat zou ik je graag helpen, maar ik kan niet.",
+      "Ik heb niet de juiste spullen meegebracht.",
+      "Maar als je even geduld hebt, ga ik snel mijn auto ombouwen.",
+      "Ik ben zo terug.",
+      "Tot straks!"
+    ],
+    "times": [
+      [0, 3380],
+      [3600, 5880],
+      [6160, 10180],
+      [10320, 11500],
+      [11740, 12440]
+    ],
+    "actor": null
+  },
+  "86d004v0": { "lines": ["Tjonge jonge, als je van een probleem spreekt."], "times": [[0, 3380]], "actor": null },
+  "86d005v0": {
+    "lines": ["Bedankt voor je hulp, liefste Miel.", "Hier, een paar tickets voor de ferry.", "Misschien kun jij ze wel gebruiken.", "Ik kan hier toch niet weg."],
+    "times": [
+      [0, 2480],
+      [2920, 5580],
+      [5900, 7720],
+      [7980, 9600]
+    ],
+    "actor": null
+  },
+  "86d006v0": { "lines": ["Nou, hartstikke bedankt!"], "times": [[0, 1640]], "actor": null },
+  "86d007v0": {
+    "lines": [
+      "Ja, ik heb je Frosien geholpen om haar kat uit de boom te halen.",
+      "Wat was ze in de wolken?",
+      "Ze heeft me zelfs een ticket voor de ferry gegeven.",
+      "Zou ze een beetje verliefd op mij zijn?",
+      "Ik kan het haast niet geloven."
+    ],
+    "times": [
+      [0, 4560],
+      [4780, 6720],
+      [6960, 9720],
+      [9960, 12140],
+      [12720, 14820]
+    ],
+    "actor": null
+  },
+  "87d001v0": {
+    "lines": ["Frank Ptank heeft een hotel en een fruitsapfabriek.", "Dit is de fabriek.", "Sapcentrale.", "Wat een mooie plek."],
+    "times": [
+      [0, 3620],
+      [3880, 5500],
+      [6500, 7220],
+      [7520, 8900]
+    ],
+    "actor": null
+  },
+  "87d002v0": {
+    "lines": ["Monsieur Jacqui Nix houdt een Fritsapfeu op zijn Boudreur, maar zijn Fritsap is op,", "fini. Geen druppeltje meer over, rien.", "Emile, kun je hem nog wat Fritsap brengen?"],
+    "times": [
+      [0, 4980],
+      [5060, 8520],
+      [9260, 11480]
+    ],
+    "actor": null
+  },
+  "87d003v0": {
+    "lines": ["Nee maar, wat vervelend.", "Ik heb niets om dat fruitsap mee te vervoeren."],
+    "times": [
+      [0, 2060],
+      [2360, 5020]
+    ],
+    "actor": null
+  },
+  "87d004v0": { "lines": ["Natuurlijk, ik regel het vervoer van het fruitsap wel."], "times": [[0, 3680]], "actor": null },
+  "87d005v0": {
+    "lines": [
+      "Maar wie? Je rijdt gewoon rechtdoor over de brug en dan moet je tout le temps de",
+      "hele tijd rechts au d 'un.",
+      "Dan kom je bij het fruit sap vijf.",
+      "De boerderij eet Villa de Roos, maar dat wist je wel."
+    ],
+    "times": [
+      [0, 5400],
+      [5400, 6620],
+      [6900, 9140],
+      [9520, 13100]
+    ],
+    "actor": null
+  },
+  "87d006v0": { "lines": ["Gesnopen."], "times": [[0, 600]], "actor": null },
+  "87d007v0": {
+    "lines": ["De fruitsapfabriek is nu gesloten, maar dat is niet erg, want we hebben al fruitsap", "gehaald."],
+    "times": [
+      [0, 5280],
+      [5280, 5700]
+    ],
+    "actor": null
+  },
+  "88d001v0": {
+    "lines": ["Frambozensap, sap van blauwe bessen, aardbeien sap en fruitsap van zwarte bessen.", "Hier hebben ze voor elke dorst wel een drankje."],
+    "times": [
+      [0, 5720],
+      [5920, 8480]
+    ],
+    "actor": null
+  },
+  "88d002v0": {
+    "lines": ["Miel, we hebben een probleem.", "Het freudsapp is op.", "Kunnen we maar een groot plezier doen en rap nog even wat neven halen?"],
+    "times": [
+      [0, 1340],
+      [1620, 2380],
+      [2780, 5320]
+    ],
+    "actor": null
+  },
+  "88d003v0": { "lines": ["Nou, ik zal mijn best doen."], "times": [[0, 1940]], "actor": null },
+  "88d004v0": { "lines": ["Ja, natuurlijk!"], "times": [[0, 580]], "actor": null },
+  "88d005v0": {
+    "lines": ["Hartelijk bedankt, al dat vrouw het sap jong is.", "Vierste morgen, als dank krijgen we een oude melkwagen."],
+    "times": [
+      [0, 2700],
+      [3570, 6310]
+    ],
+    "actor": null
+  },
+  "88d006v0": { "lines": ["Mooi zo. Die komt goed van pas."], "times": [[0, 2320]], "actor": null },
+  "89d001v0": {
+    "lines": [
+      "In de moestuin van Vicky groeien aardbeien, zwarte bessen, sla en nog heel wat",
+      "andere groenten en fruit.",
+      "Vicky wil er zo goed mogelijk uitzien en ze doet haar best om gezond te eten.",
+      "Haar motto is, één stuk fruit per dag houd je aan de slag."
+    ],
+    "times": [
+      [0, 5720],
+      [5720, 7000],
+      [7700, 12460],
+      [13020, 17160]
+    ],
+    "actor": null
+  },
+  "89d003v0": {
+    "lines": [
+      "Vicky zit in haar bloementuin accordeon te spelen wanneer Miel op bezoek komt.",
+      "Soms krijgt Miel wat oude spullen die ze nog heeft liggen.",
+      "Dit keer krijgt hij een tank waarin Vicky water voor de planten opsloeg."
+    ],
+    "times": [
+      [0, 4720],
+      [5180, 8280],
+      [8830, 13410]
+    ],
+    "actor": null
+  },
+  "89d007v0": {
+    "lines": ["Vicky vindt het leuk om accordeon voor me te spelen.", "Het is toch zo 'n lieve meid."],
+    "times": [
+      [0, 2860],
+      [3160, 5060]
+    ],
+    "actor": null
+  },
+  "90d001v0": {
+    "lines": [
+      "Peggy PC is computerconsulente.",
+      "Ze woont ver weg, aan de andere kant van de bergen.",
+      "Ze weet alles over computers.",
+      "Peggy vindt het echt het einde om samen met Miel computerspelletjes te spelen."
+    ],
+    "times": [
+      [0, 2820],
+      [3040, 6400],
+      [6720, 8560],
+      [8920, 13720]
+    ],
+    "actor": null
+  },
+  "90d003v0": {
+    "lines": ["Peggy is zo blij dat Miel met haar komt spelen, dat ze hem als beloning een", "raketmotor cadeau doet."],
+    "times": [
+      [0, 4920],
+      [4920, 6380]
+    ],
+    "actor": null
+  },
+  "90d007v0": {
+    "lines": [
+      "Dit vreemde huis is van Peggy PC.",
+      "Ik speel vaak samen met haar computerspelletjes.",
+      "Dat vindt ze leuk en ze is er verschrikkelijk goed in.",
+      "Ik doe zo mijn best en toch wint ze keer op keer."
+    ],
+    "times": [
+      [0, 2540],
+      [2880, 6120],
+      [6320, 9860],
+      [10140, 13300]
+    ],
+    "actor": null
+  },
+  "91d001v0": {
+    "lines": [
+      "Boris Blaf is een echte avonturier.",
+      "Hij heeft de hele wereld rondgereisd.",
+      "Nu heeft hij een hondenkennel.",
+      "En hij kent honderden spannende verhalen over de verre landen die hij heeft gezien."
+    ],
+    "times": [
+      [0, 2500],
+      [2740, 5140],
+      [5340, 7100],
+      [7260, 11960]
+    ],
+    "actor": null
+  },
+  "91d003v0": {
+    "lines": ["Op een avond, toen Boris verteld had over de tijd toen hij goudzoeker was in Alaska,", "kreeg Miel de wagen waarin Boris al het goud bewaarde."],
+    "times": [
+      [0, 4980],
+      [5540, 8440]
+    ],
+    "actor": null
+  },
+  "91d007v0": {
+    "lines": [
+      "Ik ga graag op bezoek bij die goede oude Boris.",
+      "Hij kan zonspannende verhalen vertellen.",
+      "Ik kan daar uren naar zitten luisteren.",
+      "Zelfs zo lang dat ik alles en iedereen vergeet.",
+      "Zelfs mijn garage."
+    ],
+    "times": [
+      [0, 2860],
+      [3120, 6040],
+      [6160, 9390],
+      [9510, 13050],
+      [13210, 14190]
+    ],
+    "actor": null
+  },
+  "92d001v0": {
+    "lines": [
+      "Stafs Groot is, inderdaad, schroothandelaar.",
+      "Bij hem kun je gewoonweg alles vinden.",
+      "En allemaal goed om te recycleren.",
+      "Staf heeft ook een hond.",
+      "Die heet Laika.",
+      "Vriendelijk beestje, maar hij loopt wel altijd weg.",
+      "En dan moet Miel hem gaan zoeken."
+    ],
+    "times": [
+      [0, 4040],
+      [4280, 6940],
+      [7080, 9460],
+      [10290, 11770],
+      [12010, 13090],
+      [13750, 16590],
+      [16850, 18850]
+    ],
+    "actor": null
+  },
+  "92d002v0": {
+    "lines": ["Miel,", "raad eens.", "Laika is weer gaan lopen.", "Heb jij haar toevallig gezien?"],
+    "times": [
+      [20, 460],
+      [1530, 2070],
+      [3120, 4740],
+      [5120, 7140]
+    ],
+    "actor": null
+  },
+  "92d003v0": { "lines": ["Nee, ik heb je hond niet gezien."], "times": [[0, 2580]], "actor": null },
+  "92d004v0": { "lines": ["Reken maar! Ze zit in mijn auto!"], "times": [[0, 2260]], "actor": null },
+  "92d005v0": {
+    "lines": ["Bedankt, Miel, dat je Laika thuis hebt gebracht.", "Kleine rakker.", "Miel, voor de moeite krijg je een sherrycan benzine van me.", "Alsjeblieft."],
+    "times": [
+      [0, 3200],
+      [3780, 5140],
+      [5580, 10040],
+      [10840, 11600]
+    ],
+    "actor": null
+  },
+  "92d006v0": {
+    "lines": ["Nou, bedankt.", "Nu kan ik nog een heel eind verder rijden."],
+    "times": [
+      [0, 1100],
+      [1340, 3620]
+    ],
+    "actor": null
+  },
+  "92d007v0": {
+    "lines": ["Hier woont Stafsgroot, de schroothandelaar.", "Als ik onderweg ben, neem ik soms zijn hond mee als die weer eens is weggelopen."],
+    "times": [
+      [0, 2960],
+      [3140, 7900]
+    ],
+    "actor": null
+  },
+  "93d001v0": {
+    "lines": ["De zee en de horizon.", "Heerlijk!"],
+    "times": [
+      [0, 1800],
+      [2400, 3180]
+    ],
+    "actor": null
+  },
+  "93d002v0": {
+    "lines": [
+      "Hier aan het strand begint de zee.",
+      "Aan alles is een begin en een einde.",
+      "Miel vraagt zich vaak af wat er aan de andere kant van de zee is.",
+      "Hij geniet van de zilte lucht en van de wind.",
+      "Hij droomt van het water dat tot aan een ander land reikt.",
+      "Aan de overkant van de zee."
+    ],
+    "times": [
+      [0, 1860],
+      [2490, 4790],
+      [5510, 8970],
+      [9480, 12140],
+      [12800, 16580],
+      [16880, 18800]
+    ],
+    "actor": null
+  },
+  "93d003v0": {
+    "lines": ["Op het strand kun je leuke spullen vinden.", "Een stuurwiel van een zeilboot bijvoorbeeld.", "Zoiets kan Miel best gebruiken.", "Misschien bouwt hij ooit wel eens een boot."],
+    "times": [
+      [0, 2220],
+      [2540, 5040],
+      [5880, 7980],
+      [8760, 11000]
+    ],
+    "actor": null
+  },
+  "94d001v0": {
+    "lines": [
+      "Nee, jammer, maar deze kar hebben we al geshouwd.",
+      "Je mag elke auto maar één keer tentoonstellen.",
+      "Ik vind het ook jammer, maar dat zijn nu eenmaal de regels.",
+      "Niks aan te doen."
+    ],
+    "times": [
+      [0, 3340],
+      [3540, 7140],
+      [7280, 10960],
+      [11180, 12000]
+    ],
+    "actor": null
+  },
+  "94d002v0": {
+    "lines": ["Dit is de scheidsrechter.", "Luister maar goed naar hem als je wilt weten hoeveel punten je voor je auto krijgt."],
+    "times": [
+      [0, 1240],
+      [1740, 6080]
+    ],
+    "actor": null
+  },
+  "94d003v0": {
+    "lines": [
+      "Komt hier, komt hier.",
+      "Stel nu je fantastische auto's ten toon.",
+      "Geen enkele auto is te klein of te groot, te zwak of te sterk.",
+      "Kom je auto nu ten toon stellen.",
+      "Er is plaats voor iedereen en maak kans op een leuke prijs."
+    ],
+    "times": [
+      [0, 1160],
+      [1380, 3580],
+      [3820, 7340],
+      [7520, 9320],
+      [9540, 12920]
+    ],
+    "actor": null
+  },
+  "94d004v0": {
+    "lines": ["Fantastisch!", "Vijf punten, de hoogste scoren!", "We hebben een winnaar!"],
+    "times": [
+      [0, 940],
+      [1120, 2860],
+      [2940, 4640]
+    ],
+    "actor": null
+  },
+  "94d005v0": {
+    "lines": ["Wat een succes.", "Vier punten.", "Bijna topklasse."],
+    "times": [
+      [0, 860],
+      [1120, 1780],
+      [2040, 2940]
+    ],
+    "actor": null
+  },
+  "94d006v0": {
+    "lines": ["Slim gevonden!", "Drie punten!", "Een echte uitdager!"],
+    "times": [
+      [0, 1020],
+      [1300, 1980],
+      [2140, 3660]
+    ],
+    "actor": null
+  },
+  "94d007v0": {
+    "lines": ["Ja, dat zijn dan twee punten.", "Als je nog beter wil scoren, kun je nog altijd wat meer spullen op je auto monteren."],
+    "times": [
+      [0, 1500],
+      [1660, 5720]
+    ],
+    "actor": null
+  },
+  "94d008v0": {
+    "lines": ["Goed geprobeerd, maar jammer genoeg veel te weinig toeters en bellen.", "Je krijgt dus maar één punt, maar geen nood.", "Je kunt het altijd nog eens proberen."],
+    "times": [
+      [0, 3220],
+      [3340, 5660],
+      [5840, 7760]
+    ],
+    "actor": null
+  },
+  "94d009v0": {
+    "lines": [
+      "Je hebt jezelf overtroffen, mijn beste.",
+      "Deze auto is echt absolute topklasse.",
+      "Je verdient de medaille voor meest blitse kar van Autostad.",
+      "Daar kan Put Put een punt aan zuigen.",
+      "Reken maar."
+    ],
+    "times": [
+      [0, 1720],
+      [1920, 4500],
+      [4720, 7720],
+      [7900, 10380],
+      [10540, 11180]
+    ],
+    "actor": null
+  }
+}
