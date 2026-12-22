@@ -97,7 +97,8 @@ export default class WorldScene extends MielScene {
     const percent = 100 * craft.speed / 600
     const water = percent < 20 ? 'WaveSm' : 'Vatten'
     if (water !== this.waterName) {
-      if (this.water) this.water.destroy()
+      // stop, not destroy: MulleAudio keeps one sound per marker and plays it again on the next voyage
+      this.stopSound(this.water)
       this.waterName = water
       this.water = this.play(water, 'BG')
     }
@@ -106,7 +107,7 @@ export default class WorldScene extends MielScene {
       this.wind ||= this.play('05e043v0', 'BG')
       if (this.wind) this.wind.setVolume(Math.min(1, this.windSpeed / 4))
     } else if (this.wind) {
-      this.wind.destroy()
+      this.stopSound(this.wind)
       this.wind = null
     }
     if (craft.type === 'Motor' && craft.fuel > 0) {
