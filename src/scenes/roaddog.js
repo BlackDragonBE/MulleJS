@@ -6,11 +6,7 @@ import MulleActor from '../objects/actor'
 import blinkThing from '../util/blinkThing'
 
 class RoadDogState extends DestinationState {
-  preload () {
-    super.preload()
-
-    this.load.pack('roaddog', 'assets/roaddog-pack.json')
-  }
+  packs = ['roaddog']
 
   create () {
     super.create()

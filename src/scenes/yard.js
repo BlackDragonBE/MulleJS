@@ -23,12 +23,11 @@ const EXTRA_PACK_PARTS = [5, 300, 302, 301, 281, 69, 291, 282, 279, 280, 289, 18
 const EXTRA_PACK_CHANCE = 0.1
 
 class YardState extends MulleScene {
+  packs = ['yard', 'yardextras', 'places']
+  next = ['world']
+
   preload () {
     super.preload()
-
-    this.load.pack('yard', 'assets/yard-pack.json')
-    this.load.pack('yardextras', 'assets/yardextras-pack.json')
-    this.load.pack('places', 'assets/places-pack.json')
     this.subtitles = new SubtitleLoader(this.game, 'yard', ['english'])
     this.subtitles.preload()
   }

@@ -23,6 +23,8 @@ const SIGNS = {
 }
 
 class JunkState extends MulleScene {
+  packs = ['junk', 'places']
+
   constructor () {
     super()
 
@@ -43,9 +45,6 @@ class JunkState extends MulleScene {
 
   preload () {
     super.preload()
-
-    this.load.pack('junk', 'assets/junk-pack.json')
-    this.load.pack('places', 'assets/places-pack.json')
     this.subtitles = new SubtitleLoader(this.game, 'junk', ['english'])
     //this.subtitles.preload()
     this.subtitles.preload('carparts')

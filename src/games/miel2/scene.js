@@ -22,12 +22,12 @@ export default class MielScene extends MulleScene {
     super(key)
     this.movie = movie
     this.group = group
+    this.packs = [group]
     this.movieFile = movie + '.DXR'
   }
 
   preload () {
     super.preload()
-    this.load.pack(this.group, 'assets/' + this.group + '-pack.json')
     this.load.json('score' + this.movie, 'data/score/' + this.movie + '.json')
   }
 

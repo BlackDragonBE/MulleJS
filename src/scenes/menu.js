@@ -59,12 +59,11 @@ const STORY_SUBS = [
 ]
 
 class MenuState extends MulleScene {
+  packs = ['menu', 'menuTransition', 'menuIntro', 'menuOutro']
+  next = ['garage']
+
   preload () {
     super.preload()
-    this.load.pack('menu', 'assets/menu-pack.json')
-    this.load.pack('menuTransition', 'assets/menuTransition-pack.json')
-    this.load.pack('menuIntro', 'assets/menuIntro-pack.json')
-    this.load.pack('menuOutro', 'assets/menuOutro-pack.json')
     this.load.json('menuAnimations', 'assets/menu-animations.json')
     this.load.json('menuIntroAnimations', 'assets/menuIntro-animations.json')
   }

@@ -5,9 +5,10 @@ import blinkThing from '../util/blinkThing'
 import SubtitleLoader from '../objects/SubtitleLoader'
 
 class ViolaState extends DestinationState {
+  packs = ['viola']
+
   preload () {
     super.preload()
-    this.load.pack('viola', 'assets/viola-pack.json')
     this.subtitles = new SubtitleLoader(this.game, 'viola', ['english'])
     this.subtitles.preload()
   }

@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
 import { installAtlases } from 'engine/atlas'
+import PrefetchScene from 'engine/prefetch'
 import { R } from 'engine/display'
 /**
  * MulleGame module
@@ -70,7 +71,10 @@ class MulleGame extends Phaser.Game {
       preserveDrawingBuffer: true,
       banner: false,
       disableContextMenu: true,
-      scale: { mode: Phaser.Scale.FIT, fullscreenTarget: 'stage' }
+      scale: { mode: Phaser.Scale.FIT, fullscreenTarget: 'stage' },
+      // All sounds are 22050 Hz. At that rate the decode needs no resampling (almost 3x faster, half the memory)
+      // and no sound is resampled by itself while it plays: the browser resamples only the final mix.
+      audio: { context: new AudioContext({ sampleRate: 22050 }) }
     })
 
         /**
@@ -392,6 +396,7 @@ class MulleGame extends Phaser.Game {
    */
   setup () {
     for (const k in this.mulle.states) this.scene.add(k, this.mulle.states[k], false)
+    this.scene.add('prefetch', PrefetchScene, true) // runs beside the game scenes
 
     this.scene.start('boot')
   }

@@ -16,6 +16,7 @@ const DORIS_PARTS = ['04d034v0', '04d035v0', '04d036v0', '04d037v0', '04d038v0',
 export default class QuayScene extends PlaceScene {
   constructor () {
     super('quay', '04')
+    this.next = ['world']
   }
 
   create () {

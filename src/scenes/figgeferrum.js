@@ -7,10 +7,10 @@ import blinkThing from '../util/blinkThing'
 import SubtitleLoader from '../objects/SubtitleLoader'
 
 class FiggeFerrumState extends DestinationState {
+  packs = ['figgeferrum']
+
   preload () {
     super.preload()
-
-    this.load.pack('figgeferrum', 'assets/figgeferrum-pack.json')
     this.subtitles = new SubtitleLoader(this.game, 'figgeferrum', ['english', 'swedish'])
     this.subtitles.preload()
   }

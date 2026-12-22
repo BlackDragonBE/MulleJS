@@ -10,10 +10,10 @@ import MulleActor from '../objects/actor'
  * 82.DXR
  */
 class MudCarState extends DestinationState {
+  packs = ['mudcar']
+
   preload () {
     super.preload()
-
-    this.load.pack('mudcar', 'assets/mudcar-pack.json')
     this.dirResource = '82.DXR'
     this.load.json('JustDoIt_car', 'data/score/82.DXR_JustDoIt_4.json')
     this.load.json('JustDoIt_rope', 'data/score/82.DXR_JustDoIt_5.json')

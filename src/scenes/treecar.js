@@ -10,10 +10,10 @@ const TREE_PATH = [[320, 240], [322, 239], [324, 238], [326, 237], [328, 235], [
 const CAR_PATH = [[188, 302], [192, 300], [197, 297], [204, 293], [214, 288], [228, 280], [248, 269], [276, 255], [307, 239], [338, 223], [370, 207], [401, 192], [441, 173], [482, 154], [522, 135], [563, 116], [603, 97], [644, 78], [684, 59], [725, 40], [765, 21], [806, 3], [846, -16], [887, -35]]
 
 class TreeCarState extends DestinationState {
+  packs = ['roadtree', 'awards']
+
   preload () {
     super.preload()
-    this.load.pack('roadtree', 'assets/roadtree-pack.json')
-    this.load.pack('awards', 'assets/awards-pack.json')
     this.load.json('treeAnimations', 'assets/roadtree-animations.json')
   }
 

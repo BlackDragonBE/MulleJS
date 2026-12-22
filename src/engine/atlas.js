@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { releaseBitmaps } from './imagedecode'
 
 // Prepares every atlas that carries Director metadata (see build_scripts/assets/build_spritesheets.py):
 //  - Upscaled atlases (meta.scale = k) keep frame sizes in game pixels and sample the k times larger region.
@@ -6,7 +7,11 @@ import Phaser from 'phaser'
 //  - Frames are indexed in game.mulle.director for member lookups.
 
 export function installAtlases (game) {
-  game.textures.on(Phaser.Textures.Events.ADD, key => prepareTexture(game, game.textures.get(key)))
+  game.textures.on(Phaser.Textures.Events.ADD, key => {
+    const texture = game.textures.get(key)
+    releaseBitmaps(texture)
+    prepareTexture(game, texture)
+  })
 }
 
 export function prepareTexture (game, texture) {

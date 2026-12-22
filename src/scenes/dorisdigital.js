@@ -13,11 +13,7 @@ import blinkThing from '../util/blinkThing'
  */
 
 class DorisDigitalState extends DestinationState {
-  preload () {
-    super.preload()
-
-    this.load.pack('dorisdigital', 'assets/dorisdigital-pack.json')
-  }
+  packs = ['dorisdigital']
 
   create () {
     super.create()

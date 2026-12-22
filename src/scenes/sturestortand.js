@@ -4,10 +4,7 @@ import MulleActor from '../objects/actor'
 import blinkThing from '../util/blinkThing'
 
 class StureStortandState extends DestinationState {
-  preload () {
-    super.preload()
-    this.load.pack('sturestortand', 'assets/sturestortand-pack.json')
-  }
+  packs = ['sturestortand']
 
   create () {
     super.create()

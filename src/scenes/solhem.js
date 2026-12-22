@@ -6,11 +6,7 @@ import MulleActor from '../objects/actor'
 import blinkThing from '../util/blinkThing'
 
 class SolhemState extends DestinationState {
-  preload () {
-    super.preload()
-
-    this.load.pack('solhem', 'assets/solhem-pack.json')
-  }
+  packs = ['solhem']
 
   create () {
     super.create()

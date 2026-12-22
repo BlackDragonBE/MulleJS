@@ -3,10 +3,7 @@ import MulleBuildCar from '../objects/buildcar'
 import blinkThing from '../util/blinkThing'
 
 class OceanState extends DestinationState {
-  preload () {
-    super.preload()
-    this.load.pack('ocean', 'assets/ocean-pack.json')
-  }
+  packs = ['ocean']
 
   create () {
     super.create()

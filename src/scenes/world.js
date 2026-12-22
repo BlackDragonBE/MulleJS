@@ -23,14 +23,10 @@ import { R, pointerWorld } from '../engine/display'
  * @extends MulleScene
  */
 class WorldState extends MulleScene {
+  packs = ['driving', 'tutorial', 'map']
+
   preload () {
     super.preload()
-
-    this.load.pack('driving', 'assets/driving-pack.json')
-    this.load.pack('tutorial', 'assets/tutorial-pack.json')
-
-    this.load.pack('map', 'assets/map-pack.json')
-
     this.load.atlas('topography', 'assets/topography/topography.png', 'assets/topography/topography.json')
   }
 

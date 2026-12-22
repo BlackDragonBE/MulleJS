@@ -21,14 +21,17 @@ export default class WorldScene extends MielScene {
     super('world', '05')
   }
 
+  packList () {
+    const boat = new Boat(this.game)
+    if (!boat.hull) return this.packs
+    const hull = 'b' + boat.size[0].toLowerCase() + (boat.material === 'Wood' ? 'w' : 's')
+    return [...this.packs, 'maps', 'topography', 'mapobjects', 'external', 'sail', hull]
+  }
+
   preload () {
     super.preload()
     this.boat = new Boat(this.game)
     if (!this.boat.hull) return
-    const hull = 'b' + this.boat.size[0].toLowerCase() + (this.boat.material === 'Wood' ? 'w' : 's')
-    for (const pack of ['maps', 'topography', 'mapobjects', 'external', 'sail', hull]) {
-      this.load.pack(pack, `assets/${pack}-pack.json`)
-    }
     this.load.audioSprite('m78-audio', 'assets/m78-audio.json', ['assets/m78-audio.ogg'])
   }
 

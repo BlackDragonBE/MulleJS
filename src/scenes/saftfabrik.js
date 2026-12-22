@@ -5,11 +5,7 @@ import MulleBuildCar from '../objects/buildcar'
 import MulleActor from '../objects/actor'
 
 class SaftfabrikState extends DestinationState {
-  preload () {
-    super.preload()
-
-    this.load.pack('saftfabrik', 'assets/saftfabrik-pack.json')
-  }
+  packs = ['saftfabrik']
 
   create () {
     super.create()

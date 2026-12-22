@@ -4,10 +4,7 @@ import MulleActor from '../objects/actor'
 import blinkThing from '../util/blinkThing'
 
 class LuddelabbState extends DestinationState {
-  preload () {
-    super.preload()
-    this.load.pack('luddelabb', 'assets/luddelabb-pack.json')
-  }
+  packs = ['luddelabb']
 
   create () {
     super.create()

@@ -24,13 +24,12 @@ import { toTop } from '../engine/display'
  * @extends MulleScene
  */
 class GarageState extends MulleScene {
+  packs = ['garage', 'mission', 'places']
+  next = ['yard', 'junk']
+
   preload () {
     this.DirResource = '03.DXR'
     super.preload()
-
-    this.load.pack('garage', 'assets/garage-pack.json')
-    this.load.pack('mission', 'assets/mission-pack.json')
-    this.load.pack('places', 'assets/places-pack.json')
     this.subtitles = new SubtitleLoader(this.game, 'garage', ['english'])
     this.subtitles.preload()
     this.subtitles.preload('carparts')

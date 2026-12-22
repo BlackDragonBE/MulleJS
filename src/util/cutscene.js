@@ -33,12 +33,18 @@ export function drawStill (scene, id) {
 export function installCutsceneHold (game) {
   const start = game.mulle.goto
   let holding = false
+  let turn = 0 // the newest goto wins over one that waits for the background loader
 
   game.mulle.goto = (...args) => {
     const id = game.mulle.activeCutscene
     const current = game.mulle.sceneKey()
+    const mine = ++turn
+    const prefetch = game.scene.getScene('prefetch')
     if (!id || holding || !current || current === 'boot' || current === 'load') {
-      return start(...args)
+      const busy = prefetch.claim(args[0])
+      if (!busy) return start(...args)
+      busy.then(() => { if (mine === turn) start(...args) })
+      return
     }
 
     holding = true
@@ -50,9 +56,11 @@ export function installCutsceneHold (game) {
     // swallow input while the still is up
     scene.add.zone(0, 0, 640, 480).setOrigin(0).setInteractive()
 
-    setTimeout(() => {
+    // The next scene loads while the still is up
+    const hold = new Promise(resolve => setTimeout(resolve, Math.max(MIN_MS, soundMs)))
+    Promise.all([hold, prefetch.fetch(args[0])]).then(() => {
       holding = false
       start(...args)
-    }, Math.max(MIN_MS, soundMs))
+    })
   }
 }

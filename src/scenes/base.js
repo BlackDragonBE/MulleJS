@@ -31,7 +31,14 @@ class MulleScene extends Phaser.Scene {
     this.cameras.main.setZoom(R).centerOn(320, 240)
   }
 
+  /** Asset packs that the scene needs (assets/<name>-pack.json). Scenes set `packs`. */
+  packList () {
+    return this.packs || []
+  }
+
   preload () {
+    for (const pack of this.packList()) this.load.pack(pack, 'assets/' + pack + '-pack.json')
+
     if (this.game.mulle.activeCutscene) {
       console.log('cutscene', this.scene.key, this.game.mulle.activeCutscene)
 
@@ -59,6 +66,8 @@ class MulleScene extends Phaser.Scene {
     }
 
     this.game.mulle.cursor.reset()
+
+    this.game.scene.getScene('prefetch').ahead(this)
   }
 
   /**

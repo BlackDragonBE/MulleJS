@@ -21,6 +21,8 @@ const MEDAL_STEP = 62
  * Album UI
  */
 class AlbumState extends MulleScene {
+  packs = ['album', 'fileBrowser']
+
   /**
    * Create a sprite with director position
    * @param {string} dir Director movie
@@ -54,8 +56,6 @@ class AlbumState extends MulleScene {
   preload () {
     this.DirResource = '06.DXR'
     super.preload()
-    this.load.pack('album', 'assets/album-pack.json')
-    this.load.pack('fileBrowser', 'assets/fileBrowser-pack.json')
   }
 
   buildPages () {

@@ -9,6 +9,8 @@ const MOVIE = '08.DXR'
 const STEP = Math.floor((812 - 300) / 3)
 
 class DiplomaState extends MulleScene {
+  packs = ['diploma']
+
   init (data) {
     super.init(data)
     this.previousState = data.arg
@@ -16,7 +18,6 @@ class DiplomaState extends MulleScene {
 
   preload () {
     super.preload()
-    this.load.pack('diploma', 'assets/diploma-pack.json')
     this.load.json('diplomaStrings', 'assets/diploma-strings.json')
   }
 

@@ -6,14 +6,7 @@ import MulleBuildCar from '../objects/buildcar'
 import MulleActor from '../objects/actor'
 
 class CarShowState extends DestinationState {
-  preload () {
-    super.preload()
-
-    this.load.pack('awards', 'assets/awards-pack.json')
-
-    this.load.pack('carshow', 'assets/carshow-pack.json')
-    this.load.pack('carshow-medal', 'assets/carshow-medal-pack.json')
-  }
+  packs = ['awards', 'carshow', 'carshow-medal']
 
   create () {
     super.create()
