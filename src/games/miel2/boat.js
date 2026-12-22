@@ -10,6 +10,8 @@ const SHIPYARD = [
   [285, 190], [285, 175], [285, 155], [285, 142]
 ]
 const QUAY = { Large: [0, 0, 45], Medium: [-25, 5, 35], Small: [-55, 25, 20] }
+// Hull size that the equipment of a user was fitted for, while the boat has no hull
+const equipmentSizes = new WeakMap()
 
 export default class Boat {
   /** @param {object} [saved] A saved boat {parts, name, medals} to look at (the album); the boat of the user when left out */
@@ -66,8 +68,12 @@ export default class Boat {
     // The blueprint permits deselecting the hull before selecting another design.
     if (this.hull) {
       this.equipmentSize = this.size
+      if (!this.saved) equipmentSizes.set(this.user, this.size)
       for (const id of this.parts) this.applyPart(id)
-    } else if (this.rudder) this.applyPart(this.rudder)
+    } else {
+      this.equipmentSize ??= equipmentSizes.get(this.user)
+      if (this.rudder) this.applyPart(this.rudder)
+    }
   }
 
   applyPart (id) {
@@ -106,7 +112,6 @@ export default class Boat {
     if (weight > this.capacity || this.properties.stability + stability < 0) return false
     this.parts.push(id)
     this.applyPart(id)
-    this.clearIdentity()
     return true
   }
 
@@ -148,7 +153,10 @@ export default class Boat {
     if (hull) this.parts.push(hull)
     if (rudder) this.parts.push(rudder)
     this.parts.push(...equipment)
-    this.clearIdentity()
+    // HullRuddBH only trashes the boat, and with it name and medals, when the size changes. A rudder of another
+    // size is the one way to drop the hull while picking a new rudder.
+    const resized = hull ? SIZES[Math.floor(design / 4)] !== this.size : rudder && rudder !== this.rudder
+    if (this.hull && resized) this.clearIdentity()
     this.rebuild()
     return true
   }

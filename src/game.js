@@ -197,7 +197,7 @@ class MulleGame extends Phaser.Game {
      */
     this.mulle.audioIndex = new Map()
 
-    this.mulle.playAudio = function (id, onStop = null, subtitles = true, loop = false) {
+    this.mulle.playAudio = function (id, onStop = null, subtitles = true, loop) {
       const entry = this.audioIndex.get(String(id).toLowerCase())
       if (entry) {
         const snd = entry.audio.play(entry.id, loop)
@@ -216,9 +216,16 @@ class MulleGame extends Phaser.Game {
 
       const audio = this.audio[key] = new MulleAudio(this.game, key + '-audio')
 
+      // Markers are in cast order. Like Director, the lowest member of a movie wins a duplicated name;
+      // a pack added later still replaces the names of earlier packs.
+      const seen = new Set()
       for (const id in audio.spritemap) {
         const data = audio.spritemap[id].data
-        if (data && data.dirName) this.audioIndex.set(data.dirName.toLowerCase(), { audio, id })
+        if (!data || !data.dirName) continue
+        const name = data.dirName.toLowerCase()
+        if (seen.has(name)) continue
+        seen.add(name)
+        this.audioIndex.set(name, { audio, id })
       }
 
       console.debug('[audio]', 'add', audio)

@@ -79,6 +79,15 @@ describe('boat construction', () => {
     expect(boat.properties.power).toBeUndefined()
   })
 
+  it('keeps equipment for a same-size hull picked after the blueprint book was left without one', () => {
+    const boat = boatWith(92, 842, 3)
+    boat.build(null, 842)
+    boat.build(null, null)
+    const reopened = new Boat({ cache: { json: new Map([['DatacstDB', DatacstDB]]) }, mulle: boat.mulle })
+    reopened.build(734, null)
+    expect(reopened.parts).toEqual([734, 3])
+  })
+
   it('retains the rudder and equipment on matching designs, including a temporary hull deselection', () => {
     const boat = boatWith(92, 842, 3)
     expect(boat.detach(92)).toBe(false)
@@ -95,6 +104,18 @@ describe('boat construction', () => {
     expect(boat.parts).toEqual([734, 827, 3])
     expect(boat.material).toBe('Wood')
     expect(boat.properties.weight).toBe(29)
+  })
+
+  it('keeps name and medals when parts are added or the material changes, not when a part comes off', () => {
+    const boat = boatWith(92, 842)
+    const saved = boat.user.boat
+    saved.name = 'Orion'
+    saved.medals.push(2)
+    boat.attach(3)
+    boat.setMaterial('Metal')
+    expect(saved).toMatchObject({ name: 'Orion', medals: [2] })
+    boat.detach(3)
+    expect(saved).toMatchObject({ name: '', medals: [] })
   })
 
   it('changes size only if every loose part fits, returning morphs to shelves as their masters', () => {

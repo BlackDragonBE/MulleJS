@@ -49,5 +49,6 @@ export function install (game) {
   mulle.gotNewHull = 0
   mulle.gotNewParts = 0
   mulle.weather = null
+  mulle.radio = null
   installUsers(game, config.saveKey, () => game.cache.json.get('MiscDB'))
 }

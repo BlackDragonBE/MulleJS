@@ -52,9 +52,8 @@ class MulleToolbox extends MulleSprite {
       }
     })
 
+    // Opens the dialog, or closes the open one
     this.on('pointerup', () => {
-      if (this.isShowing) return
-
       this.counter = 0
       this.mode = 'out'
       this.x = this.startX - this.max * this.step

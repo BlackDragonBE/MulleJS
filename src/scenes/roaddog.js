@@ -22,13 +22,14 @@ class RoadDogState extends DestinationState {
     user.Car.addCache('#GotDogOnce')
     user.Car.addCache('#Dog')
     user.save()
-    this.game.mulle.activeCutscene = '00b008v0'
 
     var background = new MulleSprite(this, 320, 240)
     background.setDirectorMember('85.DXR', 25)
     this.add.existing(background)
 
     this.car = new MulleBuildCar(this, 340, 259, null, true, true)
+
+    this.sitMulle(this.car)
 
     var salka = new MulleActor(this, 480, 386, 'salkaRight')
     salka.play('idle')
@@ -47,7 +48,7 @@ class RoadDogState extends DestinationState {
     ], 'mulle')
 
     this.game.mulle.actors.mulle.talk('85d002v0', () => {
-      new blinkThing(this, salka, this.exit, this)
+      this.wait(14, () => new blinkThing(this, salka, this.exit, this))
     })
   }
 

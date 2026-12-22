@@ -50,7 +50,7 @@ class TreeCarState extends DestinationState {
     this.rope.play('pull')
     this.play('83e001v0', () => {
       this.resetAnimation(this.rope)
-      this.speak(false)
+      this.wait(12, () => this.speak(false))
     })
   }
 
@@ -80,13 +80,16 @@ class TreeCarState extends DestinationState {
   speak (strong) {
     const buffa = this.member(MOVIE, 34, strong ? 637 : 642, 180)
     directorAnimation.addAnimation(buffa, 'sit', [1, 2, 3, 4, 5], 34)
-    buffa.playAnimation('sit', { onComplete: () => {
-      const mulle = this.member(MOVIE, 46, 573, strong ? 159 : 157)
-      const chart = this.charts.SpegelAnimChart
-      directorAnimation.addAnimation(mulle, 'talk', chart.Talk, 46, true)
+    buffa.play('sit')
+    // Mulle slides into the mirror while Buffa sits up
+    const mulle = this.member(MOVIE, 46, 573, strong ? 159 : 157)
+    const chart = this.charts.SpegelAnimChart
+    directorAnimation.addAnimation(mulle, 'in', [37, 38, 39, 40, 41, 42, 43, 44, 45, 46], 46)
+    directorAnimation.addAnimation(mulle, 'talk', chart.Talk, 46, true)
+    mulle.playAnimation('in', { onComplete: () => {
       mulle.play('talk')
       if (!strong) {
-        this.play('83d003v0', () => this.exit())
+        this.play('83d003v0', () => this.wait(14, this.exit))
         return
       }
       this.play('83d006v0', () => {

@@ -10,6 +10,7 @@ import LoadSaveCar from '../util/LoadSaveCar'
 import DirectorHelper from '../objects/DirectorHelper'
 import { medalImage } from '../util/medals'
 import { addJunkPart, removeJunkPart } from '../struct/junkpiles'
+import { puppetTransition } from '../util/transition'
 
 // Medal icons are listed down the right edge, one fixed slot per medal
 const MEDAL_X = 570
@@ -78,6 +79,7 @@ class AlbumState extends MulleScene {
           }
         })
 
+        button.cursor = null
         this.addTo(this.pageGroup, button)
       }
     }
@@ -103,7 +105,7 @@ class AlbumState extends MulleScene {
       this.albumCarImage.destroy()
     }
 
-    this.albumCarImage = new MulleBuildCar(this, 320, 240, parts, true, false)
+    this.albumCarImage = new MulleBuildCar(this, 282, 220, parts, true, false)
     this.background_layer.add(this.albumCarImage)
   }
 
@@ -120,7 +122,6 @@ class AlbumState extends MulleScene {
 
     this.pasting_car = new MulleBuildCar(this, 42, 416, null, true, false)
     this.pasting_car.setScale(0.5)
-    this.hoverVoice(this.imageFrame, '06d007v0')
   }
 
   /**
@@ -171,15 +172,19 @@ class AlbumState extends MulleScene {
     this.addTo(dialog, picture)
 
     // Buttons keep the rectangles of the original: yes on the left, no on the right
-    this.addTo(dialog, MulleButton.fromRectangle(this, 469, 433, 55, 31, {
+    const yes = MulleButton.fromRectangle(this, 469, 433, 55, 31, {
       click: () => {
         this.closeReplaceDialog()
         this.prepareEnterName()
       }
-    }))
-    this.addTo(dialog, MulleButton.fromRectangle(this, 530, 432, 55, 31, {
+    })
+    const no = MulleButton.fromRectangle(this, 530, 432, 55, 31, {
       click: () => { this.closeReplaceDialog() }
-    }))
+    })
+    for (const button of [yes, no]) {
+      button.cursor = null
+      this.addTo(dialog, button)
+    }
 
     this.replaceDialog = dialog
   }
@@ -196,6 +201,7 @@ class AlbumState extends MulleScene {
    * Put the current car on the selected page and let the player name it
    */
   prepareEnterName () {
+    puppetTransition(this, 'wipeRight', 500)
     this.currentCarSlot = this.selectedPage
 
     this.imageFrame.destroy()
@@ -362,10 +368,25 @@ class AlbumState extends MulleScene {
     this.modifierKeys = this.input.keyboard.addKeys('SHIFT,CTRL,F', false)
 
     this.background_layer = this.add.container(0, 0)
-    this.album_ui = this.add.container(0, 0)
     this.background = new MulleSprite(this, 320, 240)
     this.background.setDirectorMember(this.DirResource, 93)
     this.addTo(this.background_layer, this.background)
+
+    // The large picture of the page pastes or loads too (PasteCarBH, LoadCarBH)
+    const picture = this.add.zone(62, 45, 476, 350).setOrigin(0).setInteractive()
+    picture.on('pointerup', () => {
+      if (this.mode === 'load') this.buildSavedCar(this.loadSave.loadCar(this.selectedPage))
+      else if (this.mode === 'save' && this.currentCarSlot === null) this.pasteCar()
+    })
+    this.background_layer.add(picture)
+
+    // The edges of the page lie over the car, below the controls: the order of creation is the draw order
+    this.add.container(0, 0, [97, 98, 99, 100].map(member => {
+      const sprite = new MulleSprite(this, 320, 240)
+      sprite.setDirectorMember(this.DirResource, member)
+      return sprite
+    }))
+    this.album_ui = this.add.container(0, 0)
 
     // Car name
     this.name_input = this.addTo(this.album_ui, DirectorHelper.sprite(this.game, 210, 427, this.DirResource, 101, false, false))
@@ -383,11 +404,13 @@ class AlbumState extends MulleScene {
       this.export_button = new MulleButton(this, 515, 440, {
         imageDefault: ['06.DXR', 164],
         click: () => {
+          this.game.mulle.playAudio('SndMouseClick', null, false)
           this.exportCar()
         }
       })
 
       this.add.existing(this.export_button)
+      this.hoverVoice(this.export_button, '06d007v0')
     } else { // Show picture
       this.game.mulle.playAudio(this.game.mulle.user.savedCars.some(Boolean) ? '07d001v0' : '07d003v0')
 
@@ -399,21 +422,25 @@ class AlbumState extends MulleScene {
       })
 
       this.addTo(this.album_ui, this.fetchButton)
-      this.hoverVoice(this.fetchButton, '07d005v0')
 
       this.importButton = new MulleButton(this, 514, 441, {
         imageDefault: ['06.DXR', 161],
         click: () => {
+          this.game.mulle.playAudio('SndMouseClick', null, false)
           this.importCar()
         }
       })
       this.addTo(this.album_ui, this.importButton)
+      this.hoverVoice(this.importButton, '07d005v0')
     }
 
     this.close_button = new MulleButton(this, 573, 440, {
       imageDefault: ['06.DXR', 153],
       click: () => {
-        if (!this.replaceDialog && !this.browser) this.close()
+        if (this.replaceDialog || this.browser) return
+        this.close()
+        // after close(), which stops all sounds
+        this.game.mulle.playAudio('SndMouseClick', null, false)
       }
     })
 

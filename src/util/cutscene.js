@@ -8,7 +8,7 @@
 import Phaser from 'phaser'
 import MulleSprite from '../objects/sprite'
 
-const MIN_MS = 1500
+export const MIN_MS = 1500
 
 /**
  * A transition still as the original stage showed it: on black.

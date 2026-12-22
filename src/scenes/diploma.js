@@ -67,8 +67,12 @@ class DiplomaState extends MulleScene {
     }
     button(20, 17, () => { this.sheet.y = Math.min(0, this.sheet.y + STEP) })
     button(186, 18, () => { this.sheet.y = Math.max(-2 * STEP, this.sheet.y - STEP) })
-    button(378, 67, this.print)
+    button(378, 67, () => {
+      this.game.mulle.playAudio('SndMouseClick', null, false)
+      this.print()
+    })
     button(441, 68, () => {
+      this.game.mulle.playAudio('SndMouseClick', null, false)
       this.game.mulle.activeCutscene = '00b022v0'
       this.game.mulle.goto(this.previousState)
     })

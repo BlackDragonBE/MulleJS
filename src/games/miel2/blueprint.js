@@ -143,7 +143,7 @@ export default class BlueprintScene extends MielScene {
 
   exitBook () {
     this.stopAllEffects()
-    if (this.boat.parts.length && !this.boat.hull) {
+    if (this.boat.rudder && !this.boat.hull) {
       this.play('15d027v0')
       return
     }

@@ -47,13 +47,7 @@ export default class DiplomaScene extends MielScene {
     // The paper is one piece that moves; the Lingo moves each of its sprites by the same step
     this.sheet = this.add.container(0, 0).setDepth(54)
     this.sheet.add(this.add.rectangle(PAPER.x, PAPER.y, PAPER.w, PAPER.h, 0xffffff).setOrigin(0).setDepth(0))
-    // Some members share a name (08b009v0 is there three times); the score names the right one by its number
-    const { director } = this.game.mulle
-    for (const channel of [55, 56, 60, 61, 84, 85]) {
-      const [file, , num] = this.score.refs[this.score.sprites[channel][0][2]]
-      const e = director.byFileNum.get(file + '_' + num)
-      this.sheet.add(this.lingoSprite(channel).setTexture(e.key, e.name).setY(TOP))
-    }
+    for (const channel of [55, 56, 60, 61, 84, 85]) this.sheet.add(this.lingoSprite(channel).setY(TOP))
     // What the Lingo shows or hides itself
     for (const channel of [58, 59, 63, 64, 65, 66, 67, 68, 82, 109, 119, 120]) this.setMember(channel, null)
 
@@ -120,7 +114,6 @@ export default class DiplomaScene extends MielScene {
   }
 
   leave () {
-    this.play('SndMouseClick', 'OPEFFECT')
     this.game.mulle.goto(SCENES[this.returnTo] || 'quay')
   }
 

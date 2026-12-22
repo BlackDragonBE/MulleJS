@@ -19,14 +19,14 @@ class LuddelabbState extends DestinationState {
     const car = new MulleBuildCar(this, 524, 414, null, true, !gift)
     if (!gift) {
       this.allowSkip()
-      car.mulleSit.talk('91d007v0', () => this.exit())
+      this.sitMulle(car).talk('91d007v0', () => this.wait(14, this.exit))
       return
     }
 
     const part = this.showPart(99, 372, 368)
     const buffa = new MulleActor(this, 432, 355, 'buffa')
     this.add.existing(buffa)
-    buffa.play('idle')
+    this.buffaWait(buffa)
     this.play('91d001v0', () => {
       this.play('91d003v0', () => new blinkThing(this, part, () => this.wait(9, this.exit), this))
     })

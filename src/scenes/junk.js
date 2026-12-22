@@ -6,10 +6,21 @@ import MulleSprite from '../objects/sprite'
 import MulleButton from '../objects/button'
 import MulleCarPart from '../objects/carpart'
 import MulleJunkActor from '../objects/JunkActor'
-import { installToolbox, installBuffa } from './garage'
+import { installToolbox } from './garage'
+import { installBuffa } from '../objects/buffa'
 import { addJunkPart, checkPoint, RECTS, inRect, setPartPosition, sortedIds, count } from '../struct/junkpiles'
 import SubtitleLoader from '../objects/SubtitleLoader'
 import { toTop } from '../engine/display'
+
+// 02_DXR sprites 82/83: sign positions of the right and left arrow, per pile
+const SIGNS = {
+  1: { right: [283, 240], left: [313, 252] },
+  2: { right: [291, 243], left: [320, 240] },
+  3: { right: [276, 266], left: [320, 240] },
+  4: { right: [320, 240], left: [320, 240] },
+  5: { right: [350, 241], left: [302, 253] },
+  6: { right: [363, 239], left: [319, 244] }
+}
 
 class JunkState extends MulleScene {
   constructor () {
@@ -34,6 +45,7 @@ class JunkState extends MulleScene {
     super.preload()
 
     this.load.pack('junk', 'assets/junk-pack.json')
+    this.load.pack('places', 'assets/places-pack.json')
     this.subtitles = new SubtitleLoader(this.game, 'junk', ['english'])
     //this.subtitles.preload()
     this.subtitles.preload('carparts')
@@ -99,27 +111,32 @@ class JunkState extends MulleScene {
 
     if (this.arrowRight) this.arrowRight.destroy()
 
-    this.arrowRight = new MulleButton(this, 320, 240, {
+    this.arrowRight = new MulleButton(this, ...SIGNS[num].right, {
       imageDefault: ['02.DXR', pile.right],
       imageHover: ['02.DXR', pile.right + 1],
       soundHover: '02e011v0',
       click: () => {
         this.setPile(rightPile)
+        this.buffa.changePile(1)
       }
     })
+    this.arrowRight.cursorHover = 'Click'
+    this.arrowRight.cursorDrag = 'MoveRight'
     this.add.existing(this.arrowRight)
 
     if (this.arrowLeft) this.arrowLeft.destroy()
 
-    this.arrowLeft = new MulleButton(this, 320, 240, {
+    this.arrowLeft = new MulleButton(this, ...SIGNS[num].left, {
       imageDefault: ['02.DXR', pile.left],
       imageHover: ['02.DXR', pile.left + 1],
       soundHover: '02e011v0',
       click: () => {
         this.setPile(leftPile)
+        this.buffa.changePile(-1)
       }
     })
-
+    this.arrowLeft.cursorHover = 'Click'
+    this.arrowLeft.cursorDrag = 'MoveLeft'
     this.add.existing(this.arrowLeft)
 
     const actor = this.pile_actors[this.currentPile]
@@ -128,14 +145,15 @@ class JunkState extends MulleScene {
     this.add.existing(this.game.mulle.actors.mulle)
 
     const mulle = this.game.mulle.actors.mulle
+    // MulleJunkBH: a line is normal talk or TalkToMe by chance
+    mulle.useRegularTalk = () => this.game.rnd.integerInRange(1, 2) === 1
     this.mulleBody = new MulleSprite(this, mulle.x, mulle.y)
     this.mulleBody.setDirectorMember('02.DXR', num > 3 ? 210 : 209)
     this.add.existing(this.mulleBody)
 
-    // Buffa stays between the background and the parts
-    if (this.buffa) toTop(this.buffa)
-
     this.junkParts = this.add.container(0, 0)
+    // parts lie below the signs, Mulle and Buffa (02_DXR channels)
+    for (const sprite of [this.arrowRight, this.arrowLeft, mulle, this.mulleBody, this.buffa]) toTop(sprite)
     const source = 'Pile' + num
     const parts = this.game.mulle.user.Junk[source]
     // PileBH.exitFrame: 10 frames back to the pile, then the part lands
@@ -186,6 +204,7 @@ class JunkState extends MulleScene {
       part.seq = i + 1
       part.dropTargets = targets
       part.dropHandler = drop
+      part.liftOnDrag = true
       this.add.existing(part)
       this.junkParts.add(part)
     })
@@ -207,7 +226,7 @@ class JunkState extends MulleScene {
     this.junkParts = null
     this.toolbox = null
 
-    installBuffa(this, 303, 377)
+    installBuffa(this, 303, 377, 'junk')
     this.setPile(Number(this.game.mulle.user.myLastPile))
     installToolbox(this)
 

@@ -25,7 +25,7 @@ class MulleJunkActor extends MulleActor {
     this.setDirectorMember(this.movie, firstFrame)
 
     this.addDirectorAnimation('idle', firstFrame, [1], true)
-    this.addDirectorAnimation('talk', firstFrame, Talk, true)
+    this.addDirectorAnimation('talkRegular', firstFrame, Talk, true)
     this.addDirectorAnimation('talkPlayer', firstFrame, TalkToMe, true)
     this.addDirectorAnimation('lookPlayer', firstFrame, [10], true)
   }

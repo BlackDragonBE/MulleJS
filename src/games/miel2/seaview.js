@@ -57,16 +57,12 @@ export default class SeaView {
   }
 
   weatherReport ({ direction, speed, timeLeft }) {
+    // WeatherRenderer acts on forecasts only; the change itself is where the slow change already ends
+    if (!timeLeft) return
     const scene = this.scene
     this.changeTime = timeLeft
     this.toSpeed = this.speedFactor * speed
     this.toDirection = direction
-    if (!timeLeft) {
-      scene.windSpeed = this.toSpeed
-      scene.windDirection = direction
-      scene.craft.setWaves(direction, scene.windSpeed)
-      return
-    }
     // Wind.slowChange travels the short way around the compass, including across north.
     let delta = direction - scene.windDirection
     if (delta > 8) delta -= 16

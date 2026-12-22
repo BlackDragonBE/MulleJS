@@ -83,7 +83,6 @@ class MulleDriveCar extends MulleSprite {
     this.maxAcc = Math.max(this.props.break, this.props.acceleration)
     if (this.props.enginetype > 0) this.lastEngineSounds = this.engineSounds[this.props.enginetype - 1]
     this.criteria = this.computeCriteria()
-    this.scene.startRefill()
   }
 
   computeCriteria () {
@@ -102,6 +101,7 @@ class MulleDriveCar extends MulleSprite {
 
   // Stop every running voice before a driving voice (medal, fuel messages)
   speak (id, onStop) {
+    this.stopAudio()
     this.game.sound.stopAll()
     this.game.mulle.stopMedalSound()
     return this.game.mulle.playAudio(id, onStop)
@@ -169,7 +169,8 @@ class MulleDriveCar extends MulleSprite {
     const maxSpeed = Math.trunc(this.props.speed)
     const percent = maxSpeed ? Math.trunc(100 * Math.trunc(Math.abs(this.speed)) / maxSpeed) : 0
     const id = sounds[percent >= 70 ? 6 : percent >= 40 ? 5 : percent >= 20 ? 4 : percent >= 10 ? 3 : 2]
-    if (this.lastSound === id && this.engineAudio && this.engineAudio.isPlaying) return
+    // A sound starts only when the speed tier changes: members without the loop flag play once
+    if (this.lastSound === id && this.engineAudio) return
     this.stopAudio()
     this.lastSound = id
     this.engineAudio = this.game.mulle.playAudio(id)

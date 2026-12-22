@@ -7,6 +7,8 @@ import { MouseMaster, MouseObject } from './mouse'
 import { findMember } from './members'
 import SpriteAnim from './spriteanim'
 import { stretchOf } from './stretch'
+import { R } from 'engine/display'
+import { puppetTransition, endTransition, inTransition } from 'util/transition'
 
 const LOOP_MS = 1000 / 12 // The movies run at 12 frames a second
 const CURSOR_MEMBER = /^00b0(0[1-9]|10)v0$/
@@ -97,6 +99,18 @@ export default class MielScene extends MulleScene {
     return { snd, start, ms: end - start, cues: map.data.cue, finished: () => done || this.time.now >= end }
   }
 
+  /**
+   * A sound of the score (or another background sound). A looping member repeats until it is stopped; it does not
+   * count for soundBusy(), which would otherwise never end.
+   */
+  playScoreSound (name) {
+    const entry = this.game.mulle.audioIndex.get(name.toLowerCase())
+    const map = entry && entry.audio.spritemap[entry.id]
+    if (!map || !map.loop) return this.playTimed(name)
+    const snd = this.game.mulle.playAudio(name, null, true, true)
+    return { snd, start: this.time.now, cues: map.data.cue, finished: () => !snd.isPlaying }
+  }
+
   // ----- transitions -----
 
   /** The next goto shows this still (util/cutscene.js), with its sound */
@@ -115,6 +129,15 @@ export default class MielScene extends MulleScene {
     if (!span) return
     const [, name, num] = this.score.refs[span[2]]
     this.setTransition(name || num, sound ?? this.score.sounds.find(([from]) => from === frame)?.[2])
+  }
+
+  /** Director puppetTransition and the transition channel of the score, see util/transition */
+  puppetTransition (type, ms) {
+    puppetTransition(this, type, ms)
+  }
+
+  endTransition () {
+    endTransition(this)
   }
 
   /** The hold of the still starts: the movie stops. Returns the length of the transition sound in ms. */
@@ -159,7 +182,8 @@ export default class MielScene extends MulleScene {
         const [file, name, num] = this.score.refs[ref]
         // The mouse cursor is a sprite of the movie; here it is a CSS cursor
         if (CURSOR_MEMBER.test(name)) continue
-        const e = name ? director.byFileName.get(file + '_' + name) : director.byFileNum.get(file + '_' + num)
+        // By number, as Director does: some members of a cast share a name
+        const e = director.byFileNum.get(file + '_' + num) || director.byFileName.get(file + '_' + name)
         if (!e) continue
         const sprite = this.lingoSprite(+channel).setTexture(e.key, e.name).setPosition(x, y).setVisible(true)
         sprite.setScale(...stretchOf(e.frame, w, h))
@@ -301,6 +325,7 @@ export default class MielScene extends MulleScene {
   loop () {}
 
   shutdown () {
+    this.endTransition()
     this.endAnims()
     this.stopAll()
     if (this.mouseMaster) this.mouseMaster.destroy()
@@ -319,6 +344,7 @@ export class PlayheadScene extends MielScene {
     this.left = false
     this.pendingGo = null
     this.stuck = 0
+    this.channelSounds = new Map() // span of the score -> the sound that plays for it
     this.labelFrames = Object.values(this.score.labels).sort((a, b) => a - b)
     this.enter(typeof start === 'number' ? start : this.frameOf(start))
   }
@@ -350,6 +376,8 @@ export class PlayheadScene extends MielScene {
   enter (frame) {
     this.frame = frame
     this.stuck = 0
+    const transition = this.transitionAt(frame)
+    if (transition) this.puppetTransition(...transition)
     this.showFrame(frame, true)
     for (const [row, anim] of this.anims) {
       if (frame < row.f || frame > row.t) {
@@ -366,9 +394,27 @@ export class PlayheadScene extends MielScene {
     this.onEnter(frame)
   }
 
-  /** The sound channels of the score start the sounds whose span begins at this frame; returns them */
+  /** Hook: [type, ms] of the transition channel of the score in a frame, see puppetTransition */
+  transitionAt (_frame) {}
+
+  /**
+   * The sound channels of the score: a sound starts when the playhead comes into its frames from outside and stops
+   * when it leaves them. Returns the sounds that start.
+   */
   scoreSounds (frame) {
-    return this.score.sounds.filter(([from]) => from === frame).map(([, , name]) => this.playTimed(name))
+    for (const [span, sound] of this.channelSounds) {
+      if (frame >= span[0] && frame <= span[1]) continue
+      this.stopSound(sound.snd)
+      this.channelSounds.delete(span)
+    }
+    const started = []
+    for (const span of this.score.sounds) {
+      if (frame < span[0] || frame > span[1] || this.channelSounds.has(span)) continue
+      const sound = this.playScoreSound(span[2])
+      this.channelSounds.set(span, sound)
+      started.push(sound)
+    }
+    return started
   }
 
   /** Hook: what the scene does when the playhead arrives (the beginSprite of its own scripts) */
@@ -412,7 +458,8 @@ export class PlayheadScene extends MielScene {
   }
 
   loop () {
-    if (this.left) return
+    // A Director transition holds the playhead
+    if (this.left || inTransition(this)) return
     this.tickAnims()
     let target = this.pendingGo
     if (target === null) target = this.scriptTarget()

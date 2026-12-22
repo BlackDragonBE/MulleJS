@@ -96,7 +96,6 @@ export default class SeaObjects {
   constructor (scene) {
     this.scene = scene
     this.items = []
-    this.enteredObjectId = 0
     this.paused = false
   }
 
@@ -176,7 +175,7 @@ export default class SeaObjects {
           break
         }
         o.heading = calcDirection(craft.x, craft.y, o.loc.x, o.loc.y)
-        if (this.enteredObjectId === 26) o.heading = correctDirection(o.heading + 8)
+        if (scene.game.mulle.enteredObjectId === 26) o.heading = correctDirection(o.heading + 8)
         else scene.makeMulleTalk('05d057v0')
         scene.setMember(o.channel + 2, 'CompassNeedle').setPosition(320, 240)
         compass(scene, o)
@@ -365,7 +364,7 @@ export default class SeaObjects {
       return
     }
     o.ready = false
-    this.enteredObjectId = o.data.ObjectId
+    scene.game.mulle.enteredObjectId = o.data.ObjectId
     if (o.data.DirResource === '04') scene.home()
     else scene.destination(o.data.DirResource)
   }

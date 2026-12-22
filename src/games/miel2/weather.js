@@ -45,6 +45,8 @@ export default class Weather {
     this.realChange = 0
     this.nextWeather = null
     this.reportObject = null
+    // The last forecast, for a radio that was not there to hear it
+    this.forecast = null
     this.setNextWeather()
   }
 
@@ -78,7 +80,10 @@ export default class Weather {
       if (this.reportObject) this.reportObject.weatherReport({ ...this.nextWeather, timeLeft: 0 })
       this.setNextWeather(3000 + random(3000))
     } else if (this.changeWaitCounter === this.reportTime) {
-      if (this.reportObject && this.realChange) this.reportObject.weatherReport({ ...this.nextWeather, timeLeft: this.changeWaitCounter })
+      if (this.realChange) {
+        this.forecast = { ...this.nextWeather, timeLeft: this.changeWaitCounter }
+        this.reportObject?.weatherReport(this.forecast)
+      }
     }
     this.changeWaitCounter--
   }

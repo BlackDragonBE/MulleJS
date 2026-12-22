@@ -23,7 +23,7 @@ class RoadThingState extends DestinationState {
     this.member('84.DXR', 25, 320, 240)
     const car = new MulleBuildCar(this, 340, 259, null, true, true)
     const part = this.showPart(id, 99, 457)
-    car.mulleSit.talk('84d001v0', () => new blinkThing(this, part, this.exit, this))
+    this.sitMulle(car).talk('84d001v0', () => this.wait(14, () => new blinkThing(this, part, this.exit, this)))
   }
 }
 

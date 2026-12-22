@@ -1,6 +1,6 @@
-// The toolbox of the places on land (ToolBoxBH of 00.CXT, used by 02, 03 and 04). It sticks out of the lower right
-// corner, slides out when the mouse comes near and opens a panel with the entries trash boat, diploma, quit and
-// inventory. At sea the sailing HUD (sailinghud.js) has its own panel.
+// The toolbox (ToolBoxBH of 00.CXT, used by 02, 03, 04 and 05). It sticks out of the lower right corner, slides out
+// when the mouse comes near and opens a panel with the entries trash boat, diploma, quit and inventory. At sea
+// (SeaToolBox) the trash boat is the way home, and Mulle says the entries.
 import { inside } from './mouse'
 import Boat from './boat'
 
@@ -8,6 +8,7 @@ const MAX = 4 // ticks of the slide
 const STEP = 11 // pixels a tick
 const TRACK = [560, 400, 800, 650] // the box slides back when the mouse leaves this
 const ROLL_DELAY = 7 // ticks the mouse must rest on an entry before its sound
+const SEA_ROLL_DELAY = 14
 const ITEMS = [
   ['Fishingrod', '09b008v0', '09d058v0'], ['Diary', '09b009v0', '09d064v0'], ['Bible', '09b010v0', '09d059v0'],
   ['Swimring', '09b011v0', '09d062v0'], ['RottenFish', '09b012v0', ''], ['DoctorBag', '09b013v0', '09d063v0'],
@@ -15,6 +16,7 @@ const ITEMS = [
 ]
 const ROLL = {
   TrashBoat: ['09b017v0', '09d001v0'],
+  ReturnHome: ['09b018v0', '09d005v0'],
   Diploma: ['09b019v0', '09d002v0'],
   quit: ['09b020v0', '09d003v0'],
   Inventory: ['09b006v0', '09d006v0']
@@ -23,13 +25,16 @@ const ENTRIES = [
   ['TrashBoat', [196, 136, 300, 240]], ['Diploma', [297, 211, 403, 315]],
   ['quit', [397, 129, 503, 233]], ['Inventory', [384, 312, 532, 388]]
 ]
+const SEA_ENTRIES = [['ReturnHome', ENTRIES[0][1]], ...ENTRIES.slice(1)]
 const BORDERS = [[0, 0, 109, 480], [0, 0, 640, 91], [533, 0, 640, 480], [0, 389, 640, 480]]
 const CURSOR = { rollOver: 'Clickable' }
 
 export default class ToolBox {
-  /** @param {import('./place').default} scene A place scene with `spriteList.ToolBox`, `dialog` and `DialogOverlay` */
+  /** @param {import('./place').default} scene A scene with `spriteList.ToolBox`, `dialog` and `DialogOverlay` */
   constructor (scene) {
     this.scene = scene
+    this.entries = ENTRIES
+    this.delay = ROLL_DELAY
     this.sprite = scene.lingoSprite(scene.sp('ToolBox'))
     this.startX = this.sprite.x
     this.counter = 0
@@ -80,9 +85,23 @@ export default class ToolBox {
       this.moveTo(this.startX - (this.mode === 'in' ? this.counter : MAX - this.counter) * STEP)
     }
     if (this.displaying && this.nowOver && this.nowOverCounter && --this.nowOverCounter === 0 && ROLL[this.nowOver]) {
-      this.scene.stopAllEffects()
-      this.sound = this.scene.play(ROLL[this.nowOver][1])
+      this.say(ROLL[this.nowOver][1])
     }
+  }
+
+  say (sound) {
+    this.scene.stopAllEffects()
+    this.sound = this.scene.play(sound)
+  }
+
+  /** Stop what the panel was saying */
+  hush () {
+    this.scene.stopAllEffects()
+  }
+
+  showPanel () {
+    this.scene.setMember(this.scene.sp('dialog'), '09b001v0').setPosition(320, 240)
+    this.scene.dialogClosed = false
   }
 
   moveTo (x) {
@@ -107,9 +126,8 @@ export default class ToolBox {
     for (const obj of scene.mouseMaster.objects) obj.activePause = 1
     this.background = [this.scene.mouseObject(null, [[0, 0, 640, 480]], 400, {})]
     for (const rect of BORDERS) this.background.push(this.area(rect, 401, 'exit'))
-    this.areas = ENTRIES.map(([name, rect]) => this.area(rect, 402, name))
-    scene.setMember(scene.sp('dialog'), '09b001v0').setPosition(320, 240)
-    scene.dialogClosed = false
+    this.areas = this.entries.map(([name, rect]) => this.area(rect, 402, name))
+    this.showPanel()
   }
 
   mouse (obj, what) {
@@ -132,7 +150,7 @@ export default class ToolBox {
     if (!entry && !ITEMS.some(item => item[0] === name)) return
     this.nowOver = name
     if (!this.inChest) {
-      this.nowOverCounter = ROLL_DELAY
+      this.nowOverCounter = this.delay
       this.scene.stopSound(this.sound)
     }
   }
@@ -164,7 +182,7 @@ export default class ToolBox {
     this.nowOverCounter = 0
     scene.setMember(scene.sp('DialogOverlay'), null)
     scene.setMember(scene.sp('dialog'), '09b007v0')
-    scene.stopAllEffects()
+    this.hush()
     ITEMS.forEach(([item, pic], i) => {
       if (!scene.game.mulle.user.isInInventory(item)) return
       const sprite = scene.setMember(scene.sp('DialogOverlay') + i, pic).setPosition(320, 240)
@@ -193,5 +211,57 @@ export default class ToolBox {
   destroy () {
     this.kill()
     this.box.kill()
+  }
+}
+
+/** The toolbox at sea: the voyage pauses while the panel is open */
+export class SeaToolBox extends ToolBox {
+  /** @param {import('./world').default} scene @param {import('./sailinghud').default} hud */
+  constructor (scene, hud) {
+    super(scene)
+    this.hud = hud
+    this.entries = SEA_ENTRIES
+    this.delay = SEA_ROLL_DELAY
+  }
+
+  enter () {
+    if (!this.scene.busy) super.enter()
+  }
+
+  open () {
+    if (!this.scene.busy) super.open()
+  }
+
+  showPanel () {
+    this.hud.pause()
+    this.scene.setMember(this.scene.sp('dialog'), '09b002v0').setPosition(320, 240)
+  }
+
+  say (sound) {
+    if (this.scene.makeMulleTalk(sound)) this.sound = this.scene.talkSound
+  }
+
+  hush () {
+    this.scene.stopSound(this.scene.talkSound)
+  }
+
+  click (name) {
+    const { scene } = this
+    const go = {
+      ReturnHome: () => scene.home(),
+      Diploma: () => scene.diploma(),
+      quit: () => scene.leave('farewell')
+    }[name]
+    if (!go) return super.click(name)
+    this.kill()
+    go()
+  }
+
+  kill () {
+    const displayed = this.displaying
+    super.kill()
+    if (!displayed) return
+    this.hush()
+    this.hud.release()
   }
 }

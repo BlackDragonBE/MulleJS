@@ -31,7 +31,8 @@ export default class SeaWorld {
     this.scene = scene
     this.world = scene.game.mulle.WorldsDB['Da Hood']
     const misc = scene.game.cache.json.get('MiscDB')
-    this.rDests = randomDestinations(misc['RandomDestinationsListDa Hood#1943'])
+    // Kept for the whole voyage; the scene drops mulle.rDests when a new one starts
+    this.rDests = scene.game.mulle.rDests ??= randomDestinations(misc['RandomDestinationsListDa Hood#1943'])
     const { x, y } = this.world.StartMap
     this.move(x, y)
   }

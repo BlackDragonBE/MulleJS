@@ -194,14 +194,20 @@ export default class Motion {
     return sign * STROKE[index] * 13
   }
 
-  steer (turn, throttle, mouse) {
-    if (mouse) {
-      this.mouseMode = true
+  /**
+   * A click on the water starts mouse steering: the boat turns to the pointer until an arrow key is used, and the
+   * button is only the throttle. With the keys, Shift and Ctrl also run the engine faster and slower.
+   */
+  steer ({ turn, throttle, faster, slower, mouse, down }) {
+    if (turn || throttle) this.mouseMode = false
+    else if (down && mouse.y < 397) this.mouseMode = true
+    if (this.mouseMode) {
       const diff = calcDirection(this.x, this.y, mouse.x, mouse.y) - this.direction
       turn = Math.sign(Math.abs(diff) >= 8 ? -diff : diff)
-      throttle = this.type === 'Sail' ? 0 : 1
-    } else if (turn || throttle) this.mouseMode = false
-    else if (this.mouseMode && this.motorSpeed > 0) throttle = -1
+      if (this.type === 'Sail') throttle = 0
+      else if (down) throttle = 1
+      else throttle = this.motorSpeed > 0 ? -1 : 0
+    } else if (this.type === 'Motor' && (faster || slower)) throttle = faster ? 1 : -1
 
     let force
     this.rowing = false
@@ -260,9 +266,13 @@ export default class Motion {
     const damage = Math.abs(this.speed)
     this.stepback(2)
     if (!this.crashWait) {
-      this.scene.play('05e008v1', 'OPEFFECT')
       this.scene.makeMulleTalk(sound(pick([94, 99, 100])), 'Talk')
       this.crashWait = 100
+    }
+    // After the talk, which may break off the sound effects
+    if (!this.crashSound?.isPlaying) {
+      this.crashSound = this.scene.play('05e008v1', 'OPEFFECT')
+      if (this.crashSound) this.crashSound.setVolume(damage > 300 ? 0.9 : damage > 100 ? 0.75 : 0.6)
     }
     if (!this.freeZone) {
       this.durability -= damage
@@ -375,6 +385,7 @@ export default class Motion {
     }
     const pos = Math.round((y + 100) * this.waveCos - (x + 100) * this.waveSin)
     const phase = ((pos + this.phase) % this.period + this.period) % this.period
+    if (total > 7000) this.scene.hitWave()
     const small = 30 * this.waveSpeed * AMPLITUDES[Math.trunc(100 * phase / this.period)]
     return Math.trunc((small + total) / 200)
   }
@@ -407,7 +418,8 @@ export default class Motion {
     this.side = clamp(Math.trunc(angle / 5), 2)
   }
 
-  loop ({ turn, throttle, mouse }) {
+  /** One tick of the boat. The waves move on their own (advanceWaves), also while the boat waits. */
+  loop (input) {
     if (this.returning) {
       if (!this.scene.talking) this.scene.home(...this.homeStill)
       return
@@ -420,10 +432,9 @@ export default class Motion {
     if (this.borderWait) this.borderWait--
     if (this.crashWait) this.crashWait--
     if (this.lurchWait) this.lurchWait--
-    this.advanceWaves()
     this.move()
     if (this.returning) return
-    const sideForce = this.steer(turn, throttle, mouse)
+    const sideForce = this.steer(input)
     if (this.returning) return
     this.rock(sideForce)
     if (this.returning || this.freeZone) return

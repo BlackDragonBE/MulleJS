@@ -11,7 +11,6 @@ export default class ShelfScene extends PlaceScene {
     super.create()
     const { mulle } = this.game
     const where = mulle.enterShelf
-    this.currentShelf = +where.slice(5)
 
     this.setupPlace({
       where,
@@ -25,19 +24,32 @@ export default class ShelfScene extends PlaceScene {
 
     this.showFrame('NewShelf')
     this.startToolBox()
-    // Shelf pictures 02b002v0 to 02b007v0
-    this.setMember(this.sp('ShelfNr'), '02b00' + (this.currentShelf + 1) + 'v0').setPosition(320, 240)
 
     this.mouseObject(null, [[111, 24, 137, 94]], 303, { cursor: { rollOver: 'Standard' } })
-    const arrow = (rect, layer, where) => this.mouseObject(this, [rect], layer, {
-      cursor: { rollOver: 'Clickable' }, click: { sound: '02e003v0' }, dragToWhere: where, report: 1
-    })
-    if (this.currentShelf <= 5) arrow([111, 24, 137, 50], 305, 'UpShelf')
-    if (this.currentShelf >= 2) arrow([111, 67, 137, 94], 304, 'DownShelf')
     this.placeObject([48, 0, 137, 287], 301, 'Quay', 'quay', { rollOver: 'GoForward', DragRollover: 'DropForward' })
     this.placeObject([0, 313, 137, 480], 302, 'Yard', 'yard', { rollOver: 'GoLeft', DragRollover: 'DropLeft' })
 
     this.setSky()
+    this.arrows = []
+    this.showShelf()
+  }
+
+  /** The number, the arrows and the parts of the shelf `mulle.enterShelf` */
+  showShelf () {
+    this.where = this.game.mulle.enterShelf
+    this.currentShelf = +this.where.slice(5)
+    // Shelf pictures 02b002v0 to 02b007v0
+    this.setMember(this.sp('ShelfNr'), '02b00' + (this.currentShelf + 1) + 'v0').setPosition(320, 240)
+
+    for (const obj of this.arrows) obj.kill()
+    const arrow = (rect, layer, where) => this.mouseObject(this, [rect], layer, {
+      cursor: { rollOver: 'Clickable' }, click: { sound: '02e003v0' }, dragToWhere: where, report: 1
+    })
+    this.arrows = []
+    if (this.currentShelf <= 5) this.arrows.push(arrow([111, 24, 137, 50], 305, 'UpShelf'))
+    if (this.currentShelf >= 2) this.arrows.push(arrow([111, 67, 137, 94], 304, 'DownShelf'))
+
+    this.junk?.kill()
     this.startJunk()
   }
 
@@ -47,8 +59,11 @@ export default class ShelfScene extends PlaceScene {
     else if (obj.dragToWhere === 'UpShelf') this.newShelf(this.currentShelf + 1)
   }
 
+  /** Drawn in place, not restarted, so that the sound of the arrow and what Mulle says play on */
   newShelf (n) {
     this.game.mulle.enterShelf = 'Shelf' + n
-    this.game.mulle.goto('shelf')
+    this.firstTime = false
+    this.loopCounter = 120 + random(360)
+    this.showShelf()
   }
 }

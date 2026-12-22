@@ -34,9 +34,14 @@ class MulleActor extends MulleSprite {
 
       this.addAnimation('idle', [ [b, 271] ], 10, true, false)
 
-      this.addAnimation('scratchChin', [ [b, 271], [b, 272], [b, 273], [b, 274], [b, 275], [b, 276] ], 10, false, false)
+      // VerkstadAnimChart / MulleAnimChart: #Scratch and #ScratchHead at the movie rate
+      const frames = members => members.map(n => [b, n])
+      this.addAnimation('scratch', frames([272, 273, 274, 275, 276, 275, 276, 275, 274, 273, 272, 271]), 12, false)
+      this.addAnimation('scratchHeadUp', frames([277, 278, 279, 280, 281]), 12, false)
+      this.addAnimation('scratchHeadDown', frames([282, 281, 282, 281, 280, 279, 278, 277, 271]), 12, false)
 
-      this.addAnimation('scratchHead', [ [b, 277], [b, 278], [b, 279], [b, 280], [b, 281], [b, 282] ], 10, false, false)
+      const scratch = ['scratch']
+      this.idleMoves = { hold: [60, 120], moves: [scratch, scratch, ['scratchHeadUp', [1, 5], 'scratchHeadDown']] }
 
       this.addAnimation('lookPlayer', [ [b, 287], [b, 288] ], 10, true, false)
 
@@ -55,13 +60,18 @@ class MulleActor extends MulleSprite {
 
       this.addAnimation('idle', [ [b, 245] ], 0, true, false)
 
-      this.addAnimation('wave', [ [b, 246], [b, 247], [b, 248], [b, 249], [b, 250], [b, 251], [b, 252], [b, 251], [b, 250], [b, 249], [b, 248], [b, 247] ], 10, true, false)
+      // MulleCarAnimChart (04.DXR): #WaveFromCar and #buffa
+      const frames = members => members.map(n => [b, n])
+      this.addAnimation('waveBack', frames([252, 251, 250, 249, 248, 247, 246, 245]), 12, false)
+      this.addAnimation('waveAgain', frames([247, 248, 249, 250, 251, 252, 245]), 12, false)
+      this.addAnimation('buffa', frames([261, 262, 263, 262, 245]), 12, false)
+
+      const buffa = ['buffa']
+      this.idleMoves = { hold: [30, 50], moves: [['waveBack', [30, 50], 'waveAgain', [30, 80]], buffa, buffa] }
 
       this.addAnimation('lookPlayer', [ [b, 253] ], 0, true, false)
 
       this.addAnimation('talkPlayer', [ [b, 253], [b, 254], [b, 255], [b, 256], [b, 257], [b, 258], [b, 259], [b, 260] ], 10, true, false)
-
-      this.addAnimation('smilePlayer', [ [b, 261], [b, 262], [b, 263] ], 5, true, false)
     } else if (this.actorName === 'mulleMenuHead') {
       var ten = '10.DXR'
 
@@ -115,9 +125,6 @@ class MulleActor extends MulleSprite {
       this.setDirectorMember(b, 214)
       this.addAnimation('idle', [ [b, 214] ], 10, true, false)
       this.addAnimation('scratch1', [ [b, 214], [b, 215] ], 10, true, false)
-      this.addAnimation('sleep_intro', [ [b, 214], [b, 216], [b, 217], [b, 218] ], 10, false, false)
-      this.addAnimation('sleep_loop', [ [b, 219], [b, 220] ], 1, false, false)
-      this.addAnimation('sleep_outro', [ [b, 218], [b, 217], [b, 216], [b, 214] ], 10, false, false)
       this.addAnimation('bark', [ [b, 222], [b, 223] ], 10, true, false)
     } else if (this.actorName === 'judge') {
       b = '94.DXR'
@@ -128,7 +135,7 @@ class MulleActor extends MulleSprite {
 
       this.addAnimation('talk', [ [b, 43], [b, 44], [b, 45], [b, 46], [b, 47] ], 10, true)
 
-      this.addAnimation('raiseScore', [ [b, 32], [b, 33], [b, 34], [b, 35] ], 5, false)
+      this.addAnimation('raiseScore', [ [b, 31], [b, 32], [b, 33], [b, 34], [b, 35], [b, 36], [b, 37] ], 12, false)
       this.on(Phaser.Animations.Events.ANIMATION_COMPLETE_KEY + 'raiseScore', () => {
         console.log('raise hook')
         this.silenceAnimation = 'idleScore'
@@ -137,11 +144,11 @@ class MulleActor extends MulleSprite {
         this.displayScore()
       })
 
-      this.addAnimation('idleScore', [ [b, 36] ], 10, false)
+      this.addAnimation('idleScore', [ [b, 37] ], 10, false)
 
       this.addAnimation('talkScore', [ [b, 37], [b, 38], [b, 39], /* [b, 40], */ [b, 41], [b, 42] ], 10, true)
 
-      this.addAnimation('lowerScore', [ [b, 35], [b, 34], [b, 33], [b, 32] ], 5, false)
+      this.addAnimation('lowerScore', [ [b, 37], [b, 36], [b, 35], [b, 34], [b, 33], [b, 32], [b, 31] ], 12, false)
       this.on(Phaser.Animations.Events.ANIMATION_COMPLETE_KEY + 'lowerScore', () => {
         console.log('lower hook')
         this.silenceAnimation = 'idle'
@@ -222,7 +229,7 @@ class MulleActor extends MulleSprite {
       this.addAnimation('jump1', f, 10, false)
 
       var f = []
-      for (var i = 0; i < 4; i++) f.push([b, 42 + i])
+      for (var i = 0; i < 4; i++) f.push([b, 43 + i])
       this.addAnimation('jump2', f, 10, false)
     } else if(!ignore) {
       console.error('invalid actor', this.actorName)
@@ -231,6 +238,48 @@ class MulleActor extends MulleSprite {
     this.isTalking = false
 
     this.sentenceNum = 0
+
+    /**
+     * Scenes whose behaviour picks the talk chart per line set this: id => true for the normal talk
+     * @type {function(string): boolean}
+     */
+    this.useRegularTalk = null
+    this.regularLine = false
+
+    this.idleTimer = null
+  }
+
+  /**
+   * Play the moves of the #Wait action of the anim chart while the actor does not talk
+   */
+  startIdle () {
+    const { hold, moves } = this.idleMoves
+    const rnd = this.game.rnd
+    let steps = []
+    let wait = 0
+
+    this.idleTimer = this.scene.time.addEvent({ delay: 1000 / 12, loop: true, callback: () => {
+      if (this.talkAudio) {
+        steps = []
+        wait = 0
+        return
+      }
+      // a move is still playing
+      if (this.anims.isPlaying && this.anims.getName() !== 'idle') return
+      if (wait > 0) {
+        wait--
+        return
+      }
+      if (!steps.length) steps = [hold, ...rnd.pick(moves)]
+      const step = steps.shift()
+      if (Array.isArray(step)) wait = rnd.integerInRange(step[0], step[1])
+      else this.play(step)
+    } })
+  }
+
+  /** Talk animation of the current line */
+  playTalk () {
+    this.play(this.regularLine ? 'talkRegular' : this.talkAnimation || 'talkPlayer')
   }
 
   /**
@@ -252,12 +301,14 @@ class MulleActor extends MulleSprite {
 
     console.debug('[talk]', this.actorName, id)
 
+    this.regularLine = !this.talkAnimation && !!this.useRegularTalk && this.useRegularTalk(id)
+
     if (onCue) {
       this.on('cue', onCue)
     } else {
       this.on('cue', (v) => {
-        if (v[1].toLowerCase() === 'silence') this.play(this.silenceAnimation ? this.silenceAnimation : 'lookPlayer')
-        if (v[1].toLowerCase() === 'talk') this.play(this.talkAnimation ? this.talkAnimation : 'talkPlayer')
+        if (v[1].toLowerCase() === 'silence') this.play(this.regularLine ? 'idle' : this.silenceAnimation || 'lookPlayer')
+        if (v[1].toLowerCase() === 'talk') this.playTalk()
       })
     }
 
@@ -357,7 +408,7 @@ class MulleActor extends MulleSprite {
   onAudioPlay () {
     // console.log('audio play');
 
-    this.play(this.talkAnimation ? this.talkAnimation : 'talkPlayer')
+    this.playTalk()
 
     this.talkLoop = this.scene.time.addEvent({ delay: 1000 / 30, loop: true, callback: () => {
       // console.log('talk loop', this.talkAudio.currentTime);
@@ -462,6 +513,8 @@ class MulleActor extends MulleSprite {
 
   destroy (fromScene) {
     this.resetTalk()
+    if (this.idleTimer) this.idleTimer.remove(false)
+    this.idleTimer = null
 
     super.destroy(fromScene)
   }

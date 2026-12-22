@@ -13,9 +13,11 @@ import MulleActor from '../objects/actor'
 import MulleButton from '../objects/button'
 import MulleCarPart from '../objects/carpart'
 import MulleToolbox from '../objects/toolbox'
+import { installBuffa } from '../objects/buffa'
 import SubtitleLoader from '../objects/SubtitleLoader'
 import { startPhone, blockInput } from '../util/missions'
 import { addJunkPart, correctPosition, sortedIds } from '../struct/junkpiles'
+import { toTop } from '../engine/display'
 
 /**
  * GarageState
@@ -28,6 +30,7 @@ class GarageState extends MulleScene {
 
     this.load.pack('garage', 'assets/garage-pack.json')
     this.load.pack('mission', 'assets/mission-pack.json')
+    this.load.pack('places', 'assets/places-pack.json')
     this.subtitles = new SubtitleLoader(this.game, 'garage', ['english'])
     this.subtitles.preload()
     this.subtitles.preload('carparts')
@@ -75,7 +78,8 @@ class GarageState extends MulleScene {
     user.save()
 
     const game = this.game
-    let blocker = null
+    // FiggeShopBH.doFigge: the doors and parts are dead from the knock to the end of the visit
+    const blocker = blockInput(this)
     const figge = new MulleActor(this, 320, 240, 'figgeDoor')
     game.mulle.actors.figge = figge
     this.add.existing(figge)
@@ -88,10 +92,10 @@ class GarageState extends MulleScene {
       game.mulle.actors.figge = null
       if (sound && sound.isPlaying) sound.stop()
       mulle.resetTalk()
-      mulle.talkAnimation = 'talkPlayer'
-      mulle.silenceAnimation = 'lookPlayer'
+      mulle.talkAnimation = null
+      mulle.silenceAnimation = null
       figge.destroy()
-      if (blocker) blocker.destroy()
+      blocker.destroy()
       this.door_junk.setDirectorMember('03.DXR', 34)
     }
     const play = (id, next) => {
@@ -114,9 +118,8 @@ class GarageState extends MulleScene {
       if (!entered) return closeDoor()
       figge.playAnimation('exit', { onComplete: closeDoor })
     }
-    // the interrupt zone becomes clickable once the door is open (leaveStuff)
+    // a click ends the visit, but only once the door is open (leaveStuff)
     const armSkip = () => {
-      blocker = blockInput(this)
       blocker.once('pointerdown', () => {
         skipped = true
         if (sound && sound.isPlaying) sound.stop()
@@ -306,8 +309,11 @@ class GarageState extends MulleScene {
     this.mulleActor = new MulleActor(this, 118, 188, 'mulleDefault')
     this.add.existing(this.mulleActor)
     this.game.mulle.actors.mulle = this.mulleActor
+    // MulleShopBH: a line is normal talk or TalkToMe by chance, the protest is always TalkToMe
+    this.mulleActor.useRegularTalk = id => !/^03d04[012]/.test(id) && this.game.rnd.integerInRange(1, 2) === 1
+    this.mulleActor.startIdle()
 
-    installBuffa(this, 763, 170)
+    installBuffa(this, 763, 170, 'garage')
 
     this.car = new MulleBuildCar(this, 368, 240, null, false)
 
@@ -384,57 +390,6 @@ class GarageState extends MulleScene {
   }
 }
 
-/**
- * Buffa of the garage, the junk yard and the yard (BuffaShopBH): he lies down at random
- * and gets up again; a click wakes him or sends him to sleep. Walking is not ported.
- * @param {MulleScene} scene
- * @param {number} x
- * @param {number} y
- * @return {MulleActor}
- */
-export function installBuffa (scene, x, y) {
-  const game = scene.game
-  const buffa = new MulleActor(scene, x, y, 'buffa')
-  buffa.play('idle')
-  scene.add.existing(buffa)
-  scene.buffa = buffa
-  scene.buffaMode = 'wait'
-
-  const lieDown = () => {
-    scene.buffaMode = 'busy'
-    buffa.playAnimation('sleep_intro', {
-      onComplete: () => {
-        scene.buffaMode = 'sleep'
-        buffa.playAnimation('sleep_loop', { loop: true })
-      }
-    })
-  }
-  const getUp = () => {
-    scene.buffaMode = 'busy'
-    buffa.playAnimation('sleep_outro', {
-      onComplete: () => {
-        scene.buffaMode = 'wait'
-        buffa.play('idle')
-      }
-    })
-  }
-
-  buffa.setInteractive()
-  buffa.on('pointerup', () => {
-    if (scene.buffaMode === 'wait') lieDown()
-    else if (scene.buffaMode === 'sleep') getUp()
-  })
-  // while waiting, 1 in 100 frames (12 per second) he lies down; asleep, 1 in 30 steps he gets up
-  scene.time.addEvent({ delay: 1000 / 12, loop: true, callback: () => {
-    if (scene.buffaMode === 'wait' && game.rnd.integerInRange(1, 100) === 1) lieDown()
-  } })
-  scene.time.addEvent({ delay: 1000, loop: true, callback: () => {
-    if (scene.buffaMode === 'sleep' && game.rnd.integerInRange(1, 30) === 1) getUp()
-  } })
-
-  return buffa
-}
-
 export function installToolbox (scene) {
   const game = scene.game
   const toolbox = new MulleToolbox(scene, 657, 432)
@@ -480,6 +435,7 @@ export function installToolbox (scene) {
         stopVoice()
       })
       item.on('pointerup', () => {
+        game.mulle.playAudio('SndMouseClick', null, false)
         toolbox.toggleToolbox(toolbox)
         if (action) action()
       })
@@ -494,6 +450,8 @@ export function installToolbox (scene) {
     })
     button(3, 371, 135, 72, 128, () => game.mulle.goto('farewell'))
     button(4, 465, 204, 56, 106)
+    // the toolbox icon stays above the dialog: a second click on it closes the dialog
+    toTop(toolbox)
     return true
   }
 }

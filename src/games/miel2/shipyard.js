@@ -19,7 +19,7 @@ export default class ShipyardScene extends PlaceScene {
     this.setupPlace({
       where: 'ShipYard',
       firstKey: 'ShipYard',
-      spriteList: { Sky: 1, BoatStart: 10, Mulle: 70, Buffa: 71, dialog: 90, DialogOverlay: 91 },
+      spriteList: { Sky: 1, BoatStart: 10, ToolBox: 67, Mulle: 70, Buffa: 71, dialog: 90, DialogOverlay: 91 },
       firstDialogs: user.veryFirstTime ? ['01d009v0'] : [],
       genDialogs: this.boat.hull ? DIALOGS : DIALOGS.slice(1)
     })
@@ -33,6 +33,7 @@ export default class ShipyardScene extends PlaceScene {
     }
 
     this.showFrame(1)
+    this.startToolBox()
     this.backgroundSound = null
     this.weatherReport({ timeLeft: 0 })
     drawBoat(this, this.boat, this.where)

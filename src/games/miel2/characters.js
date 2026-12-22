@@ -257,7 +257,8 @@ export class FiggeBH {
         this.resetTalk = true
         scene.play(item.sound, 'EFFECT')
       }
-      if (item.opSound) this.opSound = scene.playTimed(item.opSound, 'OPEFFECT')
+      // A looping member: the engine runs until Figge is gone
+      if (item.opSound) this.opSound = scene.playScoreSound(item.opSound)
       frame = item.frame
     }
     if (frame !== undefined) {

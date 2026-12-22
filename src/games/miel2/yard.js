@@ -27,7 +27,8 @@ export default class YardScene extends PlaceScene {
       firstKey: 'Yard',
       spriteList: { Sky: 1, Mulle: 4, ToolBox: 5, JunkStart: 7, Gift: 38, dialog: 40, DialogOverlay: 41, DragPart: 100 },
       firstDialogs: ['03d001v0', '03d002v0', '03d006v0', '03d007v0'],
-      genDialogs: ['00d001v0', '00d002v0', '00d003v0', '00d004v0', '00d005v0']
+      genDialogs: ['00d001v0', '00d002v0', '00d003v0', '00d004v0', '00d005v0'],
+      genTalk: 'InfoTalk'
     })
     if (this.firstTime) this.loopCounter = 12
 

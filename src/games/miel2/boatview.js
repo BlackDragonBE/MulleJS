@@ -22,6 +22,8 @@ function views (scene, boat, where, id) {
     layers = pictures[1] ? [13, 1] : [1]
   } else {
     const snap = boat.snaps.get(part.Requires[0])
+    // Without a hull there are no snap points: the equipment waits, unseen, for the next hull
+    if (!snap) return []
     x += snap.x
     y += snap.y
     layers = snap.layers

@@ -30,6 +30,7 @@ function launch (...ids) {
     windDirection: 12,
     play: vi.fn(),
     makeMulleTalk: vi.fn(),
+    hitWave: vi.fn(),
     home: vi.fn()
   })
 }
@@ -91,9 +92,23 @@ describe('sailing', () => {
     const boat = launch(92, 3)
     boat.direction = 16
     boat.scene.windSpeed = 1
-    for (let i = 0; i < 3; i++) boat.loop({ ...idle, mouse: { x: 570, y: 70 } })
+    for (let i = 0; i < 3; i++) boat.loop({ ...idle, mouse: { x: 570, y: 70 }, down: true })
     expect(boat.direction).toBe(1)
     expect(boat.x).toBeGreaterThan(521)
+  })
+
+  it('keeps turning to the pointer after the button is released, until an arrow key is used', () => {
+    const boat = launch(92, 3)
+    const mouse = { x: 320, y: 190 }
+    boat.loop({ ...idle, mouse, down: true })
+    const { direction } = boat
+    for (let i = 0; i < 10; i++) boat.loop({ ...idle, mouse, down: false })
+    expect(boat.direction).not.toBe(direction)
+    expect(boat.motorSpeed).toBe(0)
+    boat.loop({ ...up, mouse, down: false })
+    const held = boat.direction
+    for (let i = 0; i < 10; i++) boat.loop({ ...idle, mouse, down: false })
+    expect(boat.direction).toBe(held)
   })
 
   it('halves movement at matching shallow depth, rewinds and damages below it', () => {

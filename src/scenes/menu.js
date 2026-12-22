@@ -18,6 +18,8 @@ const VIEWS = {
   farm: [[94, ...FULL], [97, 0, 0, 'bike']],
   yard: [[1, ...FULL], [15, 0, 0, 'bike'], [14, 534, 151]],
   junk: [[188, ...FULL], [196, 321, 217, 'mulle'], [189, 439, 315], [208, ...FULL, 'part'], [228, 135, 443, 'dog']],
+  // The closing shot: the garage with Mulle, and the toolbox (00.CXT) that slides out to the right
+  outro: [[12, ...FULL], [97, 621, 432, 'toolbox', '00.CXT']],
   garage: [[5, ...FULL], [107, ...FULL], [106, ...FULL, 'door'], [108, ...FULL], [25, ...FULL, 'visitor'], [4, 372, 300],
     [50, 367, 252, 'battery'], [25, ...FULL, 'walker']],
   sunset: [[96, ...FULL]]
@@ -39,6 +41,8 @@ const WALK_END = FARM_FRAMES + WALK.length
 const RIDE_FRAMES = WALK_END + RIDE_PATH.length
 const RIDE_START = 13693 // sound cue "Cykla"
 const JUNK_START = RIDE_START + RIDE_FRAMES * 1000 / FPS
+// DIgAnimChart, path "Throw": the offsets of the part that Mulle digs up, one per step
+const THROW_PATH = [[-16, -20], [-32, -33], [-48, -39], [-64, -38], [-80, -30], [-96, -15], [-112, 7], [-128, 36], [-144, 72], [-160, 115], [-186, 185]]
 // Sound cues of 10e005v0: Mulle 5535, Cykla 13693, Apparater 21278, Dörr 28830
 // Narration over the music (Whisper word times, in ms from the start of 10e005v0, like the cues)
 const SONG_SUBS = [
@@ -60,13 +64,14 @@ class MenuState extends MulleScene {
     this.load.pack('menu', 'assets/menu-pack.json')
     this.load.pack('menuTransition', 'assets/menuTransition-pack.json')
     this.load.pack('menuIntro', 'assets/menuIntro-pack.json')
+    this.load.pack('menuOutro', 'assets/menuOutro-pack.json')
     this.load.json('menuAnimations', 'assets/menu-animations.json')
     this.load.json('menuIntroAnimations', 'assets/menuIntro-animations.json')
   }
 
-  sprite (x, y, member) {
+  sprite (x, y, member, movie = MENU) {
     const sprite = new MulleSprite(this, x, y)
-    sprite.setDirectorMember(MENU, member)
+    sprite.setDirectorMember(movie, member)
     this.add.existing(sprite)
     return sprite
   }
@@ -99,7 +104,8 @@ class MenuState extends MulleScene {
       sprite.on('pointerup', this.login, this)
     }
 
-    this.sprite(491, 380, 163)
+    this.buffa = this.sprite(491, 380, 163)
+    this.buffaFrames = []
     this.toilet = this.sprite(550, 375, 169)
     this.nameInput = new TextInput(this.game, 93, 61, 180, 26)
     this.nameInput.input.addEventListener('keydown', event => {
@@ -148,8 +154,24 @@ class MenuState extends MulleScene {
     })
   }
 
+  // BuffaAnimChart "Sleep", repeated: hold, snore, breathe. Chart frame 1 is member 156.
+  sleep () {
+    if (!this.buffaFrames.length) {
+      const [{ args: [hold, min, max] }, snore, ...breath] = this.cache.json.get('menuAnimations').BuffaAnimChart.Sleep
+      this.buffaFrames = [...Array(min + this.game.rnd.integerInRange(1, max - min)).fill(hold), snore, ...breath]
+    }
+    let next = this.buffaFrames.shift()
+    if (next.args) {
+      this.game.mulle.playAudio(next.args[this.game.rnd.integerInRange(0, next.args.length - 1)], null, false)
+      next = this.buffaFrames.shift()
+    }
+    this.buffa.setDirectorMember(MENU, 155 + next)
+  }
+
   idle () {
-    if (this.phase !== 'choose' || this.mouth.isTalking || !this.mouth.visible || this.drag || this.greeting) return
+    if (this.phase !== 'choose') return
+    this.sleep()
+    if (this.mouth.isTalking || !this.mouth.visible || this.drag || this.greeting) return
     const rnd = this.game.rnd
     if (rnd.integerInRange(1, 50) !== 1) return
     const action = rnd.integerInRange(1, 8)
@@ -283,24 +305,36 @@ class MenuState extends MulleScene {
     this.charts = { ...this.cache.json.get('menuAnimations'), ...this.cache.json.get('menuIntroAnimations') }
     this.subs = SONG_SUBS
     this.subIndex = -1
+    this.story = null
     this.setView('card')
     this.input.once('pointerdown', this.enterGarage, this)
-    const song = mulle.playAudio('10e005v0', () => {
-      if (this.phase === 'intro' && this.narration === song) this.startStory()
-    })
-    this.narration = song
+    this.song = mulle.playAudio('10e005v0')
   }
 
+  // The story starts with the garage pictures, over the song (score frame 79)
   startStory () {
-    const { mulle } = this.game
-    this.setView('sunset')
     this.subs = STORY_SUBS
     this.subIndex = -1
-    const story = mulle.playAudio('10e006v0', () => {
-      if (this.phase !== 'intro' || this.narration !== story) return
-      this.time.delayedCall(800, () => this.enterGarage())
+    this.story = this.game.mulle.playAudio('10e006v0', () => {
+      if (this.phase === 'intro') this.playOutro()
     })
-    this.narration = story
+  }
+
+  // Score frames 90-106, after the story
+  playOutro () {
+    this.game.mulle.subtitle.clearTimed()
+    this.setView('outro')
+    const { toolbox } = this.parts
+    let frame = 90
+    this.time.addEvent({
+      delay: 1000 / FPS,
+      repeat: 16,
+      callback: () => {
+        if (++frame > 106) return this.enterGarage()
+        if (frame === 98) this.game.mulle.playAudio('00e040v0')
+        if (frame >= 100) toolbox.x = 621 + 7 * (frame - 99)
+      }
+    })
   }
 
   setView (key) {
@@ -308,8 +342,8 @@ class MenuState extends MulleScene {
     this.introView = key
     this.introSprites.forEach(sprite => sprite.destroy())
     this.parts = {}
-    this.introSprites = VIEWS[key].map(([member, x, y, name]) => {
-      const sprite = this.sprite(x, y, member)
+    this.introSprites = VIEWS[key].map(([member, x, y, name, movie]) => {
+      const sprite = this.sprite(x, y, member, movie)
       if (name) this.parts[name] = sprite
       return sprite
     })
@@ -319,10 +353,11 @@ class MenuState extends MulleScene {
   }
 
   introUpdate () {
-    const sound = this.narration
-    if (!sound || !sound.isPlaying) return
+    // The song drives the pictures up to the closing shot, the story (once it has started) the subtitles
+    if (this.song.isPlaying && this.introView !== 'outro') this.songView(soundTime(this.song))
+    const sound = this.story || this.song
+    if (!sound.isPlaying) return
     const t = soundTime(sound)
-    if (this.subs === SONG_SUBS) this.songView(t)
     const subs = this.subs
     let index = -1
     for (let i = subs.length - 1; i >= 0; i--) {
@@ -381,18 +416,25 @@ class MenuState extends MulleScene {
     const first = step < digEnd ? 0 : step < pullEnd ? digEnd : pullEnd
     parts.mulle.setDirectorMember(MENU, 195 + list[step - first])
     parts.part.visible = step >= digEnd && step < pullEnd
+    if (parts.part.visible) {
+      const [dx, dy] = THROW_PATH[Math.min(step - digEnd, THROW_PATH.length - 1)]
+      parts.part.setPosition(320 + dx, 240 + dy)
+    }
     const look = step < pullEnd ? dog.Look[(step - first) % dog.Look.length] : dog.SeeBattery[Math.min(step - pullEnd, dog.SeeBattery.length - 1)]
     parts.dog.setDirectorMember(MENU, 227 + look)
   }
 
   // Score frames 79-87: the door opens, Mulle walks in with the battery, puts it on the car frame and walks back.
   garageView (step) {
-    this.setView('garage')
+    if (!this.story) this.startStory()
     const { Battery, GoBack } = this.charts.BatteryAnimChart
-    const { parts } = this
-    const waiting = step >= 1 && step <= 5
     const walkStart = 6
     const backStart = walkStart + Battery.length
+    // Score frame 88: the sunset stays until the story has ended
+    if (step >= backStart + GoBack.length) return this.setView('sunset')
+    this.setView('garage')
+    const { parts } = this
+    const waiting = step >= 1 && step <= 5
     parts.door.setDirectorMember(MENU, waiting ? 105 : 106)
     parts.visitor.visible = waiting
     parts.walker.visible = step >= walkStart

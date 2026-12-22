@@ -45,7 +45,11 @@ class FiggeFerrumState extends DestinationState {
     if (isDone) {
       // 92d007v0 - mulle intro talk, said by the driver sitting in the car
       this.car = new MulleBuildCar(this, 448, 333, null, true, true)
-      this.car.mulleSit.talk('92d007v0', () => this.exit())
+      const sitting = this.sitMulle(this.car)
+      sitting.playAnimation('lookfront', { onComplete: () => sitting.talk('92d007v0', () => this.wait(1, () => {
+        sitting.play('vink')
+        this.wait(14, this.exit)
+      })) })
       return
     }
 
@@ -71,8 +75,12 @@ class FiggeFerrumState extends DestinationState {
     this.add.existing(figgeHead)
     this.game.mulle.actors.figge = figgeHead
 
+    this.standingMulle(mulle)
+    this.buffaWait(buffa)
+    this.waitLoop(figgeHead, '92.DXR', [10, 44], [{ members: [22] }])
+
     // 92d002v0 - nu har en salka sprungit
-    figgeHead.talk('92d002v0', () => {
+    const askForHelp = () => figgeHead.talk('92d002v0', () => {
       if (hasDog) {
         // 92d004v0 - jo visst
         mulle.talk('92d004v0', () => {
@@ -87,7 +95,6 @@ class FiggeFerrumState extends DestinationState {
                 var gas = new MulleSprite(this, 168, 413)
                 gas.setDirectorMember('92.DXR', 11)
                 this.add.existing(gas)
-                this.play('92e001v0')
                 new blinkThing(this, gas, () => {
                   this.wait(4, () => {
                     // 92d006v0 - tack ska du ha
@@ -103,6 +110,10 @@ class FiggeFerrumState extends DestinationState {
         mulle.talk('92d003v0', () => this.wait(13, this.exit))
       }
     })
+
+    // Without the dog the narrator introduces Figge first
+    if (hasDog) askForHelp()
+    else this.play('92d001v0', askForHelp)
   }
 
   shutdown () {

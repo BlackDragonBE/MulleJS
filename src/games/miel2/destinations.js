@@ -66,20 +66,19 @@ export function destinationState (movie) {
     create () {
       super.create()
       for (const m of EXTRA_AUDIO[movie] || []) this.game.mulle.addAudio('m' + m)
+      // The sounds in the casts of the movie
+      this.castSounds = new Set([this.group, 'shared', ...(EXTRA_AUDIO[movie] || []).map(m => 'm' + m)]
+        .flatMap(key => Object.values(this.game.mulle.audio[key]?.spritemap ?? {}))
+        .map(sound => sound.data?.dirName?.toLowerCase()))
       this.boat = new Boat(this.game)
       this.visit = visitDestination(this)
       this.setStage()
-      this.channelSound = null
-      this.enteredFrame = 0
-
-      // Clicking anywhere ends the visit early, as the original allows.
-      this.mouseObject(this, [[0, 0, 640, 480]], 100, {
-        cursor: { rollOver: 'Clickable' },
-        dragToWhere: 'leave',
-        report: 1
-      })
-
       this.startPlayhead(this.frameOf(this.visit.start || this.visit.marker))
+    }
+
+    /** Sound.play: a name that the casts of the movie do not have (71d004v0 in movie 70) plays SoundNotFound */
+    playTimed (name, channel) {
+      return super.playTimed(this.castSounds.has(name.toLowerCase()) ? name : 'SoundNotFound', channel)
     }
 
     /** Dir.init: the sprite list, the sky of the weather and the boat */
@@ -103,7 +102,7 @@ export function destinationState (movie) {
         const at = { Large: [280, 171], Medium: [280, 179], Small: [200, 196] }[this.boat.size]
         if (at) this.harvester = at
       }
-      if (movie === '76') this.setVolume1(this.play('76e002v1'))
+      if (movie === '76') this.setVolume1(this.playScoreSound('76e002v1').snd)
       if (movie === '81') this.setMember(73, '81b005v' + this.visit.can).setPosition(320, 240)
       if (movie === '77') this.setMember(63, PASTRY[random(3) - 1]).setPosition(424, 240)
     }
@@ -114,17 +113,10 @@ export function destinationState (movie) {
       return snd
     }
 
-    // Click ends the visit early (the original movies allow skipping).
-    mouse (obj, what) {
-      if (what === 'click') this.leave()
-    }
-
     /** What the scripts of a frame do when the playhead arrives (their beginSprite) */
     onEnter (frame) {
       const visit = this.visit
-      const prev = this.enteredFrame
-      this.enteredFrame = frame
-      this.startChannelSound(frame, prev)
+      for (const sound of this.scoreSounds(frame)) this.setVolume1(sound.snd)
       // A sprite that the Lingo fills (sky, boat, can, pastry) exists only in its frames of the score
       for (const [channel, spans] of Object.entries(this.score.scripted)) {
         const sprite = this.sprites[channel]
@@ -175,24 +167,15 @@ export function destinationState (movie) {
       if (frame <= 70 && !this.bat) this.bat = new Bat(this, 11)
     }
 
-    // The sound channel of the score: a sound starts when the playhead comes into its frames from outside.
-    startChannelSound (frame, prev) {
-      const span = this.score.sounds.find(([from, to]) => frame >= from && frame <= to)
-      if (!span || (prev >= span[0] && prev <= span[1])) return
-      this.stopSound(this.channelSound?.snd)
-      this.channelSound = this.playTimed(span[2], 'EFFECT')
-      this.setVolume1(this.channelSound.snd)
-      this.channelCue = 0
-    }
-
-    /** The CuePassed events of the sound channel */
+    /** The CuePassed events of the sound channels */
     loop () {
       if (this.left) return
-      const s = this.channelSound
-      while (s && s.cues && this.channelCue < s.cues.length &&
-        cueTime(s.cues[this.channelCue][0]) <= this.time.now - s.start) {
-        const name = s.cues[this.channelCue++][1]
-        if (!s.finished()) this.cuePassed(0, this.channelCue, String(name))
+      for (const s of this.channelSounds.values()) {
+        s.cueNumber ??= 0
+        while (s.cues && s.cueNumber < s.cues.length && cueTime(s.cues[s.cueNumber][0]) <= this.time.now - s.start) {
+          const name = s.cues[s.cueNumber++][1]
+          if (!s.finished()) this.cuePassed(0, s.cueNumber, String(name))
+        }
       }
       if (this.bat && this.frame <= 70) this.bat.exitFrame()
       super.loop()

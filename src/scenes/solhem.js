@@ -3,6 +3,7 @@ import DestinationState from './destination'
 import MulleSprite from '../objects/sprite'
 import MulleBuildCar from '../objects/buildcar'
 import MulleActor from '../objects/actor'
+import blinkThing from '../util/blinkThing'
 
 class SolhemState extends DestinationState {
   preload () {
@@ -62,19 +63,25 @@ class SolhemState extends DestinationState {
       this.add.existing(cat)
       this.game.mulle.actors.cat = cat
 
+      this.waitLoop(miaHead, this.DirResource, [11, 45], [{ members: [67] }])
+      this.standingMulle(mulle)
+      this.waitLoop(cat, this.DirResource, [11, 45], [{
+        members: [51, 52, 53, 53, 53, 53, 54, 54, 54, 53, 53, 51],
+        sounds: ['86e001v0', '86e002v0', '86e003v0']
+      }])
+
       // åh vad bra att du kom mulle
-      miaHead.talk('86d002v0', () => {
+      const askForHelp = () => miaHead.talk('86d002v0', () => {
         if (hasLadder) {
           mulle.talk('86d004v0', () => {
-            if (hasLadder) {
-              var ladder = new MulleSprite(this, 0, 0)
-              ladder.setDirectorMember(this.DirResource, 3)
-              ladder.sortIndex = 12
-              car.addChild(ladder)
-              car.list.filter(c => c.partId === 173).forEach(c => c.destroy())
-              car.sortLayers()
-            }
+            var ladder = new MulleSprite(this, 0, 0)
+            ladder.setDirectorMember(this.DirResource, 3)
+            ladder.sortIndex = 12
+            car.addChild(ladder)
+            car.list.filter(c => c.partId === 173).forEach(c => c.destroy())
+            car.sortLayers()
 
+            this.sfx('86e004v0')
             cat.playAnimation('jump1', { onComplete: () => {
               miaBody.setPosition(278, 240)
               miaHead.setPosition(528, 337)
@@ -94,14 +101,11 @@ class SolhemState extends DestinationState {
                   miaHead.silenceAnimation = 'idleCat'
 
                   // färja
-                  const ticket = this.member(this.DirResource, 21, 424, 443)
+                  new blinkThing(this, this.member(this.DirResource, 21, 424, 443))
                   miaHead.talk('86d005v0', () => {
-                    ticket.destroy()
                     miaHead.visible = false
                     // man tackar
-                    mulle.talk('86d006v0', () => {
-                      this.exit()
-                    })
+                    mulle.talk('86d006v0', () => this.wait(14, this.exit))
                   })
                 } })
               } })
@@ -110,39 +114,27 @@ class SolhemState extends DestinationState {
         } else {
           mulle.talk('86d003v0', () => {
             miaHead.visible = false
-            this.exit()
+            this.wait(14, this.exit)
           })
         }
       })
+
+      // Without the ladder the narrator introduces Mia first
+      if (hasLadder) askForHelp()
+      else this.play('86d001v0', askForHelp)
     } else {
       var car = new MulleBuildCar(this, 257, 344, null, true, true)
 
-      for (const [name, x, y] of [['miaBody', 277, 246], ['miaHead', 535, 336]]) {
-        const mia = new MulleActor(this, x, y, name)
-        mia.play('idle')
-        this.add.existing(mia)
-      }
+      const miaBody = new MulleActor(this, 277, 246, 'miaBody')
+      miaBody.play('idle')
+      this.add.existing(miaBody)
+      const miaHead = new MulleActor(this, 535, 336, 'miaHead')
+      miaHead.play('idle')
+      this.add.existing(miaHead)
+      this.waitLoop(miaHead, this.DirResource, [11, 45], [{ members: [67] }])
 
-      this.game.mulle.actors.mulle.talk('86d007v0', () => {
-        this.exit()
-      })
+      this.sitMulle(car).talk('86d007v0', () => this.wait(14, this.exit))
     }
-
-    // 86e001v0 - cat meow
-    // 86e002v0 - cat angry
-    // 86e003v0 - cat meoooow
-    // 86e004v0 - cat meow x3
-
-    // 86e005v0 - bg loop
-
-    // 86d001v0 - narrator
-
-    //  - nja
-    //  - jajamänsan
-    // 86d005v0 - tack snälla
-    // 86d006v0 - man tackar
-
-    // 86d007v0 - ja jag hjälpte mia att ta ner
 
     this.game.mulle.playAudio('86e005v0')
   }

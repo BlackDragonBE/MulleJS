@@ -6,6 +6,7 @@ import PlaceScene from './place'
 import { random } from './junkview'
 import { BuffaBH, FiggeBH, RadioBH } from './characters'
 import { undrivenTypes } from './showboat'
+import { attachRadio } from './radio'
 
 const BG_SOUNDS = { 1: '00e108v0', 2: '00e109v0', 3: '00e104v0', 4: '00e107v0' }
 const WIND_SOUNDS = ['00d010v0', '00d011v0', '00d012v0', '00d013v0']
@@ -53,10 +54,11 @@ export default class QuayScene extends PlaceScene {
     })
     this.radioDialogList = []
     this.radioCount = 0
-    this.radioReport = false
+    this.radioReporting = false
     this.windReport = false
     // The very first time of a new player the radio talks first
-    if (this.firstTime && user.veryFirstTime) this.radioReport = this.setRadioList(['00d075v0', '50d012v0'])
+    if (this.firstTime && user.veryFirstTime) this.setRadioList(['00d075v0', '50d012v0'])
+    this.radio = attachRadio(this)
 
     user.setInInventory('Belly', { nr: 1000 })
     for (const [done, given] of [[20, 1], [2, 2], [13, 13]]) if (user.isMissionCompleted(done)) user.addGivenMission(given)
@@ -116,7 +118,24 @@ export default class QuayScene extends PlaceScene {
   setRadioList (list) {
     this.radioDialogList = list
     this.radioCount = list.length
+    this.radioReporting = true
+  }
+
+  /** The radio calls; refused while somebody talks */
+  radioReport (list) {
+    if (!this.okToTalk) return false
+    this.setRadioList(list)
     return true
+  }
+
+  loop () {
+    super.loop()
+    this.radio.loop()
+  }
+
+  shutdown () {
+    this.radio?.close()
+    super.shutdown()
   }
 
   /** The Lingo setWindMeter: the pointer of the wind meter turns at the speed of the wind */
@@ -129,10 +148,14 @@ export default class QuayScene extends PlaceScene {
   }
 
   sink () {
-    for (const obj of this.mouseMaster.objects) obj.active = 0
+    // The movie stops: no mouse, no talk, no other sounds
+    this.freeze()
     for (const sprite of Object.values(this.sprites)) sprite.setVisible(false)
     this.showFrame('Sink')
-    this.time.delayedCall(2000, () => this.scene.restart())
+    const frame = this.score.labels.Sink
+    const sounds = this.score.sounds.filter(([from]) => from === frame).map(([, , name]) => this.playTimed(name))
+    // The original holds the frame while the sound plays
+    this.time.delayedCall(Math.max(2000, ...sounds.map(s => s.ms || 0)), () => this.scene.restart())
   }
 
   mouse (obj, what) {
@@ -192,7 +215,7 @@ export default class QuayScene extends PlaceScene {
   talkLoop () {
     if (this.makeDelivery) {
       this.doDelivery()
-    } else if (this.radioReport) {
+    } else if (this.radioReporting) {
       if (this.radioDialogList.length > 0) {
         const first = this.radioDialogList.length === this.radioCount
         const sound = this.radioDialogList.shift()
@@ -201,7 +224,7 @@ export default class QuayScene extends PlaceScene {
       } else {
         this.loopCounter = 360 + random(720)
         this.radioCount = 0
-        this.radioReport = false
+        this.radioReporting = false
       }
     } else if (this.windReport) {
       this.makeMulleTalk(WIND_SOUNDS[this.weather.windspeed], 'NormalTalk')
@@ -212,6 +235,7 @@ export default class QuayScene extends PlaceScene {
   }
 
   weatherReport (w) {
+    this.radio.report(w)
     if (w.timeLeft === 0) {
       this.setSky()
       this.setWindMeter(w.speed)

@@ -1,5 +1,6 @@
-// Login (movie 11): choose a name from the list, or type a new one and press Enter.
-// A name can be dragged onto Mulle to delete the player. At most 6 players; with more names in the list
+// Login (movie 11): choose a name from the list, or type a new one and press Enter. A click on a name puts it in the
+// entry plate, a double click logs in (ScrollFieldBH).
+// A name can be dragged to the trash beside Mulle to delete the player. At most 6 players; with more names in the list
 // (an older save) a scroll bar appears, as in the ScrollFieldBH of the movie.
 // After the login a new player sees the intro film (12); the others go straight to the quay or the shipyard.
 //
@@ -8,11 +9,14 @@
 import MielScene from './scene'
 import SpriteAnim from './spriteanim'
 import { random } from './junkview'
+import { inside } from './mouse'
 import { R } from 'engine/display'
 
 const LIST = { x: 344, y: 69, w: 203, h: 178 }
 const ENTER = { x: 355, y: 314, w: 189, h: 30 }
-const TRASH = [19, 147, 179, 480] // the body of Mulle
+const MULLE = [19, 147, 179, 480] // ClickMulle, sprite 30
+const TRASH = [144, 76, 310, 268] // TrashBH, sprite 15; sprite 30 lies over its lower left corner
+const DOUBLE_CLICK_MS = 500
 const LINE_H = 28
 const VISIBLE = 6
 const FONT = { fontFamily: 'serif', fontSize: '22px', color: '#3b2a14', resolution: R }
@@ -128,6 +132,7 @@ export default class LoginScene extends MielScene {
     this.cursorText = this.add.text(0, ENTER.y + 2, '|', FONT).setDepth(40)
     this.time.addEvent({ delay: 500, loop: true, callback: () => this.cursorText.setVisible(!this.cursorText.visible) })
     this.names = []
+    this.lastClick = null
     this.top = 0
     this.makeScrollBar()
     this.drawNames()
@@ -137,8 +142,8 @@ export default class LoginScene extends MielScene {
     this.input.on('pointerup', p => this.pointerUp(p))
     this.input.on('wheel', (p, over, dx, dy) => this.wheel(p, dy))
 
-    // Click on Mulle's head: the same as Enter
-    this.mouseObject(null, [[30, 130, 130, 235]], 10, { cursor: { rollOver: 'Clickable' }, click: { call: () => this.tryToLeave() } })
+    // Click on Mulle: the same as Enter
+    this.mouseObject(null, [MULLE], 10, { cursor: { rollOver: 'Clickable' }, click: { call: () => this.tryToLeave() } })
 
     this.character = new LoginBH(this)
     this.updateEntry()
@@ -171,7 +176,7 @@ export default class LoginScene extends MielScene {
 
   makeScrollBar () {
     const zone = (x, y, w, h, color, down) => {
-      const r = this.add.rectangle(x, y, w, h, color).setOrigin(0).setDepth(35).setInteractive({ cursor: 'pointer' })
+      const r = this.add.rectangle(x, y, w, h, color).setOrigin(0).setDepth(35).setInteractive()
       r.on('pointerdown', down)
       return r
     }
@@ -202,7 +207,7 @@ export default class LoginScene extends MielScene {
     const scrolls = this.all.length > VISIBLE
     this.names = this.all.slice(this.top, this.top + VISIBLE).map((name, i) => {
       // Leave room for the scroll bar
-      const t = this.add.text(LIST.x + 4, LIST.y + 4 + i * LINE_H, name, FONT).setDepth(40).setInteractive({ cursor: 'pointer' })
+      const t = this.add.text(LIST.x + 4, LIST.y + 4 + i * LINE_H, name, FONT).setDepth(40).setInteractive()
       t.userName = name
       if (scrolls && t.width > LIST.w - BAR.w - 8) t.setCrop(0, 0, (LIST.w - BAR.w - 8) * R, t.height * R)
       t.on('pointerdown', p => this.startDrag(t, p))
@@ -273,7 +278,7 @@ export default class LoginScene extends MielScene {
     if (!d.moved) return
     if (!d.ghost) d.ghost = this.add.text(0, 0, d.text.userName, FONT).setDepth(60).setOrigin(0.5)
     d.ghost.setPosition(w.x, w.y)
-    const over = w.x >= TRASH[0] && w.x < TRASH[2] && w.y >= TRASH[1] && w.y < TRASH[3]
+    const over = inside(w.x, w.y, TRASH) && !inside(w.x, w.y, MULLE)
     if (over && !d.over) this.character.warn('11d007v0') // Mulle warns: this throws the name away
     d.over = over
   }
@@ -286,7 +291,7 @@ export default class LoginScene extends MielScene {
     this.dragged = null
     this.game.canvas.className = 'C_Standard'
     if (d.ghost) d.ghost.destroy()
-    if (!d.moved) return this.login(d.text.userName)
+    if (!d.moved) return this.clickName(d.text.userName)
     if (d.over) {
       this.play('70e001v0', 'OPEFFECT')
       this.game.mulle.deleteUser(d.text.userName)
@@ -295,6 +300,15 @@ export default class LoginScene extends MielScene {
   }
 
   // ----- login -----
+
+  clickName (name) {
+    const now = this.time.now
+    const double = this.lastClick?.name === name && now - this.lastClick.time <= DOUBLE_CLICK_MS
+    this.lastClick = { name, time: now }
+    if (double) return this.login(name)
+    this.typed = name
+    this.updateEntry()
+  }
 
   tryToLeave () {
     const name = this.typed.trim()

@@ -52,8 +52,15 @@ class MulleFileBrowser extends Phaser.GameObjects.Container {
     const button = (x, y, w, h, click) => this.addChild(MulleButton.fromRectangle(scene, left + x, top + y, w, h, { click }))
     button(270, 30, 32, 23, () => this.select(this.selected - 1))
     button(270, 185, 32, 24, () => this.select(this.selected + 1))
-    button(266, 209, 66, 32, () => this.open())
-    button(278, 241, 37, 36, () => this.destroy())
+    const click = () => scene.game.mulle.playAudio('SndMouseClick', null, false)
+    button(266, 209, 66, 32, () => {
+      click()
+      this.open()
+    })
+    button(278, 241, 37, 36, () => {
+      click()
+      this.destroy()
+    })
   }
 
   // Parts that animate or take input must be in the scene's lists as well as in the container

@@ -11,6 +11,7 @@ export default {
     car.Steering = 0
     car.programControl(true)
     car.fillErUp()
+    this.scene.startRefill()
     this.playEffect(0)
     this.filling = true
   },

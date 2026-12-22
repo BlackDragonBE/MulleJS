@@ -37,7 +37,7 @@ test('a new player builds a boat, sails, visits a destination and comes back', a
     const rebuild = proto.rebuild
     proto.rebuild = function () {
       rebuild.call(this)
-      Object.assign(this.properties, { engine: 1, rudder: 1, steerpart: 1, fuelvolume: 4 })
+      Object.assign(this.properties, { engine: 1, rudder: 1, steerpart: 1, fuelvolume: 4, fuelconsumption: 1, power: 100 })
     }
     g.mulle.user.boat.parts = [g.cache.json.get('DatacstDB').WoodHullsDB[0]]
     g.mulle.goto('quay')

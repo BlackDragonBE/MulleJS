@@ -62,6 +62,10 @@ class MulleCarPart extends MulleSprite {
 
     this.dropTargets = []
 
+    // a part in a pile container is drawn above everything else while it is dragged
+    this.liftOnDrag = false
+    this.liftedFrom = null
+
     this.dragTicks = 0
 
     if (!this.game.mulle.PartsDB[ this.part_id ]) {
@@ -411,6 +415,11 @@ class MulleCarPart extends MulleSprite {
 
     this.dragTicks = 0
 
+    if (this.liftOnDrag && this.parentContainer) {
+      this.liftedFrom = this.parentContainer
+      this.liftedFrom.remove(this)
+      this.scene.add.existing(this)
+    }
     toTop(this)
 
     // this.game.mulle.playAudio( this.sound_grab );
@@ -514,6 +523,11 @@ class MulleCarPart extends MulleSprite {
   }
 
   onDrop (obj, pointer) {
+    if (this.liftedFrom) {
+      this.liftedFrom.add(this)
+      this.liftedFrom = null
+    }
+
     this.recordDrop(pointer)
 
     this.cancelProtest()

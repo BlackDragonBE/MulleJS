@@ -11,9 +11,9 @@ const GAMES = {
     // data/<name>.hash.json files, in the order of the DB names used by the game
     data: { MapsDB: 'maps', MissionsDB: 'missions', ObjectsDB: 'objects', PartsDB: 'parts', WorldsDB: 'worlds' },
     // packs that stay loaded for the whole session (assets/<name>-pack.json)
-    packs: ['cutscenes', 'characters', 'carparts', 'shared', 'ui'],
+    packs: ['cutscenes', 'characters', 'carparts', 'shared', 'ui', 'click'],
     // audio sprites that are indexed at start (by Director sound name)
-    audio: ['shared', 'carparts'],
+    audio: ['shared', 'carparts', 'click'],
     startScene: 'intro',
     // ?dev=Name logs in and goes to this scene
     devScene: 'garage',

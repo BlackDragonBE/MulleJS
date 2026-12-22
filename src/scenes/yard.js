@@ -12,7 +12,9 @@ import MulleActor from '../objects/actor'
 import SubtitleLoader from '../objects/SubtitleLoader'
 import { addMailbox, blockInput } from '../util/missions'
 import { toTop } from '../engine/display'
-import { installToolbox, installBuffa } from './garage'
+import { installToolbox } from './garage'
+import { installBuffa } from '../objects/buffa'
+import { drawStill, MIN_MS } from '../util/cutscene'
 import { addJunkPart, setPartPosition } from '../struct/junkpiles'
 import { ENGINE_START } from './destination'
 
@@ -26,6 +28,7 @@ class YardState extends MulleScene {
 
     this.load.pack('yard', 'assets/yard-pack.json')
     this.load.pack('yardextras', 'assets/yardextras-pack.json')
+    this.load.pack('places', 'assets/places-pack.json')
     this.subtitles = new SubtitleLoader(this.game, 'yard', ['english'])
     this.subtitles.preload()
   }
@@ -46,16 +49,32 @@ class YardState extends MulleScene {
     if (noSteering || noBrakes) {
       const offroad = noSteering && (!noBrakes || game.rnd.integerInRange(1, 2) === 1)
       const block = blockInput(this)
-      const crash = () => {
+      // markers "fence" and "offroad": Mulle sits dazed beside the road, the car is not drawn
+      const dazed = () => {
         const background = new MulleSprite(this, 320, 240)
         background.setDirectorMember('04.DXR', offroad ? 30 : 27)
         this.add.existing(background)
-        toTop(this.car)
+
+        // YrMulleAnimChart #Yr, offsets from the first member of the sprite
+        const first = offroad ? 88 : 81
+        const mulle = new MulleSprite(this, offroad ? 74 : 449, offroad ? 260 : 257)
+        mulle.setDirectorMember('04.DXR', first)
+        const yr = [1, 2, 3, 3, 2, 3, 3, 2, 3, 3, 4, 6, 7, 6, 7, 6, 7, 5, 5, 5, 5, 5, 4, 3, 2, 1]
+        mulle.addAnimation('yr', yr.map(n => ['04.DXR', first + n - 1]), 12, true)
+        mulle.play('yr')
+        this.add.existing(mulle)
         toTop(block)
-        this.car.setPosition(offroad ? 412 : 268, 248)
-        this.car.angle = offroad ? 15 : -12
-        game.mulle.playAudio('04e002v0', () => {
+
+        game.mulle.playAudio('04e002v1', () => {
           this.mulleActor.talk(offroad ? '04d005v0' : '04d006v0', () => game.mulle.goto('garage'))
+        })
+      }
+      const crash = () => {
+        game.mulle.playAudio('04e002v0')
+        const still = drawStill(this, '00b014v0')
+        this.time.delayedCall(MIN_MS, () => {
+          still.destroy()
+          dazed()
         })
       }
       if (!engine || !game.mulle.playAudio(engine, crash)) crash()
@@ -151,8 +170,9 @@ class YardState extends MulleScene {
     const parcel = new MulleButton(this, 180, 410, {
       imageDefault: ['04.DXR', '04b004v0'],
       click: () => {
-        if (this.mulleActor.talkAudio) return
-        game.sound.stopAll()
+        // packageBH: only the Mulle in the car blocks the parcel; on foot the click cuts his line
+        if (this.car && this.mulleActor.talkAudio) return
+        if (this.mulleActor.talkAudio) this.mulleActor.talkAudio.stop()
         const block = blockInput(this)
         const note = new MulleSprite(this, 320, 240)
         note.setDirectorMember('04.DXR', '04b006v0')
@@ -224,18 +244,18 @@ class YardState extends MulleScene {
 
       this.mulleActor = new MulleActor(this, 67, 173, 'mulleDefault')
       this.add.existing(this.mulleActor)
-      installBuffa(this, 330, 222)
+      // MulleyardBH: only the shop-full line picks the chart by chance, the others are TalkToMe
+      this.mulleActor.useRegularTalk = id => /^04d01[678]/.test(id) && this.game.rnd.integerInRange(1, 2) === 1
+      installBuffa(this, 330, 222, 'yard')
 
     } else {
       // with car
 
-      const go_road = new MulleButton(this, 320, 240, {
-        imageDefault: ['04.DXR', 16],
+      // carClick: a rectangle without picture, moved to (50, 15) by the movie's Dir script
+      const go_road = MulleButton.fromRectangle(this, 50, 15, 170, 149, {
         click: () => this.drive()
       })
       this.add.existing(go_road)
-
-      go_road.cursor = 'Click'
 
       // dummy door
       this.door_side = new MulleSprite(this, 320, 240)
@@ -268,6 +288,7 @@ class YardState extends MulleScene {
     this.door_garage.cursorDrag = 'MoveRight'
 
     this.game.mulle.actors.mulle = this.mulleActor
+    this.mulleActor.startIdle()
     this.junkParts = this.add.container(0, 0)
     this.junkParts.pileName = 'yard'
     this.drawParts()

@@ -1,22 +1,5 @@
-// RadioHandler.parameterList (00.CXT): level, prerequisite, mission, report.
+// The mission logic of the destination movies.
 import { random } from './junkview'
-
-const REPORTS = [
-  [1, 0, 20, '50d001v0'], [1, 0, 21, '50d002v0'],
-  [2, 0, 18, '50d004v0'], [2, 0, 25, '50d006v0'], [2, 0, 22, '50d003v0'],
-  [3, 7, 19, '50d005v0'], [3, 0, 2, '50d007v0'], [3, 0, 16, '50d009v0'],
-  [4, 0, 3, '50d008v0'], [4, 8, 4, '50d013v0'], [5, 0, 99, '50d014v0']
-]
-
-// The radio gives the mission only when the scene accepts the report.
-export function nextRadioMission (user, level) {
-  const available = REPORTS.filter(([minimum, prerequisite, mission]) =>
-    level >= minimum && (!prerequisite || user.isMissionCompleted(prerequisite)) &&
-    !user.isMissionGiven(mission) && !user.isMissionCompleted(mission))
-  if (!available.length) return
-  const [, , mission, sound] = available[random(available.length) - 1]
-  return { mission, sound }
-}
 
 function randomPart (user) {
   const parts = user.game.cache.json.get('DatacstDB').ExternalPartsDB.Random

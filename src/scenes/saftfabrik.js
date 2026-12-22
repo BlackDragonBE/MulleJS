@@ -27,11 +27,16 @@ class SaftfabrikState extends DestinationState {
     var background = new MulleSprite(this, 320, 240)
     background.setDirectorMember(this.DirResource, 208)
     this.add.existing(background)
+    this.play('02e010v0')
 
     if (done || !hasTank) this.allowSkip()
     if (done) {
       this.car = new MulleBuildCar(this, 217, 335, null, true, true)
-      this.car.mulleSit.talk('87d007v0', () => this.exit())
+      const sitting = this.sitMulle(this.car)
+      this.wait(14, () => sitting.talk('87d007v0', () => this.wait(1, () => {
+        sitting.play('vink')
+        this.wait(14, this.exit)
+      })))
       return
     }
     if (hasTank) {
@@ -53,7 +58,10 @@ class SaftfabrikState extends DestinationState {
     this.add.existing(garson)
     this.game.mulle.actors.garson = garson
 
-    garson.talk('87d002v0', () => {
+    this.standingMulle(mulle)
+    this.waitLoop(garson, this.DirResource, [11, 45], [{ members: [18] }])
+
+    const askForHelp = () => garson.talk('87d002v0', () => this.wait(8, () => {
       if (hasTank) {
         // jomenvisst
         mulle.talk('87d004v0', () => {
@@ -63,7 +71,7 @@ class SaftfabrikState extends DestinationState {
 
           var f = []
           for (var i = 0; i < 4; i++) f.push([this.DirResource, 26 + i])
-          splash.addAnimation('idle', f, 5, true)
+          splash.addAnimation('idle', f, 12, true)
 
           splash.play('idle')
 
@@ -74,24 +82,19 @@ class SaftfabrikState extends DestinationState {
             // nu kör du bara rakt fram
             garson.talk('87d005v0', () => {
               // uppfattat
-              mulle.talk('87d006v0', () => {
-                this.time.delayedCall(1000, () => {
-                  this.exit()
-                })
-              })
+              mulle.talk('87d006v0', () => this.wait(12, this.exit))
             })
           })
         })
       } else {
         // nja
-        mulle.talk('87d003v0', () => {
-          this.time.delayedCall(1000, () => {
-            this.exit()
-          })
-        })
+        mulle.talk('87d003v0', () => this.wait(24, this.exit))
       }
-    })
+    }))
 
+    // Without the tank the narrator introduces Frank first
+    if (hasTank) askForHelp()
+    else this.play('87d001v0', askForHelp)
   }
 
   shutdown () {

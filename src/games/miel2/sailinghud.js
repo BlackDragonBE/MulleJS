@@ -1,5 +1,6 @@
 // Movie 05: MeterScript, TypeSelectButton and MapDisplay.
 import { getLevel } from './weather'
+import { SeaToolBox } from './toolbox'
 
 const TYPE = { Motor: [164, '05d130v0'], Sail: [161, '05d131v0'], Oar: [167, '05d129v0'] }
 const CHART = [
@@ -7,8 +8,6 @@ const CHART = [
   [[7, 212, 352, 263, 389], [8, 274, 277, 298, 314], [10, 326, 318, 442, 426], [12, 343, 238, 380, 276]],
   [[11, 414, 141, 480, 234], [13, 516, 45, 553, 83], [14, 530, 327, 620, 378]]
 ]
-const ITEMS = ['Fishingrod', 'Diary', 'Bible', 'Swimring', 'RottenFish', 'DoctorBag', 'Suit', 'Pills', 'helmet']
-const ITEM_SOUNDS = [58, 64, 59, 62, 0, 63, 60, 0, 61]
 const CURSOR = { rollOver: 'Clickable' }
 
 function bounds (sprite) {
@@ -41,21 +40,38 @@ export default class SailingHud {
     }, () => scene.setMember(79, 'litenkarta'))
     this.button(68, () => scene.showBoat(),
       () => scene.setMember(68, 'HelpButton-hi'), () => scene.setMember(68, 'HelpButton'))
-    this.button(106, () => this.toolbox(), () => scene.setLoc(106, 629, 440), () => scene.setLoc(106, 673, 440), [575, 401, 640, 480])
+    this.toolBox = new SeaToolBox(scene, this)
+    this.buttons.push(this.toolBox.box)
   }
 
   hint (name) {
-    if (getLevel(this.user) === 1) this.scene.makeMulleTalk(name, 'InfoTalk')
+    if (getLevel(this.user) === 1) this.say(name)
   }
 
-  button (channel, click, enter, leave, rect = bounds(this.scene.lingoSprite(channel))) {
+  /** MulleSez priority 6, the lowest: such a line breaks off another one of its kind, never a more important one */
+  say (name) {
+    const { scene } = this
+    if (scene.talking && scene.talkSound === this.line) {
+      if (name === this.lineName) return
+      scene.stopSound(this.line)
+    }
+    if (!scene.makeMulleTalk(name, 'InfoTalk')) return
+    this.line = scene.talkSound
+    this.lineName = name
+  }
+
+  button (channel, click, enter, leave) {
     const scene = this.scene
-    this.buttons.push(scene.mouseObject(null, [rect], channel, {
+    this.buttons.push(scene.mouseObject(null, [bounds(scene.lingoSprite(channel))], channel, {
       cursor: CURSOR,
       enter: { call: () => { if (!scene.busy) enter() } },
       Leave: { call: leave },
       click: { call: () => { if (!scene.busy) click() } }
     }))
+  }
+
+  tick () {
+    this.toolBox.tick()
   }
 
   update () {
@@ -70,9 +86,14 @@ export default class SailingHud {
     }
   }
 
-  panel () {
+  /** The voyage waits and the buttons sleep, until release() */
+  pause () {
     this.open = true
     for (const button of this.buttons) button.activePause = 1
+  }
+
+  panel () {
+    this.pause()
     this.area([0, 0, 640, 480], () => this.close())
   }
 
@@ -82,13 +103,22 @@ export default class SailingHud {
     }))
   }
 
-  close () {
+  release () {
     this.open = false
     for (const button of this.buttons) button.activePause = 0
+  }
+
+  /** Close the chart, the message or the toolbox */
+  close () {
+    if (this.toolBox.displaying) return this.toolBox.kill()
+    this.release()
     for (const obj of this.overlay) obj.kill()
     this.overlay.length = 0
-    for (const n of [80, 81, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]) this.scene.setMember(n, null)
+    for (const n of [80, 81]) this.scene.setMember(n, null)
     this.scene.setMember(79, 'litenkarta')
+    // The place description ends with the chart
+    if (this.chartLine && this.scene.talkSound === this.chartLine) this.scene.stopSound(this.chartLine)
+    this.chartLine = null
     this.text?.destroy()
     this.text = null
   }
@@ -115,35 +145,14 @@ export default class SailingHud {
         this.area(rect, () => this.close(), () => {
           visuals.show(80, movieFile, 84 + id, 320, 240)
           const sound = id === 17 ? '05d066v0' : '19d' + String(id < 6 ? id - 1 : id).padStart(3, '0') + 'v0'
-          this.scene.makeMulleTalk(sound)
+          this.say(sound)
+          if (this.lineName === sound) this.chartLine = this.line
         }, () => this.scene.setMember(80, null))
       }
     }
   }
 
   toolbox () {
-    this.panel()
-    const scene = this.scene
-    scene.setMember(91, '09b002v0').setPosition(320, 240)
-    const option = (rect, pic, action) => this.area(rect, () => {
-      this.close()
-      action()
-    }, () => scene.setMember(92, pic).setPosition(320, 240), () => scene.setMember(92, null))
-    option([196, 136, 300, 240], '09b018v0', () => scene.home())
-    option([297, 211, 403, 315], '09b019v0', () => scene.diploma())
-    option([397, 129, 503, 233], '09b020v0', () => scene.leave('farewell'))
-    option([384, 312, 532, 388], '09b006v0', () => this.inventory())
-  }
-
-  inventory () {
-    this.panel()
-    this.scene.setMember(91, '09b007v0').setPosition(320, 240)
-    ITEMS.forEach((item, i) => {
-      if (!this.user.isInInventory(item)) return
-      const sprite = this.scene.setMember(92 + i, `09b0${String(i + 8).padStart(2, '0')}v0`).setPosition(320, 240)
-      this.area(bounds(sprite), () => this.close(), () => {
-        if (ITEM_SOUNDS[i]) this.scene.makeMulleTalk(`09d0${ITEM_SOUNDS[i]}v0`, 'InfoTalk')
-      })
-    })
+    this.toolBox.open()
   }
 }

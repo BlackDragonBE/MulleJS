@@ -51,8 +51,8 @@ export default {
     const t = ++this.transfer / 10
     this.carPoint.set(this.origin.x + this.dx * t, this.origin.y + this.dy * t)
     car.setCoordinate(this.carPoint)
-    // Boarding runs 11 ticks (11/10 of the distance to the ferry); leaving runs 10
-    if (this.transfer < (this.leaving ? 10 : 11)) return
+    // Both run 11 ticks of a tenth of the distance
+    if (this.transfer < 11) return
     this.transfer = null
     if (this.leaving) {
       this.stopFerrySound()
@@ -72,7 +72,7 @@ export default {
     this.origin = new Phaser.Math.Vector2(car.x, car.y)
     this.transfer = 0
     if (leaving) {
-      // Ten half-speed steps continue onto land, away from the destination dock.
+      // Half-speed steps continue onto land, away from the destination dock.
       this.dx = -this.stepX * this.travel * 10 / 2
       this.dy = -this.stepY * this.travel * 10 / 2
     } else {

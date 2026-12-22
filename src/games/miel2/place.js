@@ -15,13 +15,15 @@ export default class PlaceScene extends MielScene {
    * @param {object} o.spriteList  Lingo sprite numbers by name
    * @param {string[]} o.firstDialogs Sounds Mulle says during the first visit
    * @param {string[]} o.genDialogs   Sounds Mulle says at random
+   * @param {string} [o.genTalk]   Talk kind of the random sounds: 'InfoTalk' always faces the player
    */
-  setupPlace ({ where, firstKey, spriteList, firstDialogs, genDialogs }) {
+  setupPlace ({ where, firstKey, spriteList, firstDialogs, genDialogs, genTalk = 'NormalTalk' }) {
     const { mulle } = this.game
     this.where = where
     this.spriteList = spriteList
     this.firstDialogList = firstDialogs.slice()
     this.genDialogList = genDialogs
+    this.genTalk = genTalk
     this.dialogClosed = true
     this.characters = []
     this.firstInOrder = false
@@ -85,7 +87,7 @@ export default class PlaceScene extends MielScene {
         this.firstTime = false
       }
     } else {
-      this.makeMulleTalk(this.genDialogList[random(this.genDialogList.length) - 1], 'NormalTalk')
+      this.makeMulleTalk(this.genDialogList[random(this.genDialogList.length) - 1], this.genTalk)
       this.loopCounter = 360 + random(720)
     }
   }
@@ -110,7 +112,7 @@ export default class PlaceScene extends MielScene {
 
   shutdown () {
     // Lingo: the kill of the Dir sets WhereFrom, which the diploma uses to come back
-    this.game.mulle.whereFrom = { Quay: '04', Yard: '03' }[this.where] ?? '02'
+    this.game.mulle.whereFrom = { Quay: '04', Yard: '03', ShipYard: '01' }[this.where] ?? '02'
     if (this.junk) this.junk.kill()
     this.junk = null
     if (this.weather && this.weather.reportObject === this) this.weather.reportObject = null

@@ -28,34 +28,40 @@ class MudCarState extends DestinationState {
 
     const frames = this.charts.HelpAnimChart.Actions.help
     directorAnimation.addAnimation(driverHead, 'help', frames, 26, true)
-    driverHead.play('help')
-    this.play('82d009v0', () => {
-      if (this.strong) {
-        driverHead.destroy()
-        this.strongCar()
-      } else {
-        // The driver stays on his still frame during the weak pull.
-        driverHead.stop()
-        driverHead.setDirectorMember(this.dirResource, 26)
-        this.weakCar()
-      }
-    })
+    directorAnimation.addAnimation(driverHead, 'suck', [1, 1, 1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2], 26)
+    // He sighs before he asks for help
+    driverHead.playAnimation('suck', { onComplete: () => {
+      driverHead.play('help')
+      this.play('82d009v0', () => {
+        if (this.strong) {
+          driverHead.destroy()
+          this.strongCar()
+        } else {
+          this.weakCar()
+        }
+      })
+    } })
   }
 
   findPart () {
     const mulle = new MulleActor(this, 15, 254, 'mulleDefault')
-    const buffa = DirectorHelper.sprite(this.game, 218, 244, this.dirResource, 57)
-    this.add.existing(buffa)
-
+    this.addBuffa(218, 244)
     mulle.talkAnimation = 'talkRegular'
     mulle.silenceAnimation = 'idle'
     this.add.existing(mulle)
     this.game.mulle.actors.mulle = mulle
+    this.standingMulle(mulle)
 
-    this.game.mulle.actors.mulle.talk('82d006v0', () => {
-      if (this.partSprite) new blinkThing(this, this.partSprite, this.exit, this)
+    mulle.talk('82d006v0', () => {
+      if (this.partSprite) new blinkThing(this, this.partSprite, () => this.wait(13, this.exit))
       else this.exit()
     })
+  }
+
+  addBuffa (x, y) {
+    const buffa = new MulleActor(this, x, y, 'buffa')
+    this.add.existing(buffa)
+    this.buffaWait(buffa)
   }
 
   strongCar () {
@@ -86,20 +92,23 @@ class MudCarState extends DestinationState {
     directorAnimation.addAnimation(this.rope, 'weak', weakFrames, 34)
 
     this.rope.playAnimation('weak', { fps: 12, loop: true })
+    this.driverHead.playAnimation('suck', { loop: true })
     this.play('82e001v0', () => {
       this.resetAnimation(this.rope)
+      this.resetAnimation(this.driverHead)
       this.buffaEnterAnimation(-37, 218, this.cantDoIt)
     })
   }
 
   cantDoIt () {
-    this.add.existing(DirectorHelper.sprite(this.game, 223, 225, this.dirResource, 57))
+    this.addBuffa(223, 225)
     const mulle = new MulleActor(this, 29, 256, 'mulleDefault')
     mulle.talkAnimation = 'talkRegular'
     mulle.silenceAnimation = 'idle'
     this.add.existing(mulle)
     this.game.mulle.actors.mulle = mulle
-    mulle.talk('82d003v0', () => this.exit())
+    this.standingMulle(mulle)
+    mulle.talk('82d003v0', () => this.wait(14, this.exit))
   }
 
   buffaEnterAnimation (startX, y, next) {

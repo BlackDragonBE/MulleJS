@@ -1,7 +1,7 @@
 'use strict'
 
 import DestinationState from './destination'
-import blinkThing from '../util/blinkThing'
+import { puppetTransition } from '../util/transition'
 import MulleBuildCar from '../objects/buildcar'
 import MulleActor from '../objects/actor'
 
@@ -12,6 +12,7 @@ class CarShowState extends DestinationState {
     this.load.pack('awards', 'assets/awards-pack.json')
 
     this.load.pack('carshow', 'assets/carshow-pack.json')
+    this.load.pack('carshow-medal', 'assets/carshow-medal-pack.json')
   }
 
   create () {
@@ -29,7 +30,7 @@ class CarShowState extends DestinationState {
     const score = this.member('94.DXR', 17, 177, 93)
     score.visible = false
 
-    // Frame 2 shows only the judge; the car appears at frame 6, Mulle at frame 9.
+    // The judge welcomes alone; then the car appears, then Mulle.
     var mulle = new MulleActor(this, 89, 337, 'mulleDefault')
     mulle.talkAnimation = 'talkRegular'
     mulle.silenceAnimation = 'idle'
@@ -81,8 +82,11 @@ class CarShowState extends DestinationState {
             onComplete: () => {
               if (!medal) return this.exit()
               mulle.talk('94d009v0', () => {
+                // The medal swaps between its two pictures while the pling sounds
                 const award = this.member('94.DXR', 61, 600, 444)
-                new blinkThing(this, award, this.exit, this)
+                award.addAnimation('blink', [62, 62, 61, 61].map(id => ['94.DXR', id]), 12, true)
+                award.play('blink')
+                this.play('00e028v0', () => this.exit())
               })
             }
           })
@@ -90,22 +94,16 @@ class CarShowState extends DestinationState {
       })
     }
 
-    const welcome = () => {
-      judge.talk('94d003v0', () => {
-        this.time.delayedCall(500, () => {
-          // Mulle looks at the judge only while the score is lifted and judged.
-          mulle.play('lookLeft')
-          judge.play('raiseScore')
-        })
-      })
-    }
+    // Mulle turns to the judge: front for 13 frames, then left
+    mulle.addAnimation('turn', [...Array(13).fill(271), ...Array(4).fill(283)].map(id => ['00.CXT', id]), 12, false)
 
-    this.wait(4, () => {
+    judge.talk('94d003v0', () => {
+      // The snapshot for the wipe is taken before the car is added
+      puppetTransition(this, 'wipeLeft', 800)
       this.car = new MulleBuildCar(this, 321, 288, null, true, false)
-      this.wait(3, () => {
+      this.wait(13, () => {
         mulle.visible = true
-        mulle.play('idle')
-        mulle.talk('94d002v0', welcome)
+        mulle.playAnimation('turn', { onComplete: () => judge.play('raiseScore') })
       })
     })
   }

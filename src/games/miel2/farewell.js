@@ -1,6 +1,7 @@
 // Farewell (movie 13): the quit screen. Pictures follow each other with a sound on every other frame and a
 // wait of 7, 3 or 1 seconds (frame scripts 10, 31, 32). A click goes on to the next frame, a double click jumps to
 // label Eldmatch (the match logo). Clicks stop counting once the frame script 9 has run (frame 21).
+// The frames 2-19 come in with a 400 ms "wipe left" transition (member 6).
 // The original quits the projector; in the browser the game starts over at the start scene.
 import { PlayheadScene } from './scene'
 
@@ -22,14 +23,16 @@ export default class FarewellScene extends PlayheadScene {
     this.startPlayhead(1)
   }
 
+  transitionAt (frame) {
+    if (frame >= 2 && frame <= 19) return ['wipeLeft', 400]
+  }
+
   // The sound channel of the score: the speech starts at frame 1, the jingle at the match (Eldmatch)
   onEnter (frame) {
     this.scoreSounds(frame)
     const script = this.scriptAt(frame)
-    // beginSprite of the wait scripts: the time is counted from the first frame of their span
-    this.holdUntil = script && script[0] === frame && WAIT_SECONDS[script[2]]
-      ? this.time.now + WAIT_SECONDS[script[2]] * 1000
-      : this.holdUntil
+    // beginSprite of the wait scripts. Their spans are one frame long (59 and 60 have one each).
+    if (script && WAIT_SECONDS[script[2]]) this.holdUntil = this.time.now + WAIT_SECONDS[script[2]] * 1000
   }
 
   /** MovieScript mouseUp */

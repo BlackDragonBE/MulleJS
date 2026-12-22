@@ -92,12 +92,23 @@ class WorldState extends MulleScene {
       car.electricCurrent = session.carElectric
       if ((car.fuelMax && !car.fuelCurrent) || (car.electricMax && !car.electricCurrent)) car.updateEngine()
     }
-    this.changeMap(session.mapCoordinate, true)
+    this.startCar(session.mapCoordinate)
     if (session.mapObject) {
       this.mapObjects.each(o => {
-        if (o.id === session.mapObject) o.enteredInner = o.enteredOuter = true
+        if (o.id !== session.mapObject) return
+        o.enteredInner = o.enteredOuter = true
+        // The radius test at creation ran before the altitude of the car was known
+        o.readyToGo = false
       })
     }
+  }
+
+  // Dir.startCar: build the map, then take altitude and tilt from the ground under the placed car
+  startCar (map) {
+    this.changeMap(map, true)
+    const car = this.driveCar
+    if (car.quickCheck(car)) car.checkTerrain()
+    car.updateImage()
   }
 
   removeSession () {
@@ -179,7 +190,7 @@ class WorldState extends MulleScene {
 
     this.activeWorld = null
     this.lastFuelAmount = -1
-    this.refillTime = null
+    this.refillElapsed = null
 
     this.game.mulle.addAudio('driving')
 
@@ -211,7 +222,7 @@ class WorldState extends MulleScene {
       this.driveCar.setDirection(this.activeWorld.StartDirection)
 
       // The show-off plays over an empty stage; the first map is built when it ends
-      if (this.game.mulle.user.NrOfBuiltCars >= 4) this.changeMap(this.mapCoordinate, true)
+      if (this.game.mulle.user.NrOfBuiltCars >= 4) this.startCar(this.mapCoordinate)
     }
 
     this.spriteDashboard = new MulleSprite(this, 320, 440)
@@ -236,6 +247,8 @@ class WorldState extends MulleScene {
 
     this.directionCursor = new MulleSprite(this, 0, 0)
     this.directionCursor.visible = false
+    // Above the dashboard and the toolbox
+    this.directionCursor.setDepth(500)
     this.add.existing(this.directionCursor)
     this.keys = this.input.keyboard.addKeys({
       up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', shift: 'SHIFT', ctrl: 'CTRL',
@@ -244,6 +257,7 @@ class WorldState extends MulleScene {
     this.keys.s.on('up', this.toggleSound, this)
     this.waitRelease = false
     this.lastAccelInput = 0
+    this.keySteerBeforeMouse = null
     this.quitting = false
     this.tutorial = null
     if (!resuming && this.game.mulle.user.NrOfBuiltCars < 4) this.startTutorial()
@@ -257,7 +271,11 @@ class WorldState extends MulleScene {
     this.debugLabels = []
 
     this.toolbox.showToolbox = () => {
-      if (this.tutorial || !this.driveCar.enabled || !this.driveCar.userSteer) return false
+      if (this.tutorial || !this.driveCar.enabled) return false
+
+      // The click on the toolbox has switched to mouse steering; the dialog restores the mode from before it
+      if (this.keySteerBeforeMouse !== null) this.driveCar.keySteer = this.keySteerBeforeMouse
+      this.keySteerBeforeMouse = null
 
       this.popupMenu = new MulleSprite(this, 320, 200)
       this.popupMenu.loadDirectorTexture('19b001v0')
@@ -281,17 +299,10 @@ class WorldState extends MulleScene {
       var currentAudio
       var hoverTimer = null
 
-      const steeringIndicator = this.add.graphics({ x: 156, y: 142 })
-      steeringIndicator.lineStyle(3, 0x392c1b)
-      steeringIndicator.fillStyle(0xfaf5d9)
-      steeringIndicator.fillRoundedRect(-15, -22, 30, 44, 13)
-      steeringIndicator.strokeRoundedRect(-15, -22, 30, 44, 13)
-      steeringIndicator.beginPath()
-      steeringIndicator.moveTo(-14, -5)
-      steeringIndicator.lineTo(14, -5)
-      steeringIndicator.moveTo(0, -22)
-      steeringIndicator.lineTo(0, -5)
-      steeringIndicator.strokePath()
+      // Covers the keyboard-steering picture of the dialog while mouse steering is selected
+      const steeringIndicator = new MulleSprite(this, 320, 200)
+      steeringIndicator.setDirectorMember('05.DXR', 54)
+      this.add.existing(steeringIndicator)
       steeringIndicator.visible = !this.driveCar.keySteer
       this.steeringIndicator = steeringIndicator
       var funcList = {
@@ -347,6 +358,7 @@ class WorldState extends MulleScene {
 
         b.on('pointerdown', () => {
           leave()
+          this.game.mulle.playAudio('SndMouseClick', null, false)
           funcList[n]()
         })
         b.once('destroy', leave)
@@ -476,11 +488,11 @@ class WorldState extends MulleScene {
     this.mapSprite.visible = true
     this.mapObjects.visible = true
     car.visible = true
-    if (!this.mapId) this.changeMap(this.mapCoordinate, true)
+    if (!this.mapId) this.startCar(this.mapCoordinate)
   }
 
   startRefill () {
-    this.refillTime = this.game.loop.time
+    this.refillElapsed = 0
     this.refillFrom = Math.max(0, this.lastFuelAmount)
   }
 
@@ -498,7 +510,9 @@ class WorldState extends MulleScene {
     const rightButton = p.rightButtonDown()
     const pw = pointerWorld(this)
     if (!p.isDown && !rightButton) this.waitRelease = false
-    const mouse = !this.waitRelease && pw.y < 400 && (p.isDown || rightButton)
+    const mouse = !this.waitRelease && (p.isDown || rightButton)
+    if (!mouse) this.keySteerBeforeMouse = null
+    else if (this.keySteerBeforeMouse === null) this.keySteerBeforeMouse = car.keySteer
     const forward = k.up.isDown || k.shift.isDown || k.w.isDown
     const reverse = k.down.isDown || k.ctrl.isDown || (k.s.isDown && k.s.getDuration() >= 150)
     const left = k.left.isDown || k.a.isDown
@@ -529,16 +543,18 @@ class WorldState extends MulleScene {
     this.toolbox.disableInteractive()
   }
 
-  update () {
+  update (time, delta) {
     const car = this.driveCar
     const volume = car.props.fuelvolume + car.electricMax
     let percent = volume ? Math.floor(100 * (car.fuelCurrent + car.electricCurrent) / volume) : 0
     if (percent === 100) percent = 99
     let frame = Math.min(15, Math.floor(percent * 13 / 100))
-    if (this.refillTime !== null) {
-      const elapsed = (this.game.loop.time - this.refillTime) * 12 / 1000
+    if (this.refillElapsed !== null) {
+      // The needle holds while the dialog pauses the drive
+      if (car.enabled) this.refillElapsed += delta
+      const elapsed = this.refillElapsed * 12 / 1000
       const filling = this.refillFrom + Math.floor(Math.max(0, elapsed - 20) / 2)
-      if (filling > (car.fuelMax > car.props.fuelvolume ? 16 : 13)) this.refillTime = null
+      if (filling > (car.fuelMax > car.props.fuelvolume ? 16 : 13)) this.refillElapsed = null
       else frame = Math.min(15, filling)
     }
     if (frame !== this.lastFuelAmount) {
@@ -547,7 +563,7 @@ class WorldState extends MulleScene {
     }
     this.spriteSpeedometer.x = 100 + 300 * Math.abs(car.speed) / 14
     const pw = pointerWorld(this)
-    const visible = !this.tutorial && car.enabled && car.userSteer && !car.keySteer && pw.y < 400
+    const visible = !this.tutorial && car.enabled && car.userSteer && !car.keySteer
     if (this.directionCursor.visible !== visible) {
       this.directionCursor.visible = visible
       this.game.canvas.style.cursor = visible ? 'none' : ''

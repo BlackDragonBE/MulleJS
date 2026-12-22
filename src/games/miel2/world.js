@@ -6,11 +6,15 @@ import SeaWorld from './seaworld'
 import SeaObjects from './seaobjects'
 import SeaView from './seaview'
 import SailingHud from './sailinghud'
+import { attachRadio } from './radio'
 import Weather, { getLevel } from './weather'
 import { random } from './junkview'
 import { DEST_MOVIES } from './destinations'
 
 const MOTORS = ['05e016v1', '05e016v0', '05e032v1', '05e055v0', '05e033v0', '05e020v0', '05e052v0', '05e024v0']
+// MotorBoatAncestor: pitch (Hz per 1 of motor speed, halved) and volume of each engine sound
+const MOTOR_PITCH = [100, 100, 30, 100, 200, 100, 200, 50]
+const MOTOR_VOLUME = [0.48, 0.44, 0.8, 0.56, 0.8, 0.62, 0.56, 0.8]
 
 export default class WorldScene extends MielScene {
   constructor () {
@@ -34,8 +38,13 @@ export default class WorldScene extends MielScene {
     const { user } = mulle
     if (!this.boat.hull || !possibleTypes(this.boat.properties).length) return mulle.goto('quay')
     for (const pack of ['mapobjects', 'external', 'm78']) mulle.addAudio(pack)
-    if (!user.isMissionGiven(14) && !user.isMissionGiven(15)) user.addGivenMission(13 + random(2))
+    // A new voyage (no drivingInfo) draws the destinations anew and may bring a mission
+    if (!user.drivingInfo) {
+      mulle.rDests = null
+      if (!user.isMissionGiven(14) && !user.isMissionGiven(15)) user.addGivenMission(13 + random(2))
+    }
     this.leaving = false
+    this.spriteList = { ToolBox: 106, dialog: 91, DialogOverlay: 92 }
     this.showFrame(3)
     this.weather = mulle.weather ??= new Weather(() => getLevel(user))
     this.weather.reportObject = this
@@ -46,14 +55,12 @@ export default class WorldScene extends MielScene {
     this.objects = new SeaObjects(this)
     this.refreshMap()
     this.hud = new SailingHud(this)
+    this.radio = attachRadio(this)
     this.keys = this.input.keyboard.createCursorKeys()
+    this.ctrl = this.input.keyboard.addKey('CTRL')
     this.input.keyboard.on('keydown-ESC', this.escape, this)
-    this.motor = null
+    this.motor = this.water = this.waterName = this.wind = this.bigWave = null
     this.sailWait = 0
-    const waves = this.play('WaveSm', 'BG')
-    if (waves) waves.setVolume(0.35)
-    this.wind = this.play('05e043v0', 'BG')
-    this.wake = this.play('vatten', 'BG')
     this.ambience()
   }
 
@@ -67,6 +74,7 @@ export default class WorldScene extends MielScene {
   }
 
   weatherReport (weather) {
+    this.radio.report(weather)
     this.visuals.weatherReport(weather)
   }
 
@@ -82,43 +90,74 @@ export default class WorldScene extends MielScene {
     this.objects.load()
   }
 
+  /** AmbienceSound and the engine */
   ambience () {
     const craft = this.craft
-    if (this.wind) this.wind.setVolume(Math.min(0.6, this.windSpeed / 10))
-    if (this.wake) this.wake.setVolume(Math.min(0.55, Math.abs(craft.speed) / 1100))
+    // One water loop at a time: small waves below 20 % of speed 600, the bow wave from there on
+    const percent = 100 * craft.speed / 600
+    const water = percent < 20 ? 'WaveSm' : 'Vatten'
+    if (water !== this.waterName) {
+      if (this.water) this.water.destroy()
+      this.waterName = water
+      this.water = this.play(water, 'BG')
+    }
+    if (this.water) this.water.setVolume(water === 'WaveSm' ? 0.5 : Math.min(1, 0.7 * percent / 100))
+    if (this.windSpeed > 1.5) {
+      this.wind ||= this.play('05e043v0', 'BG')
+      if (this.wind) this.wind.setVolume(Math.min(1, this.windSpeed / 4))
+    } else if (this.wind) {
+      this.wind.destroy()
+      this.wind = null
+    }
     if (craft.type === 'Motor' && craft.fuel > 0) {
-      if (!this.motor) {
-        const index = Math.min(MOTORS.length, craft.props.enginesound || 1) - 1
-        this.motor = this.play(MOTORS[index], 'BG')
+      const index = Math.min(MOTORS.length, craft.props.enginesound || 1) - 1
+      this.motor ||= this.play(MOTORS[index], 'BG')
+      if (this.motor) {
+        // The samples are 22050 Hz and the frequency rises with the motor speed
+        this.motor.setRate(1 + MOTOR_PITCH[index] * Math.abs(craft.motorSpeed) * 2 / 22050).setVolume(MOTOR_VOLUME[index])
       }
-      if (this.motor) this.motor.setRate(0.75 + Math.abs(craft.motorSpeed) / 100).setVolume(0.5)
     } else if (this.motor) {
       this.stopSound(this.motor)
       this.motor = null
     }
-    if (craft.type === 'Sail' && --this.sailWait <= 0) {
+    if (craft.type === 'Sail' && !this.busy && !this.hud.open && --this.sailWait <= 0) {
       this.play('05e044v' + (random(2) - 1))
       this.sailWait = 100 + random(100)
     }
   }
 
+  /** A big wave under the boat */
+  hitWave () {
+    if (this.bigWave?.isPlaying) return
+    this.bigWave = this.play('OneWave2', 'OPEFFECT')
+    if (this.bigWave) this.bigWave.setVolume(0.75)
+  }
+
   loop () {
-    if (this.leaving || this.hud.open) return
+    if (this.leaving) return
+    this.hud.tick()
+    // The weather, the water and its sounds go on while the boat waits
     this.weather.loop()
-    const { left, right, up, down } = this.keys
-    const mouse = this.mouseMaster.down && !this.busy ? this.mouseMaster.point : null
-    if (!this.objects.paused) {
-      this.craft.loop({
-        turn: right.isDown - left.isDown,
-        throttle: up.isDown - down.isDown,
-        mouse: mouse && mouse.y < 397 ? mouse : null
-      })
+    this.craft.advanceWaves()
+    if (!this.hud.open) {
+      if (!this.busy) this.radio.loop()
+      if (!this.objects.paused) {
+        const { left, right, up, down, shift } = this.keys
+        this.craft.loop({
+          turn: right.isDown - left.isDown,
+          throttle: up.isDown - down.isDown,
+          faster: shift.isDown,
+          slower: this.ctrl.isDown,
+          mouse: this.mouseMaster.point,
+          down: this.mouseMaster.down
+        })
+      }
+      if (this.leaving) return
+      if (!this.craft.returning && !this.craft.fishing) this.objects.loop()
+      if (this.leaving) return
+      this.hud.update()
     }
-    if (this.leaving) return
-    if (!this.craft.returning && !this.craft.fishing) this.objects.loop()
-    if (this.leaving) return
     this.visuals.loop()
-    this.hud.update()
     this.ambience()
   }
 
@@ -126,29 +165,31 @@ export default class WorldScene extends MielScene {
      // Destination movies 70–88 are separate scenes (destinations.js).
      if (resource === '04') this.home()
      else if (resource === '03') this.leave('yard', '33b018v0')
-     else if (DEST_MOVIES.includes(resource)) this.leave('dest' + resource, '33b007v0', '33e007v0')
-     else this.hud.message('Deze bestemming is nog niet beschikbaar.')
+     else if (DEST_MOVIES.includes(resource)) {
+       this.setTransition('33b007v0', '33e007v0')
+       this.suspend('dest' + resource)
+     } else this.hud.message('Deze bestemming is nog niet beschikbaar.')
    }
 
   home (picture = '33b018v0', sound) { this.leave('quay', picture, sound) }
 
-  /** The diploma comes from the sea: the voyage is kept in drivingInfo and goes on when the diploma is closed */
   diploma () {
     this.setTransition('TransTmp8')
-    this.suspend('diploma', '05')
+    this.suspend('diploma')
   }
 
-  /** HelpBH: the show boat for the type of power in use; the voyage goes on when it ends */
+  /** HelpBH: the show boat for the type of power in use */
   showBoat () {
-    this.suspend('showboat', undefined, [this.craft.type])
+    this.suspend('showboat', [this.craft.type])
   }
 
-  suspend (key, whereFrom, arg) {
+  /** Dir.prepareToLeave but for the way home: the voyage is kept in drivingInfo and goes on when we come back */
+  suspend (key, arg) {
     if (this.leaving) return
     this.leaving = true
     const { mulle } = this.game
     mulle.user.drivingInfo = { ...this.craft.save(), map: { x: this.sea.x, y: this.sea.y } }
-    if (whereFrom) mulle.whereFrom = whereFrom
+    mulle.whereFrom = '05'
     mulle.saveData()
     mulle.goto(key, arg)
   }
@@ -181,6 +222,8 @@ export default class WorldScene extends MielScene {
 
   shutdown () {
     this.input.keyboard.off('keydown-ESC', this.escape, this)
+    this.radio?.close()
+    this.radio = null
     if (this.weather?.reportObject === this) this.weather.reportObject = null
     super.shutdown()
   }

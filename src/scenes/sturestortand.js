@@ -30,10 +30,14 @@ class StureStortandState extends DestinationState {
     sture.silenceAnimation = 'idle'
     this.add.existing(sture)
     this.game.mulle.actors.sture = sture
+    this.standingMulle(mulle)
+    this.waitLoop(sture, '88.DXR', [11, 45], [{ members: [happy ? 38 : 46] }])
+    // The three children blink with the member after their still picture
+    const child = (id, x, y) => this.waitLoop(this.member('88.DXR', id, x, y), '88.DXR', [11, 45], [{ members: [id + 1] }])
 
     if (!delivery) {
       this.allowSkip()
-      if (!done) this.member('88.DXR', 92, 441, 237)
+      if (!done) child(92, 441, 237)
       this.play('88d001v0', () => {
         if (done) return this.exit()
         this.wait(6, () => {
@@ -47,10 +51,10 @@ class StureStortandState extends DestinationState {
 
     this.givePart(162)
     user.addCompletedMission(3)
-    this.member('88.DXR', 96, 443, 240)
-    this.member('88.DXR', 100, 537, 263)
-    const tube = this.member('88.DXR', 16, 304, 245)
-    tube.addAnimation('fill', [16, 17, 18, 19, 20, 21, 22].map(id => ['88.DXR', id]), 5, true)
+    child(96, 443, 240)
+    child(100, 537, 263)
+    const tube = this.member('88.DXR', 17, 304, 245)
+    tube.addAnimation('fill', [17, 18, 19, 20, 21, 22, 23, 24].map(id => ['88.DXR', id]), 12, true)
     tube.play('fill')
     const part = this.showPart(162, 437, 417)
     this.wait(7, () => {

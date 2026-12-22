@@ -10,7 +10,8 @@ export const MEDAL_PICTURES = ['00n001v0', '00n003v0', '00n005v0', '00n006v0', '
 const SLOTS = 12
 const SP = { PhotoBG: 2, BoatStart: 3, BottomOverlay: 56, LeftOverlay: 57, Flerp: 61, SlotStart: 62, MedalsStart: 75, GoBack: 85, LoadBoat: 93, Dialogue: 114, DialogueButton: 113 }
 const NAME = { x: 218, y: 436, maxWidth: 180 }
-const BLUEPRINT = { Small: 'Blueprint1', Medium: 'Blueprint2', Large: 'Blueprint3' }
+// Sprite 87, an invisible shape over the page: PasteCarBH when saving, LoadCarBH when loading
+const PAGE = [62, 46, 538, 396]
 const FONT = { fontFamily: 'Arial, sans-serif', fontSize: '20px', color: '#3b2a14' }
 const CURSOR = { rollOver: 'Clickable' }
 
@@ -42,7 +43,7 @@ export default class AlbumScene extends MielScene {
     this.currentBoatSlot = null
     this.typed = ''
     this.editable = false
-    this.pasteObject = null
+    this.pasteObjects = []
     this.dialogue = null
 
     this.showFrame(this.mode === 'save' ? 'Save' : 'Load')
@@ -59,12 +60,18 @@ export default class AlbumScene extends MielScene {
     if (this.mode === 'save') {
       this.play('06e002v0', 'OPEFFECT')
       this.play('06d001v0')
-      this.pasteObject = this.mouseObject(null, [bounds(this.lingoSprite(SP.PhotoBG))], 500, { cursor: CURSOR, click: { call: () => this.paste() } })
+      this.pasteObjects = [
+        this.mouseObject(null, [bounds(this.lingoSprite(SP.PhotoBG))], 500, { cursor: CURSOR, click: { call: () => this.paste() } }),
+        this.mouseObject(null, [PAGE], 400, { cursor: CURSOR, click: { call: () => this.paste() } })
+      ]
     } else {
       this.play(this.user.saves.some(Boolean) ? '07d001v0' : '07d003v0')
       // The arrow "Ophalen" shows when a saved boat is chosen
       this.setMember(SP.LoadBoat, '07b004v0').setPosition(76, 402).setVisible(false)
-      this.loadObject = this.mouseObject(null, [[22, 354, 130, 451]], 500, { cursor: CURSOR, click: { call: () => this.loadBoat() } })
+      this.loadObjects = [
+        this.mouseObject(null, [[22, 354, 130, 451]], 500, { cursor: CURSOR, click: { call: () => this.loadBoat() } }),
+        this.mouseObject(null, [PAGE], 400, { cursor: CURSOR, click: { call: () => this.loadBoat() } })
+      ]
     }
 
     this.findFirstFree()
@@ -128,7 +135,7 @@ export default class AlbumScene extends MielScene {
     this.changedName = false
     if (this.mode === 'load') {
       this.lingoSprite(SP.LoadBoat).setVisible(occupied)
-      this.loadObject.active = occupied ? 1 : 0
+      for (const o of this.loadObjects) o.active = occupied ? 1 : 0
     }
   }
 
@@ -178,15 +185,17 @@ export default class AlbumScene extends MielScene {
 
   /** PasteCarBH: put the boat of the player in the chosen slot. A boat that is there goes only after "Verwisselen?" */
   paste () {
+    if (this.dialogue) return
     if (!this.occupied) return this.prepareEnterName()
     this.play('06d004v0')
     const sprite = this.setMember(SP.Dialogue, '06b015v0').setPosition(528, 437)
-    const objects = [[469, 433, 524, 464, true], [530, 432, 585, 463, false]].map(([l, t, r, b, yes]) => (
+    this.dialogue = [[469, 433, 524, 464, true], [530, 432, 585, 463, false]].map(([l, t, r, b, yes]) => (
       this.mouseObject(null, [[l, t, r, b]], 600, {
         cursor: CURSOR,
         click: {
           call: () => {
-            for (const o of objects) o.kill()
+            for (const o of this.dialogue) o.kill()
+            this.dialogue = null
             sprite.setVisible(false)
             if (yes) this.prepareEnterName()
           }
@@ -199,8 +208,8 @@ export default class AlbumScene extends MielScene {
   prepareEnterName () {
     this.boatPasted = true
     this.currentBoatSlot = this.chosen
-    if (this.pasteObject) this.pasteObject.kill()
-    this.pasteObject = null
+    for (const o of this.pasteObjects) o.kill()
+    this.pasteObjects = []
     this.eraseBoat()
     this.setMember(SP.PhotoBG, null)
     this.setMember(SP.BottomOverlay, '06b008v0').setPosition(320, 240)
@@ -208,6 +217,7 @@ export default class AlbumScene extends MielScene {
     this.stopAllEffects()
     this.play('06e001v0')
     this.play('06d002v0')
+    this.puppetTransition('wipeRight', 500) // puppetTransition(1, 2, 5, 0): the photo comes on the page
     const { boat } = this.user
     const current = new Boat(this.game)
     const origin = current.drawOffset('PhotoBook')
@@ -222,29 +232,15 @@ export default class AlbumScene extends MielScene {
 
   // ----- load -----
 
-  /** FileStuff.checkBoat: the hull needs its blueprint, and the parts must still be there */
-  canLoad (saved) {
-    const { user } = this
-    const { size } = new Boat(this.game, saved)
-    if (!size || !user.isInInventory(BLUEPRINT[size])) return false
-    return saved.parts.every(id => {
-      if (user.gotPart(id)) return true
-      const master = this.game.mulle.getPart(id).master
-      return !(master > 0) || user.gotPart(master)
-    })
-  }
-
-  /** Dir.loadBoat: the parts of the boat that is built now go to a shelf, the boat that was saved takes their place */
+  /**
+   * Dir.loadBoat: the parts of the boat that is built now go to a shelf, the boat that was saved takes their place.
+   * A slot loads without a test; checkBoat of the original is only for boats that come from a file.
+   */
   loadBoat () {
     if (!this.occupied) return
     const { mulle } = this.game
     const { user } = this
     const saved = this.slot(this.chosen)
-    if (!this.canLoad(saved)) {
-      this.stopAllEffects()
-      this.play('07d002v0')
-      return
-    }
     const now = new Boat(this.game)
     const wanted = new Set(saved.parts.map(id => user.junkId(id)))
     const onBoat = new Set(now.parts.map(id => user.junkId(id)))
@@ -269,5 +265,12 @@ export default class AlbumScene extends MielScene {
     this.saveIfNecessary()
     this.game.mulle.saveData()
     this.game.mulle.goto('quay')
+  }
+
+  /** Dir.kill: the page sound, whichever way the album is left. It sounds on in the next scene. */
+  shutdown () {
+    super.shutdown()
+    // Not when the scene is left while it still loads
+    if (this.effects) this.play('06e003v0')
   }
 }

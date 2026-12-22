@@ -41,9 +41,9 @@ class DorisDigitalState extends DestinationState {
       const part = this.showPart(306, 82, 373)
 
       const buffa = new MulleActor(this, 275, 327, 'buffa')
-      buffa.play('idle')
       this.add.existing(buffa)
       this.game.mulle.actors.buffa = buffa
+      this.buffaWait(buffa)
 
       // The game screen shows only while the narrator introduces the game.
       const gameBlink = new MulleSprite(this, 320, 240)
@@ -63,7 +63,8 @@ class DorisDigitalState extends DestinationState {
     } else { // Revisit
       this.allowSkip()
       this.car = new MulleBuildCar(this, 446, 368, null, true, true)
-      this.play('90d007v0', () => this.exit())
+      this.sitMulle(this.car)
+      this.play('90d007v0', () => this.wait(14, this.exit))
     }
   }
 }

@@ -14,13 +14,15 @@ class MulleAudio {
 
   /**
    * @param {string} id Marker name
-   * @param {boolean} loop Repeat until stopped
+   * @param {boolean} [loop] Repeat until stopped. Without it the loop flag of the cast member (marker) applies.
    * @return {Phaser.Sound.WebAudioSound}
    */
-  play (id, loop = false) {
+  play (id, loop) {
     const s = this.sounds[id] || (this.sounds[id] = this.game.sound.addAudioSprite(this.key))
-    s.extraData = this.spritemap[id].data
-    s.play(id, { loop })
+    const marker = this.spritemap[id]
+    s.extraData = marker.data
+    // Always pass a value: Phaser writes an explicit one into the marker config, where it would stick
+    s.play(id, { loop: loop ?? Boolean(marker.loop) })
     return s
   }
 
