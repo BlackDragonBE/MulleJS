@@ -34,9 +34,8 @@ class FiggeFerrumState extends DestinationState {
     if (hasDog) {
       user.Car.removeCache('#Dog')
       user.Car.addCache('#ExtraTank', 20)
-      if (lastSession) {
-        lastSession.carFuel = lastSession.carMaxFuel * 1.2
-      }
+      // 92 Dir: #fuel = #Full. Without a matching tank size the driving scene keeps the fresh car, full of fuel and electricity.
+      if (lastSession) lastSession.carMaxFuel = null
       user.addCompletedMission(1)
     } else this.allowSkip()
 

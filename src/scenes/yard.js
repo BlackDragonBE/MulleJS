@@ -108,11 +108,13 @@ class YardState extends MulleScene {
       if (part.y > 445) {
         const p = setPartPosition(this.game, 'yard', part.part_id)
         part.setPosition(p.x, p.y)
+        this.game.mulle.playAudio(part.sound_floor)
         store(part)
       } else if (part.y < 400 || part.x < 290) {
         part.fall(400, { maxVel: 30, driftLeftOf: 290, maxX: 580, onLand: store })
       } else {
         part.x = Math.min(part.x, 580)
+        this.game.mulle.playAudio(part.sound_floor)
         store(part)
       }
     }

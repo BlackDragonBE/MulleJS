@@ -176,6 +176,11 @@ class MulleCarPart extends MulleSprite {
     // dragging: the part hangs on the pointer by its registration point
     this.on('dragstart', pointer => this.onGrab(pointer))
     this.on('drag', pointer => {
+      // PileBH.prepareFrame: a pile part stays put until the mouse leaves the box around the grab point
+      if (!this.lifted) {
+        if (this.inGrabBox(pointer)) return
+        this.lifted = true
+      }
       this.setPosition(pointer.worldX, pointer.worldY)
       this.onMove(pointer)
     })
@@ -212,7 +217,7 @@ class MulleCarPart extends MulleSprite {
       if (opts.maxX && this.x > opts.maxX) this.x = opts.maxX
 
       this.stopFall()
-      this.game.mulle.playAudio(this.sound_floor)
+      if (!opts.silent) this.game.mulle.playAudio(this.sound_floor)
       if (opts.onLand) opts.onLand(this)
     } })
   }
@@ -432,7 +437,9 @@ class MulleCarPart extends MulleSprite {
     // DragPartBH: the part hangs on the mouse by its registration point
     this.grabPoint.x = Math.floor(pointer.worldX)
     this.grabPoint.y = Math.floor(pointer.worldY)
-    this.setPosition(pointer.worldX, pointer.worldY)
+    this.home = { x: this.x, y: this.y }
+    this.lifted = !this.noPhysics
+    if (this.lifted) this.setPosition(pointer.worldX, pointer.worldY)
 
     if (!this.car) return
 
@@ -538,6 +545,13 @@ class MulleCarPart extends MulleSprite {
     }
   }
 
+  // PileBH.grabPart / PartsCommon: trackRect = rect(mx - 2, my - 2, mx + 2, my + 2); Lingo inside() excludes right and bottom
+  inGrabBox (pointer) {
+    const dx = Math.floor(pointer.worldX) - this.grabPoint.x
+    const dy = Math.floor(pointer.worldY) - this.grabPoint.y
+    return dx >= -2 && dx < 2 && dy >= -2 && dy < 2
+  }
+
   onDrop (obj, pointer) {
     if (this.liftedFrom) {
       this.liftedFrom.add(this)
@@ -557,14 +571,14 @@ class MulleCarPart extends MulleSprite {
 
     this.clearPreview()
 
-    if (!this.justDetached) {
-      // PileBH.grabPart / PartsCommon: trackRect = rect(mx - 2, my - 2, mx + 2, my + 2); Lingo inside() excludes right and bottom
-      const dx = Math.floor(pointer.worldX) - this.grabPoint.x
-      const dy = Math.floor(pointer.worldY) - this.grabPoint.y
+    this.clicked = !this.justDetached && this.inGrabBox(pointer)
 
-      if (dx >= -2 && dx < 2 && dy >= -2 && dy < 2) {
-        this.playDescription()
-        if (this.noPhysics) return
+    if (this.clicked) {
+      this.playDescription()
+      // PileBH.putOnTop: a click leaves the part where it was
+      if (this.noPhysics) {
+        this.setPosition(this.home.x, this.home.y)
+        return
       }
     }
 

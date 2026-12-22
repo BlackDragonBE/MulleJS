@@ -65,6 +65,7 @@ export function destinationState (movie) {
 
     create () {
       super.create()
+      this.mouseMaster.hide()
       for (const m of EXTRA_AUDIO[movie] || []) this.game.mulle.addAudio('m' + m)
       // The sounds in the casts of the movie
       this.castSounds = new Set([this.group, 'shared', ...(EXTRA_AUDIO[movie] || []).map(m => 'm' + m)]

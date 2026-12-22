@@ -395,9 +395,8 @@ class AlbumState extends MulleScene {
     this.carName.input.addEventListener('input', () => { this.nameChanged() })
 
     if (this.mode === 'save') {
-      this.game.mulle.playAudio('06e002v0', () => {
-        this.game.mulle.playAudio('06d001v0')
-      })
+      this.game.mulle.playAudio('06e002v0')
+      this.game.mulle.playAudio('06d001v0')
 
       this.showPasteFrame()
 

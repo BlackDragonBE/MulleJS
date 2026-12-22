@@ -165,9 +165,11 @@ class GarageState extends MulleScene {
       const floor = correctPosition(this.game, partId, d)
       if (floor.falling) {
         d.x = floor.pos.x
-        d.fall(floor.pos.y, { maxVel: 60, clamp: true })
+        // FloorPartBH: no landing sound after a click for the description
+        d.fall(floor.pos.y, { maxVel: 60, clamp: true, silent: d.clicked })
       } else {
         d.setPosition(floor.pos.x, floor.pos.y)
+        this.game.mulle.playAudio(d.sound_floor)
       }
     }
 

@@ -622,6 +622,9 @@ body {
 #player canvas.C_Standard {
   cursor: url(ui/default.png) 5 1, default;
 }
+#player canvas.C_None {
+  cursor: none;
+}
 #player canvas.C_Grab {
   cursor: url(ui/grab.png) 13 10, grab;
   cursor: url(ui/grab.png) 13 10, -webkit-grab;

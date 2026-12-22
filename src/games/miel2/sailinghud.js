@@ -77,7 +77,9 @@ export default class SailingHud {
   update () {
     const { craft, visuals, movieFile } = this.scene
     visuals.show(70, movieFile, 197 + meter(Math.abs(craft.speed), 700, 25), 165, 244)
-    visuals.show(72, movieFile, 117 + meter(craft.fuel, craft.maxFuel, 13), 250, 445)
+    // MeterScript: integer fuel per step, 14 pictures
+    const step = Math.max(1, Math.floor((craft.gaugeMax || 0) / 13))
+    visuals.show(72, movieFile, 117 + Math.min(13, Math.floor(craft.fuel / step)), 250, 445)
     visuals.show(74, movieFile, 187 + meter(craft.hunger, 10000, 4), 320, 240)
     for (let i = 0; i < craft.types.length; i++) {
       const type = craft.types[i]

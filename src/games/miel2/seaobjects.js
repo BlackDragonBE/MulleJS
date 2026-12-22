@@ -267,7 +267,7 @@ export default class SeaObjects {
         if (o.inner && !wasInside && props.fuelconsumption > 0) {
           craft.speed = 0
           craft.stopMotor()
-          craft.fuel = craft.maxFuel
+          craft.fuel = craft.gaugeMax = craft.maxFuel
           this.pause(scene.play(o.data.Sounds[0], 'OPEFFECT'))
         } else if (!o.inner && o.outer && !wasNear && !o.told) {
           scene.makeMulleTalk(o.data.Sounds[random(o.data.Sounds.length - 1)])

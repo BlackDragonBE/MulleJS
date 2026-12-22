@@ -52,6 +52,9 @@ export default class WorldScene extends MielScene {
     this.weather = mulle.weather ??= new Weather(() => getLevel(user))
     this.weather.reportObject = this
     this.sea = new SeaWorld(this)
+    // Dir.init: the boat starts in the present weather; SeaView applies the wind of the map after it
+    this.windSpeed = this.weather.windspeed
+    this.windDirection = this.weather.windDirection
     this.craft = new Motion(this)
     if (user.drivingInfo) this.resume(user.drivingInfo)
     this.visuals = new SeaView(this)

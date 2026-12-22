@@ -513,6 +513,7 @@ body {
 	
 
 	&.C_Standard { cursor: url(ui/default.png) 5 1, default; }
+	&.C_None { cursor: none; }
 	&.C_Grab {
 		cursor: url(ui/grab.png) 13 10, grab;
 		cursor: url(ui/grab.png) 13 10, -webkit-grab;

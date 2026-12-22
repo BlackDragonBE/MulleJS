@@ -133,6 +133,8 @@ export default class Motion {
     } else if (!requested && this.type === 'Sail' && type === 'Oar') this.scene.makeMulleTalk(sound(16))
     if (type === 'Sail' && this.scene.windSpeed === 0) this.scene.makeMulleTalk(sound(134 + random(2)))
     this.type = type
+    // calculateMyProps: the gauge counts 4000 per tank volume until a petrol station fills up to 4500
+    this.gaugeMax = 4000 * (raw.fuelvolume ?? 0)
     this.props = this.scene.boat.sailingProperties(type)
     this.durability ??= this.props.durability
     const depth = this.props.realdepth
@@ -171,7 +173,15 @@ export default class Motion {
     else if (throttle < 0) this.motorSpeed = Math.max(-20, this.motorSpeed - (this.motorSpeed > 0 ? 4 : 2))
     if (!this.freeZone) {
       this.fuel = Math.max(0, this.fuel - Math.trunc(Math.abs(this.motorSpeed) * this.props.fuelconsumption / 30))
-      if (!this.fuel && !this.changeType()) this.goHome(29 + random(3), '33b011v0', '33e011v0')
+      if (!this.fuel && !this.changeType()) {
+        // BoatBase.OutOfFuel: with more than one kind of power, the line names what is wrong with the first
+        const [first] = this.types
+        const line = this.types.length === 1
+          ? 29 + random(3)
+          : powerError(this.scene.boat.properties, first) ?? (first === 'Motor' ? sound(137) : sound(1))
+        // A number or a sound name
+        this.goHome(line, '33b011v0', '33e011v0')
+      }
     }
     return this.motorSpeed
   }
@@ -200,14 +210,16 @@ export default class Motion {
    */
   steer ({ turn, throttle, faster, slower, mouse, down }) {
     if (turn || throttle) this.mouseMode = false
-    else if (down && mouse.y < 397) this.mouseMode = true
+    else if (down) this.mouseMode = true
     if (this.mouseMode) {
       const diff = calcDirection(this.x, this.y, mouse.x, mouse.y) - this.direction
       turn = Math.sign(Math.abs(diff) >= 8 ? -diff : diff)
       if (this.type === 'Sail') throttle = 0
       else if (down) throttle = 1
       else throttle = this.motorSpeed > 0 ? -1 : 0
-    } else if (this.type === 'Motor' && (faster || slower)) throttle = faster ? 1 : -1
+    }
+    // Shift and Ctrl work the sail sheet also while the mouse steers (Sail.calcDirection)
+    if ((faster || slower) && (this.type === 'Sail' || (this.type === 'Motor' && !this.mouseMode))) throttle = faster ? 1 : -1
 
     let force
     this.rowing = false
@@ -256,10 +268,10 @@ export default class Motion {
   }
 
   /** @param {string[]} still Picture and sound of the way home, when it is not the usual one */
-  goHome (id, ...still) {
+  goHome (line, ...still) {
     this.returning = true
     this.homeStill = still
-    this.scene.makeMulleTalk(sound(id))
+    this.scene.makeMulleTalk(typeof line === 'number' ? sound(line) : line)
   }
 
   hit () {

@@ -40,8 +40,14 @@ export class MouseMaster {
     return pointerWorld(this.scene)
   }
 
+  /** `cursor(200)`: no pointer for the rest of the scene */
+  hide () {
+    this.setCursor('None')
+    this.hidden = true
+  }
+
   setCursor (name) {
-    if (!name || name === 'NoChange' || name === this.cursorName) return
+    if (this.hidden || !name || name === 'NoChange' || name === this.cursorName) return
     this.cursorName = name
     this.scene.game.canvas.className = 'C_' + name
   }
