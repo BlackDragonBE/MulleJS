@@ -6,6 +6,7 @@
 
 import Phaser from 'phaser'
 import { drawStill } from '../util/cutscene'
+import { drawLoadBar } from '../util/loadbar'
 import { R } from '../engine/display'
 
 /**
@@ -38,19 +39,12 @@ class MulleScene extends Phaser.Scene {
 
       this.progress = this.add.graphics().setDepth(1e6)
       this.load.on('progress', this.drawProgress, this)
+      this.drawProgress(0)
     }
   }
 
   drawProgress (p) {
-    if (!this.progress) return
-
-    this.progress.clear()
-
-    this.progress.fillStyle(0x333333, 1)
-    this.progress.fillRect(640 / 2 - 150, 400, 300, 32)
-
-    this.progress.fillStyle(0x65C265, 1)
-    this.progress.fillRect(640 / 2 - 150, 400, p * 300, 32)
+    if (this.progress) drawLoadBar(this.progress, p)
   }
 
   create () {

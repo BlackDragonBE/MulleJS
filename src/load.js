@@ -18,6 +18,7 @@ class LoadState extends MulleScene {
     this.progress = this.add.graphics()
     this.loadImage = this.add.image(320, 240, 'loading')
     this.load.on('progress', this.drawProgress, this)
+    this.drawProgress(0)
   }
 
   create () {
