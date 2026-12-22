@@ -451,10 +451,13 @@ class MulleCarPart extends MulleSprite {
 
     this.cancelProtest()
 
-    // GaragePortBH/MulleShopBH.waitForProtest: Mulle protests after about 14 frames at 12 fps
+    // GaragePortBH/MulleShopBH.waitForProtest: Mulle protests after about 14 frames at 12 fps.
+    // Not in the original: the parts in the way blink at the same moment, to show why.
     if (this.noAttach && !this.justDetached) {
       this.protestTimer = this.scene.time.delayedCall(14 * 1000 / 12, () => {
         this.protestTimer = null
+        const variants = this.morphs ? this.morphs.map((m) => m.partData.Requires) : [this.partData.Requires]
+        this.car.blinkParts(this.car.blockingParts(variants))
         if (this.game.mulle.actors.mulle) {
           this.game.mulle.actors.mulle.talk('03d04' + this.game.rnd.integerInRange(0, 2) + 'v0')
         }

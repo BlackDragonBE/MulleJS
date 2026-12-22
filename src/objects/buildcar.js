@@ -291,6 +291,30 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
   }
 
   /**
+   * Parts to remove before a part fits: they cover a point that it requires.
+   * A variant with a point that no part on the car offers cannot be freed, so it does not count.
+   * @param  {Array[]} variants Requires list of the part, or of each of its morphs
+   * @return {number[]} Blockers of the variant that has the fewest
+   */
+  blockingParts (variants) {
+    let best = []
+
+    for (const requires of variants) {
+      if (!requires || !requires.every((p) => this.points[p])) continue
+
+      const missing = requires.filter((p) => !this.snapPoints.includes(p))
+      const blockers = this.parts.filter((id) => {
+        const covers = this.game.mulle.getPart(id)?.Covers
+        return covers && missing.some((p) => covers.includes(p))
+      })
+
+      if (blockers.length && (!best.length || blockers.length < best.length)) best = blockers
+    }
+
+    return best
+  }
+
+  /**
    * Attach a part by ID
    * @param  {number} partId
    * @return {Boolean} successful
