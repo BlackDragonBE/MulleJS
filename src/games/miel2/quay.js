@@ -141,7 +141,10 @@ export default class QuayScene extends PlaceScene {
       if (target === 'Windmeter') this.windReport = true
       else if (target === 'PhotoBook' || target === 'Camera') {
         // The photo book loads a boat, the camera saves it
-        if (!this.drag) this.game.mulle.goto('album', target === 'Camera' ? 'Save' : 'Load')
+        if (!this.drag) {
+          this.setLabelTransition(target)
+          this.game.mulle.goto('album', target === 'Camera' ? 'Save' : 'Load')
+        }
       } else if (target === 'world') {
         if (!possibleTypes(this.boatHandler.boat.properties).length) this.makeMulleTalk('04d049v0')
         else if (!this.drag) {
@@ -151,6 +154,7 @@ export default class QuayScene extends PlaceScene {
           mulle.saveData()
           // leavingForWhichDrivingMovie: a type of power that was never driven gets its show boat film first
           const types = undrivenTypes(mulle.user, this.boatHandler.boat.properties)
+          this.setLabelTransition(this.boatHandler.boat.material === 'Wood' ? 'WoodWorld' : 'MetalWorld')
           this.go(types.length ? 'showboat' : 'world', types)
         }
       }

@@ -125,15 +125,16 @@ export default class WorldScene extends MielScene {
    destination (resource) {
      // Destination movies 70–88 are separate scenes (destinations.js).
      if (resource === '04') this.home()
-     else if (resource === '03') this.leave('yard')
-     else if (DEST_MOVIES.includes(resource)) this.leave('dest' + resource)
+     else if (resource === '03') this.leave('yard', '33b018v0')
+     else if (DEST_MOVIES.includes(resource)) this.leave('dest' + resource, '33b007v0', '33e007v0')
      else this.hud.message('Deze bestemming is nog niet beschikbaar.')
    }
 
-  home () { this.leave('quay') }
+  home (picture = '33b018v0', sound) { this.leave('quay', picture, sound) }
 
   /** The diploma comes from the sea: the voyage is kept in drivingInfo and goes on when the diploma is closed */
   diploma () {
+    this.setTransition('TransTmp8')
     this.suspend('diploma', '05')
   }
 
@@ -167,9 +168,10 @@ export default class WorldScene extends MielScene {
     this.game.mulle.user.drivingInfo = 0
   }
 
-  leave (key) {
+  leave (key, picture, sound) {
     if (this.leaving) return
     this.leaving = true
+    if (picture) this.setTransition(picture, sound)
     const { mulle } = this.game
     this.craft.save()
     mulle.user.drivingInfo = 0

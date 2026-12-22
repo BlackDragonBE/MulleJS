@@ -10,6 +10,26 @@ import MulleSprite from '../objects/sprite'
 
 const MIN_MS = 1500
 
+/**
+ * A transition still as the original stage showed it: on black.
+ * The stills are opaque in the original (ink copy). The atlas keys out the white of some, so a white sheet lies behind.
+ * @param {Phaser.Scene} scene
+ * @param {string|number} id Member of 00.CXT, or the name of a member of another movie
+ */
+export function drawStill (scene, id) {
+  const { director } = scene.game.mulle
+  const common = director.byFileNum.has('00.CXT_' + id) || director.byFileName.has('00.CXT_' + id)
+  const still = new MulleSprite(scene, 320, 240)
+  if (common) still.setDirectorMember('00.CXT', id)
+  else still.setDirectorMember(id)
+  const { x, y, width, height } = still.getBounds()
+  return scene.add.container(0, 0, [
+    scene.add.rectangle(0, 0, 640, 480, 0x000000).setOrigin(0),
+    scene.add.rectangle(x, y, width, height, 0xffffff).setOrigin(0),
+    still
+  ]).setDepth(1e6)
+}
+
 export function installCutsceneHold (game) {
   const start = game.mulle.goto
   let holding = false
@@ -22,12 +42,10 @@ export function installCutsceneHold (game) {
     }
 
     holding = true
-    // The world scene keeps running during the hold, so stop the car first
+    // The scene keeps running during the hold, so it stops itself first. It returns the length of its sound.
     const scene = game.mulle.activeScene
-    if (scene && scene.freeze) scene.freeze()
-    const still = new MulleSprite(scene, 320, 240)
-    still.setDirectorMember('00.CXT', id)
-    scene.add.existing(still)
+    const soundMs = (scene.freeze && scene.freeze()) || 0
+    drawStill(scene, id)
 
     // swallow input while the still is up
     scene.add.zone(0, 0, 640, 480).setOrigin(0).setInteractive()
@@ -35,6 +53,6 @@ export function installCutsceneHold (game) {
     setTimeout(() => {
       holding = false
       start(...args)
-    }, MIN_MS)
+    }, Math.max(MIN_MS, soundMs))
   }
 }

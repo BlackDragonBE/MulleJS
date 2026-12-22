@@ -43,6 +43,7 @@ export default class MielScene extends MulleScene {
     this.effects = new Set()
     this.talking = false
     this.talkSound = null
+    this.transitionSound = null
     this.frame = 1
     this.anims = new Map()
     this.mulleBH = null
@@ -93,7 +94,35 @@ export default class MielScene extends MulleScene {
     let done = false
     snd.once('complete', () => { done = true })
     snd.once('stop', () => { done = true })
-    return { snd, start, cues: map.data.cue, finished: () => done || this.time.now >= end }
+    return { snd, start, ms: end - start, cues: map.data.cue, finished: () => done || this.time.now >= end }
+  }
+
+  // ----- transitions -----
+
+  /** The next goto shows this still (util/cutscene.js), with its sound */
+  setTransition (picture, sound) {
+    this.game.mulle.activeCutscene = picture
+    this.transitionSound = sound
+  }
+
+  /**
+   * Director: go(<label>) before go(1, <movie>). Sprite 119 of the label frame is the still.
+   * Does nothing when the score has no still at that label.
+   */
+  setLabelTransition (label, sound) {
+    const frame = this.score.labels[label]
+    const span = this.score.sprites[119]?.find(([from, to]) => from <= frame && frame <= to)
+    if (!span) return
+    const [, name, num] = this.score.refs[span[2]]
+    this.setTransition(name || num, sound ?? this.score.sounds.find(([from]) => from === frame)?.[2])
+  }
+
+  /** The hold of the still starts: the movie stops. Returns the length of the transition sound in ms. */
+  freeze () {
+    this.mouseMaster?.destroy()
+    this.mouseMaster = null
+    this.stopAll()
+    return this.transitionSound ? this.playTimed(this.transitionSound).ms : 0
   }
 
   /** `set the member of sprite n to member (member(base) + k - 1)` */

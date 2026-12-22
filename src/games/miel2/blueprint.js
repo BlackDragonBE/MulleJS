@@ -149,7 +149,7 @@ export default class BlueprintScene extends MielScene {
     }
     this.clearButtons()
     this.game.mulle.saveData()
-    this.play('15e005v0')
-    this.time.delayedCall(100, () => this.game.mulle.goto('shipyard'))
+    this.setLabelTransition('Shipyard', '15e005v0')
+    this.game.mulle.goto('shipyard')
   }
 }

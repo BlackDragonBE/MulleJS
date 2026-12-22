@@ -225,6 +225,8 @@ export function destinationState (movie) {
     }
 
     onLeave () {
+      // The leave frame of every destination movie holds this still
+      this.setTransition('33b024v0')
       this.game.mulle.saveData()
       this.game.mulle.goto('world')
     }

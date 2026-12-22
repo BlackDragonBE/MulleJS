@@ -101,6 +101,7 @@ export default class Motion {
 
   goHomeForInvalidBoat () {
     this.returning = true
+    this.homeStill = []
     this.scene.makeMulleTalk(powerError(this.scene.boat.properties, this.types[0]) ?? sound(1))
   }
 
@@ -170,7 +171,7 @@ export default class Motion {
     else if (throttle < 0) this.motorSpeed = Math.max(-20, this.motorSpeed - (this.motorSpeed > 0 ? 4 : 2))
     if (!this.freeZone) {
       this.fuel = Math.max(0, this.fuel - Math.trunc(Math.abs(this.motorSpeed) * this.props.fuelconsumption / 30))
-      if (!this.fuel && !this.changeType()) this.goHome(29 + random(3))
+      if (!this.fuel && !this.changeType()) this.goHome(29 + random(3), '33b011v0', '33e011v0')
     }
     return this.motorSpeed
   }
@@ -248,8 +249,10 @@ export default class Motion {
     for (let i = 0; i < n - 1; i++) Object.assign(this.history[(this.last + 10 - i) % 10], pos)
   }
 
-  goHome (id) {
+  /** @param {string[]} still Picture and sound of the way home, when it is not the usual one */
+  goHome (id, ...still) {
     this.returning = true
+    this.homeStill = still
     this.scene.makeMulleTalk(sound(id))
   }
 
@@ -263,7 +266,7 @@ export default class Motion {
     }
     if (!this.freeZone) {
       this.durability -= damage
-      if (this.durability <= 0) this.goHome(88 + random(5))
+      if (this.durability <= 0) this.goHome(88 + random(5), '33b011v0', '33e011v0')
     }
   }
 
@@ -395,7 +398,7 @@ export default class Motion {
     this.sway = sway
     const side = left - right
     const angle = Math.trunc(roll * (sailForce ? Math.trunc(side / 4) - Math.trunc(sailForce / 100) : side) / 100)
-    if (Math.abs(angle) > 30 && !this.freeZone) return this.goHome(21)
+    if (Math.abs(angle) > 30 && !this.freeZone) return this.goHome(21, '33b014v0', '05d125v0')
     if (Math.abs(angle) > 23 && !this.lurchWait) {
       this.scene.makeMulleTalk(sound(Math.abs(angle) > 27 ? pick([107, 102, 104, 108]) : 120 + random(3)), 'Talk')
       this.lurchWait = 100
@@ -406,7 +409,7 @@ export default class Motion {
 
   loop ({ turn, throttle, mouse }) {
     if (this.returning) {
-      if (!this.scene.talking) this.scene.home()
+      if (!this.scene.talking) this.scene.home(...this.homeStill)
       return
     }
     if (this.fishing) {

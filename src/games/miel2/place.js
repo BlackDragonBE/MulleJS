@@ -103,6 +103,8 @@ export default class PlaceScene extends MielScene {
 
   go (scene, arg) {
     if (this.drag) return
+    // The labels of the score are named after the place; the shelves have one each
+    this.setLabelTransition(scene === 'shelf' ? arg : scene[0].toUpperCase() + scene.slice(1))
     this.game.mulle.goto(scene, arg)
   }
 

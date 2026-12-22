@@ -5,7 +5,7 @@
 'use strict'
 
 import Phaser from 'phaser'
-import MulleSprite from '../objects/sprite'
+import { drawStill } from '../util/cutscene'
 import { R } from '../engine/display'
 
 /**
@@ -34,11 +34,9 @@ class MulleScene extends Phaser.Scene {
     if (this.game.mulle.activeCutscene) {
       console.log('cutscene', this.scene.key, this.game.mulle.activeCutscene)
 
-      this.cutscene = new MulleSprite(this, 320, 240)
-      this.cutscene.setDirectorMember('00.CXT', this.game.mulle.activeCutscene)
-      this.add.existing(this.cutscene)
+      this.cutscene = drawStill(this, this.game.mulle.activeCutscene)
 
-      this.progress = this.add.graphics()
+      this.progress = this.add.graphics().setDepth(1e6)
       this.load.on('progress', this.drawProgress, this)
     }
   }
