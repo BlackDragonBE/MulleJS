@@ -137,6 +137,7 @@ class DragScript {
   kill () {
     for (const o of this.objects) o.kill()
     this.objects = []
+    this.scene.boatHandler?.clearFlash()
     this.scene.setMember(this.sp, 'Dummy')
     this.scene.drag = null
   }

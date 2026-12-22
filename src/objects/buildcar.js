@@ -10,6 +10,7 @@ import Phaser from 'phaser'
 import MulleSprite from 'objects/sprite'
 import MulleActor from 'objects/actor'
 import MulleCarPart from 'objects/carpart'
+import { flashBlockers } from 'util/blockerFlash'
 import { addJunkPart, removeJunkPart } from 'struct/junkpiles'
 
 /**
@@ -159,7 +160,7 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
         sprite.setInteractive()
         sprite.on('pointerover', () => { this.game.mulle.cursor.current = 'Blocked' })
         sprite.on('pointerout', () => { this.game.mulle.cursor.current = null })
-        sprite.on('pointerdown', () => this.blinkParts(blockers[partId]))
+        sprite.on('pointerdown', () => this.holdBlocked(partId, blockers[partId]))
       }
       const makeGrabbable = (sprite) => {
         sprite.setInteractive()
@@ -258,22 +259,23 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
   }
 
   /**
-   * Blink parts to show that they block another part
-   * @param {number[]} partIds
+   * The player presses a part that is held in place: show what holds it, until the button is let go
+   * @param {number} partId
+   * @param {number[]} blockers
    */
-  blinkParts (partIds) {
-    const targets = []
-    for (const id of partIds || []) {
-      const sprites = this.partSprites[id]
-      if (!sprites) continue
-      if (sprites.fg) targets.push(sprites.fg)
-      if (sprites.bg) targets.push(sprites.bg)
-    }
-    if (targets.length === 0) return
+  holdBlocked (partId, blockers) {
+    if (!blockers?.length) return
 
-    this.scene.tweens.killTweensOf(targets)
-    targets.forEach(s => { s.alpha = 1 })
-    this.scene.tweens.add({ targets, alpha: 0.2, duration: 150, yoyo: true, repeat: 2 })
+    this.showBlockers(blockers, Object.values(this.partSprites[partId]))
+
+    const input = this.scene.input
+    const release = () => {
+      input.off('pointerup', release)
+      input.off('pointerupoutside', release)
+      this.clearBlockers()
+    }
+    input.on('pointerup', release)
+    input.on('pointerupoutside', release)
   }
 
   sortLayers () {
@@ -318,36 +320,18 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
   /**
    * Flash the parts in the way solid red, until clearBlockers
    * @param {number[]} partIds
+   * @param {Phaser.GameObjects.Sprite[]} [held] Sprites on the car to make see-through meanwhile
    */
-  showBlockers (partIds) {
+  showBlockers (partIds, held = []) {
     this.clearBlockers()
 
     const sprites = partIds.flatMap((id) => Object.values(this.partSprites[id] || {}))
-    let red = false
-    const flash = () => {
-      red = !red
-      for (const s of sprites) {
-        if (red) s.setTint(0xff2020).setTintMode(Phaser.TintModes.FILL)
-        else s.clearTint().setTintMode(Phaser.TintModes.MULTIPLY)
-      }
-    }
-    flash()
-
-    this.blockHint = {
-      sprites,
-      timer: this.scene.time.addEvent({ delay: 350, loop: true, callback: flash })
-    }
+    this.stopFlash = flashBlockers(this.scene, sprites, held)
   }
 
   clearBlockers () {
-    if (!this.blockHint) return
-
-    const { sprites, timer } = this.blockHint
-    this.blockHint = null
-    timer.remove(false)
-    for (const s of sprites) {
-      if (s.active) s.clearTint().setTintMode(Phaser.TintModes.MULTIPLY)
-    }
+    this.stopFlash?.()
+    this.stopFlash = null
   }
 
   /**

@@ -1,6 +1,7 @@
 // DrawBoat, BoatPart and BoatHandler (00.CXT). The preview and the finished boat use the same channels.
 import { findMember } from './members'
 import { random } from './junkview'
+import { flashBlockers } from 'util/blockerFlash'
 
 const NO_SNAP = ['04d009v0', '04d024v0', '04d025v0', '04d026v0']
 
@@ -82,9 +83,10 @@ export class BoatHandler {
 
   drawParts () {
     const { scene, boat } = this
+    this.clearFlash()
     for (const obj of this.objects) obj.kill()
     this.objects = []
-    const parts = drawBoat(scene, boat, 'Quay')
+    const parts = this.pictures = drawBoat(scene, boat, 'Quay')
     const hull = parts.get(boat.hull)
     if (hull) {
       const outside = visible => {
@@ -100,7 +102,19 @@ export class BoatHandler {
       }))
     }
     for (const [id, pictures] of parts) {
-      if (!boat.canDetach(id)) continue
+      if (!boat.canDetach(id)) {
+        if (id === boat.hull || id === boat.rudder) continue
+        const holders = boat.holders(id)
+        if (!holders.length) continue
+        for (const view of pictures) {
+          // Below every grabable part (their channels start at BoatStart), above the sea
+          this.objects.push(scene.mouseObject(null, [view.area], 1 + view.channel / 1000, {
+            cursor: { rollOver: 'Blocked' },
+            down: { call: () => this.holdBlocked(id, holders) }
+          }))
+        }
+        continue
+      }
       for (const view of pictures) {
         this.objects.push(scene.mouseObject(null, [view.area], view.channel, {
           cursor: { rollOver: 'Grabable', drag: 'Grabbed' },
@@ -115,6 +129,35 @@ export class BoatHandler {
     const { mulle } = this.scene.game
     const snd = mulle.getPart(id).sndAttachOnBoat || mulle.getPart(mulle.user.junkId(id)).sndAttachOnBoat
     if (snd) this.scene.play(snd, 'OPEFFECT')
+  }
+
+  spritesOf (id) {
+    return (this.pictures.get(id) || []).map(view => this.scene.lingoSprite(view.channel))
+  }
+
+  flash (blockers, held) {
+    this.clearFlash()
+    this.stopFlash = flashBlockers(this.scene, blockers.flatMap(id => this.spritesOf(id)), held)
+  }
+
+  clearFlash () {
+    this.hintTimer?.remove(false)
+    this.hintTimer = null
+    this.stopFlash?.()
+    this.stopFlash = null
+  }
+
+  // The player presses a part that is held in place: show what holds it, until the button is let go
+  holdBlocked (id, holders) {
+    this.flash(holders, this.spritesOf(id))
+    const { input } = this.scene
+    const release = () => {
+      input.off('pointerup', release)
+      input.off('pointerupoutside', release)
+      this.clearFlash()
+    }
+    input.on('pointerup', release)
+    input.on('pointerupoutside', release)
   }
 
   pickUp (id) {
@@ -144,7 +187,12 @@ export class BoatHandler {
         }))
       }
     }
-    if (boat.hull && !drag.targets.size) scene.makeMulleTalk(NO_SNAP[random(NO_SNAP.length) - 1])
+    if (boat.hull && !drag.targets.size) {
+      scene.makeMulleTalk(NO_SNAP[random(NO_SNAP.length) - 1])
+      const blockers = boat.blockers(drag.partId)
+      // A click for the description is shorter than the delay
+      if (blockers.length) this.hintTimer = scene.time.delayedCall(200, () => this.flash(blockers, [scene.lingoSprite(drag.sp)]))
+    }
   }
 
   preview (drag, target) {

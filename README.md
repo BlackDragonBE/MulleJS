@@ -31,7 +31,7 @@ This port aims to match the original games. Where it differs, the changes are li
 - Volume control and mute (M key).
 - Subtitle toggle. Voice clips that play without an actor (letters, hover voices, phone calls, dialogs) now have subtitles too. The miel2 subtitles were written from the audio with Whisper, because the game data has none.
 - Save backup and restore (export and import).
-- Car building (miel1): a part that cannot be removed shows a "not allowed" cursor. Clicking it blinks the parts that hold it in place.
+- Car and boat building (both games) show why a part cannot move. If you hold a part that does not fit, the parts in its way flash red. A part that cannot be removed shows a "not allowed" cursor. If you press and hold it, the parts that keep it in place flash red. The held part turns see-through, so you can see the parts behind it.
 - Extra plugin packs (`pakket1-10`): each yard visit has a 10% chance to mail one part that you do not own yet. miel1 picks a random part. In miel2 the parts are the 28 master parts of the "Extra Pakketjes" and arrive as a gift. The original miel2 posts all of them at once.
 - miel2: the CD check (`StartCD`) is not ported, because a browser has no CD.
 
@@ -41,7 +41,7 @@ The audit found bugs in the original Lingo code of miel1. The port avoids them o
 
 - With an empty gas tank, the original gives the car full speed again after you resume driving. The port keeps the reduced engine.
 - The original keeps its position history across map changes. A step back or a restore could teleport the car. The port clears the history.
-- In the original, `Car.removePart` gives a part's covered snap points back without checking for other parts. If you remove a part that another part covers, the snap points get out of step with the car. The port blocks the removal while another part covers the snap point. It also lets only later parts count as covers, so two parts on one snap point do not lock each other. The "not allowed" cursor and the blinking parts belong to this change.
+- In the original, `Car.removePart` gives a part's covered snap points back without checking for other parts. If you remove a part that another part covers, the snap points get out of step with the car. The port blocks the removal while another part covers the snap point. It also lets only later parts count as covers, so two parts on one snap point do not lock each other. The "not allowed" cursor and the red flashing parts belong to this change.
 
 ### Debug tools
 

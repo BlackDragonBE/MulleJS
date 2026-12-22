@@ -106,6 +106,30 @@ export default class Boat {
     return this.fits(id) ? [id] : []
   }
 
+  // Parts that take away one of the points
+  covering (points) {
+    return this.parts.filter(id => this.mulle.getPart(id).Covers?.some?.(point => points.includes(point)))
+  }
+
+  /** Parts to remove before a part fits, for the variant that has the fewest */
+  blockers (id) {
+    let best = []
+    for (const variant of this.mulle.getPart(id).MorphsTo || [id]) {
+      const required = this.mulle.getPart(variant).Requires
+      // A point that no part offers cannot be freed
+      if (!required.length || !required.every(point => this.snaps.has(point))) continue
+      const list = this.covering(required.filter(point => !this.free.has(point)))
+      if (list.length && (!best.length || list.length < best.length)) best = list
+    }
+    return best
+  }
+
+  /** Parts that keep an attached part in place: they took away a point that it offers */
+  holders (id) {
+    const taken = this.mulle.getPart(id).new.map(p => p.id).filter(point => !this.free.has(point))
+    return this.covering(taken).filter(other => other !== id)
+  }
+
   attach (id) {
     if (!this.fits(id)) return false
     const { weight = 0, stability = 0 } = this.partProperties(id)
