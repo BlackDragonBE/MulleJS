@@ -2,84 +2,69 @@
 
 Browser ports of two Dutch games from the Mulle Meck series by Levande Böcker. Both run on [Phaser](https://phaser.io/) 4 from one code base. The project is based on [Limero/mulle.js](https://github.com/Limero/mulle.js).
 
-|Game|Original|Folder|Play online|
+| Game | Original | Folder | Play online |
 |---|---|---|---|
-|Miel Monteur Bouwt Auto's (miel1)|*Mulle Meck Bygger Bilar*|`site/`|https://blackdragonbe.github.io/MulleJS/|
-|Miel Monteur - Recht door Zee! (miel2)|*Mulle Meck Bygger Båtar*|`site2/`|https://blackdragonbe.github.io/MulleJS/miel2/|
+| Miel Monteur Bouwt Auto's (miel1) | *Mulle Meck Bygger Bilar* | `site/` | https://blackdragonbe.github.io/MulleJS/ |
+| Miel Monteur - Recht door Zee! (miel2) | *Mulle Meck Bygger Båtar* | `site2/` | https://blackdragonbe.github.io/MulleJS/miel2/ |
 
-The two games keep separate saves, so they never overwrite each other. They share the settings (volume, subtitles).
+## Screenshots
 
-## What is different from the original
+| miel1: the garage | miel1: on the road |
+|---|---|
+| ![Miel next to a car chassis in the garage](docs/images/miel1-garage.jpg) | ![The road map with the dashboard](docs/images/miel1-road.jpg) |
+| **miel2: the shipyard** | **miel2: at sea** |
+| ![Miel at the slipway in the shipyard](docs/images/miel2-shipyard.jpg) | ![A boat near the harbour with the dashboard](docs/images/miel2-sea.jpg) |
 
-This port aims to match the original games. Where it differs, the changes are listed here.
+On a phone, the drive buttons sit beside the picture:
 
-### Engine and platform
+![The road map on a phone with steer, gas and reverse buttons](docs/images/phone.jpg)
 
-- Runs in a browser on Phaser 4.3.0. The originals are Director games for Windows.
-- One bundle (`site/bundle.js`) runs both games. The page sets `window.MULLE_GAME`; the default is `miel1`. Code that only miel2 uses is in `src/games/miel2/`.
-- Multiplayer code from the base project is removed.
-- Saves go to browser storage, per address and port. miel1 uses `mulle_SaveData`, miel2 uses `miel2_SaveData`.
+## Features
 
-### Graphics
+- Runs in a browser on desktop, phone and tablet, with mouse, keyboard, touch or gamepad.
+- Sprites upscaled to 2x.
+- Volume control, subtitles, pause menu, and save backup and restore.
+- Building shows why a part does not fit or cannot be removed.
 
-- Sprites are upscaled to 2x with ESRGAN (`site/` and `site2/`). The original files stay in `site_original/`. `site2_original/` holds the miel2 files before the upscale (do not edit it).
-- miel1: upscaling blurred some lettering. These were redrawn by script: the road signs on the map backgrounds, the "MIEL MONTEUR" mailbox label in the yard, and the button labels in the diploma, photo album and plugin scenes. miel2 needed no redraw: its labels look the same as the originals.
-- miel2: the terrain data (`topography-*`) is not upscaled, because the game reads it as pixel data.
+[docs/differences.md](docs/differences.md) lists every difference from the original games.
 
-### Quality of life
+## Controls
 
-- Volume control and mute (M key).
-- Subtitle toggle. Voice clips that play without an actor (letters, hover voices, phone calls, dialogs) now have subtitles too. The miel2 subtitles were written from the audio with Whisper, because the game data has none.
-- Save backup and restore (export and import).
-- Car and boat building (both games) show why a part cannot move. If you hold a part that does not fit, the parts in its way flash red. A part that cannot be removed shows a "not allowed" cursor. If you press and hold it, the parts that keep it in place flash red. The held part turns see-through, so you can see the parts behind it.
-- Extra plugin packs (`pakket1-10`): each yard visit has a 10% chance to mail one part that you do not own yet. miel1 picks a random part. In miel2 the parts are the 28 master parts of the "Extra Pakketjes" and arrive as a gift. The original miel2 posts all of them at once.
-- miel2: the CD check (`StartCD`) is not ported, because a browser has no CD.
+Mouse and keyboard work as in the originals. M mutes the sound.
 
-### Original bugs not carried over
+On a phone or tablet, drive buttons show while you drive or sail. Add the game to the home screen to play it full screen.
 
-The audit found bugs in the original Lingo code of miel1. The port avoids them on purpose (see `audit/driving.md`):
+<details>
+<summary>Gamepad (Xbox, PlayStation, Switch Pro or another standard pad)</summary>
 
-- With an empty gas tank, the original gives the car full speed again after you resume driving. The port keeps the reduced engine.
-- The original keeps its position history across map changes. A step back or a restore could teleport the car. The port clears the history.
-- In the original, `Car.removePart` gives a part's covered snap points back without checking for other parts. If you remove a part that another part covers, the snap points get out of step with the car. The port blocks the removal while another part covers the snap point. It also lets only later parts count as covers, so two parts on one snap point do not lock each other. The "not allowed" cursor and the red flashing parts belong to this change.
+| Control | Not driving | Driving |
+|---|---|---|
+| Left stick | Move the cursor | Steer |
+| D-pad | Jump to the next thing, or to the places for a carried part | Steer |
+| A | Click; pick up and let go | |
+| B | Back, close, skip a film, put a carried part back | |
+| X | Hear about the part | |
+| Y | Toolbox | Toolbox |
+| LB / RB | Page, pile or shelf | Slower / faster (boat) |
+| RT / LT | Cursor faster / slower | Gas / reverse |
+| Start | Pause menu | Pause menu |
 
-### Debug tools
+</details>
 
-Hidden from normal play. See [docs/build-and-run.md](docs/build-and-run.md).
+## Run on your own machine
 
-- `window.dbg` console tools, a debug panel with live car stats, and a cheats panel (scene jump, any part, map jump).
-- A Playwright test suite with visual, flow and world tests for miel1, and an end-to-end suite for miel2.
+The [online versions](https://blackdragonbe.github.io/MulleJS/) need nothing but a browser. The browser stores your saves per address and port, so always use the same ones.
 
-## Play
+| | miel1 | miel2 |
+|---|---|---|
+| Windows | `play.cmd` (port 37465) | `play2.cmd` (port 37470) |
+| Linux and macOS | `python3 -m http.server 37465 --bind 127.0.0.1 --directory site` | `python3 -m http.server 37470 --bind 127.0.0.1 --directory site2` |
 
-To run the games on your own machine:
+The Windows scripts open the browser and need nothing to be installed. On Linux and macOS, open `http://127.0.0.1:<port>/` yourself.
 
-### Windows
+To play on a phone or tablet in your network, run `tools\phone.cmd` (needs Node.js; allow it in the firewall for private networks). It serves both games and prints the addresses. On Linux and macOS, use `--bind 0.0.0.0` in the command above.
 
-You need a modern browser. Nothing else to install: the server is a PowerShell script (`tools/serve.ps1`).
-
-1. Run `play.cmd`. It serves `site/` (miel1) on `http://127.0.0.1:37465/` and opens the browser.
-2. Keep the port. The browser stores your saves per address and port.
-
-For miel2, run `play2.cmd`. It serves `site2/` on `http://127.0.0.1:37470/` and opens the browser. Keep this port too.
-
-### Linux and macOS
-
-The games are static web pages, so any file server works. You need a modern browser and one of Python 3 or Node.js.
-
-1. From the repo root, run `python3 -m http.server 37465 --bind 127.0.0.1 --directory site` (or `npx serve -l 37465 site`).
-2. Open `http://127.0.0.1:37465/` in the browser.
-3. Keep the port. The browser stores your saves per address and port.
-
-For miel2, use `--directory site2` and another port, for example 37470.
-
-### Phone and tablet
-
-The games also work in a mobile browser. Serve the folder on your network (use `--bind 0.0.0.0` instead of `127.0.0.1`) and open `http://<your-computer-ip>:<port>/` on the device. Saves are stored per address, so use the same address each time.
-
-### Git LFS
-
-The miel2 images and sounds (`site2/assets/*.webp`, `*.png`, `*.ogg`) are stored in Git LFS. Install [Git LFS](https://git-lfs.com/) and run `git lfs pull` after you clone, or the miel2 assets are only small pointer files.
+The miel2 images and sounds are stored in [Git LFS](https://git-lfs.com/). Run `git lfs pull` after you clone.
 
 ## Develop
 
@@ -87,32 +72,25 @@ You need Node.js.
 
 | Command | Action |
 |---|---|
-| `dev.cmd` | Live-reload dev server for miel1 on port 8080 |
-| `dev2.cmd` | Live-reload dev server for miel2 on port 8081 |
+| `dev.cmd` / `dev2.cmd` | Live-reload dev server for miel1 (port 8080) / miel2 (port 8081) |
 | `tools\rebuild.cmd` | Build `src/` into `site/bundle.js` and copy it to `site2/` |
 | `tools\test.cmd` | Unit tests (Vitest) |
 | `tools\e2e.cmd` | Rebuild, then run the Playwright tests (miel1) |
 | `npx playwright test -c playwright.miel2.config.mjs` | End-to-end tests for miel2 (rebuild first) |
+| `npx playwright test -c playwright.phone.config.mjs` | Phone and gamepad tests for both games (rebuild first) |
 
-Edit `src/`. Do not edit `site/bundle.js` or `site2/bundle.js`. See [docs/](docs/overview.md) for the layout, the architecture, dev URL parameters and the debug tools. The `audit/` folder compares the miel1 port with the original Lingo code.
+Edit `src/`, not the `bundle.js` files. Every push to `main` deploys to GitHub Pages.
 
-## Deploy
-
-`.github/workflows/pages.yml` runs on every push to `main`. It runs the unit tests, builds the bundle, copies `site2/` to `site/miel2/` and publishes `site/` to GitHub Pages. miel1 is at the root and miel2 is at `/miel2/`. The workflow caches the Git LFS files, so a run does not use the LFS bandwidth quota every time.
-
-## Repository layout
-
-- `src/`: game code (`src/games/` has the per-game profiles, `src/games/miel2/` the miel2 scenes)
-- `site/`: miel1, the served game, with upscaled sprites
-- `site2/`: miel2, served as its own web root
-- `site_original/`: original, non-upscaled miel1 files
-- `pipeline/`: Python scripts that extract assets from the original miel1 game
-- `tests/`, `tools/`, `docs/`, `audit/`
-
-The extraction scripts and notes for miel2 live in `iso/`, which is git-ignored because it holds the original game data.
+| Read | For |
+|---|---|
+| [docs/overview.md](docs/overview.md) | Repository layout |
+| [docs/architecture.md](docs/architecture.md) | Code structure |
+| [docs/build-and-run.md](docs/build-and-run.md) | Building, debug tools, dev URL parameters, deployment |
+| [docs/data-and-assets.md](docs/data-and-assets.md) | Game data and asset extraction |
+| [docs/audits.md](docs/audits.md) | Comparison of miel1 with the original Lingo code |
 
 ## Credits and license
 
-The code is under GPL-3.0 (see `LICENSE`). It is based on [Limero/mulle.js](https://github.com/Limero/mulle.js) (GPL-3.0), which goes back to the original mulle.js by MrBrax. Thanks to them and to every contributor.
+The code is under GPL-3.0 (see `LICENSE`). It is based on [Limero/mulle.js](https://github.com/Limero/mulle.js) (GPL-3.0), which goes back to the original mulle.js by MrBrax. Thanks to them and to every contributor. The gamepad button icons are [Kenney Input Prompts](https://kenney.nl/assets/input-prompts) (CC0).
 
 The games and their assets belong to their rights holders. This project is a fan project. It is not affiliated with them. The game assets in `site/` and `site2/` come from the original games.
