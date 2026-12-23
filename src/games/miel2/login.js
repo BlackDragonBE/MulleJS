@@ -10,6 +10,8 @@ import MielScene from './scene'
 import SpriteAnim from './spriteanim'
 import { random } from './junkview'
 import { inside } from './mouse'
+import TextInput from 'objects/TextInput'
+import { isTap } from 'input/tap'
 import { R } from 'engine/display'
 
 const LIST = { x: 344, y: 69, w: 203, h: 178 }
@@ -127,17 +129,20 @@ export default class LoginScene extends MielScene {
     this.spriteList = { EnterField: 14, ScrollMain: 22, MulleBody: 5, MulleHead: 6, Buffa: 8 }
     this.showFrame('Wait')
 
-    this.typed = ''
-    this.entry = this.add.text(ENTER.x + 6, ENTER.y + 2, '', FONT).setDepth(40)
-    this.cursorText = this.add.text(0, ENTER.y + 2, '|', FONT).setDepth(40)
-    this.time.addEvent({ delay: 500, loop: true, callback: () => this.cursorText.setVisible(!this.cursorText.visible) })
+    // An HTML field, so that a phone opens its keyboard
+    this.nameInput = new TextInput(this.game, ENTER.x + 6, ENTER.y + 2, ENTER.w - 20, 22)
+    this.nameInput.input.style.color = FONT.color
+    this.nameInput.input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.isComposing) this.tryToLeave()
+    })
+    this.nameInput.input.focus()
+    this.nameInput.continueButton(this.game, ENTER.x + 50, ENTER.y + ENTER.h + 8, () => this.tryToLeave())
     this.names = []
     this.lastClick = null
     this.top = 0
     this.makeScrollBar()
     this.drawNames()
 
-    this.input.keyboard.on('keydown', e => this.key(e))
     this.input.on('pointermove', p => this.pointerMove(p))
     this.input.on('pointerup', p => this.pointerUp(p))
     this.input.on('wheel', (p, over, dx, dy) => this.wheel(p, dy))
@@ -146,25 +151,6 @@ export default class LoginScene extends MielScene {
     this.mouseObject(null, [MULLE], 10, { cursor: { rollOver: 'Clickable' }, click: { call: () => this.tryToLeave() } })
 
     this.character = new LoginBH(this)
-    this.updateEntry()
-  }
-
-  /** Typed name, with the cursor after it */
-  updateEntry () {
-    this.entry.setText(this.typed)
-    this.cursorText.setX(this.entry.x + this.entry.width)
-  }
-
-  key (e) {
-    if (e.key === 'Enter') return this.tryToLeave()
-    if (e.key === 'Backspace') {
-      this.typed = this.typed.slice(0, -1)
-    } else if (e.key.length === 1) {
-      // Same limit as the field: the text may not be wider than the plate
-      this.entry.setText(this.typed + e.key)
-      if (this.entry.width <= ENTER.w - 20) this.typed += e.key
-    }
-    this.updateEntry()
   }
 
   // ----- the list and its scroll bar -----
@@ -274,7 +260,7 @@ export default class LoginScene extends MielScene {
     const d = this.dragged
     if (!d) return
     const w = this.cameras.main.getWorldPoint(p.x, p.y)
-    if (Math.abs(p.x - d.x) + Math.abs(p.y - d.y) > 4) d.moved = true
+    if (p.wasTouch ? !isTap(this, p) : Math.abs(p.x - d.x) + Math.abs(p.y - d.y) > 4) d.moved = true
     if (!d.moved) return
     if (!d.ghost) d.ghost = this.add.text(0, 0, d.text.userName, FONT).setDepth(60).setOrigin(0.5)
     d.ghost.setPosition(w.x, w.y)
@@ -293,9 +279,12 @@ export default class LoginScene extends MielScene {
     if (d.ghost) d.ghost.destroy()
     if (!d.moved) return this.clickName(d.text.userName)
     if (d.over) {
-      this.play('70e001v0', 'OPEFFECT')
-      this.game.mulle.deleteUser(d.text.userName)
-      this.drawNames()
+      const name = d.text.userName
+      this.game.mulle.input.confirm(`Speler ${name} weggooien?`, () => {
+        this.play('70e001v0', 'OPEFFECT')
+        this.game.mulle.deleteUser(name)
+        this.drawNames()
+      })
     }
   }
 
@@ -306,12 +295,11 @@ export default class LoginScene extends MielScene {
     const double = this.lastClick?.name === name && now - this.lastClick.time <= DOUBLE_CLICK_MS
     this.lastClick = { name, time: now }
     if (double) return this.login(name)
-    this.typed = name
-    this.updateEntry()
+    this.nameInput.text(name)
   }
 
   tryToLeave () {
-    const name = this.typed.trim()
+    const name = this.nameInput.value().trim()
     if (!name) return
     const { mulle } = this.game
     const known = mulle.findUserName(name)
@@ -329,6 +317,12 @@ export default class LoginScene extends MielScene {
     // who has not built anything yet; a player with a boat goes straight to the quay (a click skips the intro anyway).
     const { user } = this.game.mulle
     this.game.mulle.goto(user.veryFirstTime && !user.boat.parts.length ? 'intro' : user.boat.parts.length ? 'quay' : 'shipyard')
+  }
+
+  shutdown () {
+    this.nameInput?.remove()
+    this.nameInput = null
+    super.shutdown()
   }
 
   /** The Dir `loop`: the animations, the held scroll arrow and Mulle's idle moves */

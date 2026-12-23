@@ -229,6 +229,6 @@ export function installDebugPanel (game) {
   host.appendChild(state)
   setInterval(() => {
     refreshStats()
-    status.textContent = `${dbg().scene()} | ${dbg().pointer().join(',')} | ${Math.round(dbg().fps())} fps`
+    status.textContent = `${dbg().scene()} | ${dbg().pointer().join(',')} | ${Math.round(dbg().fps())} fps | ${dbg().textureMB()} MB textures`
   }, 500)
 }

@@ -300,12 +300,16 @@ class YardState extends MulleScene {
     console.log('Yard', 'through door')
   }
 
+  saveState () {
+    this.savePositions()
+  }
+
   shutdown () {
     this.game.mulle.stopAudio('02e010v0')
 
     console.log('shutdown yard')
 
-    this.savePositions()
+    this.saveState()
     this.game.mulle.actors.mulle = null
     this.game.mulle.user.save()
 

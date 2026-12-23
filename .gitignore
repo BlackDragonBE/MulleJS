@@ -11,5 +11,10 @@ tests/e2e/.report/
 tests/e2e/.results-*/
 tests/e2e/.report-*/
 tests/miel2/.results/
+tests/phone/.results/
 tmp/
 
+
+# Half-size atlases for phones (tools/to_half.py)
+*.half.json
+*.half.webp

@@ -2,6 +2,8 @@ import MulleScene from './base'
 import MulleSprite from '../objects/sprite'
 import MulleActor from '../objects/actor'
 import TextInput from '../objects/TextInput'
+import Phaser from 'phaser'
+import { isTap, coarsePointer, TOUCH_AREA } from '../input/tap'
 import { R, toTop, pointerWorld } from '../engine/display'
 import { soundTime } from '../objects/audio'
 
@@ -111,6 +113,7 @@ class MenuState extends MulleScene {
       if (event.key === 'Enter' && !event.isComposing) this.login()
     })
     this.nameInput.input.focus()
+    this.nameInput.continueButton(this.game, 93, 92, () => this.login())
     this.list = this.add.container(0, 0)
     this.showNames()
     this.input.on('pointerup', this.releaseName, this)
@@ -212,7 +215,9 @@ class MenuState extends MulleScene {
       for (const step of [-1, 1]) {
         const arrow = this.add.text(533, step < 0 ? 59 : 224, step < 0 ? '▲' : '▼', { fontFamily: 'serif', fontSize: '16px', color: '#000000', resolution: R })
         this.list.add(arrow)
-        arrow.setInteractive()
+        // a finger needs more than the glyph
+        const pad = coarsePointer ? (TOUCH_AREA - arrow.width) / 2 : 0
+        arrow.setInteractive(new Phaser.Geom.Rectangle(-pad, -8, arrow.width + 2 * pad, arrow.height + 16), Phaser.Geom.Rectangle.Contains)
         arrow.on('pointerup', () => this.scroll(step))
       }
     }
@@ -236,7 +241,7 @@ class MenuState extends MulleScene {
     if (!this.drag) return
     const { pointer, x, y, label } = this.drag
     const pw = pointerWorld(this, pointer)
-    if (!this.drag.moved && Math.abs(pw.x - x) + Math.abs(pw.y - y) < 6) return
+    if (!this.drag.moved && (pointer.wasTouch ? isTap(this, pointer) : Math.abs(pw.x - x) + Math.abs(pw.y - y) < 6)) return
     this.drag.moved = true
     label.x = pw.x - label.displayWidth / 2
     label.y = pw.y - label.displayHeight / 2
@@ -260,9 +265,12 @@ class MenuState extends MulleScene {
       this.trashOpen = false
       this.toilet.setDirectorMember(MENU, 169)
       if (overTrash) {
-        this.game.mulle.playAudio('11e002v0')
-        if (this.game.mulle.findUserName(this.nameInput.value().trim()) === name) this.nameInput.text('')
-        this.game.mulle.deleteUser(name)
+        this.game.mulle.input.confirm(`Speler ${name} weggooien?`, () => {
+          this.game.mulle.playAudio('11e002v0')
+          if (this.game.mulle.findUserName(this.nameInput.value().trim()) === name) this.nameInput.text('')
+          this.game.mulle.deleteUser(name)
+          this.showNames()
+        })
       }
       this.showNames()
       return
@@ -445,6 +453,10 @@ class MenuState extends MulleScene {
     parts.walker.setDirectorMember(MENU, 24 + list[index])
     parts.walker.x = back ? 318 : 320
     parts.walker.y = back ? 242 : 240
+  }
+
+  get film () {
+    return this.phase === 'intro'
   }
 
   enterGarage () {

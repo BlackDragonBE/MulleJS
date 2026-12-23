@@ -3,6 +3,7 @@ import MulleScene from './base'
 import { clearSoundEnd } from '../objects/audio'
 import { addStartPrompt, preloadStartPrompt } from '../util/startPrompt'
 import { puppetTransition, endTransition, inTransition } from '../util/transition'
+import { lowMemory, loadPack, unloadAtlases } from '../engine/memory'
 
 // The studio logo of LBSTART.DXR, one list of [cast member, x, y] per score frame (12 per second), lowest channel first.
 const LOGO_FRAMES = [[],[[101,320,204]],[[101,320,204]],[[101,320,204]],[[101,320,204]],[[101,320,204]],[[101,320,204]],[[101,320,204]],[[38,320,204]],[[38,320,204]],[[38,320,204]],[[38,320,204]],[[38,320,204]],[[38,320,204]],[[38,320,204]],[[38,320,204],[28,321,193]],[[38,320,204],[29,321,172]],[[38,320,204],[37,228,73]],[[38,320,204],[30,294,169]],[[38,320,204],[31,297,188]],[[38,320,204],[32,292,204]],[[38,320,204],[33,288,204]],[[38,320,204],[34,286,217]],[[38,320,204],[35,285,225]],[[38,320,204],[36,283,224]],[[38,320,204],[39,281,224]],[[38,320,204],[40,291,224]],[[38,320,204],[41,303,225]],[[38,320,204],[42,313,225],[68,161,314]],[[38,320,204],[43,319,224],[67,174,307]],[[38,320,204],[44,321,223],[66,189,309]],[[38,320,204],[45,321,225],[65,198,309]],[[38,320,204],[46,321,225],[64,212,309]],[[38,320,204],[47,321,224],[63,225,309]],[[38,320,204],[48,321,223],[62,235,309]],[[38,320,204],[49,321,225],[61,268,309]],[[38,320,204],[50,323,225],[60,271,309]],[[38,320,204],[51,323,224],[59,282,302]],[[38,320,204],[52,345,223],[58,294,306]],[[38,320,204],[53,352,225],[57,311,305]],[[38,320,204],[56,315,305],[70,359,206]],[[38,320,204],[55,316,305],[71,348,193]],[[38,320,204],[54,316,304],[72,335,174]],[[69,316,225],[73,321,151]],[[69,316,225],[74,321,163]],[[69,316,225],[75,321,194]],[[69,316,225],[76,321,204]],[[69,316,225],[77,321,204]],[[69,316,225],[78,321,204]],[[69,316,225],[79,321,204]],[[69,316,225],[78,321,204]],[[69,316,225],[80,321,204]],[[69,316,225],[81,321,204]],[[69,316,225],[82,321,204]],[[69,316,225],[83,321,204]],[[69,316,225],[84,321,204]],[[69,316,225],[85,321,204]],[[69,316,225],[86,321,204]],[[69,316,225],[87,321,204]],[[69,316,225],[88,321,204]],[[69,316,225],[89,321,204]],[[69,316,225],[90,321,204]],[[69,316,225],[91,321,204]],[[69,316,225],[92,321,204]],[[69,316,225],[105,321,204]],[[69,316,225],[104,321,204]],[[69,316,225],[103,321,204]],[[69,316,225],[102,321,204]],[[69,316,225],[100,321,204]],[[69,316,225],[100,321,204],[97,314,373]],[[69,316,225],[100,321,204],[97,314,373]]]
@@ -14,6 +15,11 @@ const LOGO_SOUND = 'LBVINJ'
 const CREDIT_POSITIONS = [[321, 276], [319, 156], [321, 276], [321, 273], [330, 278], [320, 240], [320, 240]]
 
 class TitleState extends MulleScene {
+  /** A film: it gets a skip button */
+  get film () {
+    return true
+  }
+
   show (movie, member, x, y) {
     const sprite = new MulleSprite(this, x, y)
     sprite.setDirectorMember(movie, member)
@@ -50,7 +56,7 @@ export class IntroState extends TitleState {
   next = ['menu'] // loads while the start screen and the logo show
 
   preload () {
-    this.load.pack('lbstart', 'assets/lbstart-pack.json')
+    loadPack(this.load, 'lbstart')
     preloadStartPrompt(this)
   }
 
@@ -113,9 +119,8 @@ export class IntroState extends TitleState {
 export class FarewellState extends TitleState {
   preload () {
     if (this.game.mulle.user) this.game.mulle.user.save()
-    this.load.pack('farewell', 'assets/farewell-pack.json')
-    this.load.pack('farewellEnd', 'assets/farewellEnd-pack.json')
-    this.load.pack('farewellMatch', 'assets/farewellMatch-pack.json')
+    if (lowMemory) unloadAtlases(this.game, this)
+    for (const pack of ['farewell', 'farewellEnd', 'farewellMatch']) loadPack(this.load, pack)
   }
 
   create () {

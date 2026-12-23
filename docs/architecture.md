@@ -44,6 +44,10 @@ Entry: `index.js` creates `MulleGame`. `vite.config.mjs` resolves bare imports f
 | `struct/` | Data models: `cardata.js` (car stats and criteria), `partdata.js`, `savedata.js`, `map.js`, `world.js`, `junkpiles.js`. |
 | `util/` | Helpers: `missions.js`, `medals.js`, `LoadSaveCar.js`, `partUtil.js`, `cursor.js`, animation helpers. |
 
+## Input (`src/input/`)
+
+`index.js` holds `game.mulle.input`: the device in use, the pause menu, the confirm dialog and a frame loop of its own (the game loop stops while paused). `touch.js` and `gamepad.js` write the drive state of `drive.js`, which the driving code adds to the keyboard. `cursor.js` is the gamepad cursor; it calls private mouse methods of the Phaser InputManager, so keep those calls there. A scene may offer `driving`, `film`, `padBack()`, `padPage(direction)` and `padToolbox()`.
+
 ## Scenes
 
 `menu`, `titles`, `garage`, `yard`, `junk`, `world`, `album`, `diploma`, `carshow`, and destinations: `destination`, `mudcar`, `roaddog`, `roadthing`, `solhem`, `saftfabrik`, `sturestortand`, `viola`, `dorisdigital`, `figgeferrum`, `luddelabb`, `ocean`, `treecar`.

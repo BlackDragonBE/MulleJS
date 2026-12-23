@@ -322,6 +322,7 @@ class GarageState extends MulleScene {
       const part = this.makePart(newId, newPos.x, newPos.y)
 
       part.justDetached = true
+      part.cameFrom = partId
       part.noSnapUntilLeave = true
 
       const pointer = this.input.activePointer
@@ -371,19 +372,21 @@ class GarageState extends MulleScene {
 
   }
 
-  shutdown () {
-    console.log('shutdown garage')
-
-    if (this.idleTalk) this.idleTalk.remove(false)
+  saveState () {
     this.game.mulle.user.Junk.shopFloor = {}
 
     // the drawing order is the order of the parts in the group
     this.junkParts.list.forEach((p, i) => {
       this.game.mulle.user.Junk.shopFloor[p.part_id] = { x: p.x, y: p.y, t: i + 1 }
     })
+  }
 
+  shutdown () {
+    console.log('shutdown garage')
+
+    if (this.idleTalk) this.idleTalk.remove(false)
+    this.saveState()
     this.game.mulle.user.save()
-
 
     this.game.mulle.actors.mulle = null
 
@@ -442,8 +445,10 @@ export function installToolbox (scene) {
       })
     }
     button(1, 161, 129, 86, 134, () => {
-      if (scene.scene.key === 'garage') scene.trash()
-      else game.mulle.goto('garage', 'trashQuiet')
+      game.mulle.input.confirm('Je auto uit elkaar halen?', () => {
+        if (scene.scene.key === 'garage') scene.trash()
+        else game.mulle.goto('garage', 'trashQuiet')
+      })
     })
     button(2, 279, 136, 61, 127, () => {
       game.mulle.activeCutscene = 81

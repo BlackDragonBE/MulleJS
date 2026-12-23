@@ -6,6 +6,7 @@
 
 import Phaser from 'phaser'
 import MulleSprite from 'objects/sprite'
+import { coarsePointer, TOUCH_AREA } from 'input/tap'
 
 /**
  * Mulle button: a sprite with a default and a hover image
@@ -27,8 +28,11 @@ class MulleButton extends MulleSprite {
       this.setDirectorMember(this.opt.imageDefault[0], this.opt.imageDefault[1])
       // The hit area stays the size of the default image. The hover image can be smaller
       // (an open door), and a hit area that followed it would make the button flicker.
-      this.hit = { w: this.width, h: this.height, ox: this.displayOriginX, oy: this.displayOriginY }
-      this.setInteractive(new Phaser.Geom.Rectangle(0, 0, this.hit.w, this.hit.h), Phaser.Geom.Rectangle.Contains)
+      // on a touch screen a small button answers in a wider area
+      const gx = coarsePointer ? Math.max(0, TOUCH_AREA - this.width) / 2 : 0
+      const gy = coarsePointer ? Math.max(0, TOUCH_AREA - this.height) / 2 : 0
+      this.hit = { w: this.width + 2 * gx, h: this.height + 2 * gy, ox: this.displayOriginX + gx, oy: this.displayOriginY + gy }
+      this.setInteractive(new Phaser.Geom.Rectangle(-gx, -gy, this.hit.w, this.hit.h), Phaser.Geom.Rectangle.Contains)
       this.hit.rect = this.input.hitArea
     }
 

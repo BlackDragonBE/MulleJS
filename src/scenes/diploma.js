@@ -79,6 +79,15 @@ class DiplomaState extends MulleScene {
     })
   }
 
+  padBack () {
+    this.game.mulle.activeCutscene = '00b022v0'
+    this.game.mulle.goto(this.previousState)
+  }
+
+  padPage (direction) {
+    this.sheet.y = Math.max(-2 * STEP, Math.min(0, this.sheet.y - direction * STEP))
+  }
+
   addToSheet (object) {
     this.add.existing(object)
     this.sheet.add(object)

@@ -447,6 +447,16 @@ class AlbumState extends MulleScene {
     this.setPage(this.loadSave.firstFree(this.mode))
   }
 
+  padBack () {
+    if (this.replaceDialog) this.closeReplaceDialog()
+    else if (!this.browser) this.close()
+  }
+
+  padPage (direction) {
+    const page = this.selectedPage + direction
+    if (page >= 1) this.setPage(page)
+  }
+
   close () {
     // Back to the garage with the picture for the way back
     this.game.mulle.activeCutscene = '00b020v0'

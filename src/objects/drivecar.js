@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { vibrate } from '../util/vibrate'
 /**
  * MulleDriveCar object
  * @module objects/drivecar
@@ -310,6 +311,10 @@ class MulleDriveCar extends MulleSprite {
   }
 
   resolveHit () {
+    // once per bump, not on every frame against the edge of the road
+    const now = Date.now()
+    if (Math.abs(this.speed) > 2 && now - (this.lastBuzz || 0) > 600) vibrate(this.scene?.game)
+    this.lastBuzz = now
     if (Math.abs(this.speed) <= 2 && this.slide(0)) return
     if (this.speed > (this.keySteer ? 4 : 3) && (this.slide(1) || this.slide(-1))) {
       this.speed = hundredths(this.speed * 7 / 8)

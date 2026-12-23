@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { readDrive } from '../input/drive'
 /**
  * World scene
  * @module WorldState
@@ -396,11 +397,18 @@ class WorldState extends MulleScene {
     }
     const plate = put(new MulleSprite(this, 320, 220))
     plate.setDirectorMember('05.DXR', 57)
-    const keys = [[260, 240, 211], [380, 240, 215], [320, 190, 209], [320, 240, 213]].map(([x, y, member]) => {
+    // Left, right, gas and reverse: the arrow keys of the picture, or what a gamepad has for them
+    const pad = this.game.mulle.input?.device === 'pad'
+    const keys = [[260, 240, 211, 'left'], [380, 240, 215, 'right'], [320, 190, 209, 'rt'], [320, 240, 213, 'lt']].map(([x, y, member, button]) => {
+      if (pad) {
+        // the pictures are white: a dark disc behind them, which lights up
+        const disc = put(this.add.circle(x, y, 25, 0x1a2140))
+        put(this.add.image(x, y, `pad-${this.game.mulle.input.padFamily}-${button}`)).setDisplaySize(46, 46)
+        return on => disc.setFillStyle(on ? 0xe08a00 : 0x1a2140)
+      }
       const key = put(new MulleSprite(this, x, y))
-      key.baseMember = member
       key.setDirectorMember('05.DXR', member)
-      return key
+      return on => key.setDirectorMember('05.DXR', member + Number(on))
     })
     const demo = put(new MulleSprite(this, 290, 280))
     demo.setDirectorMember('05.DXR', 113)
@@ -422,6 +430,10 @@ class WorldState extends MulleScene {
   }
 
   stepTutorial () {
+    // The tutorial ends on a click or key; the drive buttons and the gamepad end it too
+    const drive = readDrive()
+    if (drive.turn || drive.throttle) return this.endTutorial()
+
     const t = this.tutorial
     const f = ++t.frame
     const forward = (f >= 4 && f < 9) || (f >= 57 && f < 62)
@@ -439,7 +451,7 @@ class WorldState extends MulleScene {
     const head = t.queue.shift()
     const active = head.left ? 0 : head.right ? 1 : head.forward ? 2 : head.reverse ? 3 : -1
     if (active !== t.active) {
-      t.keys.forEach((key, index) => key.setDirectorMember('05.DXR', key.baseMember + Number(active === index)))
+      t.keys.forEach((highlight, index) => highlight(active === index))
       t.active = active
     }
     const acc = Number(head.forward) - Number(head.reverse)
@@ -499,6 +511,19 @@ class WorldState extends MulleScene {
     this.driveCar.setEngineSound()
   }
 
+  // A dialog stops the car: then the touch buttons go and the gamepad shows its cursor
+  get driving () {
+    return !!this.driveCar && this.driveCar.enabled
+  }
+
+  padToolbox () {
+    if (this.toolbox.isShowing || this.driving) this.toolbox.toggleToolbox()
+  }
+
+  padBack () {
+    if (this.toolbox.isShowing) this.toolbox.toggleToolbox()
+  }
+
   readControls () {
     const car = this.driveCar
     const k = this.keys
@@ -509,10 +534,12 @@ class WorldState extends MulleScene {
     const mouse = !this.waitRelease && (p.isDown || rightButton)
     if (!mouse) this.keySteerBeforeMouse = null
     else if (this.keySteerBeforeMouse === null) this.keySteerBeforeMouse = car.keySteer
-    const forward = k.up.isDown || k.shift.isDown || k.w.isDown
-    const reverse = k.down.isDown || k.ctrl.isDown || (k.s.isDown && k.s.getDuration() >= 150)
-    const left = k.left.isDown || k.a.isDown
-    const right = k.right.isDown || k.d.isDown
+    // Touch buttons and gamepad drive like the keys
+    const drive = readDrive()
+    const forward = k.up.isDown || k.shift.isDown || k.w.isDown || drive.throttle > 0
+    const reverse = k.down.isDown || k.ctrl.isDown || (k.s.isDown && k.s.getDuration() >= 150) || drive.throttle < 0
+    const left = k.left.isDown || k.a.isDown || drive.turn < 0
+    const right = k.right.isDown || k.d.isDown || drive.turn > 0
     if (forward || reverse || left || right) car.keySteer = true
     else if (mouse) car.keySteer = false
     const input = car.keySteer ? Number(forward) - Number(reverse) : mouse ? (rightButton ? -1 : 1) : 0

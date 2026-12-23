@@ -11,6 +11,11 @@ const WAIT_SECONDS = { 10: 7, 31: 3, 32: 1 } // `go(the frame)` until the ticks 
 const DOUBLE_CLICK_MS = 500
 
 export default class FarewellScene extends PlayheadScene {
+  /** A film: it gets a skip button */
+  get film () {
+    return true
+  }
+
   constructor () {
     super('farewell', '13')
   }

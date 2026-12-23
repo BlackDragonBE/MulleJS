@@ -12,6 +12,7 @@
 | `tools\test.cmd` | Runs the Vitest unit tests in `tests/unit/`. Pass Vitest arguments after it, for example `test.cmd -t junk`. |
 | `tools\e2e.cmd` | Rebuilds, then runs the Playwright tests in `tests/e2e/`: visual screenshots of every scene and of the garage with five different cars (`visual.spec.mjs`, settings in `scenes.mjs`), flows (`flow.spec.mjs`) and the world golden master (`world.spec.mjs`, tag `@slow`). Options: `e2e.cmd --grep-invert @slow`, `--headed`, `--ui`, `--update-snapshots`, `e2e.cmd report` (HTML report). Re-record the golden data with `set MULLE_RECORD=1 && e2e.cmd world.spec`. The tests use their own server on port 37466 and their own Chromium. |
 | `play.cmd` | Opens the browser and runs `tools\serve.ps1` on `127.0.0.1:37465`. `serve.ps1` is a small static file server on the .NET `HttpListener` class, so it needs no install. It serves `site/` (miel1) with 8 worker threads and prints a message if the port is busy. Fixed port, because saves are tied to the address. |
+| `tools\phone.cmd` | Serves both games on the local network and prints the addresses (miel1 on port 37465, miel2 on 37470). Needs Node.js. Allow Node.js in the Windows firewall for private networks. Saves of a network address are separate from the saves of `127.0.0.1`. |
 | `play2.cmd` | Same as `play.cmd` for the boat game (miel2): runs `tools\serve.ps1 -Port 37470 -Root site2` and opens the browser on `127.0.0.1:37470`. |
 
 `dev.cmd`, `rebuild.cmd` and `test.cmd` install Vite and Vitest with `npm i --no-save --ignore-scripts` if `node_modules` is missing. `e2e.cmd` installs Playwright and Chromium.
@@ -62,6 +63,37 @@ The cheats panel (`src/util/cheatsPanel.js`, in `#cheats`) shows while the `chea
 
 Unit tests cover pure logic: `struct/cardata.js` and `struct/junkpiles.js` (run `test.cmd`). Playwright tests (`e2e.cmd`) cover scenes, flows and the world map objects; they talk only to `window.dbg`, the DOM and canvas pixels. There is no lint script. For other changes, build (`rebuild.cmd`) and load the game.
 
+## Touch, gamepad and comfort
+
+- Touch: drive buttons show while driving or sailing. A part held by a finger is drawn above the finger. A tap does not move a part.
+- Gamepad (standard mapping: Xbox, PlayStation, Switch Pro):
+
+| Control | Not driving | Driving |
+|---|---|---|
+| Left stick | move the cursor | steer |
+| D-pad | jump to the next thing, or to the places for a carried part | steer |
+| A | click; pick up and let go | |
+| B | back, close, skip a film, put a carried part back | |
+| X | hear about the part | |
+| Y | toolbox | toolbox |
+| LB / RB | page, pile or shelf | slower / faster (boat) |
+| RT / LT | cursor faster / slower | gas / reverse |
+| Start | pause menu | pause menu |
+
+  While the gamepad is the device in use, the page lists these controls beside the picture (`src/input/padhelp.js`), with Kenney Input Prompts icons (CC0, `src/input/icons/`) for Xbox, PlayStation or Switch after the id of the pad. Mouse, keyboard or touch input hides the list.
+  A on a name field opens a letter board. A browser may keep the sound off until the first click; the page then says so. Test without a pad: `tests/phone/gamepad.spec.mjs` puts a fake one in `navigator.getGamepads`.
+- Settings (pause menu and toolbar): "Klikken om te dragen" (click picks up, next click drops, same place puts back; off by default, always on with a gamepad) and "Trillen" (touch devices with vibration only).
+- Deleting a player, car or boat asks first.
+- Install: each game has a `manifest.webmanifest` (full screen, own id, no service worker). An iPhone has no full screen button; the pause menu shows how to add the game to the home screen.
+
+## Texture memory on phones
+
+A phone (coarse pointer) keeps only the core atlases and those of the scene on screen, loads nothing ahead, and uses half-size atlases when the page sets `window.MULLE_HALF_ATLASES` (`src/engine/memory.js`). The Pages workflow makes the half-size files and sets the flag. URL parameters for tests: `?lowmem` (act as a phone on a desktop) and `?half` (ask for half-size atlases). To make the files locally run `python tools/to_half.py site site2` (needs Pillow; git ignores the files). `dbg.textureMB()` and the status line of the debug panel show the total.
+
+## Phone tests
+
+`npx playwright test -c playwright.phone.config.mjs` runs `tests/phone/` on an iPhone profile (touch, landscape) in Chromium, for both games. Run `tools\rebuild.cmd` first. The ports are 37472 and 37473 (`MULLE_PHONE_PORT` changes the first). The half-size memory tests are skipped without the files of `tools/to_half.py`.
+
 ## Parallel test runs
 
 Several people or agents can build and test side by side without touching `site/bundle.js`:
@@ -83,7 +115,7 @@ set MULLE_OVERLAY=.slices\a & set MULLE_PORT=37470 & set MULLE_TAG=a & npx playw
 
 ## Deploy (GitHub Pages)
 
-`.github/workflows/pages.yml` runs on every push to `main` and on manual dispatch. Steps: checkout, restore the Git LFS cache (`.git/lfs`, keyed by the hash of the LFS file list) and `git lfs pull`, `npm ci`, `vitest run`, `vite build`, copy the bundle and `style.css` to `site2/`, stamp the bundle hash in both pages, copy `site2/` to `site/miel2/`, `python3 tools/to_lossy_webp.py site` (lossy WebP quality 92 with lossless alpha, so the download is several times smaller; only the deployed copy changes, and `topography*.png` is not touched), upload `site/`. Pages serves one site per repo, so miel1 is at `/` and miel2 at `/miel2/`. The page limit is 1 GB; the checkout is about 700 MB (`site/` 238 MB, `site2/` 458 MB) and the image step makes the upload about 300 MB smaller. `site2_original/` (the miel2 files before the 2x upscale, stored in Git LFS) is not published.
+`.github/workflows/pages.yml` runs on every push to `main` and on manual dispatch. Steps: checkout, restore the Git LFS cache (`.git/lfs`, keyed by the hash of the LFS file list) and `git lfs pull`, `npm ci`, `vitest run`, `vite build`, copy the bundle and `style.css` to `site2/`, stamp the bundle hash in both pages, copy `site2/` to `site/miel2/`, `python3 tools/to_half.py site site/miel2` (half-size atlases for phones) and set `MULLE_HALF_ATLASES` in both pages, `python3 tools/to_lossy_webp.py site` (lossy WebP quality 92 with lossless alpha, so the download is several times smaller; only the deployed copy changes, and `topography*.png` is not touched), upload `site/`. Pages serves one site per repo, so miel1 is at `/` and miel2 at `/miel2/`. The page limit is 1 GB; the checkout is about 700 MB (`site/` 238 MB, `site2/` 458 MB) and the image step makes the upload about 300 MB smaller. `site2_original/` (the miel2 files before the 2x upscale, stored in Git LFS) is not published.
 
 ## Boat game (miel2) checks
 
@@ -98,4 +130,4 @@ set MULLE_OVERLAY=.slices\a & set MULLE_PORT=37470 & set MULLE_TAG=a & npx playw
 
 `tools\ui-lab.html` is a standalone page (open it in a browser, no server needed) to tune the look of the page around the game. It loads the real `site/style.css` and shows a mock of `site/index.html`, so the preview is exact. About 80 controls (sliders, colour pickers, dropdowns) cover the backdrop, frame, screen effects, toolbar, buttons, fonts, dev drawer and layout. It also has presets, random colours and shapes, and window sizes. It stores your settings in the browser. `Copy theme block` exports the `:root { ... }` token block. Paste it over the `:root` at the top of `src/style.scss`, then run `npx sass --no-source-map src/style.scss site/style.css`. You can also paste a block into the export box and press `Apply pasted block`.
 
-The dev tools (`#debug`, `#cheats`) sit in a closed `<details id="devtools">` drawer. It opens by itself when the URL has `dev=`, `seed=` or `scene=`.
+The dev tools (`#debug`, `#cheats`) sit in a `<details id="devtools">` drawer. The drawer is hidden. It shows and opens when the URL has `dev=`, `seed=` or `scene=`.

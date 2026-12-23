@@ -55,6 +55,10 @@ jobs:
       - name: Compress images
         run: |
           pip install --quiet pillow
+          # Half-size atlases for phones, and the flag that makes the pages ask for them
+          python3 tools/to_half.py site site/miel2
+          sed -i -E "s/window\.MULLE_RESOLUTION = 2/&; window.MULLE_HALF_ATLASES = true/" site/index.html site/miel2/index.html
+          grep -n "MULLE_HALF_ATLASES" site/index.html site/miel2/index.html
           python3 tools/to_lossy_webp.py site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

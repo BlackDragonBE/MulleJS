@@ -7,6 +7,9 @@
 import Phaser from 'phaser'
 import MulleSprite from 'objects/sprite'
 import { pointerWorld } from '../engine/display'
+import { coarsePointer } from '../input/tap'
+
+const GRAB = 36
 
 /**
  * Mulle actor, extension of mulle sprite + phaser sprite
@@ -23,7 +26,10 @@ class MulleToolbox extends MulleSprite {
 
     this.setDirectorMember('00.CXT', 97)
 
-    this.setInteractive()
+    if (coarsePointer) {
+      // only a corner of the box shows: a finger gets more room up and to the left
+      this.setInteractive(new Phaser.Geom.Rectangle(-GRAB, -GRAB, this.width + GRAB, this.height + GRAB), Phaser.Geom.Rectangle.Contains)
+    } else this.setInteractive()
 
 
     // ToolBoxBH: slides 4 steps of 11 px at the movie rate
@@ -34,7 +40,9 @@ class MulleToolbox extends MulleSprite {
     this.checkForLeave = false
     this.trackRect = new Phaser.Geom.Rectangle(560, 400, 240, 250)
 
-    this.on('pointerover', () => {
+    this.on('pointerover', pointer => {
+      // a finger opens the box at once; sliding out under it would move the box away
+      if (pointer?.wasTouch) return
       if (this.isShowing) {
         if (this.mode === 'out') {
           this.mode = 'in'

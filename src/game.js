@@ -13,6 +13,7 @@ import LoadState from 'load'
 import { states as miel2States, install as installMiel2 } from 'games/miel2'
 
 import MulleCursor from 'util/cursor'
+import { installInput } from 'input/index'
 
 import MenuState from 'scenes/menu'
 import { IntroState, FarewellState } from 'scenes/titles'
@@ -398,6 +399,7 @@ class MulleGame extends Phaser.Game {
     for (const k in this.mulle.states) this.scene.add(k, this.mulle.states[k], false)
     this.scene.add('prefetch', PrefetchScene, true) // runs beside the game scenes
 
+    installInput(this)
     this.scene.start('boot')
   }
 }

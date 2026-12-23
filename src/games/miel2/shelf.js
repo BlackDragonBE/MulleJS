@@ -1,5 +1,6 @@
 // Shelf (movie 02): one of six shelves with parts. The arrows go to the next shelf. `mulle.enterShelf` says which one.
 import PlaceScene from './place'
+import { coarsePointer } from 'input/tap'
 import { random } from './junkview'
 
 export default class ShelfScene extends PlaceScene {
@@ -46,11 +47,19 @@ export default class ShelfScene extends PlaceScene {
       cursor: { rollOver: 'Clickable' }, click: { sound: '02e003v0' }, dragToWhere: where, report: 1
     })
     this.arrows = []
-    if (this.currentShelf <= 5) this.arrows.push(arrow([111, 24, 137, 50], 305, 'UpShelf'))
-    if (this.currentShelf >= 2) this.arrows.push(arrow([111, 67, 137, 94], 304, 'DownShelf'))
+    // on a touch screen the two arrows share the room around them
+    const up = coarsePointer ? [92, 0, 156, 58] : [111, 24, 137, 50]
+    const down = coarsePointer ? [92, 59, 156, 117] : [111, 67, 137, 94]
+    if (this.currentShelf <= 5) this.arrows.push(arrow(up, 305, 'UpShelf'))
+    if (this.currentShelf >= 2) this.arrows.push(arrow(down, 304, 'DownShelf'))
 
     this.junk?.kill()
     this.startJunk()
+  }
+
+  padPage (direction) {
+    const n = this.currentShelf + direction
+    if (n >= 1 && n <= 6 && !this.drag) this.newShelf(n)
   }
 
   mouse (obj, what) {

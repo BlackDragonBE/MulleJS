@@ -1,6 +1,7 @@
 // Start (movie 10): the picture with the progress meter. The original loads its casts here.
 // Here the scene loads the atlases and sounds of the first scenes, so that going from one scene to the next is quick.
 import MielScene from './scene'
+import { lowMemory, loadPack } from 'engine/memory'
 
 const PRELOAD = ['11', '01', '15', '03', '02', '04']
 const METER_STEPS = 13
@@ -24,8 +25,9 @@ export default class StartScene extends MielScene {
     }
     set(0)
 
-    for (const m of PRELOAD) {
-      this.load.pack('m' + m, 'assets/m' + m + '-pack.json')
+    // Phones load each scene when it starts: they cannot keep them all
+    for (const m of lowMemory ? [] : PRELOAD) {
+      loadPack(this.load, 'm' + m)
       this.load.json('score' + m, 'data/score/' + m + '.json')
     }
     this.load.on('progress', set)

@@ -210,6 +210,10 @@ class JunkState extends MulleScene {
     if (this.toolbox) toTop(this.toolbox)
   }
 
+  padPage (direction) {
+    (direction < 0 ? this.arrowLeft : this.arrowRight)?.opt.click()
+  }
+
   chat () {
     const sounds = this.junkParts.length >= 30 ? this.sortSounds : this.thoughtSounds
     this.game.mulle.actors.mulle.talk(this.game.rnd.pick(sounds))
@@ -240,13 +244,17 @@ class JunkState extends MulleScene {
     this.game.mulle.playAudio('02e010v0')
   }
 
+  saveState () {
+    this.savePile()
+  }
+
   shutdown () {
     console.log('junk shutdown')
 
     this.game.mulle.stopAudio('02e010v0')
     this.idleTalk.remove(false)
 
-    this.savePile()
+    this.saveState()
     this.game.mulle.actors.mulle = null
     super.shutdown()
   }

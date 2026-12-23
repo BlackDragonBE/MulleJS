@@ -4,6 +4,7 @@ import Phaser from 'phaser'
 import { addJunkPart } from '../struct/junkpiles'
 import { pointerWorld } from '../engine/display'
 import { onSoundEnd } from '../objects/audio'
+import { textureBytes } from '../engine/memory'
 
 // Debug and test tools. Always installed: the debug panel and the Playwright tests use them.
 // Everything lives on window.dbg. Use it from the browser console or from a test driver:
@@ -380,6 +381,7 @@ export function installDebug (game) {
     /** Pointer position in 640x480 game pixels. */
     pointer: () => { const p = pointerWorld(scene()); return [Math.round(p.x), Math.round(p.y)] },
     fps: () => game.loop.actualFps,
+    textureMB: () => Math.round(textureBytes(game) / 1048576),
     /** Junk parts as [{id, x, y}]. */
     junkParts: () => scene().junkParts.list.map(p => ({ id: p.part_id, x: p.x, y: p.y })),
     /** Time scale: 1 normal. Values below 1 run game logic faster. */
@@ -433,6 +435,7 @@ export function installDebug (game) {
     snapshot: 'snapshot() PNG data URL of the canvas',
     pointer: 'pointer() [x, y] in 640x480 game pixels',
     fps: 'fps() frames per second',
+    textureMB: 'textureMB() memory of all loaded textures',
     junkParts: 'junkParts() [{id, x, y}] of the junk scene parts, bottom first',
     figge: 'figge() open garage and run Staf Schroot',
     car: 'car(preset|parts) set car parts; presets in dbg.presets',

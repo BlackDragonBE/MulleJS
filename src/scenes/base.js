@@ -8,6 +8,7 @@ import Phaser from 'phaser'
 import { drawStill } from '../util/cutscene'
 import { drawLoadBar } from '../util/loadbar'
 import { R } from '../engine/display'
+import { lowMemory, loadPack, unloadAtlases } from '../engine/memory'
 
 /**
  * MulleScene, extension of phaser scene
@@ -37,7 +38,10 @@ class MulleScene extends Phaser.Scene {
   }
 
   preload () {
-    for (const pack of this.packList()) this.load.pack(pack, 'assets/' + pack + '-pack.json')
+    // The scene before has stopped, so its pictures can go. init() is too early: scenes set up their pack list there.
+    if (lowMemory) unloadAtlases(this.game, this)
+
+    for (const pack of this.packList()) loadPack(this.load, pack)
 
     if (this.game.mulle.activeCutscene) {
       console.log('cutscene', this.scene.key, this.game.mulle.activeCutscene)
@@ -79,6 +83,14 @@ class MulleScene extends Phaser.Scene {
     this.shutDown = true
     this.shutdown()
   }
+
+  /** True while the player drives or sails: the touch buttons show */
+  get driving () {
+    return false
+  }
+
+  /** Put what the scene shows into the save data. Called when the page is hidden; shutdown() does it too. */
+  saveState () {}
 
   shutdown () {}
 }

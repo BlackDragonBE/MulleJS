@@ -3,6 +3,7 @@
 // (SeaToolBox) the trash boat is the way home, and Mulle says the entries.
 import { inside } from './mouse'
 import Boat from './boat'
+import { coarsePointer } from 'input/tap'
 
 const MAX = 4 // ticks of the slide
 const STEP = 11 // pixels a tick
@@ -49,13 +50,16 @@ export default class ToolBox {
     this.areas = []
     this.background = []
     const { left, top, right, bottom } = this.sprite.getBounds()
-    this.box = scene.mouseObject(this, [[left, top, right, bottom]], 0, {
+    const grab = coarsePointer ? 36 : 0
+    this.box = scene.mouseObject(this, [[left - grab, top - grab, right, bottom]], 0, {
       cursor: CURSOR, report: 1, enter: { call: () => this.enter() }, click: { call: () => this.open() }
     })
   }
 
   /** The Lingo mouseEnter of the sprite: slide out */
   enter () {
+    // a finger opens the box at once; sliding out under it would move the box away
+    if (this.scene.input.activePointer.wasTouch) return
     if (!this.activeClick) {
       if (this.mode === 'Out') this.slide('in')
       return
@@ -160,9 +164,11 @@ export default class ToolBox {
     const { mulle } = scene.game
     if (name === 'exit') this.kill()
     else if (name === 'TrashBoat') {
-      new Boat(scene.game).trash()
-      mulle.saveData()
-      mulle.goto('shipyard')
+      mulle.input.confirm('Je boot uit elkaar halen?', () => {
+        new Boat(scene.game).trash()
+        mulle.saveData()
+        mulle.goto('shipyard')
+      })
     } else if (name === 'Diploma') mulle.goto('diploma')
     else if (name === 'Inventory') this.inventory()
     else if (name === 'quit') {

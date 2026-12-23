@@ -1,5 +1,6 @@
 // Movie 05: a voyage starts at the quay. Stage coordinates are local to one chart square.
 import MielScene from './scene'
+import { readDrive } from 'input/drive'
 import Boat from './boat'
 import Motion, { possibleTypes } from './motion'
 import SeaWorld from './seaworld'
@@ -140,6 +141,19 @@ export default class WorldScene extends MielScene {
     if (this.bigWave) this.bigWave.setVolume(0.75)
   }
 
+  // A dialog makes the voyage wait: then the touch buttons go and the gamepad shows its cursor
+  get driving () {
+    return !!this.craft && !this.leaving && !this.hud.open && !this.objects.paused
+  }
+
+  padToolbox () {
+    this.escape()
+  }
+
+  padBack () {
+    if (this.hud.open) this.hud.close()
+  }
+
   /** 05.DXR runs twice as fast as the other movies */
   get fps () { return 24 }
 
@@ -153,11 +167,13 @@ export default class WorldScene extends MielScene {
       if (!this.busy) this.radio.loop()
       if (!this.objects.paused) {
         const { left, right, up, down, shift } = this.keys
+        // Touch buttons and gamepad send the same values as the keys
+        const drive = readDrive()
         this.craft.loop({
-          turn: right.isDown - left.isDown,
-          throttle: up.isDown - down.isDown,
-          faster: shift.isDown,
-          slower: this.ctrl.isDown,
+          turn: Math.sign(right.isDown - left.isDown + drive.turn),
+          throttle: Math.sign(up.isDown - down.isDown + drive.throttle),
+          faster: shift.isDown || drive.faster,
+          slower: this.ctrl.isDown || drive.slower,
           mouse: this.mouseMaster.point,
           down: this.mouseMaster.down
         })

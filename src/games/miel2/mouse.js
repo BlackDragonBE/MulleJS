@@ -15,6 +15,7 @@ export class MouseMaster {
     this.currentToWhere = 'NoWhere'
     this.down = false
     this.cursorName = null
+    this.lift = 0
 
     this.onDown = () => this.mouseDown()
     this.onUp = () => this.mouseUp()
@@ -36,8 +37,11 @@ export class MouseMaster {
     if (i >= 0) this.objects.splice(i, 1)
   }
 
+  /** The pointer. While a finger drags something, the point is above the finger (`lift`). */
   get point () {
-    return pointerWorld(this.scene)
+    const p = pointerWorld(this.scene)
+    p.y -= this.lift
+    return p
   }
 
   /** `cursor(200)`: no pointer for the rest of the scene */
@@ -62,7 +66,7 @@ export class MouseMaster {
       if (list[i].check(x, y) && !over) over = list[i]
     }
     if (over) {
-      if (!this.dragMode) {
+      if (!this.dragMode && !this.scene.drag?.carrying) {
         this.setCursor(over.rolloverCursor)
       } else {
         this.setCursor(over.dragRolloverCursor)
@@ -77,6 +81,8 @@ export class MouseMaster {
     if (this.down) return
     this.update() // the pointer may have jumped here since the last frame
     this.down = true
+    // a part is carried: this click only lets it go
+    if (this.scene.drag?.carrying) return
     const { x, y } = this.point
     const list = this.objects.slice()
     for (let i = list.length - 1; i >= 0; i--) {

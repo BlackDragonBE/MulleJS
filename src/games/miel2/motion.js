@@ -1,6 +1,7 @@
 // Movie 05: BoatBase, the three propulsion ancestors, DrivingHandlers and Waves.
 // Coordinates are stage pixels. Speed, velocity and steering use hundredths.
 import { random } from './junkview'
+import { vibrate } from 'util/vibrate'
 import { getLevel } from './weather'
 
 const clamp = (n, limit) => Math.max(-limit, Math.min(n, limit))
@@ -276,6 +277,8 @@ export default class Motion {
 
   hit () {
     const damage = Math.abs(this.speed)
+    // once per bump, not on every frame against the shore
+    if (!this.crashWait) vibrate(this.scene.game)
     this.stepback(2)
     if (!this.crashWait) {
       this.scene.makeMulleTalk(sound(pick([94, 99, 100])), 'Talk')

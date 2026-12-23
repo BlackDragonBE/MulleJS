@@ -42,11 +42,24 @@ export function prepareTexture (game, texture) {
     frame.dirNum = d.dirNum
     frame.id = d.id
 
-    const entry = { key: texture.key, name, frame }
-    const add = (map, id) => { if (id !== undefined && id !== null && !map.has(id)) map.set(id, entry) }
-    add(dir.byFileNum, `${d.dirFile}_${d.dirNum}`)
-    add(dir.byFileName, `${d.dirFile}_${d.dirName}`)
-    add(dir.byName, d.dirName)
-    add(dir.byId, d.id)
+    index(dir, texture, name, frame, d)
+  }
+}
+
+function index (dir, texture, name, frame, d) {
+  const entry = { key: texture.key, name, frame }
+  const add = (map, id) => { if (id !== undefined && id !== null && !map.has(id)) map.set(id, entry) }
+  add(dir.byFileNum, `${d.dirFile}_${d.dirNum}`)
+  add(dir.byFileName, `${d.dirFile}_${d.dirName}`)
+  add(dir.byName, d.dirName)
+  add(dir.byId, d.id)
+}
+
+/** Add the frames of a prepared atlas to the Director lookups again */
+export function indexTexture (dir, texture) {
+  if (!texture.customData?.meta) return
+  for (const name of texture.getFrameNames()) {
+    const frame = texture.get(name)
+    if (frame.customData?.frame) index(dir, texture, name, frame, frame.customData)
   }
 }

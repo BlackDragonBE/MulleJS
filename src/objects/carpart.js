@@ -6,6 +6,7 @@
 
 import MulleSprite from 'objects/sprite'
 import { toTop } from '../engine/display'
+import { carries, heldPoint, isTap, withinTap } from '../input/tap'
 
 // Drop targets keep their hit area in frame space (top left of the image)
 function overTarget (t, pointer) {
@@ -41,6 +42,8 @@ class MulleCarPart extends MulleSprite {
     this.snapSound = false
 
     this.justDetached = false
+    // the part id it had on the car, when it was just taken off
+    this.cameFrom = null
 
     // PartsCommon: a part that was just taken off the car snaps again only after it left its snap area
     this.noSnapUntilLeave = false
@@ -181,10 +184,11 @@ class MulleCarPart extends MulleSprite {
         if (this.inGrabBox(pointer)) return
         this.lifted = true
       }
-      this.setPosition(pointer.worldX, pointer.worldY)
-      this.onMove(pointer)
+      const held = heldPoint(this.scene, pointer)
+      this.setPosition(held.worldX, held.worldY)
+      this.onMove(held)
     })
-    this.on('dragend', pointer => this.onDrop(this, pointer))
+    this.on('dragend', pointer => this.onRelease(pointer))
 
     // console.log('part', this.part_id, this.partData);
   }
@@ -432,13 +436,15 @@ class MulleCarPart extends MulleSprite {
 
     this.groundSound = false
 
+    this.wasFalling = !!this.fallTimer
     this.stopFall()
 
     // DragPartBH: the part hangs on the mouse by its registration point
     this.grabPoint.x = Math.floor(pointer.worldX)
     this.grabPoint.y = Math.floor(pointer.worldY)
     this.home = { x: this.x, y: this.y }
-    this.lifted = !this.noPhysics
+    // a finger that only taps leaves the part where it is
+    this.lifted = !this.noPhysics && !pointer.wasTouch
     if (this.lifted) this.setPosition(pointer.worldX, pointer.worldY)
 
     if (!this.car) return
@@ -455,7 +461,7 @@ class MulleCarPart extends MulleSprite {
     }
 
     // DragPartBH.justStarted: no snapping until the cursor left every snap area it started in
-    if (!this.noAttach && this.findSnap(pointer) !== null) this.noSnapUntilLeave = true
+    if (!this.noAttach && this.findSnap(heldPoint(this.scene, pointer)) !== null) this.noSnapUntilLeave = true
 
     this.cancelProtest()
 
@@ -487,13 +493,16 @@ class MulleCarPart extends MulleSprite {
     this.onGrab(pointer)
 
     const move = p => {
-      this.setPosition(p.worldX, p.worldY)
-      this.onMove(p)
+      // a finger that has not moved yet holds the part where it was
+      if (p.wasTouch && isTap(this.scene, p)) return
+      const held = heldPoint(this.scene, p)
+      this.setPosition(held.worldX, held.worldY)
+      this.onMove(held)
     }
     const up = p => {
       input.off('pointermove', move)
       this.stopManualDrag = null
-      this.onDrop(this, p)
+      this.onRelease(p)
     }
     this.stopManualDrag = () => {
       input.off('pointermove', move)
@@ -501,6 +510,65 @@ class MulleCarPart extends MulleSprite {
     }
     input.on('pointermove', move)
     input.once('pointerup', up)
+  }
+
+  /** The button or finger that holds the part goes up */
+  onRelease (pointer) {
+    if (carries(this.game) && this.inGrabBox(pointer)) this.startCarry(pointer)
+    else this.onDrop(this, pointer)
+  }
+
+  /** Keep the part on the pointer until the next click. A second click at the same place puts it back. */
+  startCarry (pointer) {
+    const scene = this.scene
+    const pickedAt = { x: pointer.x, y: pointer.y }
+    const move = p => {
+      this.setPosition(p.worldX, p.worldY)
+      this.onMove(p)
+    }
+    // on top of everything, so that the click that drops does not press a button underneath
+    const catcher = scene.add.zone(0, 0, 640, 480).setOrigin(0).setDepth(1e6).setInteractive()
+    catcher.on('pointerdown', move)
+    catcher.on('pointerup', p => {
+      this.stopManualDrag()
+      if (withinTap(p.x - pickedAt.x, p.y - pickedAt.y, scene.scale.displayScale)) this.putBack()
+      else this.onDrop(this, p, true)
+    })
+    scene.input.on('pointermove', move)
+    this.stopManualDrag = () => {
+      scene.input.off('pointermove', move)
+      catcher.destroy()
+      this.stopManualDrag = null
+      this.game.mulle.carried = null
+    }
+    this.game.mulle.carried = { part: this, cancel: () => this.putBack(true) }
+    move(pointer)
+  }
+
+  /** Return a carried part to where it was picked up */
+  putBack (silent = false) {
+    this.stopManualDrag?.()
+    this.cancelProtest()
+    this.clearPreview()
+    this.canAttach = false
+    this.activeMorph = null
+    this.snapSound = false
+    this.noSnapUntilLeave = false
+    this.justDetached = false
+    if (!silent) this.playDescription()
+
+    if (this.cameFrom !== null) {
+      const { car, cameFrom } = this
+      this.destroy()
+      car.attach(cameFrom)
+      return
+    }
+    if (this.liftedFrom) {
+      this.liftedFrom.add(this)
+      this.liftedFrom = null
+    }
+    this.setImage('junkView')
+    this.setPosition(this.home.x, this.home.y)
   }
 
   cancelProtest () {
@@ -547,16 +615,25 @@ class MulleCarPart extends MulleSprite {
 
   // PileBH.grabPart / PartsCommon: trackRect = rect(mx - 2, my - 2, mx + 2, my + 2); Lingo inside() excludes right and bottom
   inGrabBox (pointer) {
+    // a finger wobbles more than a mouse
+    if (pointer.wasTouch) return withinTap(pointer.x - pointer.downX, pointer.y - pointer.downY, this.scene.scale.displayScale)
+
     const dx = Math.floor(pointer.worldX) - this.grabPoint.x
     const dy = Math.floor(pointer.worldY) - this.grabPoint.y
     return dx >= -2 && dx < 2 && dy >= -2 && dy < 2
   }
 
-  onDrop (obj, pointer) {
+  onDrop (obj, pointer, carried = false) {
     if (this.liftedFrom) {
       this.liftedFrom.add(this)
       this.liftedFrom = null
     }
+
+    this.clicked = !carried && !this.justDetached && this.inGrabBox(pointer)
+    // from here on the drop is where the part is drawn
+    // (a carried part is not held under a finger, so it drops where the click is)
+    const finger = pointer.wasTouch
+    if (!carried) pointer = heldPoint(this.scene, pointer)
 
     this.recordDrop(pointer)
 
@@ -571,12 +648,10 @@ class MulleCarPart extends MulleSprite {
 
     this.clearPreview()
 
-    this.clicked = !this.justDetached && this.inGrabBox(pointer)
-
     if (this.clicked) {
       this.playDescription()
-      // PileBH.putOnTop: a click leaves the part where it was
-      if (this.noPhysics) {
+      // PileBH.putOnTop: a click leaves the part where it was. So does a tap on a part that was at rest.
+      if (this.noPhysics || (finger && !this.wasFalling)) {
         this.setPosition(this.home.x, this.home.y)
         return
       }

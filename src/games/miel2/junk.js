@@ -2,6 +2,7 @@
 // A JunkHandler shows the parts of one place (Quay, Yard or a shelf) as sprites that fall to the floor.
 // Picking up a part starts a DragScript. Dropping it adds it to the place under the pointer.
 import { getFloorList, getMaxNoOfParts, getPartPicture } from './junkview'
+import { carries, isTap, liftOf, withinTap } from 'input/tap'
 import { memberSize } from './members'
 import { pointerWorld } from 'engine/display'
 
@@ -130,6 +131,9 @@ class DragScript {
     scene.setMember(this.sp, picture).setPosition(x, y)
     this.startX = x
     this.startY = y
+    this.moved = false
+    // click to carry: the next click lets the part go
+    this.carrying = false
     this.objects = [scene.mouseObject(this, [[-1000, -1000, 1640, 1480]], 300, { report: 1, cursor: { DragRollover: 'Grabbed' } })]
     scene.drag = this
   }
@@ -140,22 +144,44 @@ class DragScript {
     this.scene.boatHandler?.clearFlash()
     this.scene.setMember(this.sp, 'Dummy')
     this.scene.drag = null
+    if (this.carrying) this.scene.game.mulle.carried = null
+    if (this.scene.mouseMaster) this.scene.mouseMaster.lift = 0
   }
 
   update () {
-    const { x, y } = pointerWorld(this.scene)
+    const pointer = this.scene.input.activePointer
+    if (!this.carrying && pointer.wasTouch && !this.moved && !isTap(this.scene, pointer)) {
+      this.moved = true
+      this.scene.mouseMaster.lift = liftOf(this.scene)
+    }
+    const { x, y } = this.scene.mouseMaster.point
     this.scene.lingoSprite(this.sp).setPosition(x, y)
     this.scene.boatHandler?.preview(this, this.targets.get(this.scene.mouseMaster.getToWhere()))
   }
 
   mouse (obj, what) {
     if (what !== 'up' || !this.handler) return
-    const { x, y } = pointerWorld(this.scene)
-    if (x === this.startX && y === this.startY) {
-      const snd = this.scene.game.mulle.getPart(this.partId).getSndDescription()
+    const pointer = this.scene.input.activePointer
+    const { x, y } = this.scene.mouseMaster.point
+    const { game } = this.scene
+    let tap
+    if (this.carrying) tap = withinTap(pointer.x - this.pickedAt.x, pointer.y - this.pickedAt.y, this.scene.scale.displayScale)
+    else tap = pointer.wasTouch ? !this.moved && isTap(this.scene, pointer) : x === this.startX && y === this.startY
+    if (tap && !this.carrying && carries(game)) {
+      this.carrying = true
+      this.pickedAt = { x: pointer.x, y: pointer.y }
+      this.scene.mouseMaster.lift = 0
+      const { handler } = this
+      game.mulle.carried = { cancel: () => handler.putBack() }
+      return
+    }
+    if (tap) {
+      const snd = game.mulle.getPart(this.partId).getSndDescription()
       if (snd) this.scene.makeMulleTalk(snd)
     }
-    this.handler.dropped(this.partId, { x, y })
+    // the second click at the same place puts the part back
+    if (tap && this.carrying) this.handler.putBack()
+    else this.handler.dropped(this.partId, { x, y })
   }
 }
 
@@ -194,10 +220,32 @@ export class JunkHandler {
   }
 
   pickedUp (partId, picture, source) {
+    const entry = !source && this.scene.game.mulle.user.getJunk(this.where).find(p => p[0] === partId)
+    const origin = entry ? { x: entry[1], y: entry[2] } : undefined
     if (!source) this.scene.game.mulle.user.removeJunkPart(this.where, partId)
     this.dragScript = new DragScript(this.scene, this, partId, picture)
     this.dragScript.source = source
+    this.dragScript.origin = origin
     this.scene.boatHandler?.startDrag(this.dragScript)
+  }
+
+  /** Return the carried part to where it was picked up */
+  putBack () {
+    const { scene, where } = this
+    const { mulle } = scene.game
+    const drag = this.dragScript
+    scene.boatHandler?.preview(drag, undefined)
+    drag.kill()
+    this.dragScript = null
+    if (drag.source) {
+      Object.assign(mulle.user.boat, drag.source)
+      scene.boatHandler.boat.rebuild()
+    } else {
+      mulle.user.addJunkPart(where, drag.partId, drag.origin)
+    }
+    mulle.saveData()
+    this.drawParts()
+    scene.boatHandler?.drawParts()
   }
 
   /** The part is let go at `loc`. Where it goes depends on the mouse object under the pointer. */

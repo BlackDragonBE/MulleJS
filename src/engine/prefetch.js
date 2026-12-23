@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { lowMemory, loadPack } from './memory'
 
 // Loads atlas packs before the scene that needs them starts, so that the scene starts at once.
 // A scene that runs next to the game scenes owns a loader of its own; textures and sounds go into the global
@@ -35,6 +36,7 @@ class PrefetchScene extends Phaser.Scene {
 
   /** The packs of the scenes that are likely to come after `scene` (its `next` keys) */
   ahead (scene) {
+    if (lowMemory) return
     for (const key of scene.next || []) {
       for (const pack of this.packsOf(key)) this.request(pack)
     }
@@ -42,6 +44,7 @@ class PrefetchScene extends Phaser.Scene {
 
   /** Load all packs of a scene, before the others in the queue. For the time that a transition still shows. */
   fetch (key) {
+    if (lowMemory) return Promise.resolve()
     return Promise.all(this.packsOf(key).reverse().map(pack => this.request(pack, true)))
   }
 
@@ -79,7 +82,7 @@ class PrefetchScene extends Phaser.Scene {
       job.resolve()
       this.pump()
     })
-    this.load.pack(job.pack, 'assets/' + job.pack + '-pack.json')
+    loadPack(this.load, job.pack)
     this.load.start()
   }
 }

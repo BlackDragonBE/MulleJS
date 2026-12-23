@@ -27,6 +27,11 @@ const KIND = Object.fromEntries(Object.entries(SCRIPT).map(([kind, member]) => [
 const CUE_LOOP_BACK = 7 // cue_loop goes back 7 frames
 
 export default class ShowBoatScene extends PlayheadScene {
+  /** A film: it gets a skip button */
+  get film () {
+    return true
+  }
+
   constructor () {
     super('showboat', 'showboat', 'showboat')
     this.movieFile = 'SHOWBOAT.DXR'

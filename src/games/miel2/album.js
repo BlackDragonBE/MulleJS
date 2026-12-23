@@ -4,6 +4,7 @@
 import MielScene from './scene'
 import Boat from './boat'
 import { drawBoatAt } from './boatview'
+import TextInput from 'objects/TextInput'
 
 export const MEDAL_PICTURES = ['00n001v0', '00n003v0', '00n005v0', '00n006v0', '00n008v0', '00n007v0']
 
@@ -41,7 +42,6 @@ export default class AlbumScene extends MielScene {
     this.changedName = false
     this.boatPasted = false
     this.currentBoatSlot = null
-    this.typed = ''
     this.editable = false
     this.pasteObjects = []
     this.dialogue = null
@@ -50,10 +50,10 @@ export default class AlbumScene extends MielScene {
     // The button of the file dialog has no use: the slots replace the file
     this.setMember(SP.DialogueButton, null)
 
-    this.nameText = this.add.text(NAME.x, NAME.y, '', FONT).setDepth(90)
-    this.caret = this.add.text(NAME.x, NAME.y, '|', FONT).setDepth(90).setVisible(false)
-    this.time.addEvent({ delay: 500, loop: true, callback: () => this.caret.setVisible(this.editable && !this.caret.visible) })
-    this.input.keyboard.on('keydown', e => this.key(e))
+    // An HTML field, so that a phone opens its keyboard
+    this.nameInput = new TextInput(this.game, NAME.x, NAME.y, NAME.maxWidth, 20, 'Arial, sans-serif')
+    this.nameInput.input.style.color = FONT.color
+    this.nameInput.input.addEventListener('input', () => { this.changedName = true })
 
     this.mouseObject(null, [bounds(this.lingoSprite(SP.GoBack))], 500, { cursor: CURSOR, click: { call: () => this.leave() } })
     this.slotAreas()
@@ -148,36 +148,21 @@ export default class AlbumScene extends MielScene {
   // ----- name -----
 
   setName (name) {
-    this.typed = name
-    this.updateName()
-  }
-
-  updateName () {
-    this.nameText.setText(this.typed)
-    this.caret.setX(this.nameText.x + this.nameText.width)
-  }
-
-  /** Typing in the field of the name. It may not be wider than the plate. */
-  key (e) {
-    if (!this.editable) return
-    if (e.key === 'Backspace') {
-      this.typed = this.typed.slice(0, -1)
-    } else if (e.key.length === 1) {
-      this.nameText.setText(this.typed + e.key)
-      if (this.nameText.width <= NAME.maxWidth) this.typed += e.key
-    } else {
-      return
-    }
-    this.changedName = true
-    this.updateName()
+    this.nameInput.text(name)
+    this.nameInput.input.readOnly = !this.editable
+    // An empty field that cannot take a name must not show a caret or open a keyboard
+    this.nameInput.input.style.pointerEvents = this.editable ? 'auto' : 'none'
+    if (this.editable) this.nameInput.input.focus()
+    else this.nameInput.input.blur()
   }
 
   /** Dir.saveIfNecessary: a changed name goes to the saved boat, and to the boat itself when it was just saved */
   saveIfNecessary () {
     if (!this.changedName) return
     const boat = this.slot(this.chosen)
-    if (boat) boat.name = this.typed
-    if (this.chosen === this.currentBoatSlot) this.user.boat.name = this.typed
+    const name = this.nameInput.value()
+    if (boat) boat.name = name
+    if (this.chosen === this.currentBoatSlot) this.user.boat.name = name
     this.findFirstFree()
   }
 
@@ -259,6 +244,15 @@ export default class AlbumScene extends MielScene {
     mulle.goto('quay')
   }
 
+  padBack () {
+    this.leave()
+  }
+
+  padPage (direction) {
+    const slot = this.chosen + direction
+    if (slot >= 1 && slot <= SLOTS && !this.dialogue) this.selectSlot(slot)
+  }
+
   /** GoBackBH */
   leave () {
     this.play('SndMouseClick', 'OPEFFECT')
@@ -270,6 +264,8 @@ export default class AlbumScene extends MielScene {
   /** Dir.kill: the page sound, whichever way the album is left. It sounds on in the next scene. */
   shutdown () {
     super.shutdown()
+    this.nameInput?.remove()
+    this.nameInput = null
     // Not when the scene is left while it still loads
     if (this.effects) this.play('06e003v0')
   }

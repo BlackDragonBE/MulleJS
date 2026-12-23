@@ -21,6 +21,11 @@ export function cueTimes (cues) {
 }
 
 export default class IntroScene extends PlayheadScene {
+  /** A film: it gets a skip button */
+  get film () {
+    return true
+  }
+
   constructor () {
     super('intro', '12')
   }

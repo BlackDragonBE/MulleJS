@@ -8,6 +8,11 @@ const WAIT_FOR_SOUND_FRAME = 71 // BehaviorScript 95: go(the frame) while soundB
 const TRANSITIONS = { 9: ['dissolve', 3200], 70: ['dissolve', 3200] }
 
 export default class LogoScene extends PlayheadScene {
+  /** A film: it gets a skip button */
+  get film () {
+    return true
+  }
+
   constructor () {
     super('lbstart', 'LBstart', 'lbstart')
     this.movieFile = 'LBSTART.DXR'

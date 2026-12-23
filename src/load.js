@@ -1,6 +1,8 @@
 import MullePartData from 'struct/partdata'
 import MulleScene from 'scenes/base'
 import config from 'games/index'
+import { loadPack } from 'engine/memory'
+import { RESUME_KEY } from 'util/resume'
 
 class LoadState extends MulleScene {
   preload () {
@@ -12,7 +14,7 @@ class LoadState extends MulleScene {
     for (const [key, file] of Object.entries(config.json || {})) this.load.json(key, 'data/' + file)
 
     for (const pack of config.packs) {
-      this.load.pack(pack, 'assets/' + pack + '-pack.json')
+      loadPack(this.load, pack)
     }
 
     this.progress = this.add.graphics()
@@ -62,7 +64,26 @@ class LoadState extends MulleScene {
       return
     }
 
+    // After a lost graphics context the page started again: go on with the same player
+    const resume = sessionStorage.getItem(RESUME_KEY)
+    sessionStorage.removeItem(RESUME_KEY)
+    if (resume !== null && this.resume(resume)) return
+
     this.game.mulle.goto(config.startScene)
+  }
+
+  resume (name) {
+    const { mulle } = this.game
+    if (mulle.findUserName(name) === null) return false
+    if (mulle.login) {
+      mulle.login(name)
+      mulle.goto(mulle.user.boat.parts.length ? 'quay' : 'shipyard')
+    } else {
+      mulle.user = mulle.UsersDB[mulle.findUserName(name)]
+      mulle.justStarted = true
+      mulle.goto('garage')
+    }
+    return true
   }
 
   shutdown () {

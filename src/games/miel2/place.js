@@ -57,6 +57,16 @@ export default class PlaceScene extends MielScene {
     this.toolBox = new ToolBox(this)
   }
 
+  padToolbox () {
+    if (!this.toolBox) return
+    if (this.toolBox.displaying) this.toolBox.kill()
+    else this.toolBox.open()
+  }
+
+  padBack () {
+    if (this.toolBox?.displaying) this.toolBox.kill()
+  }
+
   startJunk () {
     this.junk = new JunkHandler(this, this.where)
     this.junk.drawParts()

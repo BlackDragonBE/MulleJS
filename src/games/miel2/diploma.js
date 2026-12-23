@@ -113,6 +113,14 @@ export default class DiplomaScene extends MielScene {
     this.sheet.y = -(next - 1) * STEP
   }
 
+  padBack () {
+    this.leave()
+  }
+
+  padPage (direction) {
+    this.scroll(direction)
+  }
+
   leave () {
     this.game.mulle.goto(SCENES[this.returnTo] || 'quay')
   }
