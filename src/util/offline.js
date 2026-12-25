@@ -105,6 +105,9 @@ export function installOffline (game) {
       const worker = registration.installing
       worker?.addEventListener('statechange', () => { if (worker.state === 'installed') activate() })
     })
+    // Look for a new version now. The check that the browser does by itself waits until the game has loaded, and by
+    // then the player can be past the start screen. It fails without internet, which is fine.
+    registration.update().catch(() => {})
   })
   registered.catch(error => console.warn('[offline]', error))
 
@@ -113,6 +116,7 @@ export function installOffline (game) {
     const scene = game.mulle.activeScene
     if (!scene || [null, 'boot', 'load'].includes(game.mulle.sceneKey()) || scene.load.isLoading()) return
     clearInterval(timer)
-    if (game.mulle.settings.offline[config.id]) downloadAll(game).catch(error => console.warn('[offline]', error))
+    // without internet there is no newer version to load
+    if (navigator.onLine && game.mulle.settings.offline[config.id]) downloadAll(game).catch(error => console.warn('[offline]', error))
   }, 1000)
 }
