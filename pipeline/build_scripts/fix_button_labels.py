@@ -27,6 +27,10 @@ BUTTONS = {
     'plugin-sprites-0': {
         '1': [((0, 88, 78, 106), 'SLUITEN', 100, 'clear')],
     },
+    # miel2 (--site site2): the paper that comes out of the printer on the diploma page
+    'm08-sprites-0': {
+        '17': [((10, 108, 60, 120), 'DIPLOMA', 175, 'fill')],
+    },
 }
 
 
@@ -84,8 +88,12 @@ def main():
     args = ap.parse_args()
     assets = Path(args.site) / 'assets'
     for atlas_name, frames in BUTTONS.items():
+        if not (assets / f'{atlas_name}.json').exists():
+            continue  # an atlas of the other game
         meta = json.loads((assets / f'{atlas_name}.json').read_text())
-        atlas = np.array(Image.open(assets / f'{atlas_name}.png').convert('RGBA'))
+        png = assets / f'{atlas_name}.png'
+        image = png if png.exists() else png.with_suffix('.webp')  # site2 holds WebP
+        atlas = np.array(Image.open(image).convert('RGBA'))
         for key, labels in frames.items():
             f = meta['frames'][key]['frame']
             sprite = atlas[f['y']:f['y'] + f['h'], f['x']:f['x'] + f['w']].copy()
@@ -95,7 +103,7 @@ def main():
                     draw_label(sprite, bbox, text, args.font)
                 print(atlas_name, key, text, bbox)
             atlas[f['y']:f['y'] + f['h'], f['x']:f['x'] + f['w']] = sprite
-        Image.fromarray(atlas).save(assets / f'{atlas_name}.png')
+        Image.fromarray(atlas).save(image, lossless=True, exact=True)
 
 
 if __name__ == '__main__':

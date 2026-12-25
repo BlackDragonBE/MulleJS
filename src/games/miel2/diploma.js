@@ -1,7 +1,9 @@
 // Diploma (movie 08): a long paper with the name of the player, the name of the boat, the boat and its medals.
-// The paper scrolls in three steps (ScrollBH). Print draws the whole paper and opens the print dialog of the browser.
+// The whole paper is shown at once, scaled down, on a wooden board; the original scrolls it in three steps (ScrollBH).
+// Print opens the print dialog of the browser with the paper at full size.
 // WhereFrom says which scene opened the diploma; closing it goes back there.
 import MielScene from './scene'
+import Phaser from 'phaser'
 import MulleSprite from 'objects/sprite'
 import Boat from './boat'
 import { drawBoatAt } from './boatview'
@@ -11,8 +13,10 @@ import { R } from 'engine/display'
 // Members of the medal pictures in 08.DXR, by medal number
 const MEDAL_MEMBERS = [73, 75, 77, 78, 80, 79]
 const PAPER = { x: 10, y: 2, w: 557, h: 806 }
-const TOP = 410 // Where the paper sits before it scrolls (tempV of ScrollBH at nowAt 1)
-const STEP = Math.trunc((812 - 300) / 3)
+const TOP = 410 // Stage y of the sprites of the paper (tempV of ScrollBH at nowAt 1)
+const BOARD = { x: 293, y: 240, w: 587, h: 480 } // Left of the column with the buttons
+const SHOWN = 468 / PAPER.h // Scale of the paper on the board
+const TEXTURE = 'diplomaPaper'
 const SCENES = { '01': 'shipyard', '02': 'shelf', '03': 'yard', '04': 'quay', '05': 'world' }
 const CURSOR = { rollOver: 'Clickable' }
 const FONT = '"Times New Roman", Times, serif'
@@ -36,32 +40,46 @@ export default class DiplomaScene extends MielScene {
     super.create()
     const { mulle } = this.game
     const { user } = mulle
-    this.spriteList = { BoatStart: 2, ToBeCaptured: 82, Scroller: 110 }
+    this.spriteList = { BoatStart: 2 }
     this.returnTo = mulle.whereFrom || '04'
     mulle.whereFrom = '08'
-    this.nowAt = 1
     this.strings = this.cache.json.get('strings08')['08.DXR']
 
-    this.add.rectangle(0, -9, 587, 503, 0x000000).setOrigin(0).setDepth(1)
     this.showFrame(1)
-    // The paper is one piece that moves; the Lingo moves each of its sprites by the same step
-    this.sheet = this.add.container(0, 0).setDepth(54)
+    // The boards of the chest under the paper
+    this.setMember(1, '09b007v0').setPosition(BOARD.x, BOARD.y).setDisplaySize(BOARD.w, BOARD.h)
+    // The paper is one piece; it is drawn into a texture below
+    this.sheet = this.add.container(0, 0)
     this.sheet.add(this.add.rectangle(PAPER.x, PAPER.y, PAPER.w, PAPER.h, 0xffffff).setOrigin(0).setDepth(0))
     for (const channel of [55, 56, 60, 61, 84, 85]) this.sheet.add(this.lingoSprite(channel).setY(TOP))
-    // What the Lingo shows or hides itself
-    for (const channel of [58, 59, 63, 64, 65, 66, 67, 68, 82, 109, 119, 120]) this.setMember(channel, null)
+    // What the Lingo shows or hides itself, and the scroll arrows
+    for (const channel of [58, 59, 63, 64, 65, 66, 67, 68, 78, 79, 82, 109, 119, 120]) this.setMember(channel, null)
 
-    this.line(user.userName, 170, 18)
-    this.line(this.strings[69], 191, 15)
-    this.line(user.boat.name || ' ', 211, 20)
+    this.line(user.userName, 168, 26)
+    this.line(this.strings[69], 198, 22)
+    this.line(user.boat.name || ' ', 222, 34)
     this.drawBoat()
     this.drawMedals()
     this.sheet.sort('depth')
+    this.showPaper()
 
-    this.button(78, () => this.scroll(-1))
-    this.button(79, () => this.scroll(1))
     this.button(81, () => this.print())
     this.button(80, () => this.leave())
+  }
+
+  /** Draw the whole paper into one texture and put it on the board, smoothly scaled down */
+  showPaper () {
+    if (this.textures.exists(TEXTURE)) this.textures.remove(TEXTURE)
+    this.paper = this.textures.addDynamicTexture(TEXTURE, PAPER.w * R, PAPER.h * R, false)
+    this.paper.setFilter(Phaser.Textures.FilterMode.LINEAR) // before the draw: it empties a drawn texture
+    this.paper.camera.setZoom(R).centerOn(PAPER.x + PAPER.w / 2, PAPER.y + PAPER.h / 2)
+    this.paper.draw(this.sheet)
+    this.paper.render()
+    this.sheet.destroy()
+    const w = PAPER.w * SHOWN
+    const h = PAPER.h * SHOWN
+    this.add.rectangle(BOARD.x + 4, BOARD.y + 4, w, h, 0x000000, 0.4).setDepth(54)
+    this.add.image(BOARD.x, BOARD.y, TEXTURE).setDisplaySize(w, h).setDepth(55)
   }
 
   button (channel, click) {
@@ -105,20 +123,8 @@ export default class DiplomaScene extends MielScene {
     }
   }
 
-  /** ScrollBH.scroll */
-  scroll (direction) {
-    const next = this.nowAt + direction
-    if (next < 1 || next > 3) return
-    this.nowAt = next
-    this.sheet.y = -(next - 1) * STEP
-  }
-
   padBack () {
     this.leave()
-  }
-
-  padPage (direction) {
-    this.scroll(direction)
   }
 
   leave () {
@@ -128,15 +134,7 @@ export default class DiplomaScene extends MielScene {
   /** PrintBH: the whole paper goes to the print dialog of the browser, without the buttons */
   print () {
     this.play('SndMouseClick', 'OPEFFECT')
-    const key = 'diplomaPrint'
-    const texture = this.textures.addDynamicTexture(key, PAPER.w * R, PAPER.h * R, false)
-    texture.camera.setZoom(R).centerOn(PAPER.x + PAPER.w / 2, PAPER.y + PAPER.h / 2)
-    const scrolled = this.sheet.y
-    this.sheet.y = 0
-    texture.draw(this.sheet)
-    texture.render()
-    this.sheet.y = scrolled
-    texture.snapshot(image => {
+    this.paper.snapshot(image => {
       const style = document.createElement('style')
       image.id = 'diploma-print'
       style.textContent = `
@@ -154,8 +152,12 @@ export default class DiplomaScene extends MielScene {
       } finally {
         image.remove()
         style.remove()
-        this.textures.remove(key)
       }
     })
+  }
+
+  shutdown () {
+    super.shutdown()
+    if (this.textures.exists(TEXTURE)) this.textures.remove(TEXTURE)
   }
 }

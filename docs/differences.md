@@ -12,7 +12,8 @@ The port aims to match the original games. Where it differs, the changes are lis
 ## Graphics
 
 - Sprites are upscaled to 2x with ESRGAN (`site/` and `site2/`). The original files stay in `site_original/`. `site2_original/` holds the miel2 files before the upscale (do not edit it).
-- miel1: upscaling blurred some lettering. These were redrawn by script: the road signs on the map backgrounds, the "MIEL MONTEUR" mailbox label in the yard, and the button labels in the diploma, photo album and plugin scenes. miel2 needed no redraw: its labels look the same as the originals.
+- miel1: upscaling blurred some lettering. These were redrawn by script: the road signs on the map backgrounds, the "MIEL MONTEUR" mailbox label in the yard, and the button labels in the diploma, photo album and plugin scenes. miel2: only the word "DIPLOMA" on the print button of the diploma was redrawn.
+- miel2: the diploma page shows the whole paper at once, scaled down on a wooden board. The original shows it at full size and scrolls it with two arrows. Print gives the paper at full size.
 - miel2: the terrain data (`topography-*`) is not upscaled, because the game reads it as pixel data.
 
 ## Quality of life
