@@ -4,11 +4,12 @@ import { isInstalled } from 'util/storage'
 
 const ICON_MENU = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 
-/** A button for a panel of the overlay */
-export function panelButton (host, label, onclick, extra = '') {
+/** A button for a panel of the overlay; `title` is the hover text */
+export function panelButton (host, label, onclick, extra = '', title = '') {
   const b = document.createElement('button')
   b.type = 'button'
   b.className = 'button ' + extra
+  b.title = title
   b.textContent = label
   b.addEventListener('click', onclick)
   host.appendChild(b)
@@ -47,12 +48,12 @@ export function createPauseMenu (game, stage) {
     const title = document.createElement('h2')
     title.textContent = 'Pauze'
     panel.appendChild(title)
-    resumeButton = panelButton(panel, 'Verder spelen', () => menu.close(), 'wide')
+    resumeButton = panelButton(panel, 'Verder spelen', () => menu.close(), 'wide', 'Sluit het menu en speel verder')
     addSettingsControls(game, panel)
     panelButton(panel, 'Volledig scherm', () => {
       if (game.scale.isFullscreen) game.scale.stopFullscreen()
       else game.scale.startFullscreen()
-    }, 'fullscreen-btn')
+    }, 'fullscreen-btn', 'Speel op het hele scherm of ga terug')
     if (document.documentElement.classList.contains('no-fullscreen') && !isInstalled()) {
       const hint = document.createElement('p')
       hint.className = 'install-hint'

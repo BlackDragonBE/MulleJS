@@ -24,12 +24,12 @@ export function createConfirm (game, stage) {
     game.mulle.input.overlays.hide(root)
   }
   // the safe answer comes first: it has the focus of a gamepad
-  const no = panelButton(panel, 'Nee', close, 'no')
+  const no = panelButton(panel, 'Nee', close, 'no', 'Niets weggooien')
   panelButton(panel, 'Ja, weggooien', () => {
     const yes = action
     close()
     yes?.()
-  }, 'yes')
+  }, 'yes', 'Dit kun je niet ongedaan maken')
   root.padBack = close
   window.addEventListener('keydown', e => { if (e.key === 'Escape') close() })
 

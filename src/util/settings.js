@@ -66,11 +66,12 @@ function offlineLabel (s) {
   return download === 'ready' || s.offline[config.id] ? 'Klaar voor offline' : 'Offline spelen'
 }
 
-// A button is an optional icon plus a label span
-function button (host, label, onclick, icon = '') {
+// A button is an optional icon plus a label span; `title` is the hover text
+function button (host, title, label, onclick, icon = '') {
   const b = document.createElement('button')
   b.type = 'button'
   b.className = 'button'
+  b.title = title
   b.innerHTML = icon + '<span></span>'
   b.lastChild.textContent = label
   b.addEventListener('click', onclick)
@@ -148,13 +149,13 @@ export function typing (e) {
 export function addSettingsControls (game, host) {
   const s = game.mulle.settings
 
-  const muteBtn = button(host, '', () => toggleMute(game))
+  const muteBtn = button(host, '', '', () => toggleMute(game))
   muteBtn.classList.add('icon-btn')
 
   const label = document.createElement('label')
   label.className = 'volume'
   const range = document.createElement('input')
-  range.title = 'Volume'
+  range.title = 'Harder of zachter'
   range.setAttribute('aria-label', 'Volume')
   range.type = 'range'
   range.min = 0
@@ -169,14 +170,14 @@ export function addSettingsControls (game, host) {
   label.appendChild(range)
   host.appendChild(label)
 
-  const subBtn = button(host, '', () => {
+  const subBtn = button(host, 'Zet de tekst bij de stemmen aan of uit', '', () => {
     s.subtitles = !s.subtitles
     if (!s.subtitles && game.mulle.subtitle) game.mulle.subtitle.clearTimed()
     saveSettings(s)
     refresh()
   }, ICON_SUBS_ON)
 
-  const carryBtn = button(host, '', () => {
+  const carryBtn = button(host, 'Aan: klik om iets op te pakken en klik nog eens om het neer te leggen. Uit: slepen', '', () => {
     s.carry = !s.carry
     saveSettings(s)
     refresh()
@@ -184,14 +185,14 @@ export function addSettingsControls (game, host) {
 
   // only where the browser can vibrate
   const vibrationBtn = 'vibrate' in navigator && window.matchMedia('(pointer: coarse)').matches
-    ? button(host, '', () => {
+    ? button(host, 'Zet het trillen van het apparaat aan of uit', '', () => {
       s.vibration = !s.vibration
       saveSettings(s)
       refresh()
     }, ICON_VIBRATE)
     : null
 
-  button(host, 'Back-up maken', () => backup(game), ICON_BACKUP)
+  button(host, 'Bewaar alle profielen in een bestand', 'Back-up maken', () => backup(game), ICON_BACKUP)
 
   const file = document.createElement('input')
   file.type = 'file'
@@ -202,17 +203,18 @@ export function addSettingsControls (game, host) {
     if (f) restore(game, f).finally(() => { file.value = '' })
   })
   host.appendChild(file)
-  button(host, 'Back-up terugzetten', () => file.click(), ICON_RESTORE)
+  button(host, 'Zet profielen terug uit een back-upbestand; dit vervangt de huidige voortgang', 'Back-up terugzetten', () => file.click(), ICON_RESTORE)
 
   // only the online version has a service worker
   const offlineBtn = game.mulle.downloadAll
-    ? button(host, '', () => playOffline(game), ICON_OFFLINE)
+    ? button(host, 'Download het hele spel om zonder internet te spelen', '', () => playOffline(game), ICON_OFFLINE)
     : null
 
   if (window.MULLE_OTHER_GAME) {
     const link = document.createElement('a')
     link.className = 'button'
     link.href = window.MULLE_OTHER_GAME
+    link.title = 'Ga naar het andere spel'
     link.textContent = 'Speel ook: ' + config.otherTitle
     host.appendChild(link)
   }
@@ -249,6 +251,6 @@ export function installSettings (game) {
 
   const host = document.getElementById('settings')
   if (!host) return
-  button(host, 'Pauze (P)', () => game.mulle.input.menu.open())
+  button(host, 'Zet het spel stil en open het menu', 'Pauze (P)', () => game.mulle.input.menu.open())
   addSettingsControls(game, host)
 }

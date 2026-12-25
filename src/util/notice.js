@@ -10,16 +10,17 @@ export function notice (text, label, action) {
   message.textContent = text
   root.appendChild(message)
 
-  const button = (content, onclick) => {
+  const button = (content, onclick, title) => {
     const b = document.createElement('button')
     b.type = 'button'
     b.className = 'button'
+    b.title = title
     b.textContent = content
     b.addEventListener('click', onclick)
     root.appendChild(b)
     return b
   }
-  if (label) button(label, () => { root.remove(); action() })
-  button('×', () => root.remove()).setAttribute('aria-label', 'Sluiten')
+  if (label) button(label, () => { root.remove(); action() }, 'Bewaar alle profielen in een bestand')
+  button('×', () => root.remove(), 'Sluiten').setAttribute('aria-label', 'Sluiten')
   document.getElementById('stage').appendChild(root)
 }
