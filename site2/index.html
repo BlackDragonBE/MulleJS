@@ -7,6 +7,18 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Miel Monteur - Recht door Zee!</title>
+  <link rel="icon" href="ui/icon-192.png">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Bouw boten met Miel Monteur en vaar de zee op. Speel het klassieke spel gratis in je browser, op computer, telefoon of tablet.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Miel Monteur - Recht door Zee!">
+  <meta property="og:description" content="Bouw boten met Miel Monteur en vaar de zee op. Speel het klassieke spel gratis in je browser, op computer, telefoon of tablet.">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:url" content="https://blackdragonbe.github.io/MulleJS/miel2/">
+  <meta property="og:image" content="https://blackdragonbe.github.io/MulleJS/miel2/ui/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="ui/icon-192.png">
   <meta name="mobile-web-app-capable" content="yes">
@@ -15,12 +27,11 @@
   <script>
     // The shared bundle runs the game that the page names. Paths in the game are relative to this folder.
     window.MULLE_GAME = 'miel2'
-    window.MULLE_LANGUAGE = 'dutch'
     window.MULLE_SUBTITLE_FILE = 'data/subtitles/dutch/all.json'
-    // The sprites in assets/ are not upscaled
+    // The sprites in assets/ are 2x; render the canvas at 2x too
     window.MULLE_RESOLUTION = 2
   </script>
-  <script src="bundle.js?v=b3f5909664"></script>
+  <script src="bundle.js?v=7fad563984"></script>
 
   <link href="style.css" rel="stylesheet" />
   <link href="cursors.css" rel="stylesheet" />

@@ -8,7 +8,7 @@ const params = new URLSearchParams(window.location.search)
 export const lowMemory = params.has('lowmem') || window.matchMedia('(pointer: coarse)').matches
 
 // The *.half.* files come from tools/to_half.py. The Pages workflow makes them and sets the flag.
-const halfSize = lowMemory && (window.MULLE_HALF_ATLASES === true || params.has('half'))
+export const halfSize = lowMemory && (window.MULLE_HALF_ATLASES === true || params.has('half'))
 
 /** Queue the asset pack assets/<pack>-pack.json */
 export function loadPack (loader, pack) {
@@ -32,7 +32,7 @@ function atlasKeys (game, pack) {
  */
 export function unloadAtlases (game, scene) {
   const keep = new Set()
-  for (const pack of [...config.packs, ...scene.packList()]) {
+  for (const pack of [...config.packs, ...config.latePacks, ...scene.packList()]) {
     for (const key of atlasKeys(game, pack)) keep.add(key)
   }
 

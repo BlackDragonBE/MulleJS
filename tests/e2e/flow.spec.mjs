@@ -6,8 +6,19 @@ const waitScene = (page, key, timeout) =>
   page.waitForFunction(k => window.dbg && dbg.scene() === k, key, { timeout })
 
 test('intro to menu', async ({ page }) => {
+  await page.addInitScript(() => {
+    const timer = setInterval(() => {
+      if (window.dbg?.scene() !== 'intro') return
+      window.__introAt = performance.now()
+      clearInterval(timer)
+    }, 10)
+  })
   await open(page)
   await ready(page, 'intro')
+  await page.waitForFunction(() => window.__introAt)
+  // the car parts are not needed for the start screen
+  expect(await page.evaluate(() => performance.getEntriesByType('resource')
+    .filter(e => e.name.includes('carparts-') && e.startTime < window.__introAt).map(e => e.name))).toEqual([])
   await clickGame(page, 320, 240)
   await page.evaluate(() => dbg.until(() => dbg.scene() === 'menu', 60000))
   expect(await scene(page)).toBe('menu')
@@ -120,5 +131,43 @@ test('yard garage door works when arriving by car', async ({ page }) => {
   await page.mouse.move(p.x, p.y)
   await page.mouse.click(p.x, p.y)
   await waitScene(page, 'garage', 10000)
+  expectNoErrors(page)
+})
+
+test('a failed download offers a new try', async ({ page }) => {
+  // before the page loads: the garage fetches the junk yard ahead
+  await page.route('**/junk-sprites-0*', route => route.abort())
+  await open(page, { scene: 'garage' })
+  await ready(page, 'garage')
+  await page.evaluate(() => dbg.go('junk'))
+  const block = page.locator('.overlay.block')
+  await expect(block).toBeVisible({ timeout: 30000 })
+  await page.unroute('**/junk-sprites-0*')
+  await Promise.all([page.waitForEvent('load'), block.locator('button').click()])
+  await ready(page, 'garage')
+  expect(await page.evaluate(() => game.mulle.user.UserId)).toBe('Test')
+})
+
+test('P opens and closes the pause menu', async ({ page }) => {
+  await open(page, { scene: 'garage' })
+  await ready(page, 'garage')
+  await page.keyboard.press('p')
+  await expect(page.locator('.overlay.pause')).toBeVisible()
+  expect(await page.evaluate(() => game.isPaused)).toBe(true)
+  await expect(page.getByRole('button', { name: 'Verder spelen' })).toBeFocused()
+  await page.keyboard.press('p')
+  await expect(page.locator('.overlay.pause')).toBeHidden()
+  expect(await page.evaluate(() => game.isPaused)).toBe(false)
+  expectNoErrors(page)
+})
+
+test('P in the name field is a letter', async ({ page }) => {
+  await open(page, { scene: 'menu' })
+  await ready(page, 'menu')
+  const input = page.locator('#player input')
+  await input.waitFor({ timeout: 10000 })
+  await input.press('p')
+  await expect(input).toHaveValue('p')
+  await expect(page.locator('.overlay.pause')).toBeHidden()
   expectNoErrors(page)
 })

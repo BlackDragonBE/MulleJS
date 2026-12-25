@@ -3,6 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,12 +12,13 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       # site2/assets (miel2) lives in Git LFS. Cache the LFS objects so a run does not use the LFS bandwidth quota every time.
       - uses: actions/checkout@v4
@@ -30,43 +32,64 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      # package-lock.json pins one dependency over ssh (used only by the extraction pipeline). Fetch it over https.
-      - run: git config --global url."https://github.com/".insteadOf ssh://git@github.com/
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npx vitest run
-      - run: npx vite build
-      # Same copy and cache-busting stamp as tools/stamp_bundle.ps1. miel2 (site2/) is served from /miel2/ and gets its own copy of the bundle.
-      - name: Stamp bundle hash
-        run: |
-          cp site/bundle.js site2/bundle.js
-          cp site/style.css site2/style.css
-          hash=$(sha256sum site/bundle.js | cut -c1-10)
-          sed -i -E "s/bundle\.js(\?v=[^\"']*)?/bundle.js?v=$hash/" site/index.html site2/index.html
-          grep -n "bundle.js" site/index.html site2/index.html
-      - name: Add miel2 to the site
-        run: |
-          mkdir site/miel2
-          cp -r site2/. site/miel2/
-          du -sh site
-      # Smaller downloads: lossy WebP for the deployed copy only. The repository keeps the lossless images.
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Compress images
-        run: |
-          pip install --quiet pillow
-          # Half-size atlases for phones, and the flag that makes the pages ask for them
-          python3 tools/to_half.py site site/miel2
-          sed -i -E "s/window\.MULLE_RESOLUTION = 2/&; window.MULLE_HALF_ATLASES = true/" site/index.html site/miel2/index.html
-          grep -n "MULLE_HALF_ATLASES" site/index.html site/miel2/index.html
-          python3 tools/to_lossy_webp.py site
+      # package-lock.json pins one dependency over ssh (used only by the extraction pipeline). Fetch it over https.
+      - run: git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run lint
+      - run: npx vitest run
+      - run: npx vite build
+      - run: cp site/bundle.js site/style.css site2/
+      - run: npx playwright install --with-deps chromium
+      # Not here: the visual tests (their pictures come from Windows, and fonts differ on Linux), the @slow world
+      # tests and memory.spec.
+      - run: npx playwright test flow.spec
+      - run: npx playwright test -c playwright.miel2.config.mjs
+      - run: npx playwright test -c playwright.phone.config.mjs comfort gamepad layout recovery touch
+      - run: pip install --quiet pillow imageio-ffmpeg
+      - run: python3 tools/build_pages.py tmp/pages --fast
+      - run: npx playwright test -c playwright.pages.config.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results
+          path: tests/**/.results*
+          include-hidden-files: true
+
+  build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
+      - uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles('.lfs-assets-id') }}
+      - run: git lfs pull
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx vite build
+      # Both games, with cache-busting stamps, smaller images, MP3 copies and the service workers
+      - run: pip install --quiet pillow imageio-ffmpeg
+      - run: python3 tools/build_pages.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
 
   deploy:
-    needs: build
+    needs: [test, build]
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

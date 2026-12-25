@@ -134,7 +134,6 @@ async function run (name) {
     window.__props = props || {}
     u.boat.parts = [g.cache.json.get('DatacstDB').WoodHullsDB[0]]
     u.boat.medals = u.boat.medals || []
-    // eslint-disable-next-line no-new-func
     new Function('return ' + setup)()(u, m)
     const before = JSON.stringify({ inv: Object.keys(u.inventory), done: u.completedMissions, given: u.givenMissions, medals: u.boat.medals, gifts: u.gifts })
     const partsBefore = JSON.stringify(Object.values(u.junk).flat().map(p => p[0]))

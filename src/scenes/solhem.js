@@ -119,7 +119,7 @@ class SolhemState extends DestinationState {
       if (hasLadder) askForHelp()
       else this.play('86d001v0', askForHelp)
     } else {
-      var car = new MulleBuildCar(this, 257, 344, null, true, true)
+      const car = new MulleBuildCar(this, 257, 344, null, true, true)
 
       const miaBody = new MulleActor(this, 277, 246, 'miaBody')
       miaBody.play('idle')

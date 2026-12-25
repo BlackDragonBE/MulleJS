@@ -15,6 +15,8 @@ const LOGO_SOUND = 'LBVINJ'
 const CREDIT_POSITIONS = [[321, 276], [319, 156], [321, 276], [321, 273], [330, 278], [320, 240], [320, 240]]
 
 class TitleState extends MulleScene {
+  early = true
+
   /** A film: it gets a skip button */
   get film () {
     return true
@@ -53,7 +55,7 @@ class TitleState extends MulleScene {
 
 // No logo animation: this screen only exists because browsers block sound until the first click.
 export class IntroState extends TitleState {
-  next = ['menu'] // loads while the start screen and the logo show
+  next = ['menu', 'garage'] // load while the start screen and the logo show
 
   preload () {
     loadPack(this.load, 'lbstart')

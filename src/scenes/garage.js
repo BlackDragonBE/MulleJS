@@ -1,4 +1,3 @@
-import Phaser from 'phaser'
 /**
  * GarageState
  * @module GarageState
@@ -14,7 +13,6 @@ import MulleButton from '../objects/button'
 import MulleCarPart from '../objects/carpart'
 import MulleToolbox from '../objects/toolbox'
 import { installBuffa } from '../objects/buffa'
-import SubtitleLoader from '../objects/SubtitleLoader'
 import { startPhone, blockInput } from '../util/missions'
 import { addJunkPart, correctPosition, sortedIds } from '../struct/junkpiles'
 import { toTop } from '../engine/display'
@@ -30,9 +28,6 @@ class GarageState extends MulleScene {
   preload () {
     this.DirResource = '03.DXR'
     super.preload()
-    this.subtitles = new SubtitleLoader(this.game, 'garage', ['english'])
-    this.subtitles.preload()
-    this.subtitles.preload('carparts')
   }
 
   init (data) {
@@ -198,8 +193,6 @@ class GarageState extends MulleScene {
     this.door_side = null
 
     this.game.mulle.addAudio('garage')
-    this.subtitles.load()
-    this.subtitles.load('carparts')
 
 
     const background = new MulleSprite(this, 320, 240)
@@ -382,7 +375,6 @@ class GarageState extends MulleScene {
   }
 
   shutdown () {
-    console.log('shutdown garage')
 
     if (this.idleTalk) this.idleTalk.remove(false)
     this.saveState()

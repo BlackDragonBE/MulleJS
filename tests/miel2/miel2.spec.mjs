@@ -10,7 +10,6 @@ function watch (page) {
   return () => errors.filter(e => !e.includes('favicon'))
 }
 
-const sceneKey = page => page.evaluate(() => window.game?.scene.getScenes(true)[0]?.sys.settings.key)
 const waitScene = (page, key, timeout = 60000) =>
   page.waitForFunction(k => window.game?.scene.getScenes(true)[0]?.sys.settings.key === k, key, { timeout })
 

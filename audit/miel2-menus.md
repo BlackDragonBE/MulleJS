@@ -1,5 +1,7 @@
 # miel2 audit: menus and frame movies (06, 08, 10, 11, 12, 13, 14, LBstart, StartCD, toolbox, cursors)
 
+Status: this report describes the port before commit 330a6ce (2026-12-22). That commit and 7012a77 fixed the findings, except where `docs/differences.md` lists a deliberate difference.
+
 Method: I compared the Lingo, the scores (`site2/data/score/`) and the raw score behaviours with `src/games/miel2/`. I did not run the game. All findings are static.
 
 Counts: High 1, Medium 3, Low 7.

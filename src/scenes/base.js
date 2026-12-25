@@ -9,6 +9,8 @@ import { drawStill } from '../util/cutscene'
 import { drawLoadBar } from '../util/loadbar'
 import { R } from '../engine/display'
 import { lowMemory, loadPack, unloadAtlases } from '../engine/memory'
+import { reloadForPlayer } from '../util/resume'
+import config from '../games/index'
 
 /**
  * MulleScene, extension of phaser scene
@@ -30,11 +32,18 @@ class MulleScene extends Phaser.Scene {
     this.shutDown = false
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.runShutdown, this)
     this.cameras.main.setZoom(R).centerOn(320, 240)
+    this.load.off('loaderror', this.loadFailed, this).on('loaderror', this.loadFailed, this)
+  }
+
+  /** The loader gave up on a file, after its own retries */
+  loadFailed () {
+    this.game.mulle.input.block('Een deel van het spel kon niet laden. Controleer je internetverbinding.',
+      'Opnieuw proberen', () => reloadForPlayer(this.game))
   }
 
   /** Asset packs that the scene needs (assets/<name>-pack.json). Scenes set `packs`. */
   packList () {
-    return this.packs || []
+    return [...(this.early ? [] : config.latePacks), ...(this.packs || [])]
   }
 
   preload () {
@@ -44,7 +53,6 @@ class MulleScene extends Phaser.Scene {
     for (const pack of this.packList()) loadPack(this.load, pack)
 
     if (this.game.mulle.activeCutscene) {
-      console.log('cutscene', this.scene.key, this.game.mulle.activeCutscene)
 
       this.cutscene = drawStill(this, this.game.mulle.activeCutscene)
 
@@ -60,7 +68,6 @@ class MulleScene extends Phaser.Scene {
 
   create () {
     if (this.cutscene) {
-      console.log('destroy cutscene')
       this.cutscene.destroy()
       this.game.mulle.activeCutscene = null
 
@@ -68,6 +75,8 @@ class MulleScene extends Phaser.Scene {
       this.cutscene = null
       this.progress = null
     }
+
+    if (!this.early) for (const pack of config.latePacks) this.game.mulle.addAudio(pack)
 
     this.game.mulle.cursor.reset()
 

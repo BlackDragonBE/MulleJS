@@ -54,7 +54,8 @@ export function createGamepad (game, stage) {
 
   // ----- the pause menu, the letter board and other dialogs: move the focus -----
 
-  const openOverlay = () => stage.querySelector('.overlay:not([hidden])')
+  // the blocker lies over the other dialogs
+  const openOverlay = () => stage.querySelector('.overlay.block:not([hidden])') || stage.querySelector('.overlay:not([hidden])')
 
   const inOverlay = (overlay, presses) => {
     const items = [...overlay.querySelectorAll('button, input')].filter(e => e.getClientRects().length)

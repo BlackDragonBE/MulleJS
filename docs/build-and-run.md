@@ -42,6 +42,8 @@ Handled in `src/load.js` (near line 82).
 - `?dev=Name` logs in as `Name`. Skips intro and name screen. Starts in the garage.
 - `&scene=<name>` starts in another scene, for example `?dev=Name&scene=junk`. Scene names match files in `src/scenes/`.
 - `&seed=<n>` seeds the random generator, so scenes repeat the same way. The tests use it.
+- Without `dev`, the game shows the start screen before the large `carparts` pack is there; with `dev`, it loads everything first.
+- The canvas can be read (`dbg.snapshot()`) only with `dev=`, `seed=` or `scene=` in the URL.
 - `window.dbg` (`src/util/debug.js`) is always installed. `dbg.help()` lists the tools. Main ones:
   - `await dbg.world({car:'weak'|'strong'|'fast', map:[x,y], pos:[x,y], built:4})`: fresh world scene, working car, no tutorial.
   - `await dbg.visit(id)`: teleport to a road approach of map object `id`, drive onto it, report the result, the object state and a trace.
@@ -61,7 +63,7 @@ The cheats panel (`src/util/cheatsPanel.js`, in `#cheats`) shows while the `chea
 
 ## Checks
 
-Unit tests cover pure logic: `struct/cardata.js` and `struct/junkpiles.js` (run `test.cmd`). Playwright tests (`e2e.cmd`) cover scenes, flows and the world map objects; they talk only to `window.dbg`, the DOM and canvas pixels. There is no lint script. For other changes, build (`rebuild.cmd`) and load the game.
+Unit tests cover pure logic: `struct/cardata.js` and `struct/junkpiles.js` (run `test.cmd`). Playwright tests (`e2e.cmd`) cover scenes, flows and the world map objects; they talk only to `window.dbg`, the DOM and canvas pixels. `npm run lint` checks `src`, `tests` and the config files for mistakes with ESLint (no formatting rules). For other changes, build (`rebuild.cmd`) and load the game.
 
 ## Touch, gamepad and comfort
 
@@ -84,7 +86,7 @@ Unit tests cover pure logic: `struct/cardata.js` and `struct/junkpiles.js` (run 
   A on a name field opens a letter board. A browser may keep the sound off until the first click; the page then says so. Test without a pad: `tests/phone/gamepad.spec.mjs` puts a fake one in `navigator.getGamepads`.
 - Settings (pause menu and toolbar): "Klikken om te dragen" (click picks up, next click drops, same place puts back; off by default, always on with a gamepad) and "Trillen" (touch devices with vibration only).
 - Deleting a player, car or boat asks first.
-- Install: each game has a `manifest.webmanifest` (full screen, own id, no service worker). An iPhone has no full screen button; the pause menu shows how to add the game to the home screen.
+- Install: each game has a `manifest.webmanifest` (full screen, own id; only the online build has a service worker). An iPhone has no full screen button; the pause menu shows how to add the game to the home screen.
 
 ## Texture memory on phones
 
@@ -113,9 +115,21 @@ set MULLE_OVERLAY=.slices\a & set MULLE_PORT=37470 & set MULLE_TAG=a & npx playw
 
 `python tools/to_webp.py site site2` converts the PNG atlases to lossless WebP and fixes the file names in the JSON files (details in docs/data-and-assets.md). `tools\serve.ps1` and `tests/e2e/serve.mjs` serve `.webp` as `image/webp`. `iso/tools/install_miel2.py` runs the converter for `site2/` by itself. After `pipeline/` rewrites the miel1 atlases, run `python tools/to_webp.py site`.
 
+## Online build
+
+`python tools/build_pages.py <out> [--fast]` puts together the web root that GitHub Pages serves: miel1 at the root and miel2 in `miel2/`. It copies `site/` and `site2/` and changes only the copy. Build the bundle first. It needs Python with Pillow, and ffmpeg (on the path, or `pip install imageio-ffmpeg`). `<out>` is deleted first. Steps:
+
+- It stamps the bundle and style hashes in both pages and sets `window.MULLE_SW`, `window.MULLE_OTHER_GAME` (the link to the other game) and, without `--fast`, `window.MULLE_HALF_ATLASES`.
+- `tools/to_half.py`: half-size atlases for phones (not with `--fast`).
+- `tools/to_mp3.py`: an MP3 copy of every Ogg sound, for Safari before 18.4.
+- `tools/to_lossy_webp.py`: lossy WebP quality 92 with lossless alpha; `topography*.png` is not touched (not with `--fast`).
+- `tools/make_sw.py`: per game `files.json` and `sw.js` (from `tools/sw.template.js`). The service worker keeps every file that the game loads. The "Offline spelen" button loads the rest (`src/util/offline.js`).
+
+`npx playwright test -c playwright.pages.config.mjs` runs `tests/pages/` (offline play, MP3, links, update) on a `--fast` build in `tmp/pages`, port 37474.
+
 ## Deploy (GitHub Pages)
 
-`.github/workflows/pages.yml` runs on every push to `main` and on manual dispatch. Steps: checkout, restore the Git LFS cache (`.git/lfs`, keyed by the hash of the LFS file list) and `git lfs pull`, `npm ci`, `vitest run`, `vite build`, copy the bundle and `style.css` to `site2/`, stamp the bundle hash in both pages, copy `site2/` to `site/miel2/`, `python3 tools/to_half.py site site/miel2` (half-size atlases for phones) and set `MULLE_HALF_ATLASES` in both pages, `python3 tools/to_lossy_webp.py site` (lossy WebP quality 92 with lossless alpha, so the download is several times smaller; only the deployed copy changes, and `topography*.png` is not touched), upload `site/`. Pages serves one site per repo, so miel1 is at `/` and miel2 at `/miel2/`. The page limit is 1 GB; the checkout is about 700 MB (`site/` 238 MB, `site2/` 458 MB) and the image step makes the upload about 300 MB smaller. `site2_original/` (the miel2 files before the 2x upscale, stored in Git LFS) is not published.
+`.github/workflows/pages.yml` runs on every push to `main`, on pull requests and on manual dispatch. The `test` job runs lint, the unit tests, the flow tests, the miel2 tests, the phone tests (without memory) and the online build with its tests. The visual, `@slow` and memory tests do not run there. The `build` job (not for pull requests) runs `build_pages.py` and uploads the result. Deploy needs both jobs and happens only from `main`. Pages serves one site per repo, so miel1 is at `/` and miel2 at `/miel2/`.
 
 ## Boat game (miel2) checks
 

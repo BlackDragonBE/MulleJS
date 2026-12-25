@@ -20,7 +20,6 @@ class MulleWorld {
     for (var y = 0; y < this.map.length; y++) {
       for (var x = 0; x < this.map[y].length; x++) {
         var MapDef = this.map[y][x]
-        var MapId = MapDef.MapId
 
         for (var i in MapDef.objects) {
           var objectId = MapDef.objects[i][0]
@@ -36,10 +35,8 @@ class MulleWorld {
               this.allRDests[ objectId ] = [ pos ]
             }
 
-            // console.log('adest', objectDef);
           }
 
-          // console.log( MapDef.objects[i] );
         }
       }
     }
@@ -52,11 +49,9 @@ class MulleWorld {
       var tempDest = this.allRDests[i]
       // var tempNrOfMaps = tempDest.length
       // var tempMap = this.game.rnd.integerInRange(0, tempNrOfMaps)
-      // console.log('rdest', this.allRDests[i], tempDest[tempMap])
       this.rDests[i] = this.game.rnd.pick(tempDest) // this.allRDests[i][tempMap]
     }
 
-    // console.log('rdests', this.rDests)
   }
 
   fromJSON (data) {

@@ -5,7 +5,6 @@
  * @module cutscene
  */
 
-import Phaser from 'phaser'
 import MulleSprite from '../objects/sprite'
 
 export const MIN_MS = 1500

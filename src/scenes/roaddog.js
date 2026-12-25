@@ -33,15 +33,6 @@ class RoadDogState extends DestinationState {
 
     this.game.mulle.playAudio('85e001v0') // salka idle audio
 
-    this.game.mulle.subtitle.setLines('85d002v0', 'swedish', [
-      '- Jahadu lilla {Salka}, du har kommit vilse igen.',
-      '- Då kör vi hem dig till {Figge}!'
-    ], 'mulle')
-
-    this.game.mulle.subtitle.setLines('85d002v0', 'english', [
-      "- Oh {Salka}, you've gotten lost again.",
-      "- We'll drive you home to {Figge}!"
-    ], 'mulle')
 
     this.game.mulle.actors.mulle.talk('85d002v0', () => {
       this.wait(14, () => new blinkThing(this, salka, this.exit, this))

@@ -4,6 +4,8 @@ import { createPauseMenu } from './pausemenu'
 import { createDriveButtons } from './touch'
 import { createGamepad } from './gamepad'
 import { createConfirm } from './confirm'
+import { createOverlays } from './overlay'
+import { createBlocker } from './blocker'
 import { createSkipButton } from './skip'
 import config from 'games/index'
 
@@ -55,8 +57,10 @@ export function installInput (game) {
     if (e.isTrusted && e.target?.tagName !== 'INPUT') input.setDevice('keys')
   }, true)
 
+  input.overlays = createOverlays(game)
   input.menu = createPauseMenu(game, stage)
   input.confirm = createConfirm(game, stage)
+  input.block = createBlocker(game, stage)
   const skipButton = createSkipButton(game, stage)
   const driveButtons = createDriveButtons(stage)
 

@@ -9,7 +9,8 @@
     "e2e": "playwright test",
     "extract": "python3 pipeline/build_scripts/build.py build",
     "extract-prod": "python3 pipeline/build_scripts/build.py build-prod",
-    "clean": "python3 pipeline/build_scripts/cleanup.py"
+    "clean": "python3 pipeline/build_scripts/cleanup.py",
+    "lint": "eslint src tests *.mjs"
   },
   "repository": {
     "type": "git",
@@ -17,8 +18,11 @@
   },
   "license": "GPL-3.0-only",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
+    "eslint": "^10.17.0",
     "free-tex-packer-core": "github:astrocreep/free-tex-packer-core",
+    "globals": "^17.15.1",
     "phaser": "4.3.0",
     "sass": "^1.102.0",
     "vite": "^8.4.4",

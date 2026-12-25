@@ -2,6 +2,8 @@
 
 Reports in `audit/` compare the original Lingo code with the JS port. Each lists findings with JS and Lingo references.
 
+The `audit/miel1-*.md` and `audit/miel2-*.md` reports describe the port before commit 330a6ce (2026-12-22). That commit and 7012a77 fixed the findings, except where `docs/differences.md` lists a deliberate difference.
+
 | File | Subsystem |
 |---|---|
 | `audit/driving.md` | World-map driving: CarDriving, wheels, terrain, hills, fuel (`05.DXR`). |

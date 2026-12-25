@@ -59,7 +59,7 @@ export function destinationState (movie) {
     preload () {
       super.preload()
       for (const m of [movie, ...(EXTRA_AUDIO[movie] || [])]) {
-        this.load.audioSprite('m' + m + '-audio', `assets/m${m}-audio.json`, [`assets/m${m}-audio.ogg`])
+        this.load.audioSprite('m' + m + '-audio', `assets/m${m}-audio.json`, [`assets/m${m}-audio.ogg`, `assets/m${m}-audio.mp3`])
       }
     }
 

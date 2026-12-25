@@ -5,7 +5,9 @@ import { defineConfig, devices } from '@playwright/test'
 const port = Number(process.env.MULLE_PHONE_PORT) || 37472
 const port2 = port + 1
 
-const { defaultBrowserType, ...phone } = devices['iPhone 13 landscape']
+// the descriptor without its browser type: these tests run in Chromium
+const phone = { ...devices['iPhone 13 landscape'] }
+delete phone.defaultBrowserType
 
 export default defineConfig({
   testDir: 'tests/phone',

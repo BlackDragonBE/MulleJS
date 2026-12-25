@@ -7,7 +7,6 @@ import { MouseMaster, MouseObject } from './mouse'
 import { findMember } from './members'
 import SpriteAnim from './spriteanim'
 import { stretchOf } from './stretch'
-import { R } from 'engine/display'
 import { puppetTransition, endTransition, inTransition } from 'util/transition'
 
 const FPS = 12 // The tempo of most movies

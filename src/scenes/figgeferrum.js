@@ -4,22 +4,14 @@ import MulleSprite from '../objects/sprite'
 import MulleBuildCar from '../objects/buildcar'
 import MulleActor from '../objects/actor'
 import blinkThing from '../util/blinkThing'
-import SubtitleLoader from '../objects/SubtitleLoader'
 
 class FiggeFerrumState extends DestinationState {
   packs = ['figgeferrum']
-
-  preload () {
-    super.preload()
-    this.subtitles = new SubtitleLoader(this.game, 'figgeferrum', ['english', 'swedish'])
-    this.subtitles.preload()
-  }
 
   create () {
     super.create()
 
     this.game.mulle.addAudio('figgeferrum')
-    this.subtitles.load()
 
     this.car = null
 

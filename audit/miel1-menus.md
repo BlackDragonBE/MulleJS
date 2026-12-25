@@ -1,5 +1,7 @@
 # Miel 1 audit: logo, menu, login, intro, album, diploma, farewell, cursors, transitions
 
+Status: this report describes the port before commit 330a6ce (2026-12-22). That commit and 7012a77 fixed the findings, except where `docs/differences.md` lists a deliberate difference.
+
 Static comparison of the original (`audit/lingo/`, `audit/scores/`, `iso/miel1/MOVIES/`) with `src/`. Nothing was run.
 
 Frame-script members, behaviour parameters, the score tempo, transition and sound channels, cast loop flags and cast names were read from the raw movies. The score dumps do not decode these. "Tempo wait" below is the tempo channel (mode byte `f7`).

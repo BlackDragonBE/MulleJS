@@ -72,8 +72,6 @@ class MulleSave {
     this.figgeBeenHere = false
     this.missionIsComing = false
     this.savedCars = MulleSave.emptyAlbum()
-
-    this.language = this.game.mulle.defaultLanguage // 'swedish'
   }
 
   /**
@@ -272,8 +270,6 @@ class MulleSave {
       if (!this.givenMissions.includes(id)) this.givenMissions.push(id)
     }
     this.savedCars = MulleSave.normalizeAlbum(data.savedCars)
-
-    this.language = this.game.mulle.defaultLanguage // data.language ? data.language : this.game.mulle.defaultLanguage
   }
 
   toJSON () {

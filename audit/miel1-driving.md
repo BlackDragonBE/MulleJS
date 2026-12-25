@@ -1,5 +1,7 @@
 # miel1 audit: world driving (05.DXR)
 
+Status: this report describes the port before commit 330a6ce (2026-12-22). That commit and 7012a77 fixed the findings, except where `docs/differences.md` lists a deliberate difference.
+
 Static read of the original Lingo and the current port. Nothing was run. Lingo paths are under `audit/lingo/`, port paths under `src/`.
 
 Short names used below:

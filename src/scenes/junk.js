@@ -9,7 +9,6 @@ import MulleJunkActor from '../objects/JunkActor'
 import { installToolbox } from './garage'
 import { installBuffa } from '../objects/buffa'
 import { addJunkPart, checkPoint, RECTS, inRect, setPartPosition, sortedIds, count } from '../struct/junkpiles'
-import SubtitleLoader from '../objects/SubtitleLoader'
 import { toTop } from '../engine/display'
 
 // 02_DXR sprites 82/83: sign positions of the right and left arrow, per pile
@@ -43,15 +42,7 @@ class JunkState extends MulleScene {
     this.pileFullSounds = ["02d013v0", "02d014v0", "02d015v0"]
   }
 
-  preload () {
-    super.preload()
-    this.subtitles = new SubtitleLoader(this.game, 'junk', ['english'])
-    //this.subtitles.preload()
-    this.subtitles.preload('carparts')
-  }
-
   savePile () {
-    console.log('save junk parts', this.currentPile)
 
     this.game.mulle.user.Junk['Pile' + this.currentPile] = {}
 
@@ -238,8 +229,6 @@ class JunkState extends MulleScene {
       if (!this.toolbox.isShowing && !this.input.activePointer.isDown &&
           !this.game.mulle.actors.mulle.talkAudio && this.game.rnd.integerInRange(1, 21) === 1) this.chat()
     } })
-    //this.subtitles.load()
-    this.subtitles.load('carparts')
 
     this.game.mulle.playAudio('02e010v0')
   }
@@ -249,7 +238,6 @@ class JunkState extends MulleScene {
   }
 
   shutdown () {
-    console.log('junk shutdown')
 
     this.game.mulle.stopAudio('02e010v0')
     this.idleTalk.remove(false)

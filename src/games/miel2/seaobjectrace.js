@@ -1,5 +1,6 @@
 // ObjectRacingScript (CDDATA.CXT). The race clock counts frames; scores are in tenths.
 import { calcDirection } from './motion'
+import { readJson } from 'util/savestore'
 
 const SCORE_KEY = 'miel2_CustomRacingDB'
 const FONT = { fontFamily: 'Arial, sans-serif', fontSize: '20px', color: '#222222' }
@@ -20,8 +21,7 @@ export default class SeaObjectRace {
     // Like the Data cast, the scoreboard is shared between players.
     const { mulle } = scene.game
     if (!mulle.racingScores) {
-      const saved = !mulle.savingDisabled && window.localStorage.getItem(SCORE_KEY)
-      mulle.racingScores = saved ? JSON.parse(saved) : [[186, 'PIA P'], [232, 'STAF S']]
+      mulle.racingScores = (!mulle.savingDisabled && readJson(SCORE_KEY)) || [[186, 'PIA P'], [232, 'STAF S']]
     }
     this.scores = mulle.racingScores
     this.racing = false

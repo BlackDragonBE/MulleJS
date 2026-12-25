@@ -9,7 +9,6 @@ import MulleBuildCar from '../objects/buildcar'
 import MulleButton from '../objects/button'
 import MulleCarPart from '../objects/carpart'
 import MulleActor from '../objects/actor'
-import SubtitleLoader from '../objects/SubtitleLoader'
 import { addMailbox, blockInput } from '../util/missions'
 import { toTop } from '../engine/display'
 import { installToolbox } from './garage'
@@ -25,12 +24,6 @@ const EXTRA_PACK_CHANCE = 0.1
 class YardState extends MulleScene {
   packs = ['yard', 'yardextras', 'places']
   next = ['world']
-
-  preload () {
-    super.preload()
-    this.subtitles = new SubtitleLoader(this.game, 'yard', ['english'])
-    this.subtitles.preload()
-  }
 
   drive () {
     const game = this.game
@@ -198,7 +191,6 @@ class YardState extends MulleScene {
     super.create()
     this.game.mulle.addAudio('yard')
     this.game.mulle.addAudio('yardextras')
-    this.subtitles.load()
 
     this.car = null
     this.junkParts = null
@@ -297,7 +289,6 @@ class YardState extends MulleScene {
     installToolbox(this)
     this.game.mulle.playAudio('02e010v0')
 
-    console.log('Yard', 'through door')
   }
 
   saveState () {
@@ -307,7 +298,6 @@ class YardState extends MulleScene {
   shutdown () {
     this.game.mulle.stopAudio('02e010v0')
 
-    console.log('shutdown yard')
 
     this.saveState()
     this.game.mulle.actors.mulle = null

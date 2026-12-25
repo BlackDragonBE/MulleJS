@@ -2,21 +2,13 @@ import DestinationState from './destination'
 import MulleBuildCar from '../objects/buildcar'
 import MulleActor from '../objects/actor'
 import blinkThing from '../util/blinkThing'
-import SubtitleLoader from '../objects/SubtitleLoader'
 
 class ViolaState extends DestinationState {
   packs = ['viola']
 
-  preload () {
-    super.preload()
-    this.subtitles = new SubtitleLoader(this.game, 'viola', ['english'])
-    this.subtitles.preload()
-  }
-
   create () {
     super.create()
     this.game.mulle.addAudio('viola')
-    this.subtitles.load()
     const gift = this.givePart(172)
     this.game.mulle.user.addCompletedMission(7)
     this.play('89e001v0')

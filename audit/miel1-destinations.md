@@ -1,5 +1,7 @@
 # miel1 audit: destination movies 82-94
 
+Status: this report describes the port before commit 330a6ce (2026-12-22). That commit and 7012a77 fixed the findings, except where `docs/differences.md` lists a deliberate difference.
+
 ## Method
 - Lingo in `audit/lingo/`, score dumps in `audit/scores/`.
 - New source of evidence: the sprite behaviour parameters (sound names, anim charts, waits), read from the `VWSC` chunk of `iso/miel1/MOVIES/*.DXR`. `audit/scores/` does not hold them. "Score f15 ch17" below means frame 15, score channel 17.

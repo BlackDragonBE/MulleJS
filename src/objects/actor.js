@@ -137,7 +137,6 @@ class MulleActor extends MulleSprite {
 
       this.addAnimation('raiseScore', [ [b, 31], [b, 32], [b, 33], [b, 34], [b, 35], [b, 36], [b, 37] ], 12, false)
       this.on(Phaser.Animations.Events.ANIMATION_COMPLETE_KEY + 'raiseScore', () => {
-        console.log('raise hook')
         this.silenceAnimation = 'idleScore'
         this.talkAnimation = 'talkScore'
         this.play('idleScore')
@@ -150,7 +149,6 @@ class MulleActor extends MulleSprite {
 
       this.addAnimation('lowerScore', [ [b, 37], [b, 36], [b, 35], [b, 34], [b, 33], [b, 32], [b, 31] ], 12, false)
       this.on(Phaser.Animations.Events.ANIMATION_COMPLETE_KEY + 'lowerScore', () => {
-        console.log('lower hook')
         this.silenceAnimation = 'idle'
         this.talkAnimation = 'talk'
         this.play('idle')
@@ -224,13 +222,8 @@ class MulleActor extends MulleSprite {
 
       this.addAnimation('idle', [ [b, 30] ], 10, false)
 
-      var f = []
-      for (var i = 0; i < 12; i++) f.push([b, 31 + i])
-      this.addAnimation('jump1', f, 10, false)
-
-      var f = []
-      for (var i = 0; i < 4; i++) f.push([b, 43 + i])
-      this.addAnimation('jump2', f, 10, false)
+      this.addAnimation('jump1', Array.from({ length: 12 }, (_, i) => [b, 31 + i]), 10, false)
+      this.addAnimation('jump2', Array.from({ length: 4 }, (_, i) => [b, 43 + i]), 10, false)
     } else if(!ignore) {
       console.error('invalid actor', this.actorName)
     }
@@ -290,7 +283,6 @@ class MulleActor extends MulleSprite {
    * @return {void}
    */
   talk (id, onEnd = null, onCue = null) {
-    // console.log('talk', id, onEnd);
 
     this.isTalking = true
 
@@ -398,7 +390,6 @@ class MulleActor extends MulleSprite {
     if (onEnd) this.offEnd.push(onSoundEnd(this.talkAudio, onEnd))
     this.offEnd.push(onSoundEnd(this.talkAudio, () => this.onAudioStop()))
 
-    // console.log( 'talk audio', this.talkAudio );
   }
 
   /**
@@ -406,12 +397,10 @@ class MulleActor extends MulleSprite {
    * @return {void}
    */
   onAudioPlay () {
-    // console.log('audio play');
 
     this.playTalk()
 
     this.talkLoop = this.scene.time.addEvent({ delay: 1000 / 30, loop: true, callback: () => {
-      // console.log('talk loop', this.talkAudio.currentTime);
 
       this.updateTimedSub()
 
@@ -435,7 +424,6 @@ class MulleActor extends MulleSprite {
    * @return {void}
    */
   onAudioStop () {
-    // console.log('audio stop');
     if (this.anims.get('idle'))
       this.play('idle')
     else if(!this.silenceAnimation)
@@ -484,7 +472,6 @@ class MulleActor extends MulleSprite {
    * @return {void}
    */
   resetTalk () {
-    // console.log('reset talk');
 
     this.sentenceNum = 0
 
@@ -500,7 +487,6 @@ class MulleActor extends MulleSprite {
       this.talkAudio.stop()
       this.talkAudio = null
 
-      // console.log('removed events');
     }
 
     if (this.talkLoop) {

@@ -1,5 +1,7 @@
 # miel1 audit: garage, junk piles, yard, parts, characters, toolbox
 
+Status: this report describes the port before commit 330a6ce (2026-12-22). That commit and 7012a77 fixed the findings, except where `docs/differences.md` lists a deliberate difference.
+
 Static read of `audit/lingo/{00.CXT,02.DXR,03.DXR,04.DXR}`, `audit/scores/` and `src/`. Nothing was run in the game.
 
 The anim charts (`*AnimChart` text members) are empty in `audit/lingo`. They were recovered from the movies in `iso/miel1/MOVIES` with `iso/tools/extract_movies.py`. Chart frame numbers are 1-based offsets from the sprite's first member.

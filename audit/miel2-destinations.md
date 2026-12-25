@@ -1,5 +1,7 @@
 # miel2 audit: destination movies 70, 71, 76-88
 
+Status: this report describes the port before commit 330a6ce (2026-12-22). That commit and 7012a77 fixed the findings, except where `docs/differences.md` lists a deliberate difference.
+
 Scope: the Dir scripts, frame scripts, behaviors, score labels and animation charts of these movies, and the mission and destination scripts in 00.CXT. All findings come from reading the code and data. Nothing was run in a browser.
 
 Paths: `00/` means `iso/lingo/miel2/00.CXT/00/casts/External/`.

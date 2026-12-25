@@ -71,7 +71,6 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
    * @return {void}
    */
   refresh () {
-    // console.log('refresh car', this.parts);
     this.clearBlockers()
 
     this.points = {}
@@ -254,8 +253,6 @@ class MulleBuildCar extends Phaser.GameObjects.Container {
     this.emit('refresh')
 
     console.debug('[build-car]', 'attachment points', this.points)
-    // console.log('sprites', this.sprites);
-    // console.log('layers', this.layers);
   }
 
   /**

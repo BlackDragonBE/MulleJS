@@ -12,6 +12,7 @@ tests/e2e/.results-*/
 tests/e2e/.report-*/
 tests/miel2/.results/
 tests/phone/.results/
+tests/pages/.results/
 tmp/
 
 

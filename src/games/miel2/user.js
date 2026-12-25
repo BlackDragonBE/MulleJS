@@ -3,6 +3,8 @@
 // are lower case, because Lingo symbols do not care about case.
 import { checkFull, getRandomPosition, getMaxSound, getPartPicture, SHELF_COUNT } from './junkview'
 import { memberSize } from './members'
+import { readSaves } from 'util/savestore'
+import { saveUsers } from 'util/saveusers'
 
 const clone = v => JSON.parse(JSON.stringify(v))
 const key = s => String(s).toLowerCase()
@@ -66,7 +68,8 @@ export class MielUser {
   }
 
   toJSON () {
-    const { game, ...data } = this
+    const data = { ...this }
+    delete data.game
     return data
   }
 
@@ -185,17 +188,12 @@ export function installUsers (game, saveKey, misc) {
   mulle.UsersDB = Object.create(null)
 
   mulle.loadData = () => {
-    mulle.UsersDB = Object.create(null)
-    const raw = window.localStorage.getItem(saveKey)
-    if (!raw) return
-    const data = JSON.parse(raw)
-    for (const name of Object.keys(data)) mulle.UsersDB[name] = MielUser.fromJSON(game, data[name])
+    const { users, problem } = readSaves(saveKey, (name, data) => MielUser.fromJSON(game, data))
+    mulle.UsersDB = users
+    mulle.saveProblem = problem
   }
 
-  mulle.saveData = () => {
-    if (mulle.savingDisabled) return
-    window.localStorage.setItem(saveKey, JSON.stringify(mulle.UsersDB))
-  }
+  mulle.saveData = () => saveUsers(game)
 
   /** Users.login: log in a known name, or make a profile. Returns 'Ok' or 'error' (list full). */
   mulle.login = name => {

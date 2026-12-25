@@ -33,7 +33,7 @@ export default class WorldScene extends MielScene {
     super.preload()
     this.boat = new Boat(this.game)
     if (!this.boat.hull) return
-    this.load.audioSprite('m78-audio', 'assets/m78-audio.json', ['assets/m78-audio.ogg'])
+    this.load.audioSprite('m78-audio', 'assets/m78-audio.json', ['assets/m78-audio.ogg', 'assets/m78-audio.mp3'])
   }
 
   create () {

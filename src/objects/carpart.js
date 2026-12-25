@@ -86,7 +86,6 @@ class MulleCarPart extends MulleSprite {
     var weight = this.getProperty('weight')
     this.sound_external = weight >= 4 ? '00e006v0' : weight >= 2 ? '00e005v0' : '00e004v0'
 
-    // console.log(this.part_id, 'weight', weight);
 
     if (weight) {
       /*
@@ -190,7 +189,6 @@ class MulleCarPart extends MulleSprite {
     })
     this.on('dragend', pointer => this.onRelease(pointer))
 
-    // console.log('part', this.part_id, this.partData);
   }
 
   /**
@@ -316,7 +314,6 @@ class MulleCarPart extends MulleSprite {
   onMove (pointer) {
     if (this.dropTargets) {
       for (var t of this.dropTargets) {
-        // console.log(i, this.dropTargets[i]);
 
         if (!t[0].input || !t[0].input.hitArea) continue
 
@@ -667,7 +664,6 @@ class MulleCarPart extends MulleSprite {
 
       if (this.activeMorph !== null) partId = this.morphs[ this.activeMorph ].partId
 
-      console.log('attach part by drag', partId)
 
       this.emit('pointerout')
 
@@ -684,7 +680,6 @@ class MulleCarPart extends MulleSprite {
     // drop action
     if (this.dropTargets) {
       for (var dt of this.dropTargets) {
-        // console.log(i, this.dropTargets[i]);
 
         if (!dt[0].input || !dt[0].input.hitArea) continue
 

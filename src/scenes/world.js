@@ -13,8 +13,6 @@ import MulleToolbox from '../objects/toolbox'
 
 import MulleMapObject from '../objects/mapobject'
 
-import MulleBuildCar from '../objects/buildcar'
-
 import MulleWorld from '../struct/world'
 import TopographyMap from '../util/topography'
 import { R, pointerWorld } from '../engine/display'
@@ -32,7 +30,6 @@ class WorldState extends MulleScene {
   }
 
   saveSession (obj) {
-    console.log('save session')
 
     this.game.mulle.lastSession = {
       mapCoordinate: { x: this.mapCoordinate.x, y: this.mapCoordinate.y },

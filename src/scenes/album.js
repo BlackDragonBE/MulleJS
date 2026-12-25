@@ -1,4 +1,3 @@
-/* global Blob, URL */
 import MulleScene from './base'
 
 import TextInput from '../objects/TextInput'

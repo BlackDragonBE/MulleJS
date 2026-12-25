@@ -36,23 +36,19 @@ import SolhemState from 'scenes/solhem'
 import DorisDigitalState from 'scenes/dorisdigital'
 import ViolaState from 'scenes/viola'
 
-// var requireScenes = require.context('scenes', true, /\.js$/);
-// requireScenes.keys().forEach(requireScenes);
-
 import MulleSubtitle from 'objects/subtitle'
 
 import MulleAudio, { onSoundEnd } from 'objects/audio'
 
 import MulleSave from 'struct/savedata'
 import { awardMedal } from 'util/medals'
-// import PluginState from './scenes/plugin'
+import { readSaves } from 'util/savestore'
+import { saveUsers } from 'util/saveusers'
 import TreeCarState from './scenes/treecar'
 import LuddelabbState from './scenes/luddelabb'
 import OceanState from './scenes/ocean'
 import MudCarState from './scenes/mudcar'
 import DirectorHelper from './objects/DirectorHelper'
-
-// import * as MulleScenes from 'scenes/*';
 
 /**
  * Main game object
@@ -68,8 +64,8 @@ class MulleGame extends Phaser.Game {
       parent: 'player',
       antialias: false,
       roundPixels: true,
-      // Lets dbg.snapshot() read the canvas at any time
-      preserveDrawingBuffer: true,
+      // dbg.snapshot() reads the canvas; players do not need it
+      preserveDrawingBuffer: /[?&](dev|seed|scene)=/.test(window.location.search),
       banner: false,
       disableContextMenu: true,
       scale: { mode: Phaser.Scale.FIT, fullscreenTarget: 'stage' },
@@ -109,8 +105,6 @@ class MulleGame extends Phaser.Game {
     this.mulle.debug = false
     this.mulle.cheats = window.MULLE_CHEATS === true
 
-    this.mulle.defaultLanguage = window.MULLE_LANGUAGE || 'english'
-    // this.mulle.defaultLanguage = 'swedish';
     /**
      * Helper class for director assets
      * @type {DirectorHelper}
@@ -127,8 +121,6 @@ class MulleGame extends Phaser.Game {
       '08': 'diploma',
 
       10: 'menu',
-
-      66: 'plugin',
 
       82: 'mudcar',
       83: 'treecar',
@@ -163,8 +155,6 @@ class MulleGame extends Phaser.Game {
       world: WorldState, // 05
       album: AlbumState, // 06
       diploma: DiplomaState, // 08
-
-      //plugin: PluginState, // 66
 
       mudcar: MudCarState, // 82
       treecar: TreeCarState, // 83
@@ -256,9 +246,8 @@ class MulleGame extends Phaser.Game {
     this.mulle.UsersDB = Object.create(null)
     this.mulle.maximumUsers = 6
     this.mulle.saveData = function () {
-      if (this.game.mulle.savingDisabled) return
       console.debug('SAVING DATA')
-      window.localStorage.setItem(config.saveKey, JSON.stringify(this.game.mulle.UsersDB))
+      saveUsers(this.game)
     }
 
     /**
@@ -319,48 +308,16 @@ class MulleGame extends Phaser.Game {
       if (this.mulle.medalPlaying) this.mulle.medalSprite.destroy()
     }
 
-    this.mulle.setData = function (key, value) {
-      this.game.mulle.UsersDB[this.game.mulle.activeProfile][key] = value
-    }
-
     this.mulle.loadData = function () {
-      // console.debug('LOADING DATA');
-
-      this.game.mulle.UsersDB = Object.create(null)
-
-      var savedata = window.localStorage.getItem(config.saveKey)
-
-      if (savedata) {
-        var data = JSON.parse(savedata)
-
-        // console.debug('Raw save data', data);
-
-        for (var name in data) {
-          this.game.mulle.UsersDB[name] = new MulleSave(this.game, data[name])
-
-          console.debug('[userdata]', 'loaded', name, this.game.mulle.UsersDB[name])
-        }
-
-        console.debug('[userdata]', 'finish loading', this.game.mulle.UsersDB)
-      } else {
-        console.warn('[userdata]', 'empty')
-      }
+      const { users, problem } = readSaves(config.saveKey, (name, data) => new MulleSave(this.game, data))
+      this.game.mulle.UsersDB = users
+      this.game.mulle.saveProblem = problem
     }
 
     this.mulle.findFrameById = function (id, returnFrame = false) {
       const e = this.director.byId.get(id)
       if (!e) return false
       return returnFrame ? { frame: e.frame, key: e.key, name: e.name } : [e.key, e.name]
-    }
-
-    /**
-     * @deprecated Use getImageByCastNumber or getNamedImage
-     * @returns {Phaser.Textures.Frame|undefined}
-     */
-    this.mulle.findDirectorMember = function (name) {
-      const e = this.director.byName.get(name)
-      if (e) return e.frame
-      console.error('get member fail', name)
     }
 
     /**

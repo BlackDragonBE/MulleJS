@@ -10,10 +10,15 @@ import { installCutsceneHold } from './util/cutscene'
 import { installDebugPanel } from './util/debugPanel'
 import { installCheatsPanel } from './util/cheatsPanel'
 import config from 'games/index'
+import { isDirect } from './util/resume'
+import { preloadStartPrompt } from './util/startPrompt'
 
 class BootState extends MulleScene {
+  early = true
+
   preload () {
     this.load.image('loading', 'loading.png')
+    if (!isDirect()) preloadStartPrompt(this)
   }
 
   create () {

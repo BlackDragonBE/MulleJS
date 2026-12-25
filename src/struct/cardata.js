@@ -47,8 +47,6 @@ class MulleCar {
 
   addMedal(id) {
     this.Medals.push(id)
-    console.log(`Added medal ${id}`)
-    console.log('Medals', this.Medals)
   }
 
   // Older saves only stored the names. Director stores a property list with values.
@@ -142,7 +140,6 @@ class MulleCar {
 
     // regular
     lst.forEach((l) => {
-      // console.log(l.properties);
 
       this.properties.weight += l.getProperty('weight', 0)
       this.properties.break += l.getProperty('break', 0)

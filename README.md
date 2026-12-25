@@ -30,7 +30,7 @@ On a phone, the drive buttons sit beside the picture:
 
 ## Controls
 
-Mouse and keyboard work as in the originals. M mutes the sound.
+Mouse and keyboard work as in the originals. M mutes the sound. P opens the pause menu.
 
 On a phone or tablet, drive buttons show while you drive or sail. Add the game to the home screen to play it full screen.
 

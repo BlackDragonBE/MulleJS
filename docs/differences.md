@@ -20,6 +20,12 @@ The port aims to match the original games. Where it differs, the changes are lis
 - Volume control and mute (M key).
 - Subtitle toggle. Voice clips that play without an actor (letters, hover voices, phone calls, dialogs) now have subtitles too. The miel2 subtitles were written from the audio with Whisper, because the game data has none.
 - Save backup and restore (export and import).
+- A damaged save is restored from the last good copy. The game says so, and says when saving fails.
+- Only one tab at a time plays a game, so that two tabs do not overwrite each other.
+- Safari deletes saves after 7 days without a visit; the game reminds you to make a backup.
+- If a part of the game cannot download, the game offers to try again.
+- P opens the pause menu.
+- The online version can be downloaded to play without internet ("Offline spelen") and links to the other game.
 - Pause menu (the menu button on the picture) with the settings and full screen. The game and its sounds stop while it is open.
 - "Klikken om te dragen": click to pick up a part and click again to drop it, so you do not have to hold the button. Off by default.
 - Deleting a player, car or boat asks first.

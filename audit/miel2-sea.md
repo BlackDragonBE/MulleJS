@@ -1,5 +1,7 @@
 # miel2 audit: the sea (movie 05 and the show boat)
 
+Status: this report describes the port before commit 330a6ce (2026-12-22). That commit and 7012a77 fixed the findings, except where `docs/differences.md` lists a deliberate difference.
+
 Scope: `world.js`, `motion.js`, `sailinghud.js`, `seaview.js`, `seaworld.js`, `seaobjects.js`, `seaobjectrace.js`, `showboat.js`.
 Original paths: `05/` = `iso/lingo/miel2/05.DXR/05/casts/Internal/`, `00/` = `iso/lingo/miel2/00.CXT/00/casts/External/`.
 Nothing was run in a browser. All findings come from reading code and data.

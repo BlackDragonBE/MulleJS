@@ -7,9 +7,12 @@ export function createConfirm (game, stage) {
   root.className = 'overlay confirm'
   root.hidden = true
   root.setAttribute('role', 'alertdialog')
+  root.setAttribute('aria-modal', 'true')
+  root.setAttribute('aria-labelledby', 'confirm-question')
   const panel = document.createElement('div')
   panel.className = 'panel'
   const question = document.createElement('h2')
+  question.id = 'confirm-question'
   panel.appendChild(question)
   root.appendChild(panel)
   stage.appendChild(root)
@@ -17,14 +20,11 @@ export function createConfirm (game, stage) {
   let action = null
   const close = () => {
     if (root.hidden) return
-    root.hidden = true
     action = null
-    game.loop.resetDelta()
-    game.resume()
-    game.sound.resumeAll()
+    game.mulle.input.overlays.hide(root)
   }
   // the safe answer comes first: it has the focus of a gamepad
-  panelButton(panel, 'Nee', close, 'no')
+  const no = panelButton(panel, 'Nee', close, 'no')
   panelButton(panel, 'Ja, weggooien', () => {
     const yes = action
     close()
@@ -36,8 +36,6 @@ export function createConfirm (game, stage) {
   return (text, yes) => {
     question.textContent = text
     action = yes
-    root.hidden = false
-    game.pause()
-    game.sound.pauseAll()
+    game.mulle.input.overlays.show(root, no)
   }
 }

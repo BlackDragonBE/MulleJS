@@ -3,6 +3,7 @@
 import Phaser from 'phaser'
 import MulleSprite from 'objects/sprite'
 import { R } from '../../engine/display'
+import { readJson } from 'util/savestore'
 
 const SCORE_KEY = 'mulle_CustomRacingDB'
 const FPS = 12
@@ -14,7 +15,7 @@ function format (tenths, name = '') {
 export default {
   onCreate () {
     this.mustEnterFrom = this.opt.EnterDir || 1
-    this.scores = JSON.parse(window.localStorage.getItem(SCORE_KEY)) || [[186, 'SIEN'], [232, 'STAF']]
+    this.scores = readJson(SCORE_KEY) || [[186, 'SIEN'], [232, 'STAF']]
     const pos = this.opt.Board
     const board = new MulleSprite(this.scene, pos.x, pos.y)
     board.setDirectorMember('CDDATA.CXT', this.def.FrameList.Board[0])

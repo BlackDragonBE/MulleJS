@@ -3,8 +3,6 @@ import fs from 'node:fs'
 import { site, site2, waitScene, watch } from './helpers.mjs'
 import { SCENES } from '../e2e/scenes.mjs'
 
-const MIEL2 = ['quay', 'shipyard', 'yard', 'shelf', 'blueprint', 'album', 'diploma', 'login', 'world', 'dest77', 'quay']
-
 const textureMB = page => page.evaluate(() => dbg.textureMB())
 
 /** Every sprite on the stage has its picture */

@@ -20,6 +20,8 @@ const types = {
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.ogg': 'audio/ogg',
+  '.mp3': 'audio/mpeg',
+  '.jpg': 'image/jpeg',
   '.css': 'text/css',
   '.map': 'application/json'
 }
@@ -27,7 +29,8 @@ const types = {
 http.createServer((req, res) => {
   let rel
   try { rel = decodeURIComponent(new URL(req.url, 'http://x').pathname) } catch (e) { res.writeHead(400).end(); return }
-  if (rel === '/') rel = '/index.html'
+  // a folder serves its page, as on GitHub Pages
+  if (rel.endsWith('/')) rel += 'index.html'
   const file = path.resolve(root, '.' + rel)
   if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403).end(); return }
   const over = overlay && path.resolve(overlay, '.' + rel)

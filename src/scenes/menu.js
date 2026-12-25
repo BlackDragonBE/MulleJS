@@ -54,13 +54,14 @@ const SONG_SUBS = [
   [23100, 28700, 'Hij houdt alles bij: apparaten, onderdelen en alle andere rommel.']
 ]
 const STORY_SUBS = [
-  [450, 4100, 'Op een dag besluit Mielmonteur een auto te bouwen.'],
+  [450, 4100, 'Op een dag besluit Miel Monteur een auto te bouwen.'],
   [4280, 9500, 'Hij wil naar het andere uiteinde van de weg rijden om te zien wat er daar te vinden is.'],
-  [9660, 17200, 'Want als de weg hier aan deze kant een einde heeft, dan moet er aan de andere kant toch ook een einde zijn, dacht Mielmonteur.'],
+  [9660, 17200, 'Want als de weg hier aan deze kant een einde heeft, dan moet er aan de andere kant toch ook een einde zijn, dacht Miel Monteur.'],
   [17380, 20100, 'En dat wilde hij even gaan controleren.']
 ]
 
 class MenuState extends MulleScene {
+  early = true
   packs = ['menu', 'menuTransition', 'menuIntro', 'menuOutro']
   next = ['garage']
 
@@ -119,20 +120,6 @@ class MenuState extends MulleScene {
     this.input.on('pointerup', this.releaseName, this)
     this.input.on('wheel', this.onWheel, this)
 
-    mulle.subtitle.setLines('11d001v0', 'swedish', [
-      '- Hej!',
-      '- Jag heter {Mulle Meck}!',
-      '- Vill du bygga bilar med mig?',
-      '- Skriv ditt namn så kan vi sätta igång.',
-      '- Har du byggt förr så klickar du på ditt namn i {listan}.'
-    ], 'mulle')
-    mulle.subtitle.setLines('11d001v0', 'english', [
-      '- Hello!',
-      '- My name is {Mulle Meck}!',
-      '- Do you want to build cars with me?',
-      '- Write down your name so we can start.',
-      "- If you've been here before, click your name in the {list}."
-    ], 'mulle')
     mulle.playAudio('10e001v0', () => {
       if (this.phase !== 'choose') return
       mulle.playAudio('10e002v0')

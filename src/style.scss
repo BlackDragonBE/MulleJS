@@ -634,6 +634,8 @@ body {
 	&[hidden] { display: none; }
 }
 
+.overlay.block { background: #05070d; }
+
 .panel {
 	display: flex;
 	flex-wrap: wrap;
@@ -769,6 +771,25 @@ body {
 	pointer-events: none;
 
 	&[hidden] { display: none; }
+}
+
+.notice {
+	position: absolute;
+	z-index: 28;
+	top: 8px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: max-content;
+	max-width: calc(100% - 16px);
+	padding: 6px 12px;
+	font: 14px var(--ui-font);
+	white-space: normal;
+	color: var(--ui-fg);
+	background: var(--ui-bg);
+	border-radius: 8px;
 }
 
 // The way on from the name field (touch and gamepad), and the skip button of a film

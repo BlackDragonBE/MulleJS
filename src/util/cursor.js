@@ -93,7 +93,6 @@ class MulleCursor {
   }
 
   cursorOver (obj, pointer, callback) {
-    // console.log( 'cursorOver', obj, pointer, d );
 
     if (callback) {
       var ret = callback(obj, 'over', pointer)
@@ -107,7 +106,6 @@ class MulleCursor {
   }
 
   cursorOut (obj, pointer, callback) {
-    // console.log( 'cursorOut', obj, pointer, d );
 
     if (callback) {
       var ret = callback(obj, 'out', pointer)

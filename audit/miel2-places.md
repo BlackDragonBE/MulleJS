@@ -1,5 +1,7 @@
 # miel2 audit: places on land (movies 01, 02, 03, 04, 15)
 
+Status: this report describes the port before commit 330a6ce (2026-12-22). That commit and 7012a77 fixed the findings, except where `docs/differences.md` lists a deliberate difference.
+
 Scope: `shipyard.js`, `blueprint.js`, `quay.js`, `yard.js`, `shelf.js`, `place.js`, `junk*.js`, `boat*.js`, `characters.js`, `weather.js` and the 00.CXT scripts they use. Checked by reading code and scores. Nothing was run.
 
 `00.CXT/…` means `iso/lingo/miel2/00.CXT/00/casts/External/`.
