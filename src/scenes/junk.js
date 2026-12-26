@@ -66,6 +66,8 @@ class JunkState extends MulleScene {
     }
 
     this.currentPile = num
+    // the signs are replaced under the pointer, so the old one never gets its pointerout
+    this.game.mulle.cursor.reset()
 
     this.game.mulle.user.myLastPile = num
     const offset = (num - 1) * 2
@@ -110,7 +112,8 @@ class JunkState extends MulleScene {
         this.buffa.changePile(1)
       }
     })
-    this.arrowRight.cursorHover = 'Click'
+    this.arrowRight.cursor = 'Right'
+    this.arrowRight.cursorHover = 'Right'
     this.arrowRight.cursorDrag = 'MoveRight'
     this.add.existing(this.arrowRight)
 
@@ -125,7 +128,8 @@ class JunkState extends MulleScene {
         this.buffa.changePile(-1)
       }
     })
-    this.arrowLeft.cursorHover = 'Click'
+    this.arrowLeft.cursor = 'Left'
+    this.arrowLeft.cursorHover = 'Left'
     this.arrowLeft.cursorDrag = 'MoveLeft'
     this.add.existing(this.arrowLeft)
 
